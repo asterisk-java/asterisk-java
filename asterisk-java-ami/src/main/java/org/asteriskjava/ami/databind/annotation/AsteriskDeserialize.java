@@ -15,8 +15,8 @@
  */
 package org.asteriskjava.ami.databind.annotation;
 
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonDeserializer.None;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.ValueDeserializer.None;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
@@ -31,7 +31,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
 @Target({FIELD})
 @Retention(RUNTIME)
 public @interface AsteriskDeserialize {
-    Class<? extends JsonDeserializer> deserializer() default None.class;
+    Class<? extends ValueDeserializer> deserializer() default None.class;
 
     Class<?> keyAs() default Void.class;
 

@@ -15,11 +15,9 @@
  */
 package org.asteriskjava.ami.databind.deserializer;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.deser.std.StdDeserializer;
-
-import java.io.IOException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.deser.std.StdDeserializer;
 
 import static org.asteriskjava.ami.databind.utils.AsteriskBoolean.toBoolean;
 
@@ -33,7 +31,7 @@ public class AsteriskBooleanDeserializer extends StdDeserializer<Boolean> {
     }
 
     @Override
-    public Boolean deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
-        return toBoolean(jsonParser.getText());
+    public Boolean deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) {
+        return toBoolean(jsonParser.getString());
     }
 }

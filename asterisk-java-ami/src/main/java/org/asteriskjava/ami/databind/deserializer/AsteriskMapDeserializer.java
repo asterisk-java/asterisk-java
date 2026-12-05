@@ -15,19 +15,15 @@
  */
 package org.asteriskjava.ami.databind.deserializer;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.TreeNode;
-import com.fasterxml.jackson.databind.BeanProperty;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.deser.ContextualDeserializer;
-import com.fasterxml.jackson.databind.deser.std.StdKeyDeserializer;
-import com.fasterxml.jackson.databind.node.TextNode;
 import org.apache.commons.lang3.tuple.Pair;
 import org.asteriskjava.ami.databind.annotation.AsteriskDeserialize;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.BeanProperty;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.deser.jdk.JDKKeyDeserializer;
 
-import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -35,21 +31,21 @@ import java.util.Map;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class AsteriskMapDeserializer extends JsonDeserializer<Map<Object, Object>> implements ContextualDeserializer {
+public class AsteriskMapDeserializer extends ValueDeserializer<Map<Object, Object>> {
     private Class<?> keyAs;
     private Class<?> valueAs;
 
     @Override
-    public Map<Object, Object> deserialize(JsonParser p, DeserializationContext ctxt) throws IOException {
-        TreeNode treeNode = p.readValueAsTree();
+    public Map<Object, Object> deserialize(JsonParser p, DeserializationContext ctxt) {
+        JsonNode treeNode = ctxt.readTree(p);
         if (treeNode.isValueNode()) {
-            String text = ((TextNode) treeNode).asText();
+            String text = treeNode.asString();
             Pair<Object, Object> result = getObjectObjectPair(ctxt, text);
             return Map.of(result.getKey(), result.getValue());
         } else {
             Map<Object, Object> map = new LinkedHashMap<>();
-            for (JsonNode jsonNode : (JsonNode) treeNode) {
-                String text = jsonNode.asText();
+            for (JsonNode jsonNode : treeNode) {
+                String text = jsonNode.asString();
                 Pair<Object, Object> result = getObjectObjectPair(ctxt, text);
                 map.put(result.getKey(), result.getValue());
             }
@@ -58,17 +54,17 @@ public class AsteriskMapDeserializer extends JsonDeserializer<Map<Object, Object
     }
 
     @Override
-    public JsonDeserializer<?> createContextual(DeserializationContext ctxt, BeanProperty property) {
+    public ValueDeserializer<?> createContextual(DeserializationContext ctxt, BeanProperty property) {
         AsteriskDeserialize deserialize = property.getAnnotation(AsteriskDeserialize.class);
         keyAs = deserialize.keyAs();
         valueAs = deserialize.valueAs();
         return this;
     }
 
-    private Pair<Object, Object> getObjectObjectPair(DeserializationContext ctxt, String text) throws IOException {
+    private Pair<Object, Object> getObjectObjectPair(DeserializationContext ctxt, String text) {
         String[] split = text.split("=");
-        Object key = StdKeyDeserializer.forType(keyAs).deserializeKey(split[0], ctxt);
-        Object value = StdKeyDeserializer.forType(valueAs).deserializeKey(split[1], ctxt);
+        Object key = JDKKeyDeserializer.forType(keyAs).deserializeKey(split[0], ctxt);
+        Object value = JDKKeyDeserializer.forType(valueAs).deserializeKey(split[1], ctxt);
         return Pair.of(key, value);
     }
 }
