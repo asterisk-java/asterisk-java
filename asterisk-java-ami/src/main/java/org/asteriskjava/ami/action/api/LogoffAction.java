@@ -18,15 +18,15 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 
-import java.io.Serial;
-
 /**
  * The action causes the server to close the connection.
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/Logoff/">Logoff</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/Logoff/">Logoff</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/Logoff/">Logoff</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/Logoff/">Logoff</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/Logoff/">Logoff</a></li>
  * </ul>
  *
  * @author Stefan Reuter
@@ -34,11 +34,14 @@ import java.io.Serial;
  */
 @ExpectedResponse(DefaultActionResponse.class)
 public class LogoffAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = -7576797478570238525L;
-
     @Override
     public String getAction() {
         return "Logoff";
+    }
+
+    @Override
+    public LogoffAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
     }
 }

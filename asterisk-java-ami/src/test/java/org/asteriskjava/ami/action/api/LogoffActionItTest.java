@@ -24,7 +24,7 @@ import java.time.Instant;
 
 import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.response.ResponseType.goodbye;
+import static org.asteriskjava.ami.action.api.response.ResponseType.GOODBYE;
 
 class LogoffActionItTest extends BaseActionItTest {
     @Test
@@ -32,8 +32,8 @@ class LogoffActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        LogoffAction logoffAction = new LogoffAction();
-        logoffAction.setActionId("id-1");
+        LogoffAction logoffAction = new LogoffAction()
+                .setActionId("id-1");
 
         ActionsRunner actionsRunner = actionRunner()
                 .withFixedTime(now)
@@ -45,7 +45,7 @@ class LogoffActionItTest extends BaseActionItTest {
 
         //then
         DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(goodbye);
+        assertThat(actual.getResponse()).isEqualTo(GOODBYE);
         assertThat(actual.getMessage()).isEqualTo("Thanks for all the fish.");
         assertThat(actual.getDateReceived()).isEqualTo(now);
     }
@@ -55,8 +55,8 @@ class LogoffActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        LogoffAction logoffAction = new LogoffAction();
-        logoffAction.setActionId("id-1");
+        LogoffAction logoffAction = new LogoffAction()
+                .setActionId("id-1");
 
         ActionsRunner actionsRunner = actionRunner()
                 .withFixedTime(now)
@@ -67,7 +67,7 @@ class LogoffActionItTest extends BaseActionItTest {
 
         //then
         DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(goodbye);
+        assertThat(actual.getResponse()).isEqualTo(GOODBYE);
         assertThat(actual.getMessage()).isEqualTo("Thanks for all the fish.");
         assertThat(actual.getDateReceived()).isEqualTo(now);
     }

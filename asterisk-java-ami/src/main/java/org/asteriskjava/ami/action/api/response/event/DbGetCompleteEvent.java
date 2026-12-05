@@ -15,29 +15,9 @@
  */
 package org.asteriskjava.ami.action.api.response.event;
 
-import org.asteriskjava.ami.action.api.response.EventList;
-
 /**
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class DbGetCompleteEvent extends ResponseEvent {
-    private EventList eventList;
-    private int listItems;
-
-    public EventList getEventList() {
-        return eventList;
-    }
-
-    public void setEventList(EventList eventList) {
-        this.eventList = eventList;
-    }
-
-    public int getListItems() {
-        return listItems;
-    }
-
-    public void setListItems(int listItems) {
-        this.listItems = listItems;
-    }
+public class DbGetCompleteEvent extends ListCompleteEvent {
 }

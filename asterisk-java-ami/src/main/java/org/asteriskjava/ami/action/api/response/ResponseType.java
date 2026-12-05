@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.action.api.response;
 
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+
 /**
  * Value of the "Response:" line. This is typically a string like {@code Success} or {@code Error} which is mapped to
  * this enum.
@@ -23,9 +25,14 @@ package org.asteriskjava.ami.action.api.response;
  * @since 4.0.0
  */
 public enum ResponseType {
-    success,
-    error,
-    goodbye,
+    @AsteriskName("Success")
+    SUCCESS,
+    @AsteriskName("Error")
+    ERROR,
+    @AsteriskName("Goodbye")
+    GOODBYE,
     //todo check is sill in use
-    follows,
+    @AsteriskName("Follows")
+    FOLLOWS,
+    UNKNOWN,
 }

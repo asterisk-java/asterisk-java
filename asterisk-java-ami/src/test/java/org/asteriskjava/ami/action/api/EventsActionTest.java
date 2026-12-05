@@ -21,18 +21,17 @@ import org.junit.jupiter.api.Test;
 import java.util.EnumSet;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.EventMask.command;
-import static org.asteriskjava.ami.action.api.EventMask.security;
-import static org.asteriskjava.ami.databind.NewlineDelimiter.CRLF;
+import static org.asteriskjava.ami.action.api.EventMask.COMMAND;
+import static org.asteriskjava.ami.action.api.EventMask.SECURITY;
 
 class EventsActionTest {
-    private static final AsteriskEncoder asteriskEncoder = new AsteriskEncoder(CRLF);
+    private static final AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
 
     @Test
     void shouldCorrectlyEncodeEnumSet() {
         //given
-        EventsAction eventsAction = new EventsAction();
-        eventsAction.setEventMask(EnumSet.of(security, command));
+        EventsAction eventsAction = new EventsAction()
+                .setEventMask(EnumSet.of(SECURITY, COMMAND));
 
         //when
         String encode = asteriskEncoder.encode(eventsAction);

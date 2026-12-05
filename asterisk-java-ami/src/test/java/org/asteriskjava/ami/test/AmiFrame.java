@@ -22,7 +22,7 @@ import java.util.List;
 import java.util.Map;
 
 import static java.util.Collections.emptyMap;
-import static org.asteriskjava.ami.databind.NewlineDelimiter.CRLF;
+import static org.asteriskjava.ami.databind.LineDelimiter.CRLF;
 
 /**
  * One AMI frame exactly as it went over the wire: the banner line, an action, a response or an event.
@@ -47,7 +47,7 @@ public final class AmiFrame {
         this.direction = direction;
         this.raw = raw;
         this.timestamp = timestamp;
-        this.fields = isBanner(raw) ? emptyMap() : AsteriskDecoder.toMap(raw.split(CRLF.getPattern()));
+        this.fields = isBanner(raw) ? emptyMap() : AsteriskDecoder.toMap(raw.split(CRLF.value()));
     }
 
     static boolean isBanner(String raw) {

@@ -16,10 +16,6 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.CoreSettingsAction;
-import org.asteriskjava.ami.databind.annotation.AsteriskDeserialize;
-import org.asteriskjava.ami.databind.deserializer.AsteriskBooleanDeserializer;
-
-import java.io.Serial;
 
 /**
  * Corresponds to a {@link CoreSettingsAction} and contains the current settings summary of the Asterisk server.
@@ -29,9 +25,6 @@ import java.io.Serial;
  * @since 1.0.0
  */
 public class CoreSettingsActionResponse extends ManagerActionResponse {
-    @Serial
-    private static final long serialVersionUID = 1L;
-
     private String amiVersion;
     private String asteriskVersion;
     private String systemName;
@@ -40,98 +33,106 @@ public class CoreSettingsActionResponse extends ManagerActionResponse {
     private String coreRunUser;
     private String coreRunGroup;
     private Integer coreMaxFilehandles;
-    @AsteriskDeserialize(deserializer = AsteriskBooleanDeserializer.class)
-    private boolean coreRealtimeEnabled;
-    @AsteriskDeserialize(deserializer = AsteriskBooleanDeserializer.class)
-    private boolean coreCdrEnabled;
-    @AsteriskDeserialize(deserializer = AsteriskBooleanDeserializer.class)
-    private boolean coreHttpEnabled;
+    private Boolean coreRealtimeEnabled;
+    private Boolean coreCdrEnabled;
+    private Boolean coreHttpEnabled;
 
     public String getAmiVersion() {
         return amiVersion;
     }
 
-    public void setAmiVersion(String amiVersion) {
+    public CoreSettingsActionResponse setAmiVersion(String amiVersion) {
         this.amiVersion = amiVersion;
+        return this;
     }
 
     public String getAsteriskVersion() {
         return asteriskVersion;
     }
 
-    public void setAsteriskVersion(String asteriskVersion) {
+    public CoreSettingsActionResponse setAsteriskVersion(String asteriskVersion) {
         this.asteriskVersion = asteriskVersion;
+        return this;
     }
 
     public String getSystemName() {
         return systemName;
     }
 
-    public void setSystemName(String systemName) {
+    public CoreSettingsActionResponse setSystemName(String systemName) {
         this.systemName = systemName;
+        return this;
     }
 
     public Integer getCoreMaxCalls() {
         return coreMaxCalls;
     }
 
-    public void setCoreMaxCalls(Integer coreMaxCalls) {
+    public CoreSettingsActionResponse setCoreMaxCalls(Integer coreMaxCalls) {
         this.coreMaxCalls = coreMaxCalls;
+        return this;
     }
 
     public Double getCoreMaxLoadAvg() {
         return coreMaxLoadAvg;
     }
 
-    public void setCoreMaxLoadAvg(Double coreMaxLoadAvg) {
+    public CoreSettingsActionResponse setCoreMaxLoadAvg(Double coreMaxLoadAvg) {
         this.coreMaxLoadAvg = coreMaxLoadAvg;
+        return this;
     }
 
     public String getCoreRunUser() {
         return coreRunUser;
     }
 
-    public void setCoreRunUser(String coreRunUser) {
+    public CoreSettingsActionResponse setCoreRunUser(String coreRunUser) {
         this.coreRunUser = coreRunUser;
+        return this;
     }
 
     public String getCoreRunGroup() {
         return coreRunGroup;
     }
 
-    public void setCoreRunGroup(String coreRunGroup) {
+    public CoreSettingsActionResponse setCoreRunGroup(String coreRunGroup) {
         this.coreRunGroup = coreRunGroup;
+        return this;
     }
 
     public Integer getCoreMaxFilehandles() {
         return coreMaxFilehandles;
     }
 
-    public void setCoreMaxFilehandles(Integer coreMaxFilehandles) {
+    public CoreSettingsActionResponse setCoreMaxFilehandles(Integer coreMaxFilehandles) {
         this.coreMaxFilehandles = coreMaxFilehandles;
+        return this;
     }
 
-    public boolean isCoreRealtimeEnabled() {
+    public Boolean isCoreRealtimeEnabled() {
         return coreRealtimeEnabled;
     }
 
-    public void setCoreRealtimeEnabled(boolean coreRealtimeEnabled) {
+    public CoreSettingsActionResponse setCoreRealtimeEnabled(Boolean coreRealtimeEnabled) {
         this.coreRealtimeEnabled = coreRealtimeEnabled;
+        return this;
     }
 
-    public boolean isCoreCdrEnabled() {
+    public Boolean isCoreCdrEnabled() {
         return coreCdrEnabled;
     }
 
-    public void setCoreCdrEnabled(boolean coreCdrEnabled) {
+    public CoreSettingsActionResponse setCoreCdrEnabled(Boolean coreCdrEnabled) {
         this.coreCdrEnabled = coreCdrEnabled;
+        return this;
     }
 
-    public boolean isCoreHttpEnabled() {
+    public Boolean isCoreHttpEnabled() {
         return coreHttpEnabled;
     }
 
-    public void setCoreHttpEnabled(boolean coreHttpEnabled) {
+    public CoreSettingsActionResponse setCoreHttpEnabled(Boolean coreHttpEnabled) {
         this.coreHttpEnabled = coreHttpEnabled;
+        return this;
     }
 }

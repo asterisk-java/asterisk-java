@@ -23,17 +23,16 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import static org.asteriskjava.ami.databind.CodersConsts.NAME_VALUE_SEPARATOR;
+import static org.asteriskjava.ami.databind.LineDelimiter.CRLF;
 
 /**
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
 public class AsteriskEncoder {
-    private final NewlineDelimiter newlineDelimiter;
     private final JsonMapper jsonMapper;
 
-    public AsteriskEncoder(NewlineDelimiter newlineDelimiter) {
-        this.newlineDelimiter = newlineDelimiter;
+    public AsteriskEncoder() {
         jsonMapper = AsteriskJacksonFactory.create();
     }
 
@@ -63,7 +62,7 @@ public class AsteriskEncoder {
                 }
             }
             // Trailing delimiter.
-            stringBuilder.append(newlineDelimiter.getPattern());
+            stringBuilder.append(CRLF.value());
         }
         return stringBuilder.toString();
     }
@@ -92,9 +91,17 @@ public class AsteriskEncoder {
     }
 
     private void appendFieldNameAndValue(String name, Object value, StringBuilder stringBuilder) {
+        String text = String.valueOf(value);
+        if (containsLineBreak(name) || containsLineBreak(text)) {
+            throw new IllegalArgumentException("Field %s contains a line break: %s".formatted(name, text));
+        }
         stringBuilder.append(name);
         stringBuilder.append(NAME_VALUE_SEPARATOR);
-        stringBuilder.append(value);
-        stringBuilder.append(newlineDelimiter.getPattern());
+        stringBuilder.append(text);
+        stringBuilder.append(CRLF.value());
+    }
+
+    private static boolean containsLineBreak(String text) {
+        return text.indexOf('\r') >= 0 || text.indexOf('\n') >= 0;
     }
 }

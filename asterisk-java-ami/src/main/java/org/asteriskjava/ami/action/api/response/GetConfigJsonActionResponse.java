@@ -22,7 +22,8 @@ public class GetConfigJsonActionResponse extends ManagerActionResponse {
         return json;
     }
 
-    public void setJson(String json) {
+    public GetConfigJsonActionResponse setJson(String json) {
         this.json = json;
+        return this;
     }
 }

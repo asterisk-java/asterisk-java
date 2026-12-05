@@ -15,14 +15,10 @@
  */
 package org.asteriskjava.ami.action.api.response;
 
-import org.apache.commons.lang3.builder.EqualsBuilder;
-import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
-import java.io.Serial;
-import java.io.Serializable;
 import java.time.Instant;
 
 /**
@@ -35,10 +31,7 @@ import java.time.Instant;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-public class ManagerActionResponse implements Serializable {
-    @Serial
-    private static final long serialVersionUID = 1L;
-
+public class ManagerActionResponse {
     private ResponseType response;
     private Instant dateReceived;
     @AsteriskName("ActionID")
@@ -49,62 +42,36 @@ public class ManagerActionResponse implements Serializable {
         return response;
     }
 
-    public void setResponse(ResponseType response) {
+    public ManagerActionResponse setResponse(ResponseType response) {
         this.response = response;
+        return this;
     }
 
     public Instant getDateReceived() {
         return dateReceived;
     }
 
-    public void setDateReceived(Instant dateReceived) {
+    public ManagerActionResponse setDateReceived(Instant dateReceived) {
         this.dateReceived = dateReceived;
+        return this;
     }
 
     public String getActionId() {
         return actionId;
     }
 
-    public void setActionId(String actionId) {
+    public ManagerActionResponse setActionId(String actionId) {
         this.actionId = actionId;
+        return this;
     }
 
     public String getMessage() {
         return message;
     }
 
-    public void setMessage(String message) {
+    public ManagerActionResponse setMessage(String message) {
         this.message = message;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        ManagerActionResponse that = (ManagerActionResponse) o;
-
-        return new EqualsBuilder()
-                .append(response, that.response)
-                .append(dateReceived, that.dateReceived)
-                .append(actionId, that.actionId)
-                .append(message, that.message)
-                .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .append(response)
-                .append(dateReceived)
-                .append(actionId)
-                .append(message)
-                .toHashCode();
+        return this;
     }
 
     @Override

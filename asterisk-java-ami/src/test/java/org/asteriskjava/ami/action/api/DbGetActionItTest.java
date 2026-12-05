@@ -26,9 +26,9 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.groups.Tuple.tuple;
-import static org.asteriskjava.ami.action.api.response.EventList.complete;
-import static org.asteriskjava.ami.action.api.response.EventList.start;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.EventList.COMPLETE;
+import static org.asteriskjava.ami.action.api.response.EventList.START;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class DbGetActionItTest extends BaseActionItTest {
     @Test
@@ -37,10 +37,10 @@ class DbGetActionItTest extends BaseActionItTest {
         asteriskDocker.execInContainer("asterisk", "-rx", "database put family key1 value1");
         asteriskDocker.execInContainer("asterisk", "-rx", "database put family key2 value2");
 
-        DbGetAction dbGetAction = new DbGetAction();
-        dbGetAction.setActionId("id-1");
-        dbGetAction.setFamily("family");
-        dbGetAction.setKey("key1");
+        DbGetAction dbGetAction = new DbGetAction()
+                .setActionId("id-1")
+                .setFamily("family")
+                .setKey("key1");
 
         ActionsRunner actionsRunner = actionRunner()
                 .registerLoginSequence()
@@ -53,13 +53,13 @@ class DbGetActionItTest extends BaseActionItTest {
         ResponseRecorder.Provider response = responseRecorder.getForAction("id-1");
 
         DbGetActionResponse actual = response.getResponse(DbGetActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
-        assertThat(actual.getEventList()).isEqualTo(start);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
+        assertThat(actual.getEventList()).isEqualTo(START);
         assertThat(actual.getMessage()).isEqualTo("Result will follow");
 
         List<DbGetResponseEvent> actualResponseEvents1 = response.getResponseEvents(DbGetResponseEvent.class);
         assertThat(actualResponseEvents1)
-                .extracting(DbGetResponseEvent::getEvent, DbGetResponseEvent::getFamily, DbGetResponseEvent::getKey, DbGetResponseEvent::getVal)
+                .extracting(DbGetResponseEvent::getEvent, DbGetResponseEvent::getFamily, DbGetResponseEvent::getKey, DbGetResponseEvent::getValue)
                 .containsExactly(
                         tuple("DBGetResponse", "family", "key1", "value1")
                 );
@@ -68,7 +68,7 @@ class DbGetActionItTest extends BaseActionItTest {
         assertThat(actualResponseEvents2)
                 .extracting(DbGetCompleteEvent::getEvent, DbGetCompleteEvent::getListItems, DbGetCompleteEvent::getEventList)
                 .containsExactly(
-                        tuple("DBGetComplete", 1, complete)
+                        tuple("DBGetComplete", 1, COMPLETE)
                 );
     }
 }

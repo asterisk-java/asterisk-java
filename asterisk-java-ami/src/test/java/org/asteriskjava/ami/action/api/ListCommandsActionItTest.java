@@ -25,7 +25,7 @@ import java.time.Instant;
 import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.entry;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class ListCommandsActionItTest extends BaseActionItTest {
     @Test
@@ -33,8 +33,8 @@ class ListCommandsActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        ListCommandsAction listCommandsAction = new ListCommandsAction();
-        listCommandsAction.setActionId("id-1");
+        ListCommandsAction listCommandsAction = new ListCommandsAction()
+                .setActionId("id-1");
 
         ActionsRunner actionsRunner = actionRunner()
                 .withFixedTime(now)
@@ -46,7 +46,7 @@ class ListCommandsActionItTest extends BaseActionItTest {
 
         //then
         ListCommandActionResponse actual = responseRecorder.getRecorderResponse("id-1", ListCommandActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getCommands()).contains(
                 entry("ConfbridgeList", "List participants in a conference.  (Priv: reporting,all)"),
                 entry("ConfbridgeMute", "Mute a Confbridge user.  (Priv: call,all)"),

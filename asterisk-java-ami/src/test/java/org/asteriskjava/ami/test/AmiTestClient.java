@@ -38,6 +38,7 @@ import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
 import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
 import org.asteriskjava.ami.databind.AsteriskDecoder;
 import org.asteriskjava.ami.databind.AsteriskEncoder;
+import org.asteriskjava.ami.databind.utils.AsteriskBoolean;
 import org.asteriskjava.ami.test.AmiFrame.Direction;
 
 import java.io.IOException;
@@ -62,15 +63,14 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.stream.Collectors.joining;
 import static org.apache.commons.codec.digest.DigestUtils.md5Hex;
 import static org.asteriskjava.ami.action.api.AuthType.MD5;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
-import static org.asteriskjava.ami.databind.NewlineDelimiter.CRLF;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 /**
  * Minimal AMI client for integration tests, independent of the library's own client.
  * <p>
  * {@link #send(ManagerAction)} writes one action and blocks until its exchange is finished: the response, or, when
- * the response starts an event list, the event that completes it ({@code complete = true} in
- * {@code @GeneratedEvents}, or {@code EventList: Complete}). Every frame in both directions is recorded as it went
+ * events follow it (an event list, or the trigger declared in {@code @GeneratedEvents}), the event that completes
+ * them ({@code complete = true} in {@code @GeneratedEvents}, or {@code EventList: Complete}). Every frame in both directions is recorded as it went
  * over the wire, see {@link #traffic()} and {@link #writeTraffic(Path)}. Events that do not belong to a pending
  * action are kept for {@link #awaitEvent(String)}.
  * <p>
@@ -87,7 +87,7 @@ public final class AmiTestClient implements AutoCloseable {
     private static final int MAX_LINE_LENGTH = 1024 * 1024;
     private static final AmiFrame CONNECTION_CLOSED = new AmiFrame(Direction.INCOMING, "", Clock.systemUTC().instant());
 
-    private static final AsteriskEncoder asteriskEncoder = new AsteriskEncoder(CRLF);
+    private static final AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
     private static final AsteriskDecoder asteriskDecoder = new AsteriskDecoder();
 
     private final EventLoopGroup group;
@@ -166,14 +166,14 @@ public final class AmiTestClient implements AutoCloseable {
      * Logs in with the test user from {@code manager.conf} using the MD5 challenge.
      */
     public AmiExchange login() {
-        ChallengeAction challengeAction = new ChallengeAction();
-        challengeAction.setAuthType(MD5);
+        ChallengeAction challengeAction = new ChallengeAction()
+                .setAuthType(MD5);
         ChallengeActionResponse challengeActionResponse = send(challengeAction).response(ChallengeActionResponse.class);
 
         String key = md5Hex(challengeActionResponse.getChallenge() + SECRET);
         LoginAction loginAction = new LoginAction(USERNAME, MD5, key);
         AmiExchange login = send(loginAction);
-        if (login.response(ManagerActionResponse.class).getResponse() != success) {
+        if (login.response(ManagerActionResponse.class).getResponse() != SUCCESS) {
             throw new AssertionError("Login failed:%n%s".formatted(login.responseFrame().raw()));
         }
         return login;
@@ -217,7 +217,7 @@ public final class AmiTestClient implements AutoCloseable {
             if (responseFrame == null) {
                 if (frame.isResponse()) {
                     responseFrame = frame;
-                    if (!"start".equalsIgnoreCase(frame.get("EventList"))) {
+                    if (!isFollowedByEvents(frame, request, generatedEvents)) {
                         break;
                     }
                     waitingFor = "the event completing the list of %s (ActionID %s)"
@@ -235,8 +235,8 @@ public final class AmiTestClient implements AutoCloseable {
             }
         }
 
-        ManagerActionResponse response = asteriskDecoder.decode(responseFrame.fields(), expectedResponse.value());
-        response.setDateReceived(responseFrame.timestamp());
+        ManagerActionResponse response = asteriskDecoder.decode(responseFrame.fields(), expectedResponse.value())
+                .setDateReceived(responseFrame.timestamp());
         List<Object> events = new ArrayList<>();
         for (AmiFrame eventFrame : eventFrames) {
             Class<?> eventClass = eventClass(eventFrame.eventName(), generatedEvents);
@@ -337,6 +337,20 @@ public final class AmiTestClient implements AutoCloseable {
 
     private String trafficDump() {
         return traffic.stream().map(AmiFrame::toString).collect(joining());
+    }
+
+    private static boolean isFollowedByEvents(AmiFrame response, AmiFrame request, GeneratedEvents generatedEvents) {
+        if ("start".equalsIgnoreCase(response.get("EventList"))) {
+            return true;
+        }
+        if (generatedEvents == null || !"success".equalsIgnoreCase(response.get("Response"))) {
+            return false;
+        }
+        return switch (generatedEvents.trigger()) {
+            case EVENT_LIST -> false;
+            case SUCCESS -> true;
+            case ACTION_FIELD -> AsteriskBoolean.toBoolean(request.get(generatedEvents.field()));
+        };
     }
 
     private static boolean isListComplete(AmiFrame event, GeneratedEvents generatedEvents) {

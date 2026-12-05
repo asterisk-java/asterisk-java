@@ -24,7 +24,7 @@ import java.time.Instant;
 
 import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class CoreSettingsActionItTest extends BaseActionItTest {
     @Test
@@ -32,8 +32,8 @@ class CoreSettingsActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        CoreSettingsAction coreSettingsAction = new CoreSettingsAction();
-        coreSettingsAction.setActionId("id-1");
+        CoreSettingsAction coreSettingsAction = new CoreSettingsAction()
+                .setActionId("id-1");
 
         ActionsRunner actionsRunner = actionRunner()
                 .withFixedTime(now)
@@ -45,13 +45,13 @@ class CoreSettingsActionItTest extends BaseActionItTest {
 
         //then
         CoreSettingsActionResponse actual = responseRecorder.getRecorderResponse("id-1", CoreSettingsActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getAmiVersion()).isEqualTo(responseRecorder.getAmiVersion());
         assertThat(actual.getAsteriskVersion()).isEqualTo(asteriskDocker.series().version());
-        assertThat(actual.getSystemName()).isNull();
+        assertThat(actual.getSystemName()).isEmpty();
         assertThat(actual.getCoreMaxCalls()).isZero();
-        assertThat(actual.getCoreRunUser()).isNull();
-        assertThat(actual.getCoreRunGroup()).isNull();
+        assertThat(actual.getCoreRunUser()).isEmpty();
+        assertThat(actual.getCoreRunGroup()).isEmpty();
         assertThat(actual.getCoreMaxFilehandles()).isZero();
         assertThat(actual.isCoreRealtimeEnabled()).isFalse();
         assertThat(actual.isCoreCdrEnabled()).isTrue();

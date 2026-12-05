@@ -21,6 +21,28 @@ class AsteriskBooleanTest {
         assertThat(actual).isEqualTo(expected);
     }
 
+    @ParameterizedTest
+    @MethodSource("formats")
+    void shouldWriteBooleanInFormat(Boolean value, BooleanFormat format, String expected) {
+        //when
+        String actual = AsteriskBoolean.fromBoolean(value, format);
+
+        //then
+        assertThat(actual).isEqualTo(expected);
+    }
+
+    public static Stream<Arguments> formats() {
+        return Stream.of(
+                arguments(true, BooleanFormat.TRUE_FALSE, "true"),
+                arguments(false, BooleanFormat.TRUE_FALSE, "false"),
+                arguments(true, BooleanFormat.YES_NO, "yes"),
+                arguments(false, BooleanFormat.YES_NO, "no"),
+                arguments(true, BooleanFormat.ON_OFF, "on"),
+                arguments(false, BooleanFormat.ON_OFF, "off"),
+                arguments(null, BooleanFormat.YES_NO, null)
+        );
+    }
+
     public static Stream<Arguments> values() {
         return Stream.of(
                 arguments("yes", true),

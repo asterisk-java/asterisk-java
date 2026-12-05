@@ -1,0 +1,109 @@
+/*
+ * Copyright 2004-2023 Asterisk Java contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.asteriskjava.ami.action.api.response.event;
+
+import org.asteriskjava.ami.action.api.MeetMeListRoomsAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+
+import java.time.Duration;
+
+/**
+ * Event {@code MeetmeListRooms}, sent in response to {@link MeetMeListRoomsAction}.
+ *
+ * @author Piotr Olaszewski
+ * @since 4.0.0
+ */
+public class MeetMeListRoomsEvent extends ResponseEvent {
+    private String conference;
+    private Integer parties;
+    private String marked;
+    @AsteriskDuration
+    private Duration activity;
+    private String creation;
+    private Boolean locked;
+
+    /**
+     * Conference ID.
+     */
+    public String getConference() {
+        return conference;
+    }
+
+    public MeetMeListRoomsEvent setConference(String conference) {
+        this.conference = conference;
+        return this;
+    }
+
+    /**
+     * Number of parties in the conference.
+     */
+    public Integer getParties() {
+        return parties;
+    }
+
+    public MeetMeListRoomsEvent setParties(Integer parties) {
+        this.parties = parties;
+        return this;
+    }
+
+    /**
+     * Number of marked users in the conference.
+     */
+    public String getMarked() {
+        return marked;
+    }
+
+    public MeetMeListRoomsEvent setMarked(String marked) {
+        this.marked = marked;
+        return this;
+    }
+
+    /**
+     * Total duration of conference in HH:MM:SS format.
+     */
+    public Duration getActivity() {
+        return activity;
+    }
+
+    public MeetMeListRoomsEvent setActivity(Duration activity) {
+        this.activity = activity;
+        return this;
+    }
+
+    /**
+     * How the conference was created: "Dynamic" or "Static".
+     */
+    public String getCreation() {
+        return creation;
+    }
+
+    public MeetMeListRoomsEvent setCreation(String creation) {
+        this.creation = creation;
+        return this;
+    }
+
+    /**
+     * Whether or not the conference is locked.
+     */
+    public Boolean getLocked() {
+        return locked;
+    }
+
+    public MeetMeListRoomsEvent setLocked(Boolean locked) {
+        this.locked = locked;
+        return this;
+    }
+}

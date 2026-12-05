@@ -20,6 +20,7 @@ import org.testcontainers.utility.DockerImageName;
 import org.testcontainers.utility.MountableFile;
 
 import java.time.Duration;
+import java.util.List;
 
 import static org.testcontainers.containers.wait.strategy.Wait.forLogMessage;
 
@@ -36,13 +37,17 @@ import static org.testcontainers.containers.wait.strategy.Wait.forLogMessage;
 public final class AsteriskContainer extends GenericContainer<AsteriskContainer> {
     public static final int AMI_PORT = 5038;
 
+    private static final List<String> CONFIGS = List.of("manager.conf", "queues.conf", "queuerules.conf",
+            "extensions.conf", "features.conf", "pjsip.conf", "sorcery.conf", "voicemail.conf", "agents.conf", "iax.conf");
+
     private final AsteriskSeries series;
 
     private AsteriskContainer(AsteriskSeries series) {
         super(DockerImageName.parse(series.image()));
         this.series = series;
-        withCopyFileToContainer(MountableFile.forClasspathResource("manager.conf"), "/etc/asterisk/manager.conf");
-        withCopyFileToContainer(MountableFile.forClasspathResource("queues.conf"), "/etc/asterisk/queues.conf");
+        for (String config : CONFIGS) {
+            withCopyFileToContainer(MountableFile.forClasspathResource(config), "/etc/asterisk/" + config);
+        }
         withExposedPorts(AMI_PORT);
         waitingFor(forLogMessage(".*Asterisk Ready.*", 1).withStartupTimeout(Duration.ofMinutes(2)));
     }

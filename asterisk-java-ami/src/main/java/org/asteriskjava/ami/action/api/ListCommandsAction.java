@@ -18,8 +18,6 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.ListCommandActionResponse;
 
-import java.io.Serial;
-
 /**
  * List available manager commands.
  * <p>
@@ -27,8 +25,10 @@ import java.io.Serial;
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/ListCommands/">ListCommands</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/ListCommands/">ListCommands</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/ListCommands/">ListCommands</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/ListCommands/">ListCommands</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/ListCommands/">ListCommands</a></li>
  * </ul>
  *
  * @author Martin Smith
@@ -36,11 +36,14 @@ import java.io.Serial;
  */
 @ExpectedResponse(ListCommandActionResponse.class)
 public class ListCommandsAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = -2651441681309280764L;
-
     @Override
     public String getAction() {
         return "ListCommands";
+    }
+
+    @Override
+    public ListCommandsAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
     }
 }

@@ -27,8 +27,10 @@ import org.asteriskjava.ami.action.api.response.GetConfigJsonActionResponse;
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/GetConfigJSON/">GetConfigJSON</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/GetConfigJSON/">GetConfigJSON</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/GetConfigJSON/">GetConfigJSON</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/GetConfigJSON/">GetConfigJSON</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/GetConfigJSON/">GetConfigJSON</a></li>
  * </ul>
  *
  * @author Piotr Olaszewski
@@ -45,27 +47,36 @@ public class GetConfigJsonAction extends AbstractManagerAction {
         return "GetConfigJSON";
     }
 
+    @Override
+    public GetConfigJsonAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
+    }
+
     public String getFilename() {
         return filename;
     }
 
-    public void setFilename(String filename) {
+    public GetConfigJsonAction setFilename(String filename) {
         this.filename = filename;
+        return this;
     }
 
     public String getCategory() {
         return category;
     }
 
-    public void setCategory(String category) {
+    public GetConfigJsonAction setCategory(String category) {
         this.category = category;
+        return this;
     }
 
     public String getFilter() {
         return filter;
     }
 
-    public void setFilter(String filter) {
+    public GetConfigJsonAction setFilter(String filter) {
         this.filter = filter;
+        return this;
     }
 }

@@ -31,7 +31,6 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.entry;
-import static org.asteriskjava.ami.databind.NewlineDelimiter.LF;
 import static org.asteriskjava.ami.databind.AsteriskDecoderTest.BaseBean.ResponseType.Goodbye;
 import static org.asteriskjava.ami.databind.AsteriskDecoderTest.BaseBean.ResponseType.Success;
 
@@ -153,7 +152,7 @@ class AsteriskDecoderTest {
                 """.formatted(date);
 
         //when
-        SimpleBean simpleBean = asteriskDecoder.decode(content, LF, SimpleBean.class);
+        SimpleBean simpleBean = asteriskDecoder.decode(content, SimpleBean.class);
 
         //then
         SimpleBean expected = new SimpleBean();
@@ -177,7 +176,7 @@ class AsteriskDecoderTest {
                 """;
 
         //when
-        ListBean listBean = asteriskDecoder.decode(content, LF, ListBean.class);
+        ListBean listBean = asteriskDecoder.decode(content, ListBean.class);
 
         //then
         ListBean expected = new ListBean();
@@ -195,7 +194,7 @@ class AsteriskDecoderTest {
                 """;
 
         //when
-        MapBean someClass = asteriskDecoder.decode(content, LF, MapBean.class);
+        MapBean someClass = asteriskDecoder.decode(content, MapBean.class);
 
         //then
         Map<Integer, String> map = Map.of(1, "name1");
@@ -216,7 +215,7 @@ class AsteriskDecoderTest {
                 """;
 
         //when
-        MapBean mapBean = asteriskDecoder.decode(content, LF, MapBean.class);
+        MapBean mapBean = asteriskDecoder.decode(content, MapBean.class);
 
         //then
         Map<Integer, String> map = Map.of(
@@ -241,11 +240,11 @@ class AsteriskDecoderTest {
                 """;
 
         //when
-        SimpleBean simpleBean = asteriskDecoder.decode(content, LF, SimpleBean.class);
+        SimpleBean simpleBean = asteriskDecoder.decode(content, SimpleBean.class);
 
         //then
         SimpleBean expected = new SimpleBean();
-        expected.setChallenge(null);
+        expected.setChallenge("");
         expected.setActionId("id-1");
         expected.setResponse(Success);
         expected.setUnmatchedAttributes(null);
@@ -266,7 +265,7 @@ class AsteriskDecoderTest {
                 """;
 
         //when
-        SimpleBean simpleBean = asteriskDecoder.decode(content, LF, SimpleBean.class);
+        SimpleBean simpleBean = asteriskDecoder.decode(content, SimpleBean.class);
 
         //then
         assertThat(simpleBean.getChallenge()).isEqualTo("123456");
@@ -290,7 +289,7 @@ class AsteriskDecoderTest {
                 """;
 
         //when
-        SimpleBean simpleBean = asteriskDecoder.decode(content, LF, SimpleBean.class);
+        SimpleBean simpleBean = asteriskDecoder.decode(content, SimpleBean.class);
 
         //then
         assertThat(simpleBean.getChallenge()).isEqualTo("(Colon: 123456)");
@@ -308,7 +307,7 @@ class AsteriskDecoderTest {
                 """;
 
         //when
-        ListBean listBean = asteriskDecoder.decode(content, LF, ListBean.class);
+        ListBean listBean = asteriskDecoder.decode(content, ListBean.class);
 
         //then
         assertThat(listBean.getNumbers()).containsExactly(1, 2, 3);
@@ -324,7 +323,7 @@ class AsteriskDecoderTest {
                 """;
 
         //when
-        SimpleBean simpleBean = asteriskDecoder.decode(content, LF, SimpleBean.class);
+        SimpleBean simpleBean = asteriskDecoder.decode(content, SimpleBean.class);
 
         //then
         assertThat(simpleBean.isHttpEnabled()).isTrue();

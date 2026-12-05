@@ -1,0 +1,108 @@
+/*
+ * Copyright 2004-2023 Asterisk Java contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.asteriskjava.ami.action.api.response.event;
+
+import org.asteriskjava.ami.action.api.FaxStatsAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+
+/**
+ * Event {@code FAXStats}, sent in response to {@link FaxStatsAction}.
+ *
+ * @author Piotr Olaszewski
+ * @since 4.0.0
+ */
+public class FaxStatsEvent extends ResponseEvent {
+    private Integer currentSessions;
+    private Integer reservedSessions;
+    private Integer transmitAttempts;
+    private Integer receiveAttempts;
+    @AsteriskName("CompletedFAXes")
+    private Integer completedFaxes;
+    @AsteriskName("FailedFAXes")
+    private Integer failedFaxes;
+
+    /**
+     * Number of active FAX sessions.
+     */
+    public Integer getCurrentSessions() {
+        return currentSessions;
+    }
+
+    public FaxStatsEvent setCurrentSessions(Integer currentSessions) {
+        this.currentSessions = currentSessions;
+        return this;
+    }
+
+    /**
+     * Number of reserved FAX sessions.
+     */
+    public Integer getReservedSessions() {
+        return reservedSessions;
+    }
+
+    public FaxStatsEvent setReservedSessions(Integer reservedSessions) {
+        this.reservedSessions = reservedSessions;
+        return this;
+    }
+
+    /**
+     * Total FAX sessions for which Asterisk is/was the transmitter.
+     */
+    public Integer getTransmitAttempts() {
+        return transmitAttempts;
+    }
+
+    public FaxStatsEvent setTransmitAttempts(Integer transmitAttempts) {
+        this.transmitAttempts = transmitAttempts;
+        return this;
+    }
+
+    /**
+     * Total FAX sessions for which Asterisk is/was the recipient.
+     */
+    public Integer getReceiveAttempts() {
+        return receiveAttempts;
+    }
+
+    public FaxStatsEvent setReceiveAttempts(Integer receiveAttempts) {
+        this.receiveAttempts = receiveAttempts;
+        return this;
+    }
+
+    /**
+     * Total FAX sessions which have been completed successfully.
+     */
+    public Integer getCompletedFaxes() {
+        return completedFaxes;
+    }
+
+    public FaxStatsEvent setCompletedFaxes(Integer completedFaxes) {
+        this.completedFaxes = completedFaxes;
+        return this;
+    }
+
+    /**
+     * Total FAX sessions which failed to complete successfully.
+     */
+    public Integer getFailedFaxes() {
+        return failedFaxes;
+    }
+
+    public FaxStatsEvent setFailedFaxes(Integer failedFaxes) {
+        this.failedFaxes = failedFaxes;
+        return this;
+    }
+}

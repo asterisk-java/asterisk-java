@@ -20,7 +20,6 @@ import org.asteriskjava.ami.action.api.response.EventsActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskConverter;
 import org.asteriskjava.ami.databind.converter.CommaConverter;
 
-import java.io.Serial;
 import java.util.EnumSet;
 
 /**
@@ -30,8 +29,10 @@ import java.util.EnumSet;
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/Events/">Events</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/Events/">Events</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/Events/">Events</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/Events/">Events</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/Events/">Events</a></li>
  * </ul>
  *
  * @author Stefan Reuter
@@ -39,9 +40,6 @@ import java.util.EnumSet;
  */
 @ExpectedResponse(EventsActionResponse.class)
 public class EventsAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = -8042435402644984875L;
-
     @AsteriskConverter(CommaConverter.class)
     private EnumSet<EventMask> eventMask;
 
@@ -50,11 +48,18 @@ public class EventsAction extends AbstractManagerAction {
         return "Events";
     }
 
+    @Override
+    public EventsAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
+    }
+
     public EnumSet<EventMask> getEventMask() {
         return eventMask;
     }
 
-    public void setEventMask(EnumSet<EventMask> eventMask) {
+    public EventsAction setEventMask(EnumSet<EventMask> eventMask) {
         this.eventMask = eventMask;
+        return this;
     }
 }

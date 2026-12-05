@@ -15,11 +15,16 @@
  */
 package org.asteriskjava.ami.action.api.response;
 
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+
 /**
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
 public enum EventList {
-    start,
-    complete,
+    @AsteriskName("start")
+    START,
+    @AsteriskName("Complete")
+    COMPLETE,
+    UNKNOWN,
 }

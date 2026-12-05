@@ -17,19 +17,16 @@ package org.asteriskjava.ami.databind;
 
 import tools.jackson.databind.json.JsonMapper;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static java.util.Arrays.stream;
 import static java.util.regex.Pattern.compile;
-import static java.util.stream.Collectors.joining;
 import static org.apache.commons.lang3.StringUtils.EMPTY;
-import static org.apache.commons.lang3.StringUtils.isBlank;
-import static org.asteriskjava.ami.databind.CodersConsts.NAME_VALUE_SEPARATOR;
+import static org.asteriskjava.ami.databind.CodersConsts.NAME_VALUE_SEPARATOR_CHAR;
 
 /**
  * @author Piotr Olaszewski
@@ -52,8 +49,11 @@ public class AsteriskDecoder {
         jsonMapper = AsteriskJacksonFactory.create();
     }
 
-    public <T> T decode(String source, NewlineDelimiter newlineDelimiter, Class<T> target) {
-        String[] content = source.split(newlineDelimiter.getPattern());
+    /**
+     * Decodes a frame given as text; lines may end with {@code \r\n} (AMI) or a bare {@code \n}.
+     */
+    public <T> T decode(String source, Class<T> target) {
+        String[] content = source.split("\n");
         return decode(content, target);
     }
 
@@ -67,21 +67,25 @@ public class AsteriskDecoder {
 
     public static Map<String, Object> toMap(String[] source) {
         Map<String, Object> map = new LinkedHashMap<>();
-        for (String line : source) {
-            if (isBlank(line)) {
+        for (String rawLine : source) {
+            String line = stripLineTerminators(rawLine);
+            if (line.isBlank()) {
                 continue;
             }
 
-            String[] split = line.split(NAME_VALUE_SEPARATOR);
-            String name = split[0].trim();
-            Object value = null;
-            if (split.length == 1) {
-                name = name.replace(NAME_VALUE_SEPARATOR.trim(), EMPTY);
+            int separator = line.indexOf(NAME_VALUE_SEPARATOR_CHAR);
+            String name;
+            Object value;
+            if (separator < 0) {
+                name = line.trim();
+                value = null;
             } else {
-                value = stream(split)
-                        .skip(1)
-                        .collect(joining(NAME_VALUE_SEPARATOR))
-                        .trim();
+                name = line.substring(0, separator).trim();
+                int valueStart = separator + 1;
+                if (valueStart < line.length() && line.charAt(valueStart) == ' ') {
+                    valueStart++;
+                }
+                value = line.substring(valueStart);
             }
 
             name = cleanupNameWhenIsList(name);
@@ -93,7 +97,7 @@ public class AsteriskDecoder {
                     //noinspection unchecked
                     list.add(value);
                 } else {
-                    List<Object> list = new LinkedList<>();
+                    List<Object> list = new ArrayList<>();
                     list.add(currenValue);
                     list.add(value);
                     map.put(name, list);
@@ -103,6 +107,14 @@ public class AsteriskDecoder {
             }
         }
         return map;
+    }
+
+    private static String stripLineTerminators(String line) {
+        int end = line.length();
+        while (end > 0 && (line.charAt(end - 1) == '\n' || line.charAt(end - 1) == '\r')) {
+            end--;
+        }
+        return end == line.length() ? line : line.substring(0, end);
     }
 
     private static String cleanupNameWhenIsList(String name) {

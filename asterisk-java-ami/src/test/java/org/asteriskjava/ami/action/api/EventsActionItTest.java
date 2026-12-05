@@ -26,7 +26,7 @@ import java.util.EnumSet;
 import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.EventMask.*;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class EventsActionItTest extends BaseActionItTest {
     @Test
@@ -34,9 +34,9 @@ class EventsActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        EventsAction eventsAction = new EventsAction();
-        eventsAction.setActionId("id-1");
-        eventsAction.setEventMask(EnumSet.of(off));
+        EventsAction eventsAction = new EventsAction()
+                .setActionId("id-1")
+                .setEventMask(EnumSet.of(OFF));
 
         ActionsRunner actionsRunner = actionRunner()
                 .withFixedTime(now)
@@ -48,8 +48,8 @@ class EventsActionItTest extends BaseActionItTest {
 
         //then
         EventsActionResponse actual = responseRecorder.getRecorderResponse("id-1", EventsActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
-        assertThat(actual.getEvents()).isEqualTo(off);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
+        assertThat(actual.getEvents()).isEqualTo(OFF);
     }
 
     @Test
@@ -57,9 +57,9 @@ class EventsActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        EventsAction eventsAction = new EventsAction();
-        eventsAction.setActionId("id-1");
-        eventsAction.setEventMask(EnumSet.of(security, command));
+        EventsAction eventsAction = new EventsAction()
+                .setActionId("id-1")
+                .setEventMask(EnumSet.of(SECURITY, COMMAND));
 
         ActionsRunner actionsRunner = actionRunner()
                 .withFixedTime(now)
@@ -71,7 +71,7 @@ class EventsActionItTest extends BaseActionItTest {
 
         //then
         EventsActionResponse actual = responseRecorder.getRecorderResponse("id-1", EventsActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
-        assertThat(actual.getEvents()).isEqualTo(on);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
+        assertThat(actual.getEvents()).isEqualTo(ON);
     }
 }

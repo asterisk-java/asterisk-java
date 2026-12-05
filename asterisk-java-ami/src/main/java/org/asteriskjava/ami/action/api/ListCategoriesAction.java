@@ -18,8 +18,6 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.ListCategoriesActionResponse;
 
-import java.io.Serial;
-
 /**
  * List categories in configuration file.
  * <p>
@@ -27,8 +25,10 @@ import java.io.Serial;
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/ListCategories/">ListCategories</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/ListCategories/">ListCategories</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/ListCategories/">ListCategories</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/ListCategories/">ListCategories</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/ListCategories/">ListCategories</a></li>
  * </ul>
  *
  * @author Piotr Olaszewski
@@ -36,9 +36,6 @@ import java.io.Serial;
  */
 @ExpectedResponse(ListCategoriesActionResponse.class)
 public class ListCategoriesAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = -2519731682309280764L;
-
     private String filename;
 
     @Override
@@ -46,11 +43,18 @@ public class ListCategoriesAction extends AbstractManagerAction {
         return "ListCategories";
     }
 
+    @Override
+    public ListCategoriesAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
+    }
+
     public String getFilename() {
         return filename;
     }
 
-    public void setFilename(String filename) {
+    public ListCategoriesAction setFilename(String filename) {
         this.filename = filename;
+        return this;
     }
 }

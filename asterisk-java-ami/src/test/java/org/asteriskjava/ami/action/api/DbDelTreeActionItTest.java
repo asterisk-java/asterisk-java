@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.testcontainers.containers.Container;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class DbDelTreeActionItTest extends BaseActionItTest {
     @Test
@@ -31,10 +31,10 @@ class DbDelTreeActionItTest extends BaseActionItTest {
         asteriskDocker.execInContainer("asterisk", "-rx", "database put family1 key1 value1");
         asteriskDocker.execInContainer("asterisk", "-rx", "database put family1 key2 value2");
 
-        DbDelTreeAction dbDelTreeAction = new DbDelTreeAction();
-        dbDelTreeAction.setActionId("id-1");
-        dbDelTreeAction.setFamily("family1");
-        dbDelTreeAction.setKey("key1");
+        DbDelTreeAction dbDelTreeAction = new DbDelTreeAction()
+                .setActionId("id-1")
+                .setFamily("family1")
+                .setKey("key1");
 
         ActionsRunner actionsRunner = actionRunner()
                 .registerLoginSequence()
@@ -45,7 +45,7 @@ class DbDelTreeActionItTest extends BaseActionItTest {
 
         //then
         DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getMessage()).isEqualTo("Key tree deleted successfully");
 
         Container.ExecResult execResult1 = asteriskDocker.execInContainer("asterisk", "-rx", "database get family1 key1");
@@ -62,9 +62,9 @@ class DbDelTreeActionItTest extends BaseActionItTest {
         asteriskDocker.execInContainer("asterisk", "-rx", "database put family1 key2 value2");
         asteriskDocker.execInContainer("asterisk", "-rx", "database put family2 key1 another-family-value1");
 
-        DbDelTreeAction dbDelTreeAction = new DbDelTreeAction();
-        dbDelTreeAction.setActionId("id-1");
-        dbDelTreeAction.setFamily("family1");
+        DbDelTreeAction dbDelTreeAction = new DbDelTreeAction()
+                .setActionId("id-1")
+                .setFamily("family1");
 
         ActionsRunner actionsRunner = actionRunner()
                 .registerLoginSequence()
@@ -75,7 +75,7 @@ class DbDelTreeActionItTest extends BaseActionItTest {
 
         //then
         DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getMessage()).isEqualTo("Key tree deleted successfully");
 
         Container.ExecResult execResult1 = asteriskDocker.execInContainer("asterisk", "-rx", "database get family1 key1");

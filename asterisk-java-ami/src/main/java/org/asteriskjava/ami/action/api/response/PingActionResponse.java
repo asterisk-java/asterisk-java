@@ -18,7 +18,6 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.PingAction;
 
-import java.io.Serial;
 import java.time.Instant;
 
 /**
@@ -28,9 +27,6 @@ import java.time.Instant;
  * @since 1.0.0
  */
 public class PingActionResponse extends ManagerActionResponse {
-    @Serial
-    private static final long serialVersionUID = 0L;
-
     private String ping;
     private Instant timestamp;
 
@@ -38,15 +34,17 @@ public class PingActionResponse extends ManagerActionResponse {
         return ping;
     }
 
-    public void setPing(String ping) {
+    public PingActionResponse setPing(String ping) {
         this.ping = ping;
+        return this;
     }
 
     public Instant getTimestamp() {
         return timestamp;
     }
 
-    public void setTimestamp(Instant timestamp) {
+    public PingActionResponse setTimestamp(Instant timestamp) {
         this.timestamp = timestamp;
+        return this;
     }
 }

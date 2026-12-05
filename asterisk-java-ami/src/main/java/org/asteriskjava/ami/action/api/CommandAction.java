@@ -18,8 +18,6 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.CommandActionResponse;
 
-import java.io.Serial;
-
 /**
  * The CommandAction sends a command line interface (CLI) command to the Asterisk server.
  * <p>
@@ -29,8 +27,10 @@ import java.io.Serial;
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/Command/">Command</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/Command/">Command</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/Command/">Command</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/Command/">Command</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/Command/">Command</a></li>
  * </ul>
  * <p>
  * Example:
@@ -47,9 +47,6 @@ import java.io.Serial;
  */
 @ExpectedResponse(CommandActionResponse.class)
 public class CommandAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = 4753117770471622025L;
-
     private String command;
 
     public CommandAction() {
@@ -64,11 +61,18 @@ public class CommandAction extends AbstractManagerAction {
         return "Command";
     }
 
+    @Override
+    public CommandAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
+    }
+
     public String getCommand() {
         return command;
     }
 
-    public void setCommand(String command) {
+    public CommandAction setCommand(String command) {
         this.command = command;
+        return this;
     }
 }

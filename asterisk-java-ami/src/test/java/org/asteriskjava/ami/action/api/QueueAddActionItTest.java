@@ -21,20 +21,20 @@ import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class QueueAddActionItTest extends BaseActionItTest {
     @Test
     void shouldAddInterface() throws InterruptedException {
         //given
-        QueueAddAction queueAddAction = new QueueAddAction();
-        queueAddAction.setActionId("id-1");
-        queueAddAction.setQueue("asterisk-java-test-queue");
-        queueAddAction.setInterface("SIP/123");
-        queueAddAction.setPenalty(10);
-        queueAddAction.setPaused(false);
-        queueAddAction.setMemberName("Jon Doe");
-        queueAddAction.setStateInterface("state");
+        QueueAddAction queueAddAction = new QueueAddAction()
+                .setActionId("id-1")
+                .setQueue("asterisk-java-test-queue")
+                .setInterface("SIP/123")
+                .setPenalty(10)
+                .setPaused(false)
+                .setMemberName("Jon Doe")
+                .setStateInterface("state");
 
         ActionsRunner actionsRunner = actionRunner()
                 .registerLoginSequence()
@@ -45,7 +45,7 @@ class QueueAddActionItTest extends BaseActionItTest {
 
         //then
         DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getMessage()).isEqualTo("Added interface to queue");
     }
 }

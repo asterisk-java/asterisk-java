@@ -32,6 +32,10 @@ public class AsteriskBooleanDeserializer extends StdDeserializer<Boolean> {
 
     @Override
     public Boolean deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) {
-        return toBoolean(jsonParser.getString());
+        String text = jsonParser.getValueAsString();
+        if (text == null || text.isBlank()) {
+            return null;
+        }
+        return toBoolean(text.trim());
     }
 }

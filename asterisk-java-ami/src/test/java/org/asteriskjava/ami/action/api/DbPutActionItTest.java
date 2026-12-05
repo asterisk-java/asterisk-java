@@ -22,17 +22,17 @@ import org.junit.jupiter.api.Test;
 import org.testcontainers.containers.Container;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class DbPutActionItTest extends BaseActionItTest {
     @Test
     void shouldPutValueInAsteriskDatabase() throws Exception {
         //given
-        DbPutAction dbPutAction = new DbPutAction();
-        dbPutAction.setActionId("id-1");
-        dbPutAction.setFamily("family");
-        dbPutAction.setKey("key");
-        dbPutAction.setVal("database-value");
+        DbPutAction dbPutAction = new DbPutAction()
+                .setActionId("id-1")
+                .setFamily("family")
+                .setKey("key")
+                .setValue("database-value");
 
         ActionsRunner actionsRunner = actionRunner()
                 .registerLoginSequence()
@@ -43,7 +43,7 @@ class DbPutActionItTest extends BaseActionItTest {
 
         //then
         DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getMessage()).isEqualTo("Updated database successfully");
 
         Container.ExecResult execResult = asteriskDocker.execInContainer("asterisk", "-rx", "database get family key");

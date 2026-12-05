@@ -24,7 +24,7 @@ import java.time.Instant;
 
 import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class ListCategoriesActionItTest extends BaseActionItTest {
     @Test
@@ -32,9 +32,9 @@ class ListCategoriesActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        ListCategoriesAction listCategoriesAction = new ListCategoriesAction();
-        listCategoriesAction.setActionId("id-1");
-        listCategoriesAction.setFilename("cdr.conf");
+        ListCategoriesAction listCategoriesAction = new ListCategoriesAction()
+                .setActionId("id-1")
+                .setFilename("cdr.conf");
 
         ActionsRunner actionsRunner = actionRunner()
                 .withFixedTime(now)
@@ -46,7 +46,7 @@ class ListCategoriesActionItTest extends BaseActionItTest {
 
         //then
         ListCategoriesActionResponse actual = responseRecorder.getRecorderResponse("id-1", ListCategoriesActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getCategories()).containsExactly("general", "csv");
     }
 }

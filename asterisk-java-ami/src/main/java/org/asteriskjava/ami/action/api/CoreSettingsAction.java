@@ -18,16 +18,16 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.CoreSettingsActionResponse;
 
-import java.io.Serial;
-
 /**
  * The {@link CoreSettingsActionResponse} requests a settings summary from the server. The settings include the version,
  * system name, and various system limits.
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/CoreSettings/">CoreSettings</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/CoreSettings/">CoreSettings</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/CoreSettings/">CoreSettings</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/CoreSettings/">CoreSettings</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/CoreSettings/">CoreSettings</a></li>
  * </ul>
  *
  * @author Stefan Reuter
@@ -35,11 +35,14 @@ import java.io.Serial;
  */
 @ExpectedResponse(CoreSettingsActionResponse.class)
 public class CoreSettingsAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = 1L;
-
     @Override
     public String getAction() {
         return "CoreSettings";
+    }
+
+    @Override
+    public CoreSettingsAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
     }
 }

@@ -1,0 +1,18 @@
+plugins {
+    id 'java-conventions'
+    id 'release-conventions'
+}
+
+mavenPublishing {
+    pom {
+        name = 'Asterisk-Java Core'
+        description = 'Shared model of Asterisk-Java: availability metadata across Asterisk versions and enums shared by the protocols.'
+    }
+}
+
+dependencies {
+    testImplementation libs.assertj.core
+    testImplementation libs.junit.jupiter
+
+    testRuntimeOnly libs.junit.platform.launcher
+}

@@ -29,8 +29,8 @@ import static java.time.Instant.now;
 import static org.apache.commons.codec.digest.DigestUtils.md5Hex;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.AuthType.MD5;
-import static org.asteriskjava.ami.action.api.response.ResponseType.error;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.ERROR;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class LoginActionItTest extends BaseActionItTest {
     @Test
@@ -38,12 +38,12 @@ class LoginActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        ChallengeAction challengeAction = new ChallengeAction();
-        challengeAction.setActionId("id-1");
-        challengeAction.setAuthType(MD5);
+        ChallengeAction challengeAction = new ChallengeAction()
+                .setActionId("id-1")
+                .setAuthType(MD5);
 
-        LoginAction loginAction = new LoginAction("asterisk-java-it-tests", MD5, "invalid");
-        loginAction.setActionId("id-2");
+        LoginAction loginAction = new LoginAction("asterisk-java-it-tests", MD5, "invalid")
+                .setActionId("id-2");
 
         ActionsRunner actionsRunner = actionRunner()
                 .withFixedTime(now)
@@ -55,7 +55,7 @@ class LoginActionItTest extends BaseActionItTest {
 
         //then
         DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(error);
+        assertThat(actual.getResponse()).isEqualTo(ERROR);
         assertThat(actual.getMessage()).isEqualTo("Authentication failed");
         assertThat(actual.getDateReceived()).isEqualTo(now);
     }
@@ -65,9 +65,9 @@ class LoginActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        ChallengeAction challengeAction = new ChallengeAction();
-        challengeAction.setActionId("id-1");
-        challengeAction.setAuthType(MD5);
+        ChallengeAction challengeAction = new ChallengeAction()
+                .setActionId("id-1")
+                .setAuthType(MD5);
 
         Function<ManagerActionResponse, ManagerAction> loginActionProvider = prevResponse -> {
             ChallengeActionResponse challengeActionResponse = (ChallengeActionResponse) prevResponse;
@@ -75,9 +75,8 @@ class LoginActionItTest extends BaseActionItTest {
             String challenge = challengeActionResponse.getChallenge();
             String bytes = md5Hex(challenge + "123qwe");
 
-            LoginAction loginAction = new LoginAction("asterisk-java-it-tests", MD5, bytes);
-            loginAction.setActionId("id-2");
-            return loginAction;
+            return new LoginAction("asterisk-java-it-tests", MD5, bytes)
+                    .setActionId("id-2");
         };
 
         ActionsRunner actionsRunner = actionRunner()
@@ -90,7 +89,7 @@ class LoginActionItTest extends BaseActionItTest {
 
         //then
         DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getMessage()).isEqualTo("Authentication accepted");
         assertThat(actual.getDateReceived()).isEqualTo(now);
     }

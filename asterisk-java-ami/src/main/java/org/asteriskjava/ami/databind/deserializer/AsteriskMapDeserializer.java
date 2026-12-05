@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.databind.deserializer;
 
-import org.apache.commons.lang3.tuple.Pair;
 import org.asteriskjava.ami.databind.annotation.AsteriskDeserialize;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.BeanProperty;
@@ -32,39 +31,52 @@ import java.util.Map;
  * @since 4.0.0
  */
 public class AsteriskMapDeserializer extends ValueDeserializer<Map<Object, Object>> {
-    private Class<?> keyAs;
-    private Class<?> valueAs;
+    private final Class<?> keyAs;
+    private final Class<?> valueAs;
+
+    public AsteriskMapDeserializer() {
+        this(String.class, String.class);
+    }
+
+    private AsteriskMapDeserializer(Class<?> keyAs, Class<?> valueAs) {
+        this.keyAs = keyAs;
+        this.valueAs = valueAs;
+    }
 
     @Override
     public Map<Object, Object> deserialize(JsonParser p, DeserializationContext ctxt) {
         JsonNode treeNode = ctxt.readTree(p);
+        Map<Object, Object> map = new LinkedHashMap<>();
         if (treeNode.isValueNode()) {
-            String text = treeNode.asString();
-            Pair<Object, Object> result = getObjectObjectPair(ctxt, text);
-            return Map.of(result.getKey(), result.getValue());
+            put(map, ctxt, treeNode.asString());
         } else {
-            Map<Object, Object> map = new LinkedHashMap<>();
             for (JsonNode jsonNode : treeNode) {
-                String text = jsonNode.asString();
-                Pair<Object, Object> result = getObjectObjectPair(ctxt, text);
-                map.put(result.getKey(), result.getValue());
+                put(map, ctxt, jsonNode.asString());
             }
-            return map;
         }
+        return map;
     }
 
     @Override
     public ValueDeserializer<?> createContextual(DeserializationContext ctxt, BeanProperty property) {
-        AsteriskDeserialize deserialize = property.getAnnotation(AsteriskDeserialize.class);
-        keyAs = deserialize.keyAs();
-        valueAs = deserialize.valueAs();
-        return this;
+        AsteriskDeserialize deserialize = property == null ? null : property.getAnnotation(AsteriskDeserialize.class);
+        if (deserialize == null) {
+            return this;
+        }
+        Class<?> key = deserialize.keyAs() == Void.class ? String.class : deserialize.keyAs();
+        Class<?> value = deserialize.valueAs() == Void.class ? String.class : deserialize.valueAs();
+        return new AsteriskMapDeserializer(key, value);
     }
 
-    private Pair<Object, Object> getObjectObjectPair(DeserializationContext ctxt, String text) {
-        String[] split = text.split("=");
-        Object key = JDKKeyDeserializer.forType(keyAs).deserializeKey(split[0], ctxt);
-        Object value = JDKKeyDeserializer.forType(valueAs).deserializeKey(split[1], ctxt);
-        return Pair.of(key, value);
+    private void put(Map<Object, Object> map, DeserializationContext ctxt, String text) {
+        if (text == null) {
+            return;
+        }
+        int separator = text.indexOf('=');
+        String rawKey = separator < 0 ? text : text.substring(0, separator);
+        String rawValue = separator < 0 ? "" : text.substring(separator + 1);
+        Object key = JDKKeyDeserializer.forType(keyAs).deserializeKey(rawKey, ctxt);
+        Object value = valueAs == String.class ? rawValue : JDKKeyDeserializer.forType(valueAs).deserializeKey(rawValue, ctxt);
+        map.put(key, value);
     }
 }
