@@ -18,14 +18,14 @@ jobs:
           - 21
           - 25
         asterisk:
-          - 22
+          - 24
         include:
           - java: 25
             asterisk: 20
           - java: 25
-            asterisk: 23
+            asterisk: 22
           - java: 25
-            asterisk: 24
+            asterisk: 23
     steps:
       - name: Check out code
         uses: actions/checkout@v7.0.1

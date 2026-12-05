@@ -35,7 +35,7 @@ public enum AsteriskSeries {
     ASTERISK_24("24", "andrius/asterisk:24.0.0-rc3_debian-trixie");
 
     public static final String SYSTEM_PROPERTY = "asterisk.series";
-    public static final AsteriskSeries DEFAULT = ASTERISK_22;
+    public static final AsteriskSeries DEFAULT = ASTERISK_24;
 
     private final String series;
     private final String image;
