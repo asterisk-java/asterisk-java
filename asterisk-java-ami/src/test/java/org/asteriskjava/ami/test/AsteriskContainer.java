@@ -19,8 +19,6 @@ import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.utility.DockerImageName;
 import org.testcontainers.utility.MountableFile;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.time.Duration;
 
 import static org.testcontainers.containers.wait.strategy.Wait.forLogMessage;
@@ -29,8 +27,8 @@ import static org.testcontainers.containers.wait.strategy.Wait.forLogMessage;
  * Asterisk in Docker for integration tests.
  * <p>
  * {@link #shared()} returns one container for the whole test run: it starts on first use and Testcontainers removes
- * it when the JVM exits. Tests sharing it must not depend on each other's state, so each test uses its own data
- * (database families, configuration file names, queue members).
+ * it when the JVM exits. Tests share it, so a test sets up the state it asserts on and does not rely on what other
+ * tests left behind.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
@@ -59,33 +57,6 @@ public final class AsteriskContainer extends GenericContainer<AsteriskContainer>
 
     public int amiPort() {
         return getMappedPort(AMI_PORT);
-    }
-
-    /**
-     * Runs an Asterisk CLI command ({@code asterisk -rx}) and returns its output.
-     */
-    public String cli(String command) {
-        return exec("asterisk", "-rx", command);
-    }
-
-    public String readFile(String path) {
-        return exec("cat", path);
-    }
-
-    public String exec(String... command) {
-        try {
-            ExecResult execResult = execInContainer(command);
-            if (execResult.getExitCode() != 0) {
-                throw new IllegalStateException("'%s' failed with exit code %d: %s"
-                        .formatted(String.join(" ", command), execResult.getExitCode(), execResult.getStderr()));
-            }
-            return execResult.getStdout();
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException(e);
-        }
     }
 
     private static final class Shared {

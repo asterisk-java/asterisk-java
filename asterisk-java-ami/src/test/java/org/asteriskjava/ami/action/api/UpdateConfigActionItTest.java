@@ -17,8 +17,10 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.UpdateConfigAction.*;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
-import org.asteriskjava.ami.test.AmiTestClient;
+import org.asteriskjava.ami.utils.ActionsRunner;
+import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Test;
+import org.testcontainers.containers.Container;
 
 import static java.util.Arrays.asList;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -27,7 +29,7 @@ import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class UpdateConfigActionItTest extends BaseActionItTest {
     @Test
-    void shouldCreateCategory() {
+    void shouldCreateCategory() throws Exception {
         //given
         String filename = "asterisk-java-test-create-category.conf";
 
@@ -40,21 +42,25 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction = createUpdateConfigAction("id-2", filename, config);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
-        String configFile = asterisk.readFile("/etc/asterisk/%s".formatted(filename));
-        assertThat(configFile).contains("[brand-new-category]");
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout()).contains("[brand-new-category]");
     }
 
     @Test
-    void shouldRenameCategory() {
+    void shouldRenameCategory() throws Exception {
         //given
         String filename = "asterisk-java-test-rename-category.conf";
 
@@ -71,23 +77,27 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction = createUpdateConfigAction("id-2", filename, config1, config2);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
-        String configFile = asterisk.readFile("/etc/asterisk/%s".formatted(filename));
-        assertThat(configFile)
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout())
                 .contains("[change-category-name]")
                 .doesNotContain("[brand-new-category]");
     }
 
     @Test
-    void shouldDeleteCategory() {
+    void shouldDeleteCategory() throws Exception {
         //given
         String filename = "asterisk-java-test-delete-category.conf";
 
@@ -103,21 +113,25 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction = createUpdateConfigAction("id-2", filename, config1, config2);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
-        String configFile = asterisk.readFile("/etc/asterisk/%s".formatted(filename));
-        assertThat(configFile).doesNotContain("[brand-new-category]");
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout()).doesNotContain("[brand-new-category]");
     }
 
     @Test
-    void shouldAppendValue() {
+    void shouldAppendValue() throws Exception {
         //given
         String filename = "asterisk-java-test-append.conf";
 
@@ -135,21 +149,25 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction = createUpdateConfigAction("id-2", filename, config1, config2);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
-        String configFile = asterisk.readFile("/etc/asterisk/asterisk-java-test-append.conf");
-        assertThat(configFile).contains("[brand-new-category]", "some-variable = some-value");
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/asterisk-java-test-append.conf");
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout()).contains("[brand-new-category]", "some-variable = some-value");
     }
 
     @Test
-    void shouldInsertValue() {
+    void shouldInsertValue() throws Exception {
         //given
         String filename = "asterisk-java-test-insert.conf";
 
@@ -168,21 +186,25 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction = createUpdateConfigAction("id-2", filename, config1, config2);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
-        String configFile = asterisk.readFile("/etc/asterisk/%s".formatted(filename));
-        assertThat(configFile).contains("[brand-new-category]", "some-variable = some-value");
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout()).contains("[brand-new-category]", "some-variable = some-value");
     }
 
     @Test
-    void shouldInsertMultipleValues() {
+    void shouldInsertMultipleValues() throws Exception {
         //given
         String filename = "asterisk-java-test-insert-multiple-values.conf";
 
@@ -207,22 +229,25 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction = createUpdateConfigAction("id-2", filename, config1, config2, config3);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
-        String configFile = asterisk.readFile("/etc/asterisk/%s".formatted(filename));
-        assertThat(configFile).
-                contains("[brand-new-category]", "some-variable = some-value", "new-variable = new-value");
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout()).contains("[brand-new-category]", "some-variable = some-value", "new-variable = new-value");
     }
 
     @Test
-    void shouldDeleteValueUsingLineSelector() {
+    void shouldDeleteValueUsingLineSelector() throws Exception {
         //given
         String filename = "asterisk-java-test-delete-by-line.conf";
 
@@ -251,23 +276,27 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction = createUpdateConfigAction("id-2", filename, config1, config2, config3, config4);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
-        String configFile = asterisk.readFile("/etc/asterisk/%s".formatted(filename));
-        assertThat(configFile)
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout())
                 .contains("[brand-new-category]", "new-variable = new-value")
                 .doesNotContain("some-variable = some-value");
     }
 
     @Test
-    void shouldDeleteValueUsingVarSelector() {
+    void shouldDeleteValueUsingVarSelector() throws Exception {
         //given
         String filename = "asterisk-java-test-delete-by-var.conf";
 
@@ -296,23 +325,27 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction = createUpdateConfigAction("id-2", filename, config1, config2, config3, config4);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
-        String configFile = asterisk.readFile("/etc/asterisk/%s".formatted(filename));
-        assertThat(configFile)
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout())
                 .contains("[brand-new-category]", "new-variable = new-value")
                 .doesNotContain("some-variable = some-value");
     }
 
     @Test
-    void shouldDeleteValueUsingVarAndValueMatchSelector() {
+    void shouldDeleteValueUsingVarAndValueMatchSelector() throws Exception {
         //given
         String filename = "asterisk-java-test-delete-by-var-and-match.conf";
 
@@ -344,24 +377,28 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction2 = createUpdateConfigAction("id-3", filename, config4);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
-        client.send(updateConfigAction1);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction1)
+                .registerAction(updateConfigAction2);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction2).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-3", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
-        String configFile = asterisk.readFile("/etc/asterisk/%s".formatted(filename));
-        assertThat(configFile)
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout())
                 .contains("[brand-new-category]", "some-var = some-value")
                 .doesNotContain("var-to-delete", "value-to-delete");
     }
 
     @Test
-    void shouldUpdateValueUsingVarSelector() {
+    void shouldUpdateValueUsingVarSelector() throws Exception {
         //given
         String filename = "asterisk-java-test-update-by-var.conf";
 
@@ -393,23 +430,27 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction2 = createUpdateConfigAction("id-3", filename, config4);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
-        client.send(updateConfigAction1);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction1)
+                .registerAction(updateConfigAction2);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction2).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-3", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
-        String configFile = asterisk.readFile("/etc/asterisk/%s".formatted(filename));
-        assertThat(configFile)
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout())
                 .contains("[brand-new-category]", "some-var = some-value", "var-to-update = new-value");
     }
 
     @Test
-    void shouldNotUpdateWhenVarIsMatchingButMatchNot() {
+    void shouldNotUpdateWhenVarIsMatchingButMatchNot() throws Exception {
         //given
         String filename = "asterisk-java-test-not-update-when-var-matching-match-not.conf";
 
@@ -442,24 +483,28 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction2 = createUpdateConfigAction("id-3", filename, config4);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
-        client.send(updateConfigAction1);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction1)
+                .registerAction(updateConfigAction2);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction2).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-3", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(error);
         assertThat(actual.getMessage()).isEqualTo("Update did not complete successfully");
 
-        String configFile = asterisk.readFile("/etc/asterisk/%s".formatted(filename));
-        assertThat(configFile)
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout())
                 .contains("[brand-new-category]", "some-var = some-value", "var-to-update = value-to-update");
     }
 
     @Test
-    void shouldCleanupCategory() {
+    void shouldCleanupCategory() throws Exception {
         //given
         String filename = "asterisk-java-test-cleanup-category.conf";
 
@@ -489,18 +534,22 @@ class UpdateConfigActionItTest extends BaseActionItTest {
 
         UpdateConfigAction updateConfigAction2 = createUpdateConfigAction("id-3", filename, config4);
 
-        AmiTestClient client = connectAndLogin();
-        client.send(createConfigAction);
-        client.send(updateConfigAction1);
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(createConfigAction)
+                .registerAction(updateConfigAction1)
+                .registerAction(updateConfigAction2);
 
         //when
-        DefaultActionResponse actual = client.send(updateConfigAction2).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-3", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
-        String configFile = asterisk.readFile("/etc/asterisk/%s".formatted(filename));
-        assertThat(configFile)
+        Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
+        assertThat(execResult.getExitCode()).isZero();
+        assertThat(execResult.getStdout())
                 .contains("[brand-new-category]")
                 .doesNotContain("some-var = some-value", "another-var = another-value");
     }

@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.test;
 
-import org.asteriskjava.ami.action.api.BaseActionItTest;
 import org.asteriskjava.ami.action.api.LogoffAction;
 import org.asteriskjava.ami.action.api.PingAction;
 import org.junit.jupiter.api.Test;
@@ -25,41 +24,49 @@ import java.time.Duration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-class AmiTestClientItTest extends BaseActionItTest {
+class AmiTestClientItTest {
+    private static final AsteriskContainer asteriskDocker = AsteriskContainer.shared();
+
     @Test
     void shouldKeepEventsThatDoNotBelongToAnAction() {
-        //given
-        AmiTestClient client = connectAndLogin();
+        try (AmiTestClient client = AmiTestClient.connect(asteriskDocker)) {
+            //given
+            client.login();
 
-        //when
-        AmiFrame actual = client.awaitEvent("FullyBooted");
+            //when
+            AmiFrame actual = client.awaitEvent("FullyBooted");
 
-        //then
-        assertThat(actual.get("Status")).isEqualTo("Fully Booted");
+            //then
+            assertThat(actual.get("Status")).isEqualTo("Fully Booted");
+        }
     }
 
     @Test
     void shouldFailWithTrafficWhenTimedOut() {
-        //given
-        AmiTestClient client = connectAndLogin().withTimeout(Duration.ofMillis(500));
+        try (AmiTestClient client = AmiTestClient.connect(asteriskDocker).withTimeout(Duration.ofMillis(500))) {
+            //given
+            client.login();
 
-        //when/then
-        assertThatThrownBy(() -> client.awaitEvent("AsteriskJavaNoSuchEvent"))
-                .isInstanceOf(AssertionError.class)
-                .hasMessageContaining("Timed out after PT0.5S waiting for event AsteriskJavaNoSuchEvent")
-                .hasMessageContaining("Action: Login");
+            //when/then
+            assertThatThrownBy(() -> client.awaitEvent("AsteriskJavaNoSuchEvent"))
+                    .isInstanceOf(AssertionError.class)
+                    .hasMessageContaining("Timed out after PT0.5S waiting for event AsteriskJavaNoSuchEvent")
+                    .hasMessageContaining("Action: Login");
+        }
     }
 
     @Test
     void shouldFailWhenConnectionIsClosed() {
-        //given
-        AmiTestClient client = connectAndLogin();
-        client.send(new LogoffAction());
+        try (AmiTestClient client = AmiTestClient.connect(asteriskDocker)) {
+            //given
+            client.login();
+            client.send(new LogoffAction());
 
-        //when/then
-        assertThatThrownBy(() -> client.send(new PingAction()))
-                .isInstanceOf(AssertionError.class)
-                .hasMessageContaining("PingAction")
-                .hasMessageContaining("Response: Goodbye");
+            //when/then
+            assertThatThrownBy(() -> client.send(new PingAction()))
+                    .isInstanceOf(AssertionError.class)
+                    .hasMessageContaining("PingAction")
+                    .hasMessageContaining("Response: Goodbye");
+        }
     }
 }

@@ -16,31 +16,37 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
-import org.asteriskjava.ami.test.AmiTestClient;
+import org.asteriskjava.ami.utils.ActionsRunner;
+import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Test;
+import org.testcontainers.containers.Container;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class DbPutActionItTest extends BaseActionItTest {
     @Test
-    void shouldPutValueInAsteriskDatabase() {
+    void shouldPutValueInAsteriskDatabase() throws Exception {
         //given
-        AmiTestClient client = connectAndLogin();
-
         DbPutAction dbPutAction = new DbPutAction();
         dbPutAction.setActionId("id-1");
-        dbPutAction.setFamily("it-db-put");
+        dbPutAction.setFamily("family");
         dbPutAction.setKey("key");
         dbPutAction.setVal("database-value");
 
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(dbPutAction);
+
         //when
-        DefaultActionResponse actual = client.send(dbPutAction).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getMessage()).isEqualTo("Updated database successfully");
 
-        assertThat(asterisk.cli("database get it-db-put key").trim()).isEqualTo("Value: database-value");
+        Container.ExecResult execResult = asteriskDocker.execInContainer("asterisk", "-rx", "database get family key");
+        assertThat(execResult.getStdout().trim()).isEqualTo("Value: database-value");
     }
 }

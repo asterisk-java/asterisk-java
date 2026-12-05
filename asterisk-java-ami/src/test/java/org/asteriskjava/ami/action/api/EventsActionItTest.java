@@ -16,49 +16,61 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.EventsActionResponse;
-import org.asteriskjava.ami.test.AmiTestClient;
+import org.asteriskjava.ami.utils.ActionsRunner;
+import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
 import java.util.EnumSet;
 
+import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.EventMask.command;
-import static org.asteriskjava.ami.action.api.EventMask.off;
-import static org.asteriskjava.ami.action.api.EventMask.on;
-import static org.asteriskjava.ami.action.api.EventMask.security;
+import static org.asteriskjava.ami.action.api.EventMask.*;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class EventsActionItTest extends BaseActionItTest {
     @Test
-    void shouldHandleOffEvent() {
+    void shouldHandleOffEvent() throws InterruptedException {
         //given
-        AmiTestClient client = connectAndLogin();
+        Instant now = now();
 
         EventsAction eventsAction = new EventsAction();
         eventsAction.setActionId("id-1");
         eventsAction.setEventMask(EnumSet.of(off));
 
+        ActionsRunner actionsRunner = actionRunner()
+                .withFixedTime(now)
+                .registerLoginSequence()
+                .registerAction(eventsAction);
+
         //when
-        EventsActionResponse actual = client.send(eventsAction).response(EventsActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        EventsActionResponse actual = responseRecorder.getRecorderResponse("id-1", EventsActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getEvents()).isEqualTo(off);
     }
 
     @Test
-    void shouldHandleMultipleEvents() {
+    void shouldHandleMultipleEvents() throws InterruptedException {
         //given
-        AmiTestClient client = connectAndLogin();
+        Instant now = now();
 
         EventsAction eventsAction = new EventsAction();
         eventsAction.setActionId("id-1");
         eventsAction.setEventMask(EnumSet.of(security, command));
 
+        ActionsRunner actionsRunner = actionRunner()
+                .withFixedTime(now)
+                .registerLoginSequence()
+                .registerAction(eventsAction);
+
         //when
-        EventsActionResponse actual = client.send(eventsAction).response(EventsActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        EventsActionResponse actual = responseRecorder.getRecorderResponse("id-1", EventsActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getEvents()).isEqualTo(on);
     }

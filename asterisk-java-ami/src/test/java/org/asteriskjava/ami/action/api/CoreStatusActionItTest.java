@@ -16,28 +16,37 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.CoreStatusActionResponse;
-import org.asteriskjava.ami.test.AmiTestClient;
+import org.asteriskjava.ami.utils.ActionsRunner;
+import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class CoreStatusActionItTest extends BaseActionItTest {
     @Test
-    void shouldReturnWithParsedTimeAndDate() {
+    void shouldReturnWithParsedTimeAndDate() throws InterruptedException {
         //given
-        AmiTestClient client = connectAndLogin();
+        Instant now = now();
 
         CoreStatusAction coreStatusAction = new CoreStatusAction();
         coreStatusAction.setActionId("id-1");
 
+        ActionsRunner actionsRunner = actionRunner()
+                .withFixedTime(now)
+                .registerLoginSequence()
+                .registerAction(CoreStatusAction.class, coreStatusAction);
+
         //when
-        CoreStatusActionResponse actual = client.send(coreStatusAction).response(CoreStatusActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        CoreStatusActionResponse actual = responseRecorder.getRecorderResponse("id-1", CoreStatusActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getCoreStartupDate()).isInstanceOf(LocalDate.class).isNotNull();
         assertThat(actual.getCoreStartupTime()).isInstanceOf(LocalTime.class).isNotNull();

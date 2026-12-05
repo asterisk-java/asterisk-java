@@ -15,66 +15,46 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.test.AmiTestClient;
 import org.asteriskjava.ami.test.AsteriskContainer;
-import org.junit.jupiter.api.AfterEach;
+import org.asteriskjava.ami.utils.ActionsRunner;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.TestInfo;
 
 import java.lang.reflect.Method;
 import java.nio.file.Path;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
- * Base class for AMI integration tests: one Asterisk ({@link AsteriskContainer#shared()}) for all tests, AMI clients
- * closed after each test and their traffic written to
+ * Base class for AMI integration tests: one Asterisk ({@link AsteriskContainer#shared()}) for all tests, and the
+ * traffic of every {@link #actionRunner()} written to
  * {@code build/ami-traffic/asterisk-<series>/<test class>/<test method>.txt}.
  */
 public abstract class BaseActionItTest {
-    protected static final AsteriskContainer asterisk = AsteriskContainer.shared();
+    protected static final AsteriskContainer asteriskDocker = AsteriskContainer.shared();
 
-    private final List<AmiTestClient> clients = new ArrayList<>();
     private TestInfo testInfo;
+    private int runners;
 
     @BeforeEach
     void rememberTest(TestInfo testInfo) {
         this.testInfo = testInfo;
+        this.runners = 0;
     }
 
-    @AfterEach
-    void closeClientsAndWriteTraffic() {
-        for (int i = 0; i < clients.size(); i++) {
-            AmiTestClient client = clients.get(i);
-            client.close();
-            client.writeTraffic(trafficFile(i));
-        }
-        clients.clear();
+    protected ActionsRunner actionRunner() {
+        return new ActionsRunner(asteriskDocker).recordTrafficTo(trafficFile(++runners));
     }
 
-    protected AmiTestClient connect() {
-        AmiTestClient client = AmiTestClient.connect(asterisk);
-        clients.add(client);
-        return client;
-    }
-
-    protected AmiTestClient connectAndLogin() {
-        AmiTestClient client = connect();
-        client.login();
-        return client;
-    }
-
-    private Path trafficFile(int clientIndex) {
+    private Path trafficFile(int runner) {
         String testClass = testInfo.getTestClass().map(Class::getSimpleName).orElse("unknown");
         String testMethod = testInfo.getTestMethod().map(Method::getName).orElse("unknown");
         String displayName = testInfo.getDisplayName();
         String name = displayName.equals(testMethod + "()")
                 ? testMethod
                 : testMethod + "-" + displayName.replaceAll("[^A-Za-z0-9._-]+", "_");
-        if (clientIndex > 0) {
-            name += "-" + (clientIndex + 1);
+        if (runner > 1) {
+            name += "-" + runner;
         }
         return Path.of(System.getProperty("ami.traffic.dir", "build/ami-traffic"),
-                "asterisk-" + asterisk.series().series(), testClass, name + ".txt");
+                "asterisk-" + asteriskDocker.series().series(), testClass, name + ".txt");
     }
 }

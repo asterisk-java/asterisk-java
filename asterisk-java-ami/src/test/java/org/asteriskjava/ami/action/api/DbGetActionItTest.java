@@ -18,9 +18,11 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.response.DbGetActionResponse;
 import org.asteriskjava.ami.action.api.response.event.DbGetCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.DbGetResponseEvent;
-import org.asteriskjava.ami.test.AmiExchange;
-import org.asteriskjava.ami.test.AmiTestClient;
+import org.asteriskjava.ami.utils.ActionsRunner;
+import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Test;
+
+import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.groups.Tuple.tuple;
@@ -30,33 +32,40 @@ import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class DbGetActionItTest extends BaseActionItTest {
     @Test
-    void shouldReturnEventsWithResponse() {
+    void shouldReturnEventsWithResponse() throws Exception {
         //given
-        asterisk.cli("database put it-db-get key1 value1");
-        asterisk.cli("database put it-db-get key2 value2");
-
-        AmiTestClient client = connectAndLogin();
+        asteriskDocker.execInContainer("asterisk", "-rx", "database put family key1 value1");
+        asteriskDocker.execInContainer("asterisk", "-rx", "database put family key2 value2");
 
         DbGetAction dbGetAction = new DbGetAction();
         dbGetAction.setActionId("id-1");
-        dbGetAction.setFamily("it-db-get");
+        dbGetAction.setFamily("family");
         dbGetAction.setKey("key1");
 
+        ActionsRunner actionsRunner = actionRunner()
+                .registerLoginSequence()
+                .registerAction(dbGetAction);
+
         //when
-        AmiExchange exchange = client.send(dbGetAction);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
-        DbGetActionResponse actual = exchange.response(DbGetActionResponse.class);
+        ResponseRecorder.Provider response = responseRecorder.getForAction("id-1");
+
+        DbGetActionResponse actual = response.getResponse(DbGetActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getEventList()).isEqualTo(start);
         assertThat(actual.getMessage()).isEqualTo("Result will follow");
 
-        assertThat(exchange.events(DbGetResponseEvent.class))
+        List<DbGetResponseEvent> actualResponseEvents1 = response.getResponseEvents(DbGetResponseEvent.class);
+        assertThat(actualResponseEvents1)
                 .extracting(DbGetResponseEvent::getEvent, DbGetResponseEvent::getFamily, DbGetResponseEvent::getKey, DbGetResponseEvent::getVal)
                 .containsExactly(
-                        tuple("DBGetResponse", "it-db-get", "key1", "value1")
+                        tuple("DBGetResponse", "family", "key1", "value1")
                 );
-        assertThat(exchange.events(DbGetCompleteEvent.class))
+
+        List<DbGetCompleteEvent> actualResponseEvents2 = response.getResponseEvents(DbGetCompleteEvent.class);
+        assertThat(actualResponseEvents2)
                 .extracting(DbGetCompleteEvent::getEvent, DbGetCompleteEvent::getListItems, DbGetCompleteEvent::getEventList)
                 .containsExactly(
                         tuple("DBGetComplete", 1, complete)

@@ -16,45 +16,61 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.CommandActionResponse;
-import org.asteriskjava.ami.test.AmiTestClient;
+import org.asteriskjava.ami.utils.ActionsRunner;
+import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
+
+import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.error;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class CommandActionItTest extends BaseActionItTest {
     @Test
-    void shouldHandleInvalidCommand() {
+    void shouldHandleInvalidCommand() throws InterruptedException {
         //given
-        AmiTestClient client = connectAndLogin();
+        Instant now = now();
 
         CommandAction commandAction = new CommandAction();
         commandAction.setActionId("id-1");
         commandAction.setCommand("invalid command");
 
+        ActionsRunner actionsRunner = actionRunner()
+                .withFixedTime(now)
+                .registerLoginSequence()
+                .registerAction(CommandAction.class, commandAction);
+
         //when
-        CommandActionResponse actual = client.send(commandAction).response(CommandActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        CommandActionResponse actual = responseRecorder.getRecorderResponse("id-1", CommandActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(error);
         assertThat(actual.getMessage()).isEqualTo("Command output follows");
         assertThat(actual.getOutput()).containsExactly("No such command 'invalid command' (type 'core show help invalid command' for other possible commands)");
     }
 
     @Test
-    void shouldReturnCommandWithOutput() {
+    void shouldReturnCommandWithOutput() throws InterruptedException {
         //given
-        AmiTestClient client = connectAndLogin();
+        Instant now = now();
 
         CommandAction commandAction = new CommandAction();
         commandAction.setActionId("id-1");
         commandAction.setCommand("core show applications");
 
+        ActionsRunner actionsRunner = actionRunner()
+                .withFixedTime(now)
+                .registerLoginSequence()
+                .registerAction(CommandAction.class, commandAction);
+
         //when
-        CommandActionResponse actual = client.send(commandAction).response(CommandActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        CommandActionResponse actual = responseRecorder.getRecorderResponse("id-1", CommandActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getMessage()).isEqualTo("Command output follows");
         assertThat(actual.getOutput())

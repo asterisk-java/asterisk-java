@@ -16,28 +16,38 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.CoreSettingsActionResponse;
-import org.asteriskjava.ami.test.AmiTestClient;
+import org.asteriskjava.ami.utils.ActionsRunner;
+import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
+
+import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class CoreSettingsActionItTest extends BaseActionItTest {
     @Test
-    void shouldGetCoreSettings() {
+    void shouldGetCoreSettings() throws InterruptedException {
         //given
-        AmiTestClient client = connectAndLogin();
+        Instant now = now();
 
         CoreSettingsAction coreSettingsAction = new CoreSettingsAction();
         coreSettingsAction.setActionId("id-1");
 
+        ActionsRunner actionsRunner = actionRunner()
+                .withFixedTime(now)
+                .registerLoginSequence()
+                .registerAction(CoreSettingsAction.class, coreSettingsAction);
+
         //when
-        CoreSettingsActionResponse actual = client.send(coreSettingsAction).response(CoreSettingsActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        CoreSettingsActionResponse actual = responseRecorder.getRecorderResponse("id-1", CoreSettingsActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
-        assertThat(actual.getAmiVersion()).isEqualTo(client.amiVersion());
-        assertThat(actual.getAsteriskVersion()).isEqualTo(asterisk.series().version());
+        assertThat(actual.getAmiVersion()).isEqualTo(responseRecorder.getAmiVersion());
+        assertThat(actual.getAsteriskVersion()).isEqualTo(asteriskDocker.series().version());
         assertThat(actual.getSystemName()).isNull();
         assertThat(actual.getCoreMaxCalls()).isZero();
         assertThat(actual.getCoreRunUser()).isNull();

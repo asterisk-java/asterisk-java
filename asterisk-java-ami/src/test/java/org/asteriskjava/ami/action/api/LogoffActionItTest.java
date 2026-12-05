@@ -16,49 +16,57 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
-import org.asteriskjava.ami.test.AmiTestClient;
+import org.asteriskjava.ami.utils.ActionsRunner;
+import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 
-import static java.time.Clock.fixed;
 import static java.time.Instant.now;
-import static java.time.ZoneOffset.UTC;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.goodbye;
 
 class LogoffActionItTest extends BaseActionItTest {
     @Test
-    void shouldLogoffSuccessfully() {
+    void shouldLogoffSuccessfully() throws InterruptedException {
         //given
         Instant now = now();
-        AmiTestClient client = connectAndLogin().withClock(fixed(now, UTC));
 
         LogoffAction logoffAction = new LogoffAction();
         logoffAction.setActionId("id-1");
 
+        ActionsRunner actionsRunner = actionRunner()
+                .withFixedTime(now)
+                .registerLoginSequence()
+                .registerAction(LogoffAction.class, logoffAction);
+
         //when
-        DefaultActionResponse actual = client.send(logoffAction).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(goodbye);
         assertThat(actual.getMessage()).isEqualTo("Thanks for all the fish.");
         assertThat(actual.getDateReceived()).isEqualTo(now);
     }
 
     @Test
-    void shouldHandleWhenSendLogoffWithoutLogin() {
+    void shouldHandleWhenSendLogoffWithoutLogin() throws InterruptedException {
         //given
         Instant now = now();
-        AmiTestClient client = connect().withClock(fixed(now, UTC));
 
         LogoffAction logoffAction = new LogoffAction();
         logoffAction.setActionId("id-1");
 
+        ActionsRunner actionsRunner = actionRunner()
+                .withFixedTime(now)
+                .registerAction(LogoffAction.class, logoffAction);
+
         //when
-        DefaultActionResponse actual = client.send(logoffAction).response(DefaultActionResponse.class);
+        ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(goodbye);
         assertThat(actual.getMessage()).isEqualTo("Thanks for all the fish.");
         assertThat(actual.getDateReceived()).isEqualTo(now);
