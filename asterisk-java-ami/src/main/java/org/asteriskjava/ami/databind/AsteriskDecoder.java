@@ -15,7 +15,7 @@
  */
 package org.asteriskjava.ami.databind;
 
-import com.fasterxml.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.util.LinkedHashMap;
 import java.util.LinkedList;

@@ -15,8 +15,8 @@
  */
 package org.asteriskjava.ami.databind.annotation;
 
-import com.fasterxml.jackson.databind.util.Converter;
-import com.fasterxml.jackson.databind.util.Converter.None;
+import tools.jackson.databind.util.Converter;
+import tools.jackson.databind.util.Converter.None;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
