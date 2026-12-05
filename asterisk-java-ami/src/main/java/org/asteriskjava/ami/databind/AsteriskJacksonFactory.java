@@ -47,9 +47,6 @@ public class AsteriskJacksonFactory {
                 .configure(ACCEPT_CASE_INSENSITIVE_PROPERTIES, true)
                 .configure(ACCEPT_SINGLE_VALUE_AS_ARRAY, true)
                 .configure(FAIL_ON_UNKNOWN_PROPERTIES, false)
-                // Jackson 3 defaults differ from Jackson 2; keep the AMI wire behaviour: fields without
-                // @AsteriskFieldOrder are written in declaration order, and a missing value leaves a primitive
-                // field at its default instead of failing the whole message.
                 .configure(SORT_PROPERTIES_ALPHABETICALLY, false)
                 .configure(FAIL_ON_NULL_FOR_PRIMITIVES, false)
                 .propertyNamingStrategy(UPPER_CAMEL_CASE)
