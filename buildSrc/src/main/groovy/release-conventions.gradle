@@ -1,0 +1,96 @@
+plugins {
+    id 'com.vanniktech.maven.publish'
+}
+
+mavenPublishing {
+    publishToMavenCentral()
+
+    // Maven Central requires signed releases; builds without a key (e.g. publishToMavenLocal) stay unsigned.
+    if (providers.gradleProperty('signingInMemoryKey').present) {
+        signAllPublications()
+    }
+
+    pom {
+        url = 'https://github.com/asterisk-java/asterisk-java'
+        inceptionYear = '2004'
+
+        licenses {
+            license {
+                name = 'The Apache License, Version 2.0'
+                url = 'https://www.apache.org/licenses/LICENSE-2.0.txt'
+                distribution = 'repo'
+            }
+        }
+
+        issueManagement {
+            system = 'GitHub'
+            url = 'https://github.com/asterisk-java/asterisk-java/issues'
+        }
+
+        scm {
+            url = 'https://github.com/asterisk-java/asterisk-java'
+            connection = 'scm:git:git@github.com:asterisk-java/asterisk-java.git'
+            developerConnection = 'scm:git:git@github.com:asterisk-java/asterisk-java.git'
+        }
+
+        developers {
+            developer {
+                id = 'srt'
+                name = 'Stefan Reuter'
+                email = 'stefan.reuter at reucon.com'
+                timezone = '+1'
+            }
+            developer {
+                id = 'partoutatis'
+                name = 'Pierre-Yves Roger'
+                email = 'partoutatis at users.sourceforge.net'
+                timezone = '+1'
+            }
+            developer {
+                id = 'squinky86'
+                name = 'John Hood'
+                email = 'john at asteriasgi.com'
+                organization = 'Asteria Solutions Group, Inc.'
+                timezone = '-6'
+            }
+            developer {
+                id = 'martins'
+                name = 'Martin B. Smith'
+                email = 'martins at bebr.ufl.edu'
+                organization = 'Bureau of Economic and Business Research, University of Florida'
+                timezone = '-5'
+            }
+            developer {
+                id = 'bsutton'
+                name = 'S. Brett Sutton'
+                email = 'bsutton at noojee.com.au'
+                organization = 'Noojee Telephony Solutions Pty Ltd'
+                timezone = '+10'
+            }
+            developer {
+                id = 'zoumhussein'
+                name = 'Zoumana TRAORE'
+                email = 'github at zoumanatraore.fr'
+                timezone = '+1'
+            }
+            developer {
+                id = 'rsutton'
+                name = 'Robert Sutton'
+                email = 'rsutton at noojee.com.au'
+                timezone = '+10'
+            }
+            developer {
+                id = 'piotrooo'
+                name = 'Piotr Olaszewski'
+                email = 'piotroo89 at gmail.com'
+                timezone = '+1'
+            }
+            developer {
+                id = 'seanbright'
+                name = 'Sean Bright'
+                email = 'sean at seanbright.com'
+                timezone = '-5'
+            }
+        }
+    }
+}

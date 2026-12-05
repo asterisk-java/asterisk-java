@@ -1,5 +1,6 @@
 rootProject.name = 'asterisk-java'
 
+include 'asterisk-java-bom'
 include 'asterisk-java-ami'
 
 dependencyResolutionManagement {
