@@ -23,9 +23,7 @@ dependencies {
     testImplementation libs.slf4j.simple
 
     testImplementation platform(libs.testcontainers.bom)
-    testImplementation('org.testcontainers:testcontainers') {
-        exclude group: 'com.fasterxml.jackson.core', module: 'jackson-annotations'
-    }
+    testImplementation 'org.testcontainers:testcontainers'
 
     testImplementation libs.netty.codec
     testImplementation libs.netty.handler
