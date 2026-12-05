@@ -15,58 +15,64 @@
  */
 package org.asteriskjava.ami.utils;
 
-import io.netty.bootstrap.Bootstrap;
-import io.netty.channel.Channel;
-import io.netty.channel.ChannelHandlerContext;
-import io.netty.channel.ChannelInitializer;
-import io.netty.channel.SimpleChannelInboundHandler;
-import io.netty.channel.nio.NioEventLoopGroup;
-import io.netty.channel.socket.SocketChannel;
-import io.netty.channel.socket.nio.NioSocketChannel;
-import io.netty.handler.codec.LineBasedFrameDecoder;
-import io.netty.handler.codec.string.StringDecoder;
-import io.netty.handler.codec.string.StringEncoder;
-import io.netty.handler.timeout.IdleStateEvent;
-import io.netty.handler.timeout.IdleStateHandler;
-import org.apache.commons.lang3.tuple.Pair;
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
-import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.ChallengeAction;
 import org.asteriskjava.ami.action.api.LoginAction;
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
 import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
-import org.asteriskjava.ami.databind.AsteriskDecoder;
-import org.asteriskjava.ami.databind.AsteriskEncoder;
-import org.testcontainers.containers.GenericContainer;
+import org.asteriskjava.ami.test.AmiExchange;
+import org.asteriskjava.ami.test.AmiTestClient;
+import org.asteriskjava.ami.test.AsteriskContainer;
 
+import java.nio.file.Path;
+import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
-import java.util.*;
-import java.util.concurrent.ArrayBlockingQueue;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 
-import static io.netty.handler.timeout.IdleState.ALL_IDLE;
-import static java.time.Instant.now;
+import static java.time.ZoneOffset.UTC;
 import static java.util.Collections.emptyList;
-import static java.util.concurrent.TimeUnit.SECONDS;
-import static java.util.stream.Collectors.toMap;
 import static org.apache.commons.codec.digest.DigestUtils.md5Hex;
 import static org.asteriskjava.ami.action.api.AuthType.MD5;
-import static org.asteriskjava.ami.databind.NewlineDelimiter.CRLF;
+import static org.asteriskjava.ami.test.AmiTestClient.SECRET;
+import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
 
+/**
+ * Runs a scenario of registered actions on one AMI connection, in order, and records what came back.
+ * <p>
+ * Each action is sent after the exchange of the previous one is finished (its response, or the event completing its
+ * event list), so an action can be built from the previous response. Waiting is limited by a timeout; a missing
+ * response fails the run with the whole traffic in the message. The traffic is written to the file given in
+ * {@link #recordTrafficTo(Path)}.
+ */
 public class ActionsRunner {
-    private final List<Pair<Class<? extends ManagerAction>, Function<ManagerActionResponse, ManagerAction>>> actions = new LinkedList<>();
-    private final GenericContainer<?> asteriskDocker;
+    private final List<RegisteredAction> actions = new LinkedList<>();
+    private final AsteriskContainer asteriskDocker;
 
-    private Instant now = now();
+    private Clock clock = Clock.systemUTC();
+    private Duration timeout = AmiTestClient.DEFAULT_TIMEOUT;
+    private Path trafficFile;
 
-    public ActionsRunner(GenericContainer<?> asteriskDocker) {
+    public ActionsRunner(AsteriskContainer asteriskDocker) {
         this.asteriskDocker = asteriskDocker;
     }
 
     public ActionsRunner withFixedTime(Instant now) {
-        this.now = now;
+        this.clock = Clock.fixed(now, UTC);
+        return this;
+    }
+
+    public ActionsRunner withTimeout(Duration timeout) {
+        this.timeout = timeout;
+        return this;
+    }
+
+    public ActionsRunner recordTrafficTo(Path trafficFile) {
+        this.trafficFile = trafficFile;
         return this;
     }
 
@@ -79,9 +85,9 @@ public class ActionsRunner {
             ChallengeActionResponse challengeActionResponse = (ChallengeActionResponse) prevResponse;
 
             String challenge = challengeActionResponse.getChallenge();
-            String bytes = md5Hex(challenge + "123qwe");
+            String bytes = md5Hex(challenge + SECRET);
 
-            LoginAction loginAction = new LoginAction("asterisk-java-it-tests", MD5, bytes);
+            LoginAction loginAction = new LoginAction(USERNAME, MD5, bytes);
             loginAction.setActionId("login-seq-2");
             return loginAction;
         };
@@ -90,7 +96,7 @@ public class ActionsRunner {
     }
 
     public <A extends ManagerAction> ActionsRunner registerAction(Class<A> actionClass, Function<ManagerActionResponse, ManagerAction> actionProvider) {
-        actions.add(Pair.of(actionClass, actionProvider));
+        actions.add(new RegisteredAction(actionClass, actionProvider));
         return this;
     }
 
@@ -105,166 +111,58 @@ public class ActionsRunner {
     }
 
     public ResponseRecorder run() throws InterruptedException {
-        Queue<Pair<Class<? extends ManagerAction>, Function<ManagerActionResponse, ManagerAction>>> queue = new ArrayBlockingQueue<>(actions.size(), false, actions);
-
-        ResponseRecorder responseRecorder = new ResponseRecorder();
-
-        NioEventLoopGroup group = new NioEventLoopGroup();
-        try {
-            Bootstrap bootstrap = new Bootstrap();
-            bootstrap
-                    .group(group)
-                    .channel(NioSocketChannel.class)
-                    .handler(new ChannelInitializer<SocketChannel>() {
-                        @Override
-                        protected void initChannel(SocketChannel ch) {
-                            ch.pipeline()
-                                    .addLast(new LineBasedFrameDecoder(8192))
-                                    .addLast("decoder", new StringDecoder())
-                                    .addLast("encoder", new StringEncoder())
-                                    .addLast(new IdleStateHandler(0, 0, 2, SECONDS))
-                                    .addLast("actionResponse", new ActionResponseHandler(queue, now, responseRecorder));
-                        }
-                    });
-            Channel channel = bootstrap.connect(asteriskDocker.getHost(), asteriskDocker.getFirstMappedPort()).sync().channel();
-            channel.closeFuture().sync();
-        } finally {
-            group.shutdownGracefully();
+        try (AmiTestClient client = AmiTestClient.connect(asteriskDocker).withClock(clock).withTimeout(timeout)) {
+            try {
+                ResponseRecorder responseRecorder = new ResponseRecorder(client.amiVersion());
+                ManagerActionResponse previousResponse = null;
+                for (RegisteredAction registeredAction : actions) {
+                    ManagerAction managerAction = registeredAction.provider().apply(previousResponse);
+                    Class<? extends ManagerAction> actionClass = registeredAction.actionClass();
+                    if (!actionClass.isInstance(managerAction)) {
+                        throw new IllegalStateException("Registered %s, but got %s"
+                                .formatted(actionClass.getSimpleName(), managerAction.getClass().getSimpleName()));
+                    }
+                    AmiExchange exchange = client.send(managerAction);
+                    responseRecorder.record(managerAction.getActionId(), exchange);
+                    previousResponse = exchange.response(ManagerActionResponse.class);
+                }
+                return responseRecorder;
+            } finally {
+                if (trafficFile != null) {
+                    client.writeTraffic(trafficFile);
+                }
+            }
+        } catch (IllegalStateException e) {
+            if (e.getCause() instanceof InterruptedException interruptedException) {
+                throw interruptedException;
+            }
+            throw e;
         }
-
-        return responseRecorder;
     }
 
-    static class ActionResponseHandler extends SimpleChannelInboundHandler<String> {
-        private static final AsteriskEncoder asteriskEncoder = new AsteriskEncoder(CRLF);
-        private static final AsteriskDecoder asteriskDecoder = new AsteriskDecoder();
-
-        private final Map<String, Class<? extends ManagerActionResponse>> mapResponses = new ConcurrentHashMap<>();
-        private final Map<String, Map<String, Class<?>>> mapResponseEvents = new ConcurrentHashMap<>();
-
-        private final Queue<Pair<Class<? extends ManagerAction>, Function<ManagerActionResponse, ManagerAction>>> actions;
-        private final Instant instant;
-        private final ResponseRecorder responseRecorder;
-
-        private final StringBuilder accumulatedResponse = new StringBuilder();
-
-        ActionResponseHandler(
-                Queue<Pair<Class<? extends ManagerAction>, Function<ManagerActionResponse, ManagerAction>>> actions,
-                Instant instant,
-                ResponseRecorder responseRecorder
-        ) {
-            this.actions = actions;
-            this.instant = instant;
-            this.responseRecorder = responseRecorder;
-        }
-
-        @Override
-        protected void channelRead0(ChannelHandlerContext ctx, String message) {
-            if (message.isBlank()) {
-                String accumulatedMessage = accumulatedResponse.toString().trim();
-
-                System.out.println("<<<<<<<<<<<<INCOMING<<<<<<<<<<<");
-                System.out.println(accumulatedMessage.trim());
-                System.out.println("===============================");
-
-                if (accumulatedMessage.startsWith("Response:")) {
-                    sendNextAction(ctx, getManagerActionResponseAndRecord(accumulatedMessage));
-                } else if (accumulatedMessage.startsWith("Event:")) {
-                    if (accumulatedMessage.contains("ActionID:")) {
-                        recordManagerActionResponseEventIfNeeded(accumulatedMessage);
-                    }
-                }
-
-                accumulatedResponse.setLength(0);
-            } else if (isWelcomeMessage(message)) {
-                sendNextAction(ctx, null);
-            } else {
-                accumulatedResponse.append(message).append(CRLF.getPattern());
-            }
-        }
-
-        @Override
-        public void userEventTriggered(ChannelHandlerContext ctx, Object evt) {
-            if (evt instanceof IdleStateEvent e) {
-                if (e.state() == ALL_IDLE) {
-                    System.out.println("Close inactive connection");
-                    ctx.close();
-                }
-            }
-        }
-
-        private void sendNextAction(ChannelHandlerContext ctx, ManagerActionResponse managerActionResponse) {
-            Pair<Class<? extends ManagerAction>, Function<ManagerActionResponse, ManagerAction>> actionFunctionPair = actions.poll();
-            if (actionFunctionPair != null) {
-                Class<?> actionClass = actionFunctionPair.getKey();
-                Function<ManagerActionResponse, ManagerAction> actionFunction = actionFunctionPair.getValue();
-                ManagerAction action = actionFunction.apply(managerActionResponse);
-
-                String actionId = action.getActionId();
-
-                ExpectedResponse expectedResponse = actionClass.getAnnotation(ExpectedResponse.class);
-                if (expectedResponse == null) {
-                    throw new RuntimeException("Action does not have @ExpectedResponse annotation");
-                }
-                mapResponses.put(actionId, expectedResponse.value());
-
-                GeneratedEvents generatedEvents = actionClass.getAnnotation(GeneratedEvents.class);
-                if (generatedEvents != null) {
-                    Map<String, Class<?>> nameToClass = Arrays.stream(generatedEvents.value())
-                            .collect(toMap(GeneratedEvents.Event::name, GeneratedEvents.Event::value, (a, b) -> b));
-                    mapResponseEvents.put(actionId, nameToClass);
-                }
-
-                String encode = asteriskEncoder.encode(action);
-                ctx.writeAndFlush(encode);
-
-                System.out.println(">>>>>>>>>>>>OUTGOING>>>>>>>>>>>>");
-                System.out.println(encode.trim());
-                System.out.println("===============================");
-            }
-        }
-
-        private ManagerActionResponse getManagerActionResponseAndRecord(String message) {
-            String[] split = message.split(CRLF.getPattern());
-            Map<String, Object> map = AsteriskDecoder.toMap(split);
-            String actionId = (String) map.get("ActionID");
-
-            Class<? extends ManagerActionResponse> clazz = mapResponses.remove(actionId);
-            ManagerActionResponse managerActionResponse = asteriskDecoder.decode(map, clazz);
-            managerActionResponse.setDateReceived(instant);
-
-            responseRecorder.recordForAction(actionId).doRecord(managerActionResponse);
-            return managerActionResponse;
-        }
-
-        private void recordManagerActionResponseEventIfNeeded(String message) {
-            String[] split = message.split(CRLF.getPattern());
-            Map<String, Object> map = AsteriskDecoder.toMap(split);
-            String actionId = (String) map.get("ActionID");
-
-            Map<String, Class<?>> events = mapResponseEvents.get(actionId);
-            if (events != null) {
-                String event = (String) map.get("Event");
-                Class<?> clazz = events.get(event);
-                Object responseEvent = asteriskDecoder.decode(map, clazz);
-                responseRecorder.recordForAction(actionId).doRecord(responseEvent);
-            }
-        }
-
-        private static boolean isWelcomeMessage(String message) {
-            return message.startsWith("Asterisk Call Manager");
-        }
+    private record RegisteredAction(
+            Class<? extends ManagerAction> actionClass,
+            Function<ManagerActionResponse, ManagerAction> provider
+    ) {
     }
 
     public static class ResponseRecorder {
-        private final Map<String, ManagerActionResponse> mapResponses = new ConcurrentHashMap<>();
-        private final Map<String, Map<Class<?>, List<Object>>> mapResponseEvents = new ConcurrentHashMap<>();
+        private final String amiVersion;
+        private final Map<String, AmiExchange> exchanges = new ConcurrentHashMap<>();
 
-        private ResponseRecorder() {
+        private ResponseRecorder(String amiVersion) {
+            this.amiVersion = amiVersion;
         }
 
-        Recorder recordForAction(String actionId) {
-            return new Recorder(actionId);
+        private void record(String actionId, AmiExchange exchange) {
+            exchanges.put(actionId, exchange);
+        }
+
+        /**
+         * AMI version from the banner of the connection, e.g. {@code 9.0.0}.
+         */
+        public String getAmiVersion() {
+            return amiVersion;
         }
 
         public Provider getForAction(String actionId) {
@@ -272,44 +170,7 @@ public class ActionsRunner {
         }
 
         public <T extends ManagerActionResponse> T getRecorderResponse(String actionId, Class<T> clazz) {
-            ManagerActionResponse managerActionResponse = mapResponses.get(actionId);
-            return clazz.cast(managerActionResponse);
-        }
-
-        class Recorder {
-            private final String actionId;
-
-            Recorder(String actionId) {
-                this.actionId = actionId;
-            }
-
-            void doRecord(ManagerActionResponse managerActionResponse) {
-                mapResponses.put(actionId, managerActionResponse);
-            }
-
-            void doRecord(Object responseEvent) {
-                mapResponseEvents.compute(actionId, (s, o) -> {
-                    if (o == null) {
-                        Map<Class<?>, List<Object>> map = new HashMap<>();
-                        List<Object> objects = new ArrayList<>();
-                        objects.add(responseEvent);
-                        map.put(responseEvent.getClass(), objects);
-                        return map;
-                    }
-
-                    List<Object> responseEvents = o.getOrDefault(responseEvent.getClass(), null);
-                    if (responseEvents == null) {
-                        List<Object> objects = new ArrayList<>();
-                        objects.add(responseEvent);
-                        o.put(responseEvent.getClass(), objects);
-                    } else {
-                        responseEvents.add(responseEvent);
-                        o.put(responseEvent.getClass(), responseEvents);
-                    }
-
-                    return o;
-                });
-            }
+            return getForAction(actionId).getResponse(clazz);
         }
 
         public class Provider {
@@ -320,19 +181,20 @@ public class ActionsRunner {
             }
 
             public <T extends ManagerActionResponse> T getResponse(Class<T> clazz) {
-                ManagerActionResponse managerActionResponse = mapResponses.get(actionId);
-                return clazz.cast(managerActionResponse);
+                AmiExchange exchange = exchanges.get(actionId);
+                return exchange == null ? null : exchange.response(clazz);
             }
 
             public <T> List<T> getResponseEvents(Class<T> clazz) {
-                Map<Class<?>, List<Object>> classToEvents = mapResponseEvents.get(actionId);
-                List<Object> responseEvents = classToEvents.getOrDefault(clazz, null);
-                if (responseEvents == null) {
-                    return emptyList();
-                }
-                return responseEvents.stream()
-                        .map(clazz::cast)
-                        .toList();
+                AmiExchange exchange = exchanges.get(actionId);
+                return exchange == null ? emptyList() : exchange.events(clazz);
+            }
+
+            /**
+             * The raw frames of the exchange, e.g. to use as fixtures.
+             */
+            public AmiExchange getExchange() {
+                return exchanges.get(actionId);
             }
         }
     }

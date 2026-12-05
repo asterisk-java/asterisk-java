@@ -13,4 +13,9 @@ repositories {
 
 tasks.named('test') {
     useJUnitPlatform()
+
+    def asteriskSeries = providers.gradleProperty('asterisk.series')
+    if (asteriskSeries.present) {
+        systemProperty 'asterisk.series', asteriskSeries.get()
+    }
 }
