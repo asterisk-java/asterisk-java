@@ -17,8 +17,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.PingActionResponse;
-import org.asteriskjava.ami.utils.ActionsRunner;
-import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
+import org.asteriskjava.ami.test.AmiTestClient;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
@@ -28,20 +27,17 @@ import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class PingActionItTest extends BaseActionItTest {
     @Test
-    void shouldSendPingAction() throws InterruptedException {
+    void shouldSendPingAction() {
         //given
+        AmiTestClient client = connectAndLogin();
+
         PingAction pingAction = new PingAction();
         pingAction.setActionId("id-1");
 
-        ActionsRunner actionsRunner = actionRunner()
-                .registerLoginSequence()
-                .registerAction(pingAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        PingActionResponse actual = client.send(pingAction).response(PingActionResponse.class);
 
         //then
-        PingActionResponse actual = responseRecorder.getRecorderResponse("id-1", PingActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getTimestamp()).isInstanceOf(Instant.class);
     }

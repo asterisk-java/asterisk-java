@@ -16,36 +16,26 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.ListCommandActionResponse;
-import org.asteriskjava.ami.utils.ActionsRunner;
-import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
+import org.asteriskjava.ami.test.AmiTestClient;
 import org.junit.jupiter.api.Test;
 
-import java.time.Instant;
-
-import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.entry;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class ListCommandsActionItTest extends BaseActionItTest {
     @Test
-    void shouldReturnListOfCommands() throws InterruptedException {
+    void shouldReturnListOfCommands() {
         //given
-        Instant now = now();
+        AmiTestClient client = connectAndLogin();
 
         ListCommandsAction listCommandsAction = new ListCommandsAction();
         listCommandsAction.setActionId("id-1");
 
-        ActionsRunner actionsRunner = actionRunner()
-                .withFixedTime(now)
-                .registerLoginSequence()
-                .registerAction(ListCommandsAction.class, listCommandsAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        ListCommandActionResponse actual = client.send(listCommandsAction).response(ListCommandActionResponse.class);
 
         //then
-        ListCommandActionResponse actual = responseRecorder.getRecorderResponse("id-1", ListCommandActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getCommands()).contains(
                 entry("ConfbridgeList", "List participants in a conference.  (Priv: reporting,all)"),

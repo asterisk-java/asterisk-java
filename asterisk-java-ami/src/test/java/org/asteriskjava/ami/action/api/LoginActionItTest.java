@@ -17,79 +17,64 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
-import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
-import org.asteriskjava.ami.utils.ActionsRunner;
-import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
+import org.asteriskjava.ami.test.AmiTestClient;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
-import java.util.function.Function;
 
+import static java.time.Clock.fixed;
 import static java.time.Instant.now;
+import static java.time.ZoneOffset.UTC;
 import static org.apache.commons.codec.digest.DigestUtils.md5Hex;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.AuthType.MD5;
 import static org.asteriskjava.ami.action.api.response.ResponseType.error;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.test.AmiTestClient.SECRET;
+import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
 
 class LoginActionItTest extends BaseActionItTest {
     @Test
-    void shouldReturnFailedWhenLoginIsNotSuccessful() throws InterruptedException {
+    void shouldReturnFailedWhenLoginIsNotSuccessful() {
         //given
         Instant now = now();
+        AmiTestClient client = connect().withClock(fixed(now, UTC));
 
         ChallengeAction challengeAction = new ChallengeAction();
         challengeAction.setActionId("id-1");
         challengeAction.setAuthType(MD5);
+        client.send(challengeAction);
 
-        LoginAction loginAction = new LoginAction("asterisk-java-it-tests", MD5, "invalid");
+        LoginAction loginAction = new LoginAction(USERNAME, MD5, "invalid");
         loginAction.setActionId("id-2");
 
-        ActionsRunner actionsRunner = actionRunner()
-                .withFixedTime(now)
-                .registerAction(ChallengeAction.class, challengeAction)
-                .registerAction(LoginAction.class, loginAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        DefaultActionResponse actual = client.send(loginAction).response(DefaultActionResponse.class);
 
         //then
-        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(error);
         assertThat(actual.getMessage()).isEqualTo("Authentication failed");
         assertThat(actual.getDateReceived()).isEqualTo(now);
     }
 
     @Test
-    void shouldLoginSuccessfully() throws InterruptedException {
+    void shouldLoginSuccessfully() {
         //given
         Instant now = now();
+        AmiTestClient client = connect().withClock(fixed(now, UTC));
 
         ChallengeAction challengeAction = new ChallengeAction();
         challengeAction.setActionId("id-1");
         challengeAction.setAuthType(MD5);
+        String challenge = client.send(challengeAction).response(ChallengeActionResponse.class).getChallenge();
 
-        Function<ManagerActionResponse, ManagerAction> loginActionProvider = prevResponse -> {
-            ChallengeActionResponse challengeActionResponse = (ChallengeActionResponse) prevResponse;
-
-            String challenge = challengeActionResponse.getChallenge();
-            String bytes = md5Hex(challenge + "123qwe");
-
-            LoginAction loginAction = new LoginAction("asterisk-java-it-tests", MD5, bytes);
-            loginAction.setActionId("id-2");
-            return loginAction;
-        };
-
-        ActionsRunner actionsRunner = actionRunner()
-                .withFixedTime(now)
-                .registerAction(ChallengeAction.class, challengeAction)
-                .registerAction(LoginAction.class, loginActionProvider);
+        LoginAction loginAction = new LoginAction(USERNAME, MD5, md5Hex(challenge + SECRET));
+        loginAction.setActionId("id-2");
 
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        DefaultActionResponse actual = client.send(loginAction).response(DefaultActionResponse.class);
 
         //then
-        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getMessage()).isEqualTo("Authentication accepted");
         assertThat(actual.getDateReceived()).isEqualTo(now);

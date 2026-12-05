@@ -18,8 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.UpdateConfigAction.Append;
 import org.asteriskjava.ami.action.api.UpdateConfigAction.NewCat;
 import org.asteriskjava.ami.action.api.response.GetConfigJsonActionResponse;
-import org.asteriskjava.ami.utils.ActionsRunner;
-import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
+import org.asteriskjava.ami.test.AmiTestClient;
 import org.json.JSONException;
 import org.junit.jupiter.api.Test;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -31,28 +30,22 @@ import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class GetConfigJsonActionItTest extends BaseActionItTest {
     @Test
-    void shouldReturnWholeConfig() throws InterruptedException, JSONException {
+    void shouldReturnWholeConfig() throws JSONException {
         //given
-        String filename = "asterisk-java-sample-config.conf";
-
-        CreateConfigAction createConfigAction = createConfigAction(filename);
-        UpdateConfigAction updateConfigAction = updateConfigAction(filename);
+        String filename = "asterisk-java-get-config-json-whole.conf";
+        AmiTestClient client = connectAndLogin();
+        client.send(createConfigAction(filename));
+        client.send(updateConfigAction(filename));
 
         GetConfigJsonAction getConfigJsonAction = new GetConfigJsonAction();
         getConfigJsonAction.setActionId("id-1");
         getConfigJsonAction.setFilename(filename);
 
-        ActionsRunner actionsRunner = actionRunner()
-                .registerLoginSequence()
-                .registerAction(createConfigAction)
-                .registerAction(updateConfigAction)
-                .registerAction(getConfigJsonAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        GetConfigJsonActionResponse actual = client.send(getConfigJsonAction)
+                .response(GetConfigJsonActionResponse.class);
 
         //then
-        GetConfigJsonActionResponse actual = responseRecorder.getRecorderResponse("id-1", GetConfigJsonActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         String expectedStr = """
                 {
@@ -69,29 +62,23 @@ class GetConfigJsonActionItTest extends BaseActionItTest {
     }
 
     @Test
-    void shouldReturnConfigForCategory() throws InterruptedException, JSONException {
+    void shouldReturnConfigForCategory() throws JSONException {
         //given
-        String filename = "asterisk-java-sample-config.conf";
-
-        CreateConfigAction createConfigAction = createConfigAction(filename);
-        UpdateConfigAction updateConfigAction = updateConfigAction(filename);
+        String filename = "asterisk-java-get-config-json-category.conf";
+        AmiTestClient client = connectAndLogin();
+        client.send(createConfigAction(filename));
+        client.send(updateConfigAction(filename));
 
         GetConfigJsonAction getConfigJsonAction = new GetConfigJsonAction();
         getConfigJsonAction.setActionId("id-1");
         getConfigJsonAction.setFilename(filename);
         getConfigJsonAction.setCategory("brand-new-category");
 
-        ActionsRunner actionsRunner = actionRunner()
-                .registerLoginSequence()
-                .registerAction(createConfigAction)
-                .registerAction(updateConfigAction)
-                .registerAction(getConfigJsonAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        GetConfigJsonActionResponse actual = client.send(getConfigJsonAction)
+                .response(GetConfigJsonActionResponse.class);
 
         //then
-        GetConfigJsonActionResponse actual = responseRecorder.getRecorderResponse("id-1", GetConfigJsonActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         String expectedStr = """
                 {
@@ -105,29 +92,23 @@ class GetConfigJsonActionItTest extends BaseActionItTest {
     }
 
     @Test
-    void shouldReturnConfigWhereVariablesMatchingToFilter() throws InterruptedException, JSONException {
+    void shouldReturnConfigWhereVariablesMatchingToFilter() throws JSONException {
         //given
-        String filename = "asterisk-java-sample-config.conf";
-
-        CreateConfigAction createConfigAction = createConfigAction(filename);
-        UpdateConfigAction updateConfigAction = updateConfigAction(filename);
+        String filename = "asterisk-java-get-config-json-filter.conf";
+        AmiTestClient client = connectAndLogin();
+        client.send(createConfigAction(filename));
+        client.send(updateConfigAction(filename));
 
         GetConfigJsonAction getConfigJsonAction = new GetConfigJsonAction();
         getConfigJsonAction.setActionId("id-1");
         getConfigJsonAction.setFilename(filename);
         getConfigJsonAction.setFilter("var=value");
 
-        ActionsRunner actionsRunner = actionRunner()
-                .registerLoginSequence()
-                .registerAction(createConfigAction)
-                .registerAction(updateConfigAction)
-                .registerAction(getConfigJsonAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        GetConfigJsonActionResponse actual = client.send(getConfigJsonAction)
+                .response(GetConfigJsonActionResponse.class);
 
         //then
-        GetConfigJsonActionResponse actual = responseRecorder.getRecorderResponse("id-1", GetConfigJsonActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         String expectedStr = """
                 {

@@ -16,38 +16,28 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.CoreSettingsActionResponse;
-import org.asteriskjava.ami.utils.ActionsRunner;
-import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
+import org.asteriskjava.ami.test.AmiTestClient;
 import org.junit.jupiter.api.Test;
 
-import java.time.Instant;
-
-import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class CoreSettingsActionItTest extends BaseActionItTest {
     @Test
-    void shouldGetCoreSettings() throws InterruptedException {
+    void shouldGetCoreSettings() {
         //given
-        Instant now = now();
+        AmiTestClient client = connectAndLogin();
 
         CoreSettingsAction coreSettingsAction = new CoreSettingsAction();
         coreSettingsAction.setActionId("id-1");
 
-        ActionsRunner actionsRunner = actionRunner()
-                .withFixedTime(now)
-                .registerLoginSequence()
-                .registerAction(CoreSettingsAction.class, coreSettingsAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        CoreSettingsActionResponse actual = client.send(coreSettingsAction).response(CoreSettingsActionResponse.class);
 
         //then
-        CoreSettingsActionResponse actual = responseRecorder.getRecorderResponse("id-1", CoreSettingsActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
-        assertThat(actual.getAmiVersion()).isEqualTo("9.0.0");
-        assertThat(actual.getAsteriskVersion()).isEqualTo("20.16.0");
+        assertThat(actual.getAmiVersion()).isEqualTo(client.amiVersion());
+        assertThat(actual.getAsteriskVersion()).isEqualTo(asterisk.series().version());
         assertThat(actual.getSystemName()).isNull();
         assertThat(actual.getCoreMaxCalls()).isZero();
         assertThat(actual.getCoreRunUser()).isNull();

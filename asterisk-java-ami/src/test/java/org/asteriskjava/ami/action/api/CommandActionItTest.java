@@ -16,63 +16,49 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.CommandActionResponse;
-import org.asteriskjava.ami.utils.ActionsRunner;
-import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
+import org.asteriskjava.ami.test.AmiTestClient;
 import org.junit.jupiter.api.Test;
 
-import java.time.Instant;
-
-import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.error;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class CommandActionItTest extends BaseActionItTest {
     @Test
-    void shouldHandleInvalidCommand() throws InterruptedException {
+    void shouldHandleInvalidCommand() {
         //given
-        Instant now = now();
+        AmiTestClient client = connectAndLogin();
 
         CommandAction commandAction = new CommandAction();
         commandAction.setActionId("id-1");
         commandAction.setCommand("invalid command");
 
-        ActionsRunner actionsRunner = actionRunner()
-                .withFixedTime(now)
-                .registerLoginSequence()
-                .registerAction(CommandAction.class, commandAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        CommandActionResponse actual = client.send(commandAction).response(CommandActionResponse.class);
 
         //then
-        CommandActionResponse actual = responseRecorder.getRecorderResponse("id-1", CommandActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(error);
         assertThat(actual.getMessage()).isEqualTo("Command output follows");
         assertThat(actual.getOutput()).containsExactly("No such command 'invalid command' (type 'core show help invalid command' for other possible commands)");
     }
 
     @Test
-    void shouldReturnCommandWithOutput() throws InterruptedException {
+    void shouldReturnCommandWithOutput() {
         //given
-        Instant now = now();
+        AmiTestClient client = connectAndLogin();
 
         CommandAction commandAction = new CommandAction();
         commandAction.setActionId("id-1");
         commandAction.setCommand("core show applications");
 
-        ActionsRunner actionsRunner = actionRunner()
-                .withFixedTime(now)
-                .registerLoginSequence()
-                .registerAction(CommandAction.class, commandAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        CommandActionResponse actual = client.send(commandAction).response(CommandActionResponse.class);
 
         //then
-        CommandActionResponse actual = responseRecorder.getRecorderResponse("id-1", CommandActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getMessage()).isEqualTo("Command output follows");
-        assertThat(actual.getOutput()).contains("-= 182 Applications Registered =-", "VoiceMailPlayMsg: Play a single voice mail msg from a mailbox by msg id.");
+        assertThat(actual.getOutput())
+                .contains("VoiceMailPlayMsg: Play a single voice mail msg from a mailbox by msg id.")
+                .anyMatch(line -> line.matches("-= \\d+ Applications Registered =-"));
     }
 }

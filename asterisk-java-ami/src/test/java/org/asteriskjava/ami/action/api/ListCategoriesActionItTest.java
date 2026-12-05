@@ -16,36 +16,27 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.ListCategoriesActionResponse;
-import org.asteriskjava.ami.utils.ActionsRunner;
-import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
+import org.asteriskjava.ami.test.AmiTestClient;
 import org.junit.jupiter.api.Test;
 
-import java.time.Instant;
-
-import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class ListCategoriesActionItTest extends BaseActionItTest {
     @Test
-    void shouldReturnListOfCategories() throws InterruptedException {
+    void shouldReturnListOfCategories() {
         //given
-        Instant now = now();
+        AmiTestClient client = connectAndLogin();
 
         ListCategoriesAction listCategoriesAction = new ListCategoriesAction();
         listCategoriesAction.setActionId("id-1");
         listCategoriesAction.setFilename("cdr.conf");
 
-        ActionsRunner actionsRunner = actionRunner()
-                .withFixedTime(now)
-                .registerLoginSequence()
-                .registerAction(listCategoriesAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        ListCategoriesActionResponse actual = client.send(listCategoriesAction)
+                .response(ListCategoriesActionResponse.class);
 
         //then
-        ListCategoriesActionResponse actual = responseRecorder.getRecorderResponse("id-1", ListCategoriesActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getCategories()).containsExactly("general", "csv");
     }

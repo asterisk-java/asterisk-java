@@ -16,36 +16,29 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
-import org.asteriskjava.ami.utils.ActionsRunner;
-import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
+import org.asteriskjava.ami.test.AmiTestClient;
 import org.junit.jupiter.api.Test;
-import org.testcontainers.containers.Container.ExecResult;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class CreateConfigActionItTest extends BaseActionItTest {
     @Test
-    void shouldCreateFilename() throws Exception {
+    void shouldCreateFilename() {
         //given
+        AmiTestClient client = connectAndLogin();
+
         CreateConfigAction createConfigAction = new CreateConfigAction();
         createConfigAction.setActionId("id-1");
         createConfigAction.setFilename("asterisk-java-test.conf");
 
-        ActionsRunner actionsRunner = actionRunner()
-                .registerLoginSequence()
-                .registerAction(createConfigAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        DefaultActionResponse actual = client.send(createConfigAction).response(DefaultActionResponse.class);
 
         //then
-        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getMessage()).isEqualTo("New configuration file created successfully");
 
-        ExecResult execResult = asteriskDocker.execInContainer("ls", "-la", "/etc/asterisk");
-        assertThat(execResult.getExitCode()).isZero();
-        assertThat(execResult.getStdout()).contains("asterisk-java-test.conf");
+        assertThat(asterisk.exec("ls", "-la", "/etc/asterisk")).contains("asterisk-java-test.conf");
     }
 }

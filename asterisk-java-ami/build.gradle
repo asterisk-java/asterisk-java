@@ -23,17 +23,17 @@ dependencies {
     testImplementation libs.slf4j.simple
 
     testImplementation platform(libs.testcontainers.bom)
-    testImplementation('org.testcontainers:testcontainers-junit-jupiter') {
-        exclude group: 'com.fasterxml.jackson.core', module: 'jackson-annotations'
-    }
     testImplementation('org.testcontainers:testcontainers') {
         exclude group: 'com.fasterxml.jackson.core', module: 'jackson-annotations'
     }
 
-    //todo only for testing framework
     testImplementation libs.netty.codec
     testImplementation libs.netty.handler
     testImplementation libs.netty.transport
 
     testRuntimeOnly libs.junit.platform.launcher
+}
+
+tasks.named('test') {
+    systemProperty 'ami.traffic.dir', layout.buildDirectory.dir('ami-traffic').get().asFile.absolutePath
 }

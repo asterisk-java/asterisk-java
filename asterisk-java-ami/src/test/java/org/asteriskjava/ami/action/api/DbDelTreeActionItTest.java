@@ -16,75 +16,62 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
-import org.asteriskjava.ami.utils.ActionsRunner;
-import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
+import org.asteriskjava.ami.test.AmiTestClient;
 import org.junit.jupiter.api.Test;
-import org.testcontainers.containers.Container;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class DbDelTreeActionItTest extends BaseActionItTest {
     @Test
-    void shouldDeleteSpecifiedKey() throws Exception {
+    void shouldDeleteSpecifiedKey() {
         //given
-        asteriskDocker.execInContainer("asterisk", "-rx", "database put family1 key1 value1");
-        asteriskDocker.execInContainer("asterisk", "-rx", "database put family1 key2 value2");
+        asterisk.cli("database put it-db-del-tree-key key1 value1");
+        asterisk.cli("database put it-db-del-tree-key key2 value2");
+
+        AmiTestClient client = connectAndLogin();
 
         DbDelTreeAction dbDelTreeAction = new DbDelTreeAction();
         dbDelTreeAction.setActionId("id-1");
-        dbDelTreeAction.setFamily("family1");
+        dbDelTreeAction.setFamily("it-db-del-tree-key");
         dbDelTreeAction.setKey("key1");
 
-        ActionsRunner actionsRunner = actionRunner()
-                .registerLoginSequence()
-                .registerAction(dbDelTreeAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        DefaultActionResponse actual = client.send(dbDelTreeAction).response(DefaultActionResponse.class);
 
         //then
-        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getMessage()).isEqualTo("Key tree deleted successfully");
 
-        Container.ExecResult execResult1 = asteriskDocker.execInContainer("asterisk", "-rx", "database get family1 key1");
-        assertThat(execResult1.getStdout().trim()).isEqualTo("Database entry not found.");
-
-        Container.ExecResult execResult2 = asteriskDocker.execInContainer("asterisk", "-rx", "database get family1 key2");
-        assertThat(execResult2.getStdout().trim()).isEqualTo("Value: value2");
+        assertThat(asterisk.cli("database get it-db-del-tree-key key1").trim()).isEqualTo("Database entry not found.");
+        assertThat(asterisk.cli("database get it-db-del-tree-key key2").trim()).isEqualTo("Value: value2");
     }
 
     @Test
-    void shouldDeleteKeysForFamily() throws Exception {
+    void shouldDeleteKeysForFamily() {
         //given
-        asteriskDocker.execInContainer("asterisk", "-rx", "database put family1 key1 value1");
-        asteriskDocker.execInContainer("asterisk", "-rx", "database put family1 key2 value2");
-        asteriskDocker.execInContainer("asterisk", "-rx", "database put family2 key1 another-family-value1");
+        asterisk.cli("database put it-db-del-tree-family key1 value1");
+        asterisk.cli("database put it-db-del-tree-family key2 value2");
+        asterisk.cli("database put it-db-del-tree-other key1 another-family-value1");
+
+        AmiTestClient client = connectAndLogin();
 
         DbDelTreeAction dbDelTreeAction = new DbDelTreeAction();
         dbDelTreeAction.setActionId("id-1");
-        dbDelTreeAction.setFamily("family1");
-
-        ActionsRunner actionsRunner = actionRunner()
-                .registerLoginSequence()
-                .registerAction(dbDelTreeAction);
+        dbDelTreeAction.setFamily("it-db-del-tree-family");
 
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        DefaultActionResponse actual = client.send(dbDelTreeAction).response(DefaultActionResponse.class);
 
         //then
-        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getMessage()).isEqualTo("Key tree deleted successfully");
 
-        Container.ExecResult execResult1 = asteriskDocker.execInContainer("asterisk", "-rx", "database get family1 key1");
-        assertThat(execResult1.getStdout().trim()).isEqualTo("Database entry not found.");
-
-        Container.ExecResult execResult2 = asteriskDocker.execInContainer("asterisk", "-rx", "database get family1 key2");
-        assertThat(execResult2.getStdout().trim()).isEqualTo("Database entry not found.");
-
-        Container.ExecResult execResult3 = asteriskDocker.execInContainer("asterisk", "-rx", "database get family2 key1");
-        assertThat(execResult3.getStdout().trim()).isEqualTo("Value: another-family-value1");
+        assertThat(asterisk.cli("database get it-db-del-tree-family key1").trim()).
+                isEqualTo("Database entry not found.");
+        assertThat(asterisk.cli("database get it-db-del-tree-family key2").trim()).
+                isEqualTo("Database entry not found.");
+        assertThat(asterisk.cli("database get it-db-del-tree-other key1").trim()).
+                isEqualTo("Value: another-family-value1");
     }
 }

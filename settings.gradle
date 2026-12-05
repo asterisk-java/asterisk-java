@@ -25,7 +25,6 @@ dependencyResolutionManagement {
             library('slf4j-simple', 'org.slf4j:slf4j-simple:2.0.17')
 
             library('testcontainers-bom', 'org.testcontainers:testcontainers-bom:2.0.5')
-            library('testcontainers-junit-jupiter', 'org.testcontainers:junit-jupiter:2.0.5')
         }
     }
 }

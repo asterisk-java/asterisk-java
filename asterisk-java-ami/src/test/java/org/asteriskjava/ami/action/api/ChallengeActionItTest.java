@@ -16,36 +16,33 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
-import org.asteriskjava.ami.utils.ActionsRunner;
-import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
+import org.asteriskjava.ami.test.AmiTestClient;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
 
+import static java.time.Clock.fixed;
 import static java.time.Instant.now;
+import static java.time.ZoneOffset.UTC;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.AuthType.MD5;
 import static org.asteriskjava.ami.action.api.response.ResponseType.success;
 
 class ChallengeActionItTest extends BaseActionItTest {
     @Test
-    void shouldSendChallengeActionAndReceiveChallengeResponse() throws InterruptedException {
+    void shouldSendChallengeActionAndReceiveChallengeResponse() {
         //given
         Instant now = now();
+        AmiTestClient client = connect().withClock(fixed(now, UTC));
 
         ChallengeAction challengeAction = new ChallengeAction();
         challengeAction.setActionId("id-1");
         challengeAction.setAuthType(MD5);
 
-        ActionsRunner actionsRunner = actionRunner()
-                .withFixedTime(now)
-                .registerAction(ChallengeAction.class, challengeAction);
-
         //when
-        ResponseRecorder responseRecorder = actionsRunner.run();
+        ChallengeActionResponse actual = client.send(challengeAction).response(ChallengeActionResponse.class);
 
         //then
-        ChallengeActionResponse actual = responseRecorder.getRecorderResponse("id-1", ChallengeActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
         assertThat(actual.getActionId()).isEqualTo("id-1");
         assertThat(actual.getDateReceived()).isEqualTo(now);
