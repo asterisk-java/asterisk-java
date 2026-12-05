@@ -12,3 +12,30 @@ updates:
       interval: "daily"
     labels:
       - "kind/dependencies"
+  - package-ecosystem: "gradle"
+    directory: "/"
+    target-branch: "4.x"
+    schedule:
+      interval: "daily"
+    labels:
+      - "kind/dependencies"
+    groups:
+      junit:
+        patterns:
+          - "org.junit*"
+      netty:
+        patterns:
+          - "io.netty:*"
+      slf4j:
+        patterns:
+          - "org.slf4j:*"
+      testcontainers:
+        patterns:
+          - "org.testcontainers:*"
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "4.x"
+    schedule:
+      interval: "daily"
+    labels:
+      - "kind/dependencies"
