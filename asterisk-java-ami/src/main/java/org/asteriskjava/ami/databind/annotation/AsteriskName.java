@@ -13,10 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.asteriskjava.core.databind.annotation;
-
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonDeserializer.None;
+package org.asteriskjava.ami.databind.annotation;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
@@ -25,15 +22,16 @@ import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
+ * Marker annotation that can be used to define a logical property name.
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
 @Target({FIELD})
 @Retention(RUNTIME)
-public @interface AsteriskDeserialize {
-    Class<? extends JsonDeserializer> deserializer() default None.class;
-
-    Class<?> keyAs() default Void.class;
-
-    Class<?> valueAs() default Void.class;
+public @interface AsteriskName {
+    /**
+     * Defines the name of the logical property, i.e., the AMI action field name.
+     */
+    String value() default "";
 }

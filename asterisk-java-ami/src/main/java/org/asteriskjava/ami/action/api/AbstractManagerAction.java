@@ -16,7 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.asteriskjava.core.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 import java.io.Serial;
 

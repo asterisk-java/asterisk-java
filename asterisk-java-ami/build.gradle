@@ -15,7 +15,8 @@ repositories {
 }
 
 dependencies {
-    implementation project(':asterisk-java-core')
+    api libs.jackson.databind
+    api libs.jackson.datatype.jsr310
 
     implementation libs.apache.commons.codec
     implementation libs.apache.commons.lang3

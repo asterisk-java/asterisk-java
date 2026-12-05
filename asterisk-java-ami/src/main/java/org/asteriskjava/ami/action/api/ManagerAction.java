@@ -15,7 +15,7 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.core.databind.annotation.AsteriskFieldOrder;
+import org.asteriskjava.ami.databind.annotation.AsteriskFieldOrder;
 
 import java.io.Serializable;
 

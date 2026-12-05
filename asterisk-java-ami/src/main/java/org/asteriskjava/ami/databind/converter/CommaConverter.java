@@ -13,33 +13,24 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.asteriskjava.core;
+package org.asteriskjava.ami.databind.converter;
+
+import com.fasterxml.jackson.databind.util.StdConverter;
+
+import java.util.Collection;
+
+import static java.util.stream.Collectors.joining;
+import static org.asteriskjava.ami.databind.CodersConsts.LIST_SEPARATOR;
 
 /**
- * Newline delimiters used for determine how lines was sent/received to/from Asterisk.
- *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public enum NewlineDelimiter {
-    /**
-     * AGI uses <b>LF</b> (Line Feed) as a newline delimiter.
-     */
-    LF("\n"),
-
-    /**
-     * AMI uses <b>CRLF</b> (Carriage Return + Line Feed) as a newline delimiter.
-     */
-    CRLF("\r\n"),
-    ;
-
-    private final String pattern;
-
-    NewlineDelimiter(String pattern) {
-        this.pattern = pattern;
-    }
-
-    public String getPattern() {
-        return pattern;
+public class CommaConverter extends StdConverter<Collection<Object>, String> {
+    @Override
+    public String convert(Collection<Object> value) {
+        return value.stream()
+                .map(String::valueOf)
+                .collect(joining(LIST_SEPARATOR));
     }
 }

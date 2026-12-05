@@ -13,25 +13,33 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.asteriskjava.core.databind.annotation;
-
-import com.fasterxml.jackson.databind.util.Converter;
-import com.fasterxml.jackson.databind.util.Converter.None;
-
-import java.lang.annotation.Retention;
-import java.lang.annotation.Target;
-
-import static java.lang.annotation.ElementType.FIELD;
-import static java.lang.annotation.RetentionPolicy.RUNTIME;
+package org.asteriskjava.ami.databind;
 
 /**
- * Sets converter for a specified value.
+ * Newline delimiters used for determine how lines was sent/received to/from Asterisk.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@Target({FIELD})
-@Retention(RUNTIME)
-public @interface AsteriskConverter {
-    Class<? extends Converter> value() default None.class;
+public enum NewlineDelimiter {
+    /**
+     * AGI uses <b>LF</b> (Line Feed) as a newline delimiter.
+     */
+    LF("\n"),
+
+    /**
+     * AMI uses <b>CRLF</b> (Carriage Return + Line Feed) as a newline delimiter.
+     */
+    CRLF("\r\n"),
+    ;
+
+    private final String pattern;
+
+    NewlineDelimiter(String pattern) {
+        this.pattern = pattern;
+    }
+
+    public String getPattern() {
+        return pattern;
+    }
 }

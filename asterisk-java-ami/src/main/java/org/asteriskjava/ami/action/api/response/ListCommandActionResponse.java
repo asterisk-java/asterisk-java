@@ -16,7 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.ListCommandsAction;
-import org.asteriskjava.core.databind.annotation.AsteriskAttributesBucket;
+import org.asteriskjava.ami.databind.annotation.AsteriskAttributesBucket;
 
 import java.util.Map;
 

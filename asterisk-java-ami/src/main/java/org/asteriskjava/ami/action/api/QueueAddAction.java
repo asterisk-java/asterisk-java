@@ -17,9 +17,9 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
-import org.asteriskjava.core.databind.annotation.AsteriskDeserialize;
-import org.asteriskjava.core.databind.annotation.AsteriskName;
-import org.asteriskjava.core.databind.deserializer.AsteriskBooleanDeserializer;
+import org.asteriskjava.ami.databind.annotation.AsteriskDeserialize;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.databind.deserializer.AsteriskBooleanDeserializer;
 
 import java.io.Serial;
 

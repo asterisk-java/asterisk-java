@@ -13,7 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.asteriskjava.core.databind.deserializer;
+package org.asteriskjava.ami.databind.deserializer;
 
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.TreeNode;
@@ -25,7 +25,7 @@ import com.fasterxml.jackson.databind.deser.ContextualDeserializer;
 import com.fasterxml.jackson.databind.deser.std.StdKeyDeserializer;
 import com.fasterxml.jackson.databind.node.TextNode;
 import org.apache.commons.lang3.tuple.Pair;
-import org.asteriskjava.core.databind.annotation.AsteriskDeserialize;
+import org.asteriskjava.ami.databind.annotation.AsteriskDeserialize;
 
 import java.io.IOException;
 import java.util.LinkedHashMap;

@@ -17,8 +17,8 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.EventsActionResponse;
-import org.asteriskjava.core.databind.annotation.AsteriskConverter;
-import org.asteriskjava.core.databind.converter.CommaConverter;
+import org.asteriskjava.ami.databind.annotation.AsteriskConverter;
+import org.asteriskjava.ami.databind.converter.CommaConverter;
 
 import java.io.Serial;
 import java.util.EnumSet;

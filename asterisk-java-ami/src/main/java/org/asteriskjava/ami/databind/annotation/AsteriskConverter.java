@@ -13,16 +13,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.asteriskjava.core.databind;
+package org.asteriskjava.ami.databind.annotation;
+
+import com.fasterxml.jackson.databind.util.Converter;
+import com.fasterxml.jackson.databind.util.Converter.None;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.Target;
+
+import static java.lang.annotation.ElementType.FIELD;
+import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
+ * Sets converter for a specified value.
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class CodersConsts {
-    private CodersConsts() {
-    }
-
-    public static final String NAME_VALUE_SEPARATOR = ": ";
-    public static final String LIST_SEPARATOR = ",";
+@Target({FIELD})
+@Retention(RUNTIME)
+public @interface AsteriskConverter {
+    Class<? extends Converter> value() default None.class;
 }

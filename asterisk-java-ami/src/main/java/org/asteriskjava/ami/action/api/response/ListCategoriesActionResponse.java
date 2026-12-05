@@ -16,7 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.ListCategoriesAction;
-import org.asteriskjava.core.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 import java.util.List;
 

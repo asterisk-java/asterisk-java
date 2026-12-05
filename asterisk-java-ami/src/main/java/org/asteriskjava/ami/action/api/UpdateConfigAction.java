@@ -22,7 +22,7 @@ import java.io.Serial;
 import java.util.List;
 
 import static org.asteriskjava.ami.action.api.UpdateConfigAction.Config.Action.*;
-import static org.asteriskjava.core.databind.utils.AsteriskBoolean.fromBoolean;
+import static org.asteriskjava.ami.databind.utils.AsteriskBoolean.fromBoolean;
 
 /**
  * Update basic configuration.

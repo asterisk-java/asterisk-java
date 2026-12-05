@@ -15,7 +15,7 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.core.databind.AsteriskEncoder;
+import org.asteriskjava.ami.databind.AsteriskEncoder;
 import org.junit.jupiter.api.Test;
 
 import java.util.EnumSet;
@@ -23,7 +23,7 @@ import java.util.EnumSet;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.EventMask.command;
 import static org.asteriskjava.ami.action.api.EventMask.security;
-import static org.asteriskjava.core.NewlineDelimiter.CRLF;
+import static org.asteriskjava.ami.databind.NewlineDelimiter.CRLF;
 
 class EventsActionTest {
     private static final AsteriskEncoder asteriskEncoder = new AsteriskEncoder(CRLF);

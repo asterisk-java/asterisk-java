@@ -13,10 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.asteriskjava.core.databind;
+package org.asteriskjava.ami.databind;
 
 import com.fasterxml.jackson.databind.json.JsonMapper;
-import org.asteriskjava.core.NewlineDelimiter;
 
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
@@ -30,7 +29,7 @@ import static java.util.regex.Pattern.compile;
 import static java.util.stream.Collectors.joining;
 import static org.apache.commons.lang3.StringUtils.EMPTY;
 import static org.apache.commons.lang3.StringUtils.isBlank;
-import static org.asteriskjava.core.databind.CodersConsts.NAME_VALUE_SEPARATOR;
+import static org.asteriskjava.ami.databind.CodersConsts.NAME_VALUE_SEPARATOR;
 
 /**
  * @author Piotr Olaszewski
