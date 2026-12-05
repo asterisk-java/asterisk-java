@@ -1,13 +1,9 @@
 commitish: 4.x
 filter-by-commitish: true
-<<<<<<<< HEAD:.github/release-drafter-main.yml
-commitish: main
-========
 prerelease-identifier: alpha
 latest: false
 name-template: '$RESOLVED_VERSION'
 tag-template: '$RESOLVED_VERSION'
->>>>>>>> origin/4.x:.github/release-drafter-4.x.yml
 template: |
   ## What's Changed
 
