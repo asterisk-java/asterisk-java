@@ -1,17 +1,13 @@
 plugins {
-    id 'java-library'
+    id 'java-conventions'
+    id 'release-conventions'
 }
 
-java {
-    sourceCompatibility = '17'
-    targetCompatibility = '17'
-
-    withSourcesJar()
-    withJavadocJar()
-}
-
-repositories {
-    mavenCentral()
+mavenPublishing {
+    pom {
+        name = 'Asterisk-Java AMI'
+        description = 'Asterisk Manager Interface (AMI) support for Asterisk-Java: actions, responses, events and the wire codec.'
+    }
 }
 
 dependencies {
@@ -41,8 +37,4 @@ dependencies {
     testImplementation libs.netty.transport
 
     testRuntimeOnly libs.junit.platform.launcher
-}
-
-tasks.named('test') {
-    useJUnitPlatform()
 }

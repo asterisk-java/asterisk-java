@@ -1,0 +1,17 @@
+plugins {
+    id 'java-platform'
+    id 'release-conventions'
+}
+
+mavenPublishing {
+    pom {
+        name = 'Asterisk-Java BOM'
+        description = 'Bill of Materials that aligns the versions of all Asterisk-Java modules.'
+    }
+}
+
+dependencies {
+    constraints {
+        api project(':asterisk-java-ami')
+    }
+}
