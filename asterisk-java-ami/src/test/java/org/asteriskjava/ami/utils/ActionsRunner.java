@@ -36,8 +36,8 @@ import org.asteriskjava.ami.action.api.LoginAction;
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
 import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
-import org.asteriskjava.core.databind.AsteriskDecoder;
-import org.asteriskjava.core.databind.AsteriskEncoder;
+import org.asteriskjava.ami.databind.AsteriskDecoder;
+import org.asteriskjava.ami.databind.AsteriskEncoder;
 import org.testcontainers.containers.GenericContainer;
 
 import java.time.Instant;
@@ -53,7 +53,7 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 import static java.util.stream.Collectors.toMap;
 import static org.apache.commons.codec.digest.DigestUtils.md5Hex;
 import static org.asteriskjava.ami.action.api.AuthType.MD5;
-import static org.asteriskjava.core.NewlineDelimiter.CRLF;
+import static org.asteriskjava.ami.databind.NewlineDelimiter.CRLF;
 
 public class ActionsRunner {
     private final List<Pair<Class<? extends ManagerAction>, Function<ManagerActionResponse, ManagerAction>>> actions = new LinkedList<>();

@@ -13,11 +13,11 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.asteriskjava.core.databind;
+package org.asteriskjava.ami.databind;
 
-import org.asteriskjava.core.databind.annotation.AsteriskConverter;
-import org.asteriskjava.core.databind.annotation.AsteriskName;
-import org.asteriskjava.core.databind.converter.CommaConverter;
+import org.asteriskjava.ami.databind.annotation.AsteriskConverter;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.databind.converter.CommaConverter;
 import org.junit.jupiter.api.Test;
 
 import java.util.EnumSet;
@@ -26,9 +26,9 @@ import java.util.List;
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.core.NewlineDelimiter.LF;
-import static org.asteriskjava.core.databind.AsteriskEncoderTest.SimpleBean.AuthType.MD5;
-import static org.asteriskjava.core.databind.AsteriskEncoderTest.SimpleBean.AuthType.SHA1;
+import static org.asteriskjava.ami.databind.NewlineDelimiter.LF;
+import static org.asteriskjava.ami.databind.AsteriskEncoderTest.SimpleBean.AuthType.MD5;
+import static org.asteriskjava.ami.databind.AsteriskEncoderTest.SimpleBean.AuthType.SHA1;
 
 class AsteriskEncoderTest {
     @Test

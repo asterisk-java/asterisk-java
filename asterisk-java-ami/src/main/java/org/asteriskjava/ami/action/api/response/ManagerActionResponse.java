@@ -19,7 +19,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.asteriskjava.ami.action.api.ManagerAction;
-import org.asteriskjava.core.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 import java.io.Serial;
 import java.io.Serializable;

@@ -13,17 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.asteriskjava.core.databind;
+package org.asteriskjava.ami.databind;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.json.JsonMapper;
-import org.asteriskjava.core.NewlineDelimiter;
 
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import static org.asteriskjava.core.databind.CodersConsts.NAME_VALUE_SEPARATOR;
+import static org.asteriskjava.ami.databind.CodersConsts.NAME_VALUE_SEPARATOR;
 
 /**
  * @author Piotr Olaszewski

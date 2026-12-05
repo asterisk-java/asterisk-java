@@ -13,21 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.asteriskjava.core.databind.annotation;
-
-import java.lang.annotation.Retention;
-import java.lang.annotation.Target;
-
-import static java.lang.annotation.ElementType.FIELD;
-import static java.lang.annotation.RetentionPolicy.RUNTIME;
+package org.asteriskjava.ami.databind;
 
 /**
- * Marker annotation that enables writing all unmatched fields along with their values to the 'bucket' map.
- *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@Target({FIELD})
-@Retention(RUNTIME)
-public @interface AsteriskAttributesBucket {
+public class CodersConsts {
+    private CodersConsts() {
+    }
+
+    public static final String NAME_VALUE_SEPARATOR = ": ";
+    public static final String LIST_SEPARATOR = ",";
 }

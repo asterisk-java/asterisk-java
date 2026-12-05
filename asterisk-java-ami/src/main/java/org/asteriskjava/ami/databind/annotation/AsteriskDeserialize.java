@@ -13,24 +13,27 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.asteriskjava.core.databind.converter;
+package org.asteriskjava.ami.databind.annotation;
 
-import com.fasterxml.jackson.databind.util.StdConverter;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.databind.JsonDeserializer.None;
 
-import java.util.Collection;
+import java.lang.annotation.Retention;
+import java.lang.annotation.Target;
 
-import static java.util.stream.Collectors.joining;
-import static org.asteriskjava.core.databind.CodersConsts.LIST_SEPARATOR;
+import static java.lang.annotation.ElementType.FIELD;
+import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class CommaConverter extends StdConverter<Collection<Object>, String> {
-    @Override
-    public String convert(Collection<Object> value) {
-        return value.stream()
-                .map(String::valueOf)
-                .collect(joining(LIST_SEPARATOR));
-    }
+@Target({FIELD})
+@Retention(RUNTIME)
+public @interface AsteriskDeserialize {
+    Class<? extends JsonDeserializer> deserializer() default None.class;
+
+    Class<?> keyAs() default Void.class;
+
+    Class<?> valueAs() default Void.class;
 }
