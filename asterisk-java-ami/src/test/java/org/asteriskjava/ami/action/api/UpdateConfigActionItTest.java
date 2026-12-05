@@ -51,7 +51,7 @@ class UpdateConfigActionItTest extends BaseActionItTest {
         ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
-        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
         Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
@@ -86,7 +86,7 @@ class UpdateConfigActionItTest extends BaseActionItTest {
         ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
-        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
         Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
@@ -195,7 +195,7 @@ class UpdateConfigActionItTest extends BaseActionItTest {
         ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
-        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
         Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
@@ -285,7 +285,7 @@ class UpdateConfigActionItTest extends BaseActionItTest {
         ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
-        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
         Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
@@ -334,7 +334,7 @@ class UpdateConfigActionItTest extends BaseActionItTest {
         ResponseRecorder responseRecorder = actionsRunner.run();
 
         //then
-        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
+        DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-2", DefaultActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
 
         Container.ExecResult execResult = asteriskDocker.execInContainer("cat", "/etc/asterisk/%s".formatted(filename));
