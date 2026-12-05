@@ -3,7 +3,7 @@ name: Release Drafter
 on:
   push:
     branches:
-      - master
+      - 4.x
 
 permissions:
   contents: read
@@ -14,8 +14,12 @@ jobs:
       contents: write # To create a GitHub Release
     runs-on: ubuntu-latest
     steps:
-      - uses: release-drafter/release-drafter@v6.1.0
+      - name: Check out code
+        uses: actions/checkout@v7.0.1
+
+      - name: Update release draft
+        uses: release-drafter/release-drafter@v7.11.0
         with:
-          config-name: release-drafter-main.yml
+          config-name: file:release-drafter-4.x.yml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
