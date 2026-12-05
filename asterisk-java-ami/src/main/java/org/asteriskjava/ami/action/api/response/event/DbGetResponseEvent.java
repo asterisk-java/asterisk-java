@@ -24,14 +24,6 @@ public class DbGetResponseEvent extends ResponseEvent {
     private String key;
     private String val;
 
-    public DbGetResponseEvent() {
-        super(null);
-    }
-
-    public DbGetResponseEvent(Object object) {
-        super(null);
-    }
-
     public String getFamily() {
         return family;
     }

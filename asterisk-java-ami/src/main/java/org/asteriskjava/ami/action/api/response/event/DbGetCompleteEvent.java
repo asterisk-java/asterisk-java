@@ -25,14 +25,6 @@ public class DbGetCompleteEvent extends ResponseEvent {
     private EventList eventList;
     private int listItems;
 
-    public DbGetCompleteEvent() {
-        super(null);
-    }
-
-    public DbGetCompleteEvent(Object object) {
-        super(null);
-    }
-
     public EventList getEventList() {
         return eventList;
     }
