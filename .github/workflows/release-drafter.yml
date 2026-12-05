@@ -17,7 +17,29 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v7.0.1
 
+      - name: Count published 4.x releases
+        id: published
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          count=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1000 --json tagName,isDraft \
+            --jq '[.[] | select((.isDraft | not) and (.tagName | startswith("4.")))] | length')
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+
+      # Until the first 4.x pre-release is published there is no release to compare with,
+      # so compare with the commit where 4.x branched off main and propose 4.0.0-alpha.1.
+      - name: Update release draft (first pre-release)
+        if: steps.published.outputs.count == '0'
+        uses: release-drafter/release-drafter@v7.11.0
+        with:
+          config-name: file:release-drafter-4.x.yml
+          from: dbb8c589e7ff1d3b733b5df9efa97afa078bc569
+          version: 4.0.0-alpha.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Update release draft
+        if: steps.published.outputs.count != '0'
         uses: release-drafter/release-drafter@v7.11.0
         with:
           config-name: file:release-drafter-4.x.yml
