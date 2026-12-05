@@ -8,6 +8,7 @@ on:
 
 jobs:
   build:
+    name: build (java ${{ matrix.java }}, asterisk ${{ matrix.asterisk }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -16,6 +17,15 @@ jobs:
           - 17
           - 21
           - 25
+        asterisk:
+          - 24
+        include:
+          - java: 25
+            asterisk: 20
+          - java: 25
+            asterisk: 22
+          - java: 25
+            asterisk: 23
     steps:
       - name: Check out code
         uses: actions/checkout@v7.0.1
@@ -30,4 +40,13 @@ jobs:
         uses: gradle/actions/setup-gradle@v6.4.1
 
       - name: Build
-        run: ./gradlew build
+        run: ./gradlew build -Pasterisk.series=${{ matrix.asterisk }}
+
+      - name: Upload AMI traffic and test reports
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: test-results-java-${{ matrix.java }}-asterisk-${{ matrix.asterisk }}
+          path: |
+            **/build/ami-traffic/
+            **/build/reports/tests/

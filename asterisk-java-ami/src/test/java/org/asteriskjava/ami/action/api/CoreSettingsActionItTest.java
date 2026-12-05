@@ -46,8 +46,8 @@ class CoreSettingsActionItTest extends BaseActionItTest {
         //then
         CoreSettingsActionResponse actual = responseRecorder.getRecorderResponse("id-1", CoreSettingsActionResponse.class);
         assertThat(actual.getResponse()).isEqualTo(success);
-        assertThat(actual.getAmiVersion()).isEqualTo("9.0.0");
-        assertThat(actual.getAsteriskVersion()).isEqualTo("20.16.0");
+        assertThat(actual.getAmiVersion()).isEqualTo(responseRecorder.getAmiVersion());
+        assertThat(actual.getAsteriskVersion()).isEqualTo(asteriskDocker.series().version());
         assertThat(actual.getSystemName()).isNull();
         assertThat(actual.getCoreMaxCalls()).isZero();
         assertThat(actual.getCoreRunUser()).isNull();
