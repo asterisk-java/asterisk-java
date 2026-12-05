@@ -17,8 +17,6 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskFieldOrder;
 
-import java.io.Serializable;
-
 /**
  * Interface that all actions that can be sent to the Asterisk server must implement.
  * <p>
@@ -31,7 +29,7 @@ import java.io.Serializable;
  * @since 1.0.0
  */
 @AsteriskFieldOrder({"Action", "ActionID"})
-public interface ManagerAction extends Serializable {
+public interface ManagerAction {
     String getAction();
 
     String getActionId();
@@ -47,5 +45,5 @@ public interface ManagerAction extends Serializable {
      * or response events on your own, your application must set a unique {@code ActionID} using this method.
      * Otherwise, the {@code ActionID} of the responses and response event objects passed to your application will be null.
      */
-    void setActionId(String actionId);
+    ManagerAction setActionId(String actionId);
 }

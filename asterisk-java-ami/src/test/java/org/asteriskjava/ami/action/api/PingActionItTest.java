@@ -24,14 +24,14 @@ import org.junit.jupiter.api.Test;
 import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class PingActionItTest extends BaseActionItTest {
     @Test
     void shouldSendPingAction() throws InterruptedException {
         //given
-        PingAction pingAction = new PingAction();
-        pingAction.setActionId("id-1");
+        PingAction pingAction = new PingAction()
+                .setActionId("id-1");
 
         ActionsRunner actionsRunner = actionRunner()
                 .registerLoginSequence()
@@ -42,7 +42,7 @@ class PingActionItTest extends BaseActionItTest {
 
         //then
         PingActionResponse actual = responseRecorder.getRecorderResponse("id-1", PingActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getTimestamp()).isInstanceOf(Instant.class);
     }
 }

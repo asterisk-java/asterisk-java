@@ -13,33 +13,25 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package org.asteriskjava.ami.databind;
+package org.asteriskjava.ami.databind.annotation;
+
+import org.asteriskjava.ami.databind.utils.BooleanFormat;
+
+import java.lang.annotation.Retention;
+import java.lang.annotation.Target;
+
+import static java.lang.annotation.ElementType.FIELD;
+import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * Newline delimiters used for determine how lines was sent/received to/from Asterisk.
+ * Writes a {@link Boolean} field in the given spelling, e.g. {@code Members: yes} for {@link BooleanFormat#YES_NO}.
+ * Reading is not affected: every spelling Asterisk uses is read as a {@link Boolean}.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public enum NewlineDelimiter {
-    /**
-     * AGI uses <b>LF</b> (Line Feed) as a newline delimiter.
-     */
-    LF("\n"),
-
-    /**
-     * AMI uses <b>CRLF</b> (Carriage Return + Line Feed) as a newline delimiter.
-     */
-    CRLF("\r\n"),
-    ;
-
-    private final String pattern;
-
-    NewlineDelimiter(String pattern) {
-        this.pattern = pattern;
-    }
-
-    public String getPattern() {
-        return pattern;
-    }
+@Target({FIELD})
+@Retention(RUNTIME)
+public @interface AsteriskBooleanFormat {
+    BooleanFormat value();
 }

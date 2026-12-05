@@ -21,6 +21,7 @@ import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
 import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
 import org.asteriskjava.ami.test.AmiExchange;
+import org.asteriskjava.ami.test.AmiFrame;
 import org.asteriskjava.ami.test.AmiTestClient;
 import org.asteriskjava.ami.test.AsteriskContainer;
 
@@ -32,7 +33,9 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.function.Predicate;
 
 import static java.time.ZoneOffset.UTC;
 import static java.util.Collections.emptyList;
@@ -77,9 +80,9 @@ public class ActionsRunner {
     }
 
     public ActionsRunner registerLoginSequence() {
-        ChallengeAction challengeAction = new ChallengeAction();
-        challengeAction.setActionId("login-seq-1");
-        challengeAction.setAuthType(MD5);
+        ChallengeAction challengeAction = new ChallengeAction()
+                .setActionId("login-seq-1")
+                .setAuthType(MD5);
 
         Function<ManagerActionResponse, ManagerAction> loginActionProvider = prevResponse -> {
             ChallengeActionResponse challengeActionResponse = (ChallengeActionResponse) prevResponse;
@@ -87,16 +90,39 @@ public class ActionsRunner {
             String challenge = challengeActionResponse.getChallenge();
             String bytes = md5Hex(challenge + SECRET);
 
-            LoginAction loginAction = new LoginAction(USERNAME, MD5, bytes);
-            loginAction.setActionId("login-seq-2");
-            return loginAction;
+            return new LoginAction(USERNAME, MD5, bytes)
+                    .setActionId("login-seq-2");
         };
         return registerAction(ChallengeAction.class, challengeAction)
                 .registerAction(LoginAction.class, loginActionProvider);
     }
 
     public <A extends ManagerAction> ActionsRunner registerAction(Class<A> actionClass, Function<ManagerActionResponse, ManagerAction> actionProvider) {
-        actions.add(new RegisteredAction(actionClass, actionProvider));
+        actions.add(new RegisteredAction(actionClass, actionProvider, null));
+        return this;
+    }
+
+    /**
+     * Waits, before the next registered action is sent, for an event that does not belong to an action, e.g. the
+     * {@code BridgeEnter} of a channel. {@code headers} are pairs of a header name and its expected value.
+     */
+    public ActionsRunner awaitEvent(String eventName, String... headers) {
+        if (headers.length % 2 != 0) {
+            throw new IllegalArgumentException("Headers must be pairs of a name and a value");
+        }
+        Predicate<AmiFrame> predicate = frame -> {
+            if (!eventName.equalsIgnoreCase(frame.eventName())) {
+                return false;
+            }
+            for (int i = 0; i < headers.length; i += 2) {
+                if (!headers[i + 1].equals(frame.get(headers[i]))) {
+                    return false;
+                }
+            }
+            return true;
+        };
+        String description = "event %s %s".formatted(eventName, String.join(" ", headers));
+        actions.add(new RegisteredAction(null, null, client -> client.awaitEvent(predicate, description)));
         return this;
     }
 
@@ -116,6 +142,10 @@ public class ActionsRunner {
                 ResponseRecorder responseRecorder = new ResponseRecorder(client.amiVersion());
                 ManagerActionResponse previousResponse = null;
                 for (RegisteredAction registeredAction : actions) {
+                    if (registeredAction.await() != null) {
+                        registeredAction.await().accept(client);
+                        continue;
+                    }
                     ManagerAction managerAction = registeredAction.provider().apply(previousResponse);
                     Class<? extends ManagerAction> actionClass = registeredAction.actionClass();
                     if (!actionClass.isInstance(managerAction)) {
@@ -142,7 +172,8 @@ public class ActionsRunner {
 
     private record RegisteredAction(
             Class<? extends ManagerAction> actionClass,
-            Function<ManagerActionResponse, ManagerAction> provider
+            Function<ManagerActionResponse, ManagerAction> provider,
+            Consumer<AmiTestClient> await
     ) {
     }
 

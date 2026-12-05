@@ -13,5 +13,6 @@ mavenPublishing {
 dependencies {
     constraints {
         api project(':asterisk-java-ami')
+        api project(':asterisk-java-core')
     }
 }

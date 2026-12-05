@@ -17,7 +17,6 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.CoreStatusAction;
 
-import java.io.Serial;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -29,52 +28,54 @@ import java.time.LocalTime;
  * @since 1.0.0
  */
 public class CoreStatusActionResponse extends ManagerActionResponse {
-    @Serial
-    private static final long serialVersionUID = 1L;
-
     private LocalDate coreStartupDate;
     private LocalTime coreStartupTime;
     private LocalDate coreReloadDate;
     private LocalTime coreReloadTime;
-    private int coreCurrentCalls;
+    private Integer coreCurrentCalls;
 
     public LocalDate getCoreStartupDate() {
         return coreStartupDate;
     }
 
-    public void setCoreStartupDate(LocalDate coreStartupDate) {
+    public CoreStatusActionResponse setCoreStartupDate(LocalDate coreStartupDate) {
         this.coreStartupDate = coreStartupDate;
+        return this;
     }
 
     public LocalTime getCoreStartupTime() {
         return coreStartupTime;
     }
 
-    public void setCoreStartupTime(LocalTime coreStartupTime) {
+    public CoreStatusActionResponse setCoreStartupTime(LocalTime coreStartupTime) {
         this.coreStartupTime = coreStartupTime;
+        return this;
     }
 
     public LocalDate getCoreReloadDate() {
         return coreReloadDate;
     }
 
-    public void setCoreReloadDate(LocalDate coreReloadDate) {
+    public CoreStatusActionResponse setCoreReloadDate(LocalDate coreReloadDate) {
         this.coreReloadDate = coreReloadDate;
+        return this;
     }
 
     public LocalTime getCoreReloadTime() {
         return coreReloadTime;
     }
 
-    public void setCoreReloadTime(LocalTime coreReloadTime) {
+    public CoreStatusActionResponse setCoreReloadTime(LocalTime coreReloadTime) {
         this.coreReloadTime = coreReloadTime;
+        return this;
     }
 
-    public int getCoreCurrentCalls() {
+    public Integer getCoreCurrentCalls() {
         return coreCurrentCalls;
     }
 
-    public void setCoreCurrentCalls(int coreCurrentCalls) {
+    public CoreStatusActionResponse setCoreCurrentCalls(Integer coreCurrentCalls) {
         this.coreCurrentCalls = coreCurrentCalls;
+        return this;
     }
 }

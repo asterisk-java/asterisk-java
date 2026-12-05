@@ -24,5 +24,6 @@ public class CodersConsts {
     }
 
     public static final String NAME_VALUE_SEPARATOR = ": ";
+    public static final char NAME_VALUE_SEPARATOR_CHAR = ':';
     public static final String LIST_SEPARATOR = ",";
 }

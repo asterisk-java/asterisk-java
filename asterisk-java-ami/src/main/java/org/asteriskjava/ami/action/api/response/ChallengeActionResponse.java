@@ -15,12 +15,8 @@
  */
 package org.asteriskjava.ami.action.api.response;
 
-import org.apache.commons.lang3.builder.EqualsBuilder;
-import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.asteriskjava.ami.action.api.ChallengeAction;
-
-import java.io.Serial;
 
 /**
  * Corresponds to a {@link ChallengeAction} and contains the challenge needed to log in using challenge/response.
@@ -30,9 +26,6 @@ import java.io.Serial;
  * @since 1.0.0
  */
 public class ChallengeActionResponse extends ManagerActionResponse {
-    @Serial
-    private static final long serialVersionUID = -7253724086340850957L;
-
     private String challenge;
 
     /**
@@ -42,34 +35,9 @@ public class ChallengeActionResponse extends ManagerActionResponse {
         return challenge;
     }
 
-    public void setChallenge(String challenge) {
+    public ChallengeActionResponse setChallenge(String challenge) {
         this.challenge = challenge;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        ChallengeActionResponse that = (ChallengeActionResponse) o;
-
-        return new EqualsBuilder()
-                .appendSuper(super.equals(that))
-                .append(challenge, that.challenge)
-                .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder(17, 37)
-                .appendSuper(super.hashCode())
-                .append(challenge)
-                .toHashCode();
+        return this;
     }
 
     @Override

@@ -15,9 +15,6 @@
  */
 package org.asteriskjava.ami.event.api;
 
-
-import java.io.Serializable;
-
 /**
  * Abstract base class for all Events that can be received from the Asterisk
  * server. <br>
@@ -29,14 +26,15 @@ import java.io.Serializable;
  * @author Stefan Reuter
  * @since 1.0.0
  */
-public abstract class ManagerEvent implements Serializable {
+public abstract class ManagerEvent {
     private String event;
 
     public String getEvent() {
         return event;
     }
 
-    public void setEvent(String event) {
+    public ManagerEvent setEvent(String event) {
         this.event = event;
+        return this;
     }
 }

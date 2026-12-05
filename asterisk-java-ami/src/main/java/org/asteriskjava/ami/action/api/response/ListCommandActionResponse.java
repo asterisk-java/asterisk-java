@@ -34,7 +34,8 @@ public class ListCommandActionResponse extends ManagerActionResponse {
         return commands;
     }
 
-    public void setCommands(Map<String, String> commands) {
+    public ListCommandActionResponse setCommands(Map<String, String> commands) {
         this.commands = commands;
+        return this;
     }
 }

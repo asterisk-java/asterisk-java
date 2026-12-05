@@ -60,12 +60,21 @@ public class AsteriskBoolean {
     }
 
     /**
-     * Converts a {@link Boolean} value to Asterisk's {@code true} or {@code false} equivalents.
+     * Converts a {@link Boolean} value to Asterisk's {@code true} or {@code false}; {@code null} stays {@code null}
+     * (the field is not sent).
      */
     public static String fromBoolean(Boolean b) {
+        return fromBoolean(b, BooleanFormat.TRUE_FALSE);
+    }
+
+    /**
+     * Converts a {@link Boolean} value to the given spelling, e.g. {@code yes}/{@code no}; {@code null} stays
+     * {@code null} (the field is not sent).
+     */
+    public static String fromBoolean(Boolean b, BooleanFormat format) {
         if (b == null) {
-            return "false";
+            return null;
         }
-        return b ? "true" : "false";
+        return b ? format.trueValue() : format.falseValue();
     }
 }

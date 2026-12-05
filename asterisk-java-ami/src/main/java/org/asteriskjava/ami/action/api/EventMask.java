@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.action.api;
 
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+
 /**
  * Manager event flags.
  * <p>
@@ -27,85 +29,106 @@ public enum EventMask {
     /**
      * System events such as module load/unload.
      */
-    system,
+    @AsteriskName("system")
+    SYSTEM,
     /**
      * Call event, such as state change, etc.
      */
-    call,
+    @AsteriskName("call")
+    CALL,
     /**
      * Log events.
      */
-    log,
+    @AsteriskName("log")
+    LOG,
     /**
      * Verbose messages.
      */
-    verbose,
+    @AsteriskName("verbose")
+    VERBOSE,
     /**
      * Ability to read/set commands.
      */
-    command,
+    @AsteriskName("command")
+    COMMAND,
     /**
      * Ability to read/set agent info.
      */
-    agent,
+    @AsteriskName("agent")
+    AGENT,
     /**
      * Ability to read/set user info.
      */
-    user,
+    @AsteriskName("user")
+    USER,
     /**
      * Ability to modify configurations.
      */
-    config,
+    @AsteriskName("config")
+    CONFIG,
     /**
      * Ability to read DTMF events.
      */
-    dtmf,
+    @AsteriskName("dtmf")
+    DTMF,
     /**
      * Reporting events such as rtcp sent.
      */
-    reporting,
+    @AsteriskName("reporting")
+    REPORTING,
     /**
      * CDR events.
      */
-    cdr,
+    @AsteriskName("cdr")
+    CDR,
     /**
      * Dialplan events ({@code VarSet}, {@code NewExten}).
      */
-    dialplan,
+    @AsteriskName("dialplan")
+    DIALPLAN,
     /**
      * Originate a call to an extension.
      */
-    originate,
+    @AsteriskName("originate")
+    ORIGINATE,
     /**
      * AGI events.
      */
-    agi,
+    @AsteriskName("agi")
+    AGI,
     /**
      * Call Completion events.
      */
-    cc,
+    @AsteriskName("cc")
+    CC,
     /**
      * Advice Of Charge events.
      */
-    aoc,
+    @AsteriskName("aoc")
+    AOC,
     /**
      * Test event used to signal the Asterisk Test Suite.
      */
-    test,
+    @AsteriskName("test")
+    TEST,
     /**
      * Security Message as AMI Event.
      */
-    security,
+    @AsteriskName("security")
+    SECURITY,
     /**
      * MESSAGE events.
      */
-    message,
+    @AsteriskName("message")
+    MESSAGE,
     /**
      * Allows to receive all events.
      */
-    on,
+    @AsteriskName("on")
+    ON,
     /**
      * Disable receiving events.
      */
-    off,
+    @AsteriskName("off")
+    OFF,
 }

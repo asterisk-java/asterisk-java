@@ -17,7 +17,6 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.CommandAction;
 
-import java.io.Serial;
 import java.util.List;
 
 /**
@@ -27,9 +26,6 @@ import java.util.List;
  * @since 1.0.0
  */
 public class CommandActionResponse extends ManagerActionResponse {
-    @Serial
-    private static final long serialVersionUID = 1L;
-
     private String privilege;
     private List<String> output;
 
@@ -37,15 +33,17 @@ public class CommandActionResponse extends ManagerActionResponse {
         return privilege;
     }
 
-    public void setPrivilege(String privilege) {
+    public CommandActionResponse setPrivilege(String privilege) {
         this.privilege = privilege;
+        return this;
     }
 
     public List<String> getOutput() {
         return output;
     }
 
-    public void setOutput(List<String> output) {
+    public CommandActionResponse setOutput(List<String> output) {
         this.output = output;
+        return this;
     }
 }

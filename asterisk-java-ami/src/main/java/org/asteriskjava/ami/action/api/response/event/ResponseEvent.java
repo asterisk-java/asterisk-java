@@ -35,7 +35,8 @@ public abstract class ResponseEvent extends ManagerEvent {
         return actionId;
     }
 
-    public void setActionId(String actionId) {
+    public ResponseEvent setActionId(String actionId) {
         this.actionId = actionId;
+        return this;
     }
 }

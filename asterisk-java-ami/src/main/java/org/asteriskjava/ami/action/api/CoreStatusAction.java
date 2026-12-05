@@ -18,15 +18,15 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.CoreStatusActionResponse;
 
-import java.io.Serial;
-
 /**
  * The {@link CoreStatusActionResponse} requests a status summary from the server.
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/CoreStatus/">CoreStatus</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/CoreStatus/">CoreStatus</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/CoreStatus/">CoreStatus</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/CoreStatus/">CoreStatus</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/CoreStatus/">CoreStatus</a></li>
  * </ul>
  *
  * @author Stefan Reuter
@@ -34,11 +34,14 @@ import java.io.Serial;
  */
 @ExpectedResponse(CoreStatusActionResponse.class)
 public class CoreStatusAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = 1L;
-
     @Override
     public String getAction() {
         return "CoreStatus";
+    }
+
+    @Override
+    public CoreStatusAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
     }
 }

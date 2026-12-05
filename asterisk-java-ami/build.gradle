@@ -11,6 +11,7 @@ mavenPublishing {
 }
 
 dependencies {
+    api project(':asterisk-java-core')
     api libs.jackson.databind
 
     implementation libs.apache.commons.codec

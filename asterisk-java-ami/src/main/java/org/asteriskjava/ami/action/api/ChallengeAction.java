@@ -18,16 +18,16 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
 
-import java.io.Serial;
-
 /**
  * The {@link ChallengeAction} requests a challenge from the server to use when logging in using challenge/response.
  * Sending this action to the Asterisk server results in a {@link ChallengeActionResponse} being received from the server.
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/Challenge/">Challenge</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/Challenge/">Challenge</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/Challenge/">Challenge</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/Challenge/">Challenge</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/Challenge/">Challenge</a></li>
  * </ul>
  *
  * @author Stefan Reuter
@@ -36,9 +36,6 @@ import java.io.Serial;
  */
 @ExpectedResponse(ChallengeActionResponse.class)
 public class ChallengeAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = 7240516124871953971L;
-
     private AuthType authType;
 
     @Override
@@ -46,11 +43,18 @@ public class ChallengeAction extends AbstractManagerAction {
         return "Challenge";
     }
 
+    @Override
+    public ChallengeAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
+    }
+
     public AuthType getAuthType() {
         return authType;
     }
 
-    public void setAuthType(AuthType authType) {
+    public ChallengeAction setAuthType(AuthType authType) {
         this.authType = authType;
+        return this;
     }
 }

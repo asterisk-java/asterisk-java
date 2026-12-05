@@ -21,15 +21,15 @@ import org.asteriskjava.ami.action.api.response.DbGetActionResponse;
 import org.asteriskjava.ami.action.api.response.event.DbGetCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.DbGetResponseEvent;
 
-import java.io.Serial;
-
 /**
  * Get DB Entry.
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/DBGet/">DBGet</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/DBGet/">DBGet</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/DBGet/">DBGet</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/DBGet/">DBGet</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/DBGet/">DBGet</a></li>
  * </ul>
  *
  * @author Stefan Reuter
@@ -42,9 +42,6 @@ import java.io.Serial;
         @GeneratedEvents.Event(name = "DBGetComplete", value = DbGetCompleteEvent.class, complete = true)
 })
 public class DbGetAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = 921037572305993779L;
-
     private String family;
     private String key;
 
@@ -53,19 +50,27 @@ public class DbGetAction extends AbstractManagerAction {
         return "DBGet";
     }
 
+    @Override
+    public DbGetAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
+    }
+
     public String getFamily() {
         return family;
     }
 
-    public void setFamily(String family) {
+    public DbGetAction setFamily(String family) {
         this.family = family;
+        return this;
     }
 
     public String getKey() {
         return key;
     }
 
-    public void setKey(String key) {
+    public DbGetAction setKey(String key) {
         this.key = key;
+        return this;
     }
 }

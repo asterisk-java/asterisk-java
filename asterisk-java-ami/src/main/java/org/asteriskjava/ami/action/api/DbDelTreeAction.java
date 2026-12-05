@@ -18,15 +18,15 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 
-import java.io.Serial;
-
 /**
  * Delete DB Tree.
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/DBDelTree/">DBDelTree</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/DBDelTree/">DBDelTree</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/DBDelTree/">DBDelTree</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/DBDelTree/">DBDelTree</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/DBDelTree/">DBDelTree</a></li>
  * </ul>
  *
  * @author Stefan Reuter
@@ -34,9 +34,6 @@ import java.io.Serial;
  */
 @ExpectedResponse(DefaultActionResponse.class)
 public class DbDelTreeAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = 1L;
-
     private String family;
     private String key;
 
@@ -45,19 +42,27 @@ public class DbDelTreeAction extends AbstractManagerAction {
         return "DBDelTree";
     }
 
+    @Override
+    public DbDelTreeAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
+    }
+
     public String getFamily() {
         return family;
     }
 
-    public void setFamily(String family) {
+    public DbDelTreeAction setFamily(String family) {
         this.family = family;
+        return this;
     }
 
     public String getKey() {
         return key;
     }
 
-    public void setKey(String key) {
+    public DbDelTreeAction setKey(String key) {
         this.key = key;
+        return this;
     }
 }

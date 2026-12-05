@@ -34,7 +34,8 @@ public class ListCategoriesActionResponse extends ManagerActionResponse {
         return categories;
     }
 
-    public void setCategories(List<String> categories) {
+    public ListCategoriesActionResponse setCategories(List<String> categories) {
         this.categories = categories;
+        return this;
     }
 }

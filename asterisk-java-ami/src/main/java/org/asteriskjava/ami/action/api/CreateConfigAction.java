@@ -26,8 +26,10 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/CreateConfig/">CreateConfig</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/CreateConfig/">CreateConfig</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/CreateConfig/">CreateConfig</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/CreateConfig/">CreateConfig</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/CreateConfig/">CreateConfig</a></li>
  * </ul>
  *
  * @author Piotr Olaszewski
@@ -42,11 +44,18 @@ public class CreateConfigAction extends AbstractManagerAction {
         return "CreateConfig";
     }
 
+    @Override
+    public CreateConfigAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
+    }
+
     public String getFilename() {
         return filename;
     }
 
-    public void setFilename(String filename) {
+    public CreateConfigAction setFilename(String filename) {
         this.filename = filename;
+        return this;
     }
 }

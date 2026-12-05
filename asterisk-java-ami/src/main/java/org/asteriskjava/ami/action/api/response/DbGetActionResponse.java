@@ -23,14 +23,5 @@ import org.asteriskjava.ami.action.api.DbGetAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class DbGetActionResponse extends ManagerActionResponse {
-    private EventList eventList;
-
-    public EventList getEventList() {
-        return eventList;
-    }
-
-    public void setEventList(EventList eventList) {
-        this.eventList = eventList;
-    }
+public class DbGetActionResponse extends EventListActionResponse {
 }

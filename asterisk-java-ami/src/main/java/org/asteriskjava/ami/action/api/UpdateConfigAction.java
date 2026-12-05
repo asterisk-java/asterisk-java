@@ -17,11 +17,10 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
-import java.io.Serial;
 import java.util.List;
 
-import static org.asteriskjava.ami.action.api.UpdateConfigAction.Config.Action.*;
 import static org.asteriskjava.ami.databind.utils.AsteriskBoolean.fromBoolean;
 
 /**
@@ -34,8 +33,10 @@ import static org.asteriskjava.ami.databind.utils.AsteriskBoolean.fromBoolean;
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/UpdateConfig/">UpdateConfig</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/UpdateConfig/">UpdateConfig</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/UpdateConfig/">UpdateConfig</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/UpdateConfig/">UpdateConfig</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/UpdateConfig/">UpdateConfig</a></li>
  * </ul>
  *
  * @author Stefan Reuter
@@ -46,13 +47,12 @@ import static org.asteriskjava.ami.databind.utils.AsteriskBoolean.fromBoolean;
  */
 @ExpectedResponse(DefaultActionResponse.class)
 public class UpdateConfigAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = 4753117770471622025L;
-
-    private String srcFilename;
-    private String dstFilename;
+    @AsteriskName("SrcFilename")
+    private String sourceFilename;
+    @AsteriskName("DstFilename")
+    private String destinationFilename;
     private String reload;
-    private boolean preserveEffectiveContext = true;
+    private Boolean preserveEffectiveContext = true;
     private List<Config> configs;
 
     @Override
@@ -60,39 +60,49 @@ public class UpdateConfigAction extends AbstractManagerAction {
         return "UpdateConfig";
     }
 
-    public String getSrcFilename() {
-        return srcFilename;
+    @Override
+    public UpdateConfigAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
     }
 
-    public void setSrcFilename(String srcFilename) {
-        this.srcFilename = srcFilename;
+    public String getSourceFilename() {
+        return sourceFilename;
     }
 
-    public String getDstFilename() {
-        return dstFilename;
+    public UpdateConfigAction setSourceFilename(String sourceFilename) {
+        this.sourceFilename = sourceFilename;
+        return this;
     }
 
-    public void setDstFilename(String dstFilename) {
-        this.dstFilename = dstFilename;
+    public String getDestinationFilename() {
+        return destinationFilename;
+    }
+
+    public UpdateConfigAction setDestinationFilename(String destinationFilename) {
+        this.destinationFilename = destinationFilename;
+        return this;
     }
 
     public String getReload() {
         return reload;
     }
 
-    public void setReload(String reloadModule) {
+    public UpdateConfigAction setReload(String reloadModule) {
         this.reload = reloadModule;
+        return this;
     }
 
-    public void setReload(boolean reload) {
+    public UpdateConfigAction setReload(boolean reload) {
         this.reload = fromBoolean(reload);
+        return this;
     }
 
-    public boolean isPreserveEffectiveContext() {
+    public Boolean getPreserveEffectiveContext() {
         return preserveEffectiveContext;
     }
 
-    public UpdateConfigAction setPreserveEffectiveContext(boolean preserveEffectiveContext) {
+    public UpdateConfigAction setPreserveEffectiveContext(Boolean preserveEffectiveContext) {
         this.preserveEffectiveContext = preserveEffectiveContext;
         return this;
     }
@@ -101,20 +111,29 @@ public class UpdateConfigAction extends AbstractManagerAction {
         return configs;
     }
 
-    public void setConfigs(List<Config> configs) {
+    public UpdateConfigAction setConfigs(List<Config> configs) {
         this.configs = configs;
+        return this;
     }
 
     public abstract static class Config {
         public enum Action {
-            NewCat,
-            RenameCat,
-            DelCat,
-            EmptyCat,
-            Update,
-            Delete,
-            Append,
-            Insert,
+            @AsteriskName("NewCat")
+            NEW_CAT,
+            @AsteriskName("RenameCat")
+            RENAME_CAT,
+            @AsteriskName("DelCat")
+            DEL_CAT,
+            @AsteriskName("EmptyCat")
+            EMPTY_CAT,
+            @AsteriskName("Update")
+            UPDATE,
+            @AsteriskName("Delete")
+            DELETE,
+            @AsteriskName("Append")
+            APPEND,
+            @AsteriskName("Insert")
+            INSERT,
         }
 
         private String cat;
@@ -126,23 +145,37 @@ public class UpdateConfigAction extends AbstractManagerAction {
             return cat;
         }
 
-        public void setCat(String cat) {
+        public Config setCat(String cat) {
             this.cat = cat;
+            return this;
         }
 
         public String getOptions() {
             return options;
         }
 
-        public void setOptions(String options) {
+        public Config setOptions(String options) {
             this.options = options;
+            return this;
         }
     }
 
     public static class NewCat extends Config {
         @Override
         public Config.Action getAction() {
-            return NewCat;
+            return Action.NEW_CAT;
+        }
+
+        @Override
+        public NewCat setCat(String cat) {
+            super.setCat(cat);
+            return this;
+        }
+
+        @Override
+        public NewCat setOptions(String options) {
+            super.setOptions(options);
+            return this;
         }
     }
 
@@ -151,29 +184,66 @@ public class UpdateConfigAction extends AbstractManagerAction {
 
         @Override
         public Config.Action getAction() {
-            return RenameCat;
+            return Action.RENAME_CAT;
+        }
+
+        @Override
+        public RenameCat setCat(String cat) {
+            super.setCat(cat);
+            return this;
+        }
+
+        @Override
+        public RenameCat setOptions(String options) {
+            super.setOptions(options);
+            return this;
         }
 
         public String getValue() {
             return value;
         }
 
-        public void setValue(String value) {
+        public RenameCat setValue(String value) {
             this.value = value;
+            return this;
         }
     }
 
     public static class DelCat extends Config {
         @Override
         public Config.Action getAction() {
-            return DelCat;
+            return Action.DEL_CAT;
+        }
+
+        @Override
+        public DelCat setCat(String cat) {
+            super.setCat(cat);
+            return this;
+        }
+
+        @Override
+        public DelCat setOptions(String options) {
+            super.setOptions(options);
+            return this;
         }
     }
 
     public static class EmptyCat extends Config {
         @Override
         public Config.Action getAction() {
-            return EmptyCat;
+            return Action.EMPTY_CAT;
+        }
+
+        @Override
+        public EmptyCat setCat(String cat) {
+            super.setCat(cat);
+            return this;
+        }
+
+        @Override
+        public EmptyCat setOptions(String options) {
+            super.setOptions(options);
+            return this;
         }
     }
 
@@ -184,31 +254,46 @@ public class UpdateConfigAction extends AbstractManagerAction {
 
         @Override
         public Config.Action getAction() {
-            return Update;
+            return Action.UPDATE;
+        }
+
+        @Override
+        public Update setCat(String cat) {
+            super.setCat(cat);
+            return this;
+        }
+
+        @Override
+        public Update setOptions(String options) {
+            super.setOptions(options);
+            return this;
         }
 
         public String getVar() {
             return var;
         }
 
-        public void setVar(String var) {
+        public Update setVar(String var) {
             this.var = var;
+            return this;
         }
 
         public String getValue() {
             return value;
         }
 
-        public void setValue(String value) {
+        public Update setValue(String value) {
             this.value = value;
+            return this;
         }
 
         public String getMatch() {
             return match;
         }
 
-        public void setMatch(String match) {
+        public Update setMatch(String match) {
             this.match = match;
+            return this;
         }
     }
 
@@ -219,31 +304,46 @@ public class UpdateConfigAction extends AbstractManagerAction {
 
         @Override
         public Config.Action getAction() {
-            return Delete;
+            return Action.DELETE;
+        }
+
+        @Override
+        public Delete setCat(String cat) {
+            super.setCat(cat);
+            return this;
+        }
+
+        @Override
+        public Delete setOptions(String options) {
+            super.setOptions(options);
+            return this;
         }
 
         public String getVar() {
             return var;
         }
 
-        public void setVar(String var) {
+        public Delete setVar(String var) {
             this.var = var;
+            return this;
         }
 
         public Integer getLine() {
             return line;
         }
 
-        public void setLine(Integer line) {
+        public Delete setLine(Integer line) {
             this.line = line;
+            return this;
         }
 
         public String getMatch() {
             return match;
         }
 
-        public void setMatch(String match) {
+        public Delete setMatch(String match) {
             this.match = match;
+            return this;
         }
     }
 
@@ -253,58 +353,87 @@ public class UpdateConfigAction extends AbstractManagerAction {
 
         @Override
         public Config.Action getAction() {
-            return Append;
+            return Action.APPEND;
+        }
+
+        @Override
+        public Append setCat(String cat) {
+            super.setCat(cat);
+            return this;
+        }
+
+        @Override
+        public Append setOptions(String options) {
+            super.setOptions(options);
+            return this;
         }
 
         public String getVar() {
             return var;
         }
 
-        public void setVar(String var) {
+        public Append setVar(String var) {
             this.var = var;
+            return this;
         }
 
         public String getValue() {
             return value;
         }
 
-        public void setValue(String value) {
+        public Append setValue(String value) {
             this.value = value;
+            return this;
         }
     }
 
     public static class Insert extends Config {
         private String var;
-        private int line;
+        private Integer line;
         private String value;
 
         @Override
         public Config.Action getAction() {
-            return Insert;
+            return Action.INSERT;
+        }
+
+        @Override
+        public Insert setCat(String cat) {
+            super.setCat(cat);
+            return this;
+        }
+
+        @Override
+        public Insert setOptions(String options) {
+            super.setOptions(options);
+            return this;
         }
 
         public String getVar() {
             return var;
         }
 
-        public void setVar(String var) {
+        public Insert setVar(String var) {
             this.var = var;
+            return this;
         }
 
-        public int getLine() {
+        public Integer getLine() {
             return line;
         }
 
-        public void setLine(int line) {
+        public Insert setLine(Integer line) {
             this.line = line;
+            return this;
         }
 
         public String getValue() {
             return value;
         }
 
-        public void setValue(String value) {
+        public Insert setValue(String value) {
             this.value = value;
+            return this;
         }
     }
 }

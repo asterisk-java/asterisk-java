@@ -18,8 +18,6 @@ package org.asteriskjava.ami.action.api;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
-import java.io.Serial;
-
 /**
  * This class implements the {@link ManagerAction} interface and can serve as the base class for your concrete action
  * implementations.
@@ -29,9 +27,6 @@ import java.io.Serial;
  * @since 1.0.0
  */
 public abstract class AbstractManagerAction implements ManagerAction {
-    @Serial
-    private static final long serialVersionUID = -7667827187378395689L;
-
     @AsteriskName("ActionID")
     private String actionId;
 
@@ -39,8 +34,9 @@ public abstract class AbstractManagerAction implements ManagerAction {
         return actionId;
     }
 
-    public void setActionId(String actionId) {
+    public AbstractManagerAction setActionId(String actionId) {
         this.actionId = actionId;
+        return this;
     }
 
     @Override

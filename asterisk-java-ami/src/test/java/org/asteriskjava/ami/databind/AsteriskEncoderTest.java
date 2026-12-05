@@ -15,26 +15,114 @@
  */
 package org.asteriskjava.ami.databind;
 
+import org.asteriskjava.ami.databind.annotation.AsteriskAttributesBucket;
+import org.asteriskjava.ami.databind.annotation.AsteriskBooleanFormat;
 import org.asteriskjava.ami.databind.annotation.AsteriskConverter;
+import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.databind.converter.CommaConverter;
+import org.asteriskjava.core.HangupCause;
 import org.junit.jupiter.api.Test;
 
+import java.time.Duration;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import static java.time.temporal.ChronoUnit.MILLIS;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.databind.NewlineDelimiter.LF;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.asteriskjava.ami.databind.utils.BooleanFormat.ON_OFF;
+import static org.asteriskjava.ami.databind.utils.BooleanFormat.YES_NO;
 import static org.asteriskjava.ami.databind.AsteriskEncoderTest.SimpleBean.AuthType.MD5;
 import static org.asteriskjava.ami.databind.AsteriskEncoderTest.SimpleBean.AuthType.SHA1;
 
 class AsteriskEncoderTest {
     @Test
+    void shouldRejectLineBreakInValue() {
+        //given
+        AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
+
+        SimpleBean bean = new SimpleBean();
+        bean.setActionId("id-1\r\nAction: Logoff");
+
+        //when/then
+        assertThatThrownBy(() -> asteriskEncoder.encode(bean))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("ActionID");
+    }
+
+    @Test
+    void shouldEncodeBooleanInFormatOfField() {
+        //given
+        AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
+
+        BooleanBean bean = new BooleanBean();
+        bean.setMembers(true);
+        bean.setState(false);
+        bean.setAsync(true);
+
+        //when
+        String string = asteriskEncoder.encode(bean);
+
+        //then
+        assertThat(string).contains("Members: yes", "State: off", "Async: true");
+    }
+
+    @Test
+    void shouldEncodeAttributesBucketAsSeparateHeadersOnly() {
+        //given
+        AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
+
+        BucketBean bean = new BucketBean();
+        bean.setName("AsteriskJava");
+        bean.setHeaders(Map.of("Header1", "value1"));
+
+        //when
+        String string = asteriskEncoder.encode(bean);
+
+        //then
+        assertThat(string)
+                .contains("Name: AsteriskJava", "Header1: value1")
+                .doesNotContain("Headers");
+    }
+
+    @Test
+    void shouldEncodeAsteriskCodeAsNumber() {
+        //given
+        AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
+
+        CodeBean bean = new CodeBean();
+        bean.setCause(HangupCause.USER_BUSY);
+
+        //when
+        String string = asteriskEncoder.encode(bean);
+
+        //then
+        assertThat(string).contains("Cause: 17");
+    }
+
+    @Test
+    void shouldEncodeDurationInUnitOfField() {
+        //given
+        AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
+
+        DurationBean bean = new DurationBean();
+        bean.setTimeout(Duration.ofSeconds(30));
+        bean.setDelay(Duration.ofMinutes(2));
+
+        //when
+        String string = asteriskEncoder.encode(bean);
+
+        //then
+        assertThat(string).contains("Timeout: 30000", "Delay: 120");
+    }
+
+    @Test
     void shouldEncodeObject() {
         //given
-        AsteriskEncoder asteriskEncoder = new AsteriskEncoder(LF);
+        AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
 
         SimpleBean bean = new SimpleBean();
         bean.setActionId("id-1");
@@ -59,7 +147,7 @@ class AsteriskEncoderTest {
     @Test
     void shouldNotEncodeNulls() {
         //given
-        AsteriskEncoder asteriskEncoder = new AsteriskEncoder(LF);
+        AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
 
         SimpleBean bean = new SimpleBean();
         bean.setActionId("id-1");
@@ -86,7 +174,7 @@ class AsteriskEncoderTest {
     @Test
     void shouldEncodeEnumSet() {
         //given
-        AsteriskEncoder asteriskEncoder = new AsteriskEncoder(LF);
+        AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
 
         SimpleBean bean = new SimpleBean();
         bean.setActionId("id-1");
@@ -102,7 +190,7 @@ class AsteriskEncoderTest {
     @Test
     void shouldHandleListOfCustomObjectsWithCounter() {
         //given
-        AsteriskEncoder asteriskEncoder = new AsteriskEncoder(LF);
+        AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
 
         SimpleBean.Config config1 = new SimpleBean.Config()
                 .setAuth(MD5)
@@ -225,6 +313,95 @@ class AsteriskEncoderTest {
                 this.category = category;
                 return this;
             }
+        }
+    }
+
+    public static class DurationBean {
+        @AsteriskDuration(MILLIS)
+        private Duration timeout;
+        @AsteriskDuration
+        private Duration delay;
+
+        public Duration getTimeout() {
+            return timeout;
+        }
+
+        public void setTimeout(Duration timeout) {
+            this.timeout = timeout;
+        }
+
+        public Duration getDelay() {
+            return delay;
+        }
+
+        public void setDelay(Duration delay) {
+            this.delay = delay;
+        }
+    }
+
+    public static class BooleanBean {
+        @AsteriskBooleanFormat(YES_NO)
+        private Boolean members;
+        @AsteriskBooleanFormat(ON_OFF)
+        private Boolean state;
+        private Boolean async;
+
+        public Boolean getMembers() {
+            return members;
+        }
+
+        public void setMembers(Boolean members) {
+            this.members = members;
+        }
+
+        public Boolean getState() {
+            return state;
+        }
+
+        public void setState(Boolean state) {
+            this.state = state;
+        }
+
+        public Boolean getAsync() {
+            return async;
+        }
+
+        public void setAsync(Boolean async) {
+            this.async = async;
+        }
+    }
+
+    public static class BucketBean {
+        private String name;
+        @AsteriskAttributesBucket
+        private Map<String, String> headers;
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
+        public Map<String, String> getHeaders() {
+            return headers;
+        }
+
+        public void setHeaders(Map<String, String> headers) {
+            this.headers = headers;
+        }
+    }
+
+    public static class CodeBean {
+        private HangupCause cause;
+
+        public HangupCause getCause() {
+            return cause;
+        }
+
+        public void setCause(HangupCause cause) {
+            this.cause = cause;
         }
     }
 }

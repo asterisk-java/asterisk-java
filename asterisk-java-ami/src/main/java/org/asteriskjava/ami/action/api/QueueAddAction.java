@@ -17,19 +17,21 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
-import org.asteriskjava.ami.databind.annotation.AsteriskDeserialize;
+import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
-import org.asteriskjava.ami.databind.deserializer.AsteriskBooleanDeserializer;
+import org.asteriskjava.core.annotation.Since;
 
-import java.io.Serial;
+import java.time.Duration;
 
 /**
  * Add interface to queue.
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/QueueAdd/">QueueAdd</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/QueueAdd/">QueueAdd</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/QueueAdd/">QueueAdd</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/QueueAdd/">QueueAdd</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/QueueAdd/">QueueAdd</a></li>
  * </ul>
  *
  * @author Stefan Reuter
@@ -38,68 +40,120 @@ import java.io.Serial;
  */
 @ExpectedResponse(DefaultActionResponse.class)
 public class QueueAddAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = 2L;
-
     private String queue;
     @AsteriskName("Interface")
     private String iface;
-    private int penalty;
-    @AsteriskDeserialize(deserializer = AsteriskBooleanDeserializer.class)
-    private boolean paused;
+    private Integer penalty;
+    private Boolean paused;
+    @Since({"20.12.0", "22.2.0", "23.0.0", "24.0.0"})
+    private String reason;
     private String memberName;
     private String stateInterface;
+    @AsteriskName("Wrapuptime")
+    @AsteriskDuration
+    private Duration wrapupTime;
 
     @Override
     public String getAction() {
         return "QueueAdd";
     }
 
+    @Override
+    public QueueAddAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
+    }
+
     public String getQueue() {
         return queue;
     }
 
-    public void setQueue(String queue) {
+    /**
+     * Queue's name.
+     */
+    public QueueAddAction setQueue(String queue) {
         this.queue = queue;
+        return this;
     }
 
     public String getInterface() {
         return iface;
     }
 
-    public void setInterface(String iface) {
+    /**
+     * The name of the interface (tech/name) to add to the queue.
+     */
+    public QueueAddAction setInterface(String iface) {
         this.iface = iface;
+        return this;
     }
 
-    public int getPenalty() {
+    public Integer getPenalty() {
         return penalty;
     }
 
-    public void setPenalty(int penalty) {
+    /**
+     * A penalty (number) to apply to this member.
+     */
+    public QueueAddAction setPenalty(Integer penalty) {
         this.penalty = penalty;
+        return this;
     }
 
-    public boolean getPaused() {
+    public Boolean getPaused() {
         return paused;
     }
 
-    public void setPaused(boolean paused) {
+    /**
+     * To pause or not the member initially (true/false or 1/0).
+     */
+    public QueueAddAction setPaused(Boolean paused) {
         this.paused = paused;
+        return this;
+    }
+
+    public String getReason() {
+        return reason;
+    }
+
+    /**
+     * Text description why the member is paused.
+     */
+    public QueueAddAction setReason(String reason) {
+        this.reason = reason;
+        return this;
     }
 
     public String getMemberName() {
         return memberName;
     }
 
-    public void setMemberName(String memberName) {
+    /**
+     * Text alias for the interface.
+     */
+    public QueueAddAction setMemberName(String memberName) {
         this.memberName = memberName;
+        return this;
     }
 
     public String getStateInterface() {
         return stateInterface;
     }
 
-    public void setStateInterface(String stateInterface) {
+    public QueueAddAction setStateInterface(String stateInterface) {
         this.stateInterface = stateInterface;
+        return this;
+    }
+
+    public Duration getWrapupTime() {
+        return wrapupTime;
+    }
+
+    /**
+     * Time a member waits after a call before it gets another one.
+     */
+    public QueueAddAction setWrapupTime(Duration wrapupTime) {
+        this.wrapupTime = wrapupTime;
+        return this;
     }
 }

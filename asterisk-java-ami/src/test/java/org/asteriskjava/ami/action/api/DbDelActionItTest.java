@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.testcontainers.containers.Container;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class DbDelActionItTest extends BaseActionItTest {
     @Test
@@ -30,10 +30,10 @@ class DbDelActionItTest extends BaseActionItTest {
         //given
         asteriskDocker.execInContainer("asterisk", "-rx", "database put family key some-value-to-delete");
 
-        DbDelAction dbDelAction = new DbDelAction();
-        dbDelAction.setActionId("id-1");
-        dbDelAction.setFamily("family");
-        dbDelAction.setKey("key");
+        DbDelAction dbDelAction = new DbDelAction()
+                .setActionId("id-1")
+                .setFamily("family")
+                .setKey("key");
 
         ActionsRunner actionsRunner = actionRunner()
                 .registerLoginSequence()
@@ -44,7 +44,7 @@ class DbDelActionItTest extends BaseActionItTest {
 
         //then
         DefaultActionResponse actual = responseRecorder.getRecorderResponse("id-1", DefaultActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getMessage()).isEqualTo("Key deleted successfully");
 
         Container.ExecResult execResult = asteriskDocker.execInContainer("asterisk", "-rx", "database get family key");

@@ -25,7 +25,7 @@ import java.time.Instant;
 import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.AuthType.MD5;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class ChallengeActionItTest extends BaseActionItTest {
     @Test
@@ -33,9 +33,9 @@ class ChallengeActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        ChallengeAction challengeAction = new ChallengeAction();
-        challengeAction.setActionId("id-1");
-        challengeAction.setAuthType(MD5);
+        ChallengeAction challengeAction = new ChallengeAction()
+                .setActionId("id-1")
+                .setAuthType(MD5);
 
         ActionsRunner actionsRunner = actionRunner()
                 .withFixedTime(now)
@@ -46,7 +46,7 @@ class ChallengeActionItTest extends BaseActionItTest {
 
         //then
         ChallengeActionResponse actual = responseRecorder.getRecorderResponse("id-1", ChallengeActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getActionId()).isEqualTo("id-1");
         assertThat(actual.getDateReceived()).isEqualTo(now);
         assertThat(actual.getChallenge()).isNotBlank();

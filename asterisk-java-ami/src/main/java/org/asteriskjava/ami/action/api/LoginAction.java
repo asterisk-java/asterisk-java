@@ -17,8 +17,9 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.asteriskjava.ami.databind.annotation.AsteriskConverter;
+import org.asteriskjava.ami.databind.converter.CommaConverter;
 
-import java.io.Serial;
 import java.util.EnumSet;
 
 /**
@@ -36,8 +37,10 @@ import java.util.EnumSet;
  * <p>
  * Supported Asterisk versions:
  * <ul>
- *     <li>18 - <a href="https://docs.asterisk.org/Asterisk_18_Documentation/API_Documentation/AMI_Actions/Login/">Login</a></li>
  *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Actions/Login/">Login</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Actions/Login/">Login</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Actions/Login/">Login</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/Login/">Login</a></li>
  * </ul>
  * <p>
  * Examples:
@@ -62,13 +65,11 @@ import java.util.EnumSet;
  */
 @ExpectedResponse(DefaultActionResponse.class)
 public class LoginAction extends AbstractManagerAction {
-    @Serial
-    private static final long serialVersionUID = -2600694249339115032L;
-
     private String username;
     private String secret;
     private AuthType authType;
     private String key;
+    @AsteriskConverter(CommaConverter.class)
     private EnumSet<EventMask> events;
 
     public LoginAction() {
@@ -106,12 +107,19 @@ public class LoginAction extends AbstractManagerAction {
         return "Login";
     }
 
+    @Override
+    public LoginAction setActionId(String actionId) {
+        super.setActionId(actionId);
+        return this;
+    }
+
     public String getUsername() {
         return username;
     }
 
-    public void setUsername(String username) {
+    public LoginAction setUsername(String username) {
         this.username = username;
+        return this;
     }
 
     public String getSecret() {
@@ -121,31 +129,35 @@ public class LoginAction extends AbstractManagerAction {
     /**
      * @deprecated The secret is passed to Asterisk in <b>clear text</b>.
      */
-    public void setSecret(String secret) {
+    public LoginAction setSecret(String secret) {
         this.secret = secret;
+        return this;
     }
 
     public AuthType getAuthType() {
         return authType;
     }
 
-    public void setAuthType(AuthType authType) {
+    public LoginAction setAuthType(AuthType authType) {
         this.authType = authType;
+        return this;
     }
 
     public String getKey() {
         return key;
     }
 
-    public void setKey(String key) {
+    public LoginAction setKey(String key) {
         this.key = key;
+        return this;
     }
 
     public EnumSet<EventMask> getEvents() {
         return events;
     }
 
-    public void setEvents(EnumSet<EventMask> events) {
+    public LoginAction setEvents(EnumSet<EventMask> events) {
         this.events = events;
+        return this;
     }
 }

@@ -27,7 +27,7 @@ import org.skyscreamer.jsonassert.JSONAssert;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class GetConfigJsonActionItTest extends BaseActionItTest {
     @Test
@@ -38,9 +38,9 @@ class GetConfigJsonActionItTest extends BaseActionItTest {
         CreateConfigAction createConfigAction = createConfigAction(filename);
         UpdateConfigAction updateConfigAction = updateConfigAction(filename);
 
-        GetConfigJsonAction getConfigJsonAction = new GetConfigJsonAction();
-        getConfigJsonAction.setActionId("id-1");
-        getConfigJsonAction.setFilename(filename);
+        GetConfigJsonAction getConfigJsonAction = new GetConfigJsonAction()
+                .setActionId("id-1")
+                .setFilename(filename);
 
         ActionsRunner actionsRunner = actionRunner()
                 .registerLoginSequence()
@@ -53,7 +53,7 @@ class GetConfigJsonActionItTest extends BaseActionItTest {
 
         //then
         GetConfigJsonActionResponse actual = responseRecorder.getRecorderResponse("id-1", GetConfigJsonActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         String expectedStr = """
                 {
                     "brand-new-category":{
@@ -76,10 +76,10 @@ class GetConfigJsonActionItTest extends BaseActionItTest {
         CreateConfigAction createConfigAction = createConfigAction(filename);
         UpdateConfigAction updateConfigAction = updateConfigAction(filename);
 
-        GetConfigJsonAction getConfigJsonAction = new GetConfigJsonAction();
-        getConfigJsonAction.setActionId("id-1");
-        getConfigJsonAction.setFilename(filename);
-        getConfigJsonAction.setCategory("brand-new-category");
+        GetConfigJsonAction getConfigJsonAction = new GetConfigJsonAction()
+                .setActionId("id-1")
+                .setFilename(filename)
+                .setCategory("brand-new-category");
 
         ActionsRunner actionsRunner = actionRunner()
                 .registerLoginSequence()
@@ -92,7 +92,7 @@ class GetConfigJsonActionItTest extends BaseActionItTest {
 
         //then
         GetConfigJsonActionResponse actual = responseRecorder.getRecorderResponse("id-1", GetConfigJsonActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         String expectedStr = """
                 {
                     "brand-new-category":{
@@ -112,10 +112,10 @@ class GetConfigJsonActionItTest extends BaseActionItTest {
         CreateConfigAction createConfigAction = createConfigAction(filename);
         UpdateConfigAction updateConfigAction = updateConfigAction(filename);
 
-        GetConfigJsonAction getConfigJsonAction = new GetConfigJsonAction();
-        getConfigJsonAction.setActionId("id-1");
-        getConfigJsonAction.setFilename(filename);
-        getConfigJsonAction.setFilter("var=value");
+        GetConfigJsonAction getConfigJsonAction = new GetConfigJsonAction()
+                .setActionId("id-1")
+                .setFilename(filename)
+                .setFilter("var=value");
 
         ActionsRunner actionsRunner = actionRunner()
                 .registerLoginSequence()
@@ -128,7 +128,7 @@ class GetConfigJsonActionItTest extends BaseActionItTest {
 
         //then
         GetConfigJsonActionResponse actual = responseRecorder.getRecorderResponse("id-1", GetConfigJsonActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         String expectedStr = """
                 {
                     "again-new-category":{
@@ -140,39 +140,37 @@ class GetConfigJsonActionItTest extends BaseActionItTest {
     }
 
     private static CreateConfigAction createConfigAction(String filename) {
-        CreateConfigAction createConfigAction = new CreateConfigAction();
-        createConfigAction.setActionId("config-1");
-        createConfigAction.setFilename(filename);
-        return createConfigAction;
+        return new CreateConfigAction()
+                .setActionId("config-1")
+                .setFilename(filename);
     }
 
     private static UpdateConfigAction updateConfigAction(String filename) {
-        NewCat config1 = new NewCat();
-        config1.setCat("brand-new-category");
+        NewCat config1 = new NewCat()
+                .setCat("brand-new-category");
 
-        Append config2 = new Append();
-        config2.setCat("brand-new-category");
-        config2.setVar("some-variable");
-        config2.setValue("some-value");
+        Append config2 = new Append()
+                .setCat("brand-new-category")
+                .setVar("some-variable")
+                .setValue("some-value");
 
-        Append config3 = new Append();
-        config3.setCat("brand-new-category");
-        config3.setVar("another-variable");
-        config3.setValue("another-value");
+        Append config3 = new Append()
+                .setCat("brand-new-category")
+                .setVar("another-variable")
+                .setValue("another-value");
 
-        NewCat config4 = new NewCat();
-        config4.setCat("again-new-category");
+        NewCat config4 = new NewCat()
+                .setCat("again-new-category");
 
-        Append config5 = new Append();
-        config5.setCat("again-new-category");
-        config5.setVar("var");
-        config5.setValue("value");
+        Append config5 = new Append()
+                .setCat("again-new-category")
+                .setVar("var")
+                .setValue("value");
 
-        UpdateConfigAction updateConfigAction = new UpdateConfigAction();
-        updateConfigAction.setActionId("config-2");
-        updateConfigAction.setSrcFilename(filename);
-        updateConfigAction.setDstFilename(filename);
-        updateConfigAction.setConfigs(List.of(config1, config2, config3, config4, config5));
-        return updateConfigAction;
+        return new UpdateConfigAction()
+                .setActionId("config-2")
+                .setSourceFilename(filename)
+                .setDestinationFilename(filename)
+                .setConfigs(List.of(config1, config2, config3, config4, config5));
     }
 }

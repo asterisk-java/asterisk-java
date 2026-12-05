@@ -24,8 +24,8 @@ import java.time.Instant;
 
 import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.asteriskjava.ami.action.api.response.ResponseType.error;
-import static org.asteriskjava.ami.action.api.response.ResponseType.success;
+import static org.asteriskjava.ami.action.api.response.ResponseType.ERROR;
+import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
 class CommandActionItTest extends BaseActionItTest {
     @Test
@@ -33,9 +33,9 @@ class CommandActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        CommandAction commandAction = new CommandAction();
-        commandAction.setActionId("id-1");
-        commandAction.setCommand("invalid command");
+        CommandAction commandAction = new CommandAction()
+                .setActionId("id-1")
+                .setCommand("invalid command");
 
         ActionsRunner actionsRunner = actionRunner()
                 .withFixedTime(now)
@@ -47,7 +47,7 @@ class CommandActionItTest extends BaseActionItTest {
 
         //then
         CommandActionResponse actual = responseRecorder.getRecorderResponse("id-1", CommandActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(error);
+        assertThat(actual.getResponse()).isEqualTo(ERROR);
         assertThat(actual.getMessage()).isEqualTo("Command output follows");
         assertThat(actual.getOutput()).containsExactly("No such command 'invalid command' (type 'core show help invalid command' for other possible commands)");
     }
@@ -57,9 +57,9 @@ class CommandActionItTest extends BaseActionItTest {
         //given
         Instant now = now();
 
-        CommandAction commandAction = new CommandAction();
-        commandAction.setActionId("id-1");
-        commandAction.setCommand("core show applications");
+        CommandAction commandAction = new CommandAction()
+                .setActionId("id-1")
+                .setCommand("core show applications");
 
         ActionsRunner actionsRunner = actionRunner()
                 .withFixedTime(now)
@@ -71,10 +71,10 @@ class CommandActionItTest extends BaseActionItTest {
 
         //then
         CommandActionResponse actual = responseRecorder.getRecorderResponse("id-1", CommandActionResponse.class);
-        assertThat(actual.getResponse()).isEqualTo(success);
+        assertThat(actual.getResponse()).isEqualTo(SUCCESS);
         assertThat(actual.getMessage()).isEqualTo("Command output follows");
         assertThat(actual.getOutput())
-                .contains("VoiceMailPlayMsg: Play a single voice mail msg from a mailbox by msg id.")
-                .anyMatch(line -> line.matches("-= \\d+ Applications Registered =-"));
+                .anyMatch(line -> line.strip().equals("VoiceMailPlayMsg: Play a single voice mail msg from a mailbox by msg id."))
+                .anyMatch(line -> line.strip().matches("-= \\d+ Applications Registered =-"));
     }
 }

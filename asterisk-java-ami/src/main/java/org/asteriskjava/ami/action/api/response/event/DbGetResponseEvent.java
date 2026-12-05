@@ -15,6 +15,7 @@
  */
 package org.asteriskjava.ami.action.api.response.event;
 
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 /**
  * @author Piotr Olaszewski
  * @since 4.0.0
@@ -22,29 +23,33 @@ package org.asteriskjava.ami.action.api.response.event;
 public class DbGetResponseEvent extends ResponseEvent {
     private String family;
     private String key;
-    private String val;
+    @AsteriskName("Val")
+    private String value;
 
     public String getFamily() {
         return family;
     }
 
-    public void setFamily(String family) {
+    public DbGetResponseEvent setFamily(String family) {
         this.family = family;
+        return this;
     }
 
     public String getKey() {
         return key;
     }
 
-    public void setKey(String key) {
+    public DbGetResponseEvent setKey(String key) {
         this.key = key;
+        return this;
     }
 
-    public String getVal() {
-        return val;
+    public String getValue() {
+        return value;
     }
 
-    public void setVal(String val) {
-        this.val = val;
+    public DbGetResponseEvent setValue(String value) {
+        this.value = value;
+        return this;
     }
 }
