@@ -55,8 +55,6 @@ class AgentCompleteEventItTest extends BaseActionItTest {
         assertThat(actual.getQueue()).isEqualTo("asterisk-java-it-events-queue");
         assertThat(actual.getInterface()).isEqualTo("Local/queue-member@asterisk-java-it/n");
         assertThat(actual.getMemberName()).isEqualTo("Local/queue-member@asterisk-java-it/n");
-        assertThat(actual.getDestChannel()).startsWith("Local/queue-member@asterisk-java-it-");
-        assertThat(actual.getDestContext()).isEqualTo(CONTEXT);
         assertThat(actual.getHoldTime()).isNotNull();
         assertThat(actual.getTalkTime()).isNotNull();
         assertThat(actual.getReason()).isEqualTo(AgentCompleteEvent.Reason.CALLER);

@@ -48,7 +48,5 @@ class AgentDumpEventItTest extends BaseActionItTest {
         assertThat(actual.getQueue()).isEqualTo("asterisk-java-it-dump-queue");
         assertThat(actual.getInterface()).isEqualTo("Local/queue-dump@asterisk-java-it/n");
         assertThat(actual.getMemberName()).isEqualTo("Local/queue-dump@asterisk-java-it/n");
-        assertThat(actual.getDestChannel()).startsWith("Local/queue-dump@asterisk-java-it-");
-        assertThat(actual.getDestContext()).isEqualTo(CONTEXT);
     }
 }

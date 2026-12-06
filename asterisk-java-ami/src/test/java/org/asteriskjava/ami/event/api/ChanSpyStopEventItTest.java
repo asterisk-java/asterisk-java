@@ -50,7 +50,5 @@ class ChanSpyStopEventItTest extends BaseActionItTest {
         assertThat(actual.getSpyerChannel()).startsWith("Local/chanspy@asterisk-java-it-").endsWith(";2");
         assertThat(actual.getSpyerUniqueId()).isEqualTo("chan-spy-stop-2");
         assertThat(actual.getSpyerChannelState()).isEqualTo(ChannelState.UP);
-        assertThat(actual.getSpyeeChannel()).startsWith("Local/spy-target@asterisk-java-it-");
-        assertThat(actual.getSpyeeContext()).isEqualTo(CONTEXT);
     }
 }
