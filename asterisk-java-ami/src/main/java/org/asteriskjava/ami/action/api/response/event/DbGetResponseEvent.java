@@ -16,11 +16,13 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 /**
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class DbGetResponseEvent extends ResponseEvent {
+@AsteriskName("DBGetResponse")
+public class DbGetResponseEvent extends ManagerEvent {
     private String family;
     private String key;
     @AsteriskName("Val")

@@ -16,7 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.ListCommandsAction;
-import org.asteriskjava.ami.databind.annotation.AsteriskAttributesBucket;
+import org.asteriskjava.ami.databind.annotation.AsteriskAttributes;
 
 import java.util.Map;
 
@@ -27,7 +27,7 @@ import java.util.Map;
  * @since 4.0.0
  */
 public class ListCommandActionResponse extends ManagerActionResponse {
-    @AsteriskAttributesBucket
+    @AsteriskAttributes
     private Map<String, String> commands;
 
     public Map<String, String> getCommands() {

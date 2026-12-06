@@ -15,6 +15,9 @@
  */
 package org.asteriskjava.ami.action.annotation;
 
+import org.asteriskjava.ami.event.api.ManagerEvent;
+
+import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
@@ -31,11 +34,13 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
+@Documented
 @Target(TYPE)
 @Retention(RUNTIME)
 public @interface GeneratedEvents {
     /**
-     * The events, matched by name.
+     * The events, matched by the event name of their class (see
+     * {@link org.asteriskjava.ami.event.ManagerEventTypes#nameOf(Class)}).
      */
     Event[] value();
 
@@ -51,9 +56,7 @@ public @interface GeneratedEvents {
     String field() default "";
 
     @interface Event {
-        Class<?> value();
-
-        String name();
+        Class<? extends ManagerEvent> value();
 
         /**
          * Whether this event ends the events of the action.

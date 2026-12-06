@@ -42,9 +42,9 @@ import org.asteriskjava.ami.action.api.response.event.OutboundRegistrationDetail
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "OutboundRegistrationDetail", value = OutboundRegistrationDetailEvent.class),
-        @GeneratedEvents.Event(name = "AuthDetail", value = AuthDetailEvent.class),
-        @GeneratedEvents.Event(name = "OutboundRegistrationDetailComplete", value = OutboundRegistrationDetailCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(OutboundRegistrationDetailEvent.class),
+        @GeneratedEvents.Event(AuthDetailEvent.class),
+        @GeneratedEvents.Event(value = OutboundRegistrationDetailCompleteEvent.class, complete = true)
 })
 public class PjsipShowRegistrationsOutboundAction extends AbstractManagerAction {
     @Override

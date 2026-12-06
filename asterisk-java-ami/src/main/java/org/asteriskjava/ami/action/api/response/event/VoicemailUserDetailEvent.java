@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.VoicemailUserStatusAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Duration;
 
@@ -27,7 +28,7 @@ import java.time.Duration;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class VoicemailUserDetailEvent extends ResponseEvent {
+public class VoicemailUserDetailEvent extends ManagerEvent {
     @AsteriskName("VMContext")
     private String vmContext;
     private String voiceMailbox;

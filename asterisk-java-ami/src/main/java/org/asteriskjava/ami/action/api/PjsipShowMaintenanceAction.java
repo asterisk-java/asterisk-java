@@ -19,7 +19,7 @@ import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.PjsipMaintenanceStatusCompleteEvent;
-import org.asteriskjava.ami.action.api.response.event.PjsipMaintenanceStatusEvent;
+import org.asteriskjava.ami.event.api.PjsipMaintenanceStatusEvent;
 import org.asteriskjava.core.annotation.Since;
 
 /**
@@ -41,8 +41,8 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.20.0", "22.10.0", "23.4.0", "24.0.0"})
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "PJSIPMaintenanceStatus", value = PjsipMaintenanceStatusEvent.class),
-        @GeneratedEvents.Event(name = "PJSIPMaintenanceStatusComplete", value = PjsipMaintenanceStatusCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(PjsipMaintenanceStatusEvent.class),
+        @GeneratedEvents.Event(value = PjsipMaintenanceStatusCompleteEvent.class, complete = true)
 })
 public class PjsipShowMaintenanceAction extends AbstractManagerAction {
     private String endpoint;

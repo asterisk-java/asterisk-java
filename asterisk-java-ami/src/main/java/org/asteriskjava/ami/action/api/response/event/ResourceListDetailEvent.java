@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.PjsipShowResourceListsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Duration;
 
@@ -28,7 +29,7 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class ResourceListDetailEvent extends ResponseEvent {
+public class ResourceListDetailEvent extends ManagerEvent {
     private String objectType;
     private String objectName;
     private Boolean fullState;

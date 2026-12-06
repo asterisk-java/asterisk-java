@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.HangupAction;
 import org.asteriskjava.ami.action.api.PjsipHangupAction;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code ChannelHungup}, sent in response to {@link HangupAction}, {@link PjsipHangupAction}.
@@ -24,7 +25,7 @@ import org.asteriskjava.ami.action.api.PjsipHangupAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class ChannelHungupEvent extends ResponseEvent {
+public class ChannelHungupEvent extends ManagerEvent {
     private String channel;
 
     public String getChannel() {

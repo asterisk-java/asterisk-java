@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.SkinnyLinesAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
 
 /**
@@ -25,5 +26,6 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.0.0"})
+@AsteriskName("LinelistComplete")
 public class LineListCompleteEvent extends ListCompleteEvent {
 }

@@ -16,6 +16,8 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.PriShowSpansAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code PRIShowSpans}, sent in response to {@link PriShowSpansAction}.
@@ -23,7 +25,8 @@ import org.asteriskjava.ami.action.api.PriShowSpansAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class PriShowSpansEvent extends ResponseEvent {
+@AsteriskName("PRIShowSpans")
+public class PriShowSpansEvent extends ManagerEvent {
     private Integer span;
     private Integer dChannel;
     private String order;

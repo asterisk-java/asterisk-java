@@ -17,8 +17,8 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.PresenceState;
-import org.asteriskjava.ami.action.api.response.event.PresenceStateChangeEvent;
 import org.asteriskjava.ami.action.api.response.event.PresenceStateListCompleteEvent;
+import org.asteriskjava.ami.event.api.PresenceStateChangeEvent;
 import org.asteriskjava.ami.utils.ActionsRunner;
 import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Test;

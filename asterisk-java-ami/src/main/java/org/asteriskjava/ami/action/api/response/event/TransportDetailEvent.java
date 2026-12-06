@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.PjsipShowEndpointAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Duration;
 
@@ -29,7 +30,7 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class TransportDetailEvent extends ResponseEvent {
+public class TransportDetailEvent extends ManagerEvent {
     private String objectType;
     private String objectName;
     private String externalSignalingHostname;

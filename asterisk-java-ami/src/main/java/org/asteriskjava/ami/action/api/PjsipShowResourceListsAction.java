@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.ResourceListDetailEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "ResourceListDetail", value = ResourceListDetailEvent.class),
-        @GeneratedEvents.Event(name = "ResourceListDetailComplete", value = ResourceListDetailCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(ResourceListDetailEvent.class),
+        @GeneratedEvents.Event(value = ResourceListDetailCompleteEvent.class, complete = true)
 })
 public class PjsipShowResourceListsAction extends AbstractManagerAction {
     @Override

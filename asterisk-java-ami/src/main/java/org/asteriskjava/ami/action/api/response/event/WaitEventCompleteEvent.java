@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.WaitEventAction;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code WaitEventComplete}, sent in response to {@link WaitEventAction}.
@@ -23,5 +24,5 @@ import org.asteriskjava.ami.action.api.WaitEventAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class WaitEventCompleteEvent extends ResponseEvent {
+public class WaitEventCompleteEvent extends ManagerEvent {
 }

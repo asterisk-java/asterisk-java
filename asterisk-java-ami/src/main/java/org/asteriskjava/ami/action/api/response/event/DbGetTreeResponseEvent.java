@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.DbGetTreeAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code DBGetTreeResponse}, sent in response to {@link DbGetTreeAction}.
@@ -24,7 +25,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class DbGetTreeResponseEvent extends ResponseEvent {
+@AsteriskName("DBGetTreeResponse")
+public class DbGetTreeResponseEvent extends ManagerEvent {
     private String key;
     @AsteriskName("Val")
     private String value;

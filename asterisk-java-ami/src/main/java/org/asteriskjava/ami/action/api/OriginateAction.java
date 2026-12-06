@@ -19,10 +19,9 @@ import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.action.api.response.event.OriginateResponseEvent;
-import org.asteriskjava.ami.databind.annotation.AsteriskConverter;
+import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
-import org.asteriskjava.ami.databind.converter.CommaConverter;
 import org.asteriskjava.core.annotation.Since;
 
 import java.time.Duration;
@@ -54,7 +53,7 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.ACT
  */
 @ExpectedResponse(DefaultActionResponse.class)
 @GeneratedEvents(value = {
-        @GeneratedEvents.Event(name = "OriginateResponse", value = OriginateResponseEvent.class, complete = true)
+        @GeneratedEvents.Event(value = OriginateResponseEvent.class, complete = true)
 }, trigger = ACTION_FIELD, field = "Async")
 public class OriginateAction extends AbstractManagerAction {
     private String channel;
@@ -73,7 +72,7 @@ public class OriginateAction extends AbstractManagerAction {
     private String account;
     private Boolean earlyMedia;
     private Boolean async;
-    @AsteriskConverter(CommaConverter.class)
+    @AsteriskCommaSeparated
     private List<String> codecs;
     private String channelId;
     private String otherChannelId;

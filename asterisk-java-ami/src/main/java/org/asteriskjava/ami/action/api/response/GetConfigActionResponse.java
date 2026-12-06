@@ -16,7 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.GetConfigAction;
-import org.asteriskjava.ami.databind.annotation.AsteriskAttributesBucket;
+import org.asteriskjava.ami.databind.annotation.AsteriskAttributes;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 import java.util.List;
@@ -38,7 +38,7 @@ public class GetConfigActionResponse extends ManagerActionResponse {
 
     @AsteriskName("Category")
     private List<String> categories;
-    @AsteriskAttributesBucket
+    @AsteriskAttributes
     private Map<String, List<String>> attributes;
 
     /**

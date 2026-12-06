@@ -19,7 +19,7 @@ import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ExtensionStateListCompleteEvent;
-import org.asteriskjava.ami.action.api.response.event.ExtensionStatusEvent;
+import org.asteriskjava.ami.event.api.ExtensionStatusEvent;
 
 /**
  * List the current known extension states.
@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.ExtensionStatusEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "ExtensionStatus", value = ExtensionStatusEvent.class),
-        @GeneratedEvents.Event(name = "ExtensionStateListComplete", value = ExtensionStateListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(ExtensionStatusEvent.class),
+        @GeneratedEvents.Event(value = ExtensionStateListCompleteEvent.class, complete = true)
 })
 public class ExtensionStateListAction extends AbstractManagerAction {
     @Override

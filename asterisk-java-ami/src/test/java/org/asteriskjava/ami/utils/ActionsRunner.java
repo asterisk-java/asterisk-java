@@ -20,6 +20,11 @@ import org.asteriskjava.ami.action.api.LoginAction;
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
 import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
+import org.asteriskjava.ami.databind.AsteriskDecoder;
+import org.asteriskjava.ami.event.ManagerEventTypes;
+import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.asteriskjava.ami.event.api.UnknownEvent;
+import org.asteriskjava.ami.event.api.UserEvent;
 import org.asteriskjava.ami.test.AmiExchange;
 import org.asteriskjava.ami.test.AmiFrame;
 import org.asteriskjava.ami.test.AmiTestClient;
@@ -29,11 +34,13 @@ import java.nio.file.Path;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Consumer;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
@@ -51,8 +58,14 @@ import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
  * event list), so an action can be built from the previous response. Waiting is limited by a timeout; a missing
  * response fails the run with the whole traffic in the message. The traffic is written to the file given in
  * {@link #recordTrafficTo(Path)}.
+ * <p>
+ * Events that do not belong to an action are awaited with {@link #awaitEvent(Class, String...)}: the awaited event is
+ * decoded into its class and recorded, see {@link ResponseRecorder#getEvent(Class)}. Decoding is strict: a header that
+ * the class does not know (it would end up in {@link ManagerEvent#getAttributes()}) fails the run.
  */
 public class ActionsRunner {
+    private static final AsteriskDecoder asteriskDecoder = new AsteriskDecoder();
+
     private final List<RegisteredAction> actions = new LinkedList<>();
     private final AsteriskContainer asteriskDocker;
 
@@ -107,10 +120,53 @@ public class ActionsRunner {
      * {@code BridgeEnter} of a channel. {@code headers} are pairs of a header name and its expected value.
      */
     public ActionsRunner awaitEvent(String eventName, String... headers) {
+        Predicate<AmiFrame> predicate = eventPredicate(eventName, headers);
+        String description = "event %s %s".formatted(eventName, String.join(" ", headers));
+        actions.add(new RegisteredAction(null, null, (client, recorder) -> client.awaitEvent(predicate, description)));
+        return this;
+    }
+
+    /**
+     * Waits, before the next registered action is sent, for an event of the given class (matched by its event name,
+     * see {@link ManagerEventTypes#nameOf(Class)}) that does not belong to an action. {@code headers} are pairs of a
+     * header name and its expected value. The event is decoded strictly and recorded, see
+     * {@link ResponseRecorder#getEvent(Class)}.
+     */
+    public ActionsRunner awaitEvent(Class<? extends ManagerEvent> eventClass, String... headers) {
+        String eventName = ManagerEventTypes.nameOf(eventClass);
+        if (eventName == null) {
+            throw new IllegalArgumentException("%s is not in ManagerEventTypes".formatted(eventClass.getName()));
+        }
+        Predicate<AmiFrame> predicate = eventPredicate(eventName, headers);
+        String description = "event %s %s".formatted(eventName, String.join(" ", headers));
+        actions.add(new RegisteredAction(null, null, (client, recorder) -> {
+            AmiFrame frame = client.awaitEvent(predicate, description);
+            recorder.recordEvent(decodeStrictly(frame, eventClass));
+        }));
+        return this;
+    }
+
+    /**
+     * Runs a step, e.g. a login on another connection, after the previous action or event and before the next one.
+     */
+    public ActionsRunner perform(Step step) {
+        actions.add(new RegisteredAction(null, null, (client, recorder) -> {
+            try {
+                step.run();
+            } catch (RuntimeException | Error e) {
+                throw e;
+            } catch (Exception e) {
+                throw new IllegalStateException("Step failed", e);
+            }
+        }));
+        return this;
+    }
+
+    private static Predicate<AmiFrame> eventPredicate(String eventName, String... headers) {
         if (headers.length % 2 != 0) {
             throw new IllegalArgumentException("Headers must be pairs of a name and a value");
         }
-        Predicate<AmiFrame> predicate = frame -> {
+        return frame -> {
             if (!eventName.equalsIgnoreCase(frame.eventName())) {
                 return false;
             }
@@ -121,9 +177,17 @@ public class ActionsRunner {
             }
             return true;
         };
-        String description = "event %s %s".formatted(eventName, String.join(" ", headers));
-        actions.add(new RegisteredAction(null, null, client -> client.awaitEvent(predicate, description)));
-        return this;
+    }
+
+    private static <T extends ManagerEvent> T decodeStrictly(AmiFrame frame, Class<T> eventClass) {
+        T event = asteriskDecoder.decode(frame.fields(), eventClass);
+        Map<String, String> unknown = event.getAttributes();
+        boolean free = event instanceof UserEvent || event instanceof UnknownEvent;
+        if (!free && unknown != null && !unknown.isEmpty()) {
+            throw new AssertionError("%s does not know the headers %s of:%n%s"
+                    .formatted(eventClass.getSimpleName(), unknown.keySet(), frame.raw()));
+        }
+        return event;
     }
 
     public <A extends ManagerAction> ActionsRunner registerAction(Class<A> actionClass, ManagerAction managerAction) {
@@ -143,7 +207,7 @@ public class ActionsRunner {
                 ManagerActionResponse previousResponse = null;
                 for (RegisteredAction registeredAction : actions) {
                     if (registeredAction.await() != null) {
-                        registeredAction.await().accept(client);
+                        registeredAction.await().accept(client, responseRecorder);
                         continue;
                     }
                     ManagerAction managerAction = registeredAction.provider().apply(previousResponse);
@@ -173,13 +237,19 @@ public class ActionsRunner {
     private record RegisteredAction(
             Class<? extends ManagerAction> actionClass,
             Function<ManagerActionResponse, ManagerAction> provider,
-            Consumer<AmiTestClient> await
+            BiConsumer<AmiTestClient, ResponseRecorder> await
     ) {
+    }
+
+    @FunctionalInterface
+    public interface Step {
+        void run() throws Exception;
     }
 
     public static class ResponseRecorder {
         private final String amiVersion;
         private final Map<String, AmiExchange> exchanges = new ConcurrentHashMap<>();
+        private final List<ManagerEvent> events = new CopyOnWriteArrayList<>();
 
         private ResponseRecorder(String amiVersion) {
             this.amiVersion = amiVersion;
@@ -187,6 +257,34 @@ public class ActionsRunner {
 
         private void record(String actionId, AmiExchange exchange) {
             exchanges.put(actionId, exchange);
+        }
+
+        private void recordEvent(ManagerEvent event) {
+            events.add(event);
+        }
+
+        /**
+         * The first event of the given class awaited with {@link ActionsRunner#awaitEvent(Class, String...)}.
+         */
+        public <T extends ManagerEvent> T getEvent(Class<T> clazz) {
+            List<T> matching = getEvents(clazz);
+            if (matching.isEmpty()) {
+                throw new AssertionError("No %s was awaited".formatted(clazz.getSimpleName()));
+            }
+            return matching.get(0);
+        }
+
+        /**
+         * Events of the given class awaited with {@link ActionsRunner#awaitEvent(Class, String...)}, in order.
+         */
+        public <T extends ManagerEvent> List<T> getEvents(Class<T> clazz) {
+            List<T> matching = new ArrayList<>();
+            for (ManagerEvent event : events) {
+                if (clazz.isInstance(event)) {
+                    matching.add(clazz.cast(event));
+                }
+            }
+            return matching;
         }
 
         /**

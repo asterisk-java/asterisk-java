@@ -15,23 +15,34 @@
  */
 package org.asteriskjava.ami.databind.annotation;
 
+import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
 import static java.lang.annotation.ElementType.FIELD;
+import static java.lang.annotation.ElementType.TYPE;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
- * Marker annotation that can be used to define a logical property name.
+ * Name that Asterisk uses in a frame when it differs from the Java name:
+ * <ul>
+ *     <li>on a field, the header: {@code @AsteriskName("Exten")} on {@code extension} for {@code Exten: 100};</li>
+ *     <li>on an enum constant, the value: {@code @AsteriskName("leastrecent")} on {@code LEAST_RECENT};</li>
+ *     <li>on an event class, the event: {@code @AsteriskName("Newchannel")} on {@code NewChannelEvent} for
+ *     {@code Event: Newchannel}. Without it the event name is the simple class name without the {@code Event}
+ *     suffix ({@code AgentCalledEvent} is {@code AgentCalled}).</li>
+ * </ul>
  *
  * @author Piotr Olaszewski
+ * @see org.asteriskjava.ami.event.ManagerEventTypes
  * @since 4.0.0
  */
-@Target({FIELD})
+@Documented
+@Target({TYPE, FIELD})
 @Retention(RUNTIME)
 public @interface AsteriskName {
     /**
-     * Defines the name of the logical property, i.e., the AMI action field name.
+     * The name Asterisk uses.
      */
-    String value() default "";
+    String value();
 }

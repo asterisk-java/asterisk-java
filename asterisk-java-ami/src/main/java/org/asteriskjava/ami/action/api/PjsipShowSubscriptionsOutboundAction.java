@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.OutboundSubscriptionDetail
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "OutboundSubscriptionDetail", value = OutboundSubscriptionDetailEvent.class),
-        @GeneratedEvents.Event(name = "OutboundSubscriptionDetailComplete", value = OutboundSubscriptionDetailCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(OutboundSubscriptionDetailEvent.class),
+        @GeneratedEvents.Event(value = OutboundSubscriptionDetailCompleteEvent.class, complete = true)
 })
 public class PjsipShowSubscriptionsOutboundAction extends AbstractManagerAction {
     @Override

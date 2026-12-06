@@ -20,8 +20,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.StatusCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.StatusEvent;
-import org.asteriskjava.ami.databind.annotation.AsteriskConverter;
-import org.asteriskjava.ami.databind.converter.CommaConverter;
+import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
 
 import java.util.List;
 
@@ -44,12 +43,12 @@ import java.util.List;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "Status", value = StatusEvent.class),
-        @GeneratedEvents.Event(name = "StatusComplete", value = StatusCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(StatusEvent.class),
+        @GeneratedEvents.Event(value = StatusCompleteEvent.class, complete = true)
 })
 public class StatusAction extends AbstractManagerAction {
     private String channel;
-    @AsteriskConverter(CommaConverter.class)
+    @AsteriskCommaSeparated
     private List<String> variables;
     private Boolean allVariables;
 

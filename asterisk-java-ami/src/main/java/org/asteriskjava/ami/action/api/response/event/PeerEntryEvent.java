@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.IaxPeerListAction;
 import org.asteriskjava.ami.action.api.IaxPeersAction;
 import org.asteriskjava.ami.action.api.SipPeersAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code PeerEntry}, sent in response to {@link IaxPeerListAction}, {@link IaxPeersAction},
@@ -27,7 +28,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class PeerEntryEvent extends ResponseEvent {
+public class PeerEntryEvent extends ManagerEvent {
     @AsteriskName("Channeltype")
     private String channelType;
     private String objectName;

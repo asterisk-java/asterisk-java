@@ -17,6 +17,8 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.MeetMeListRoomsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Duration;
 
@@ -26,7 +28,8 @@ import java.time.Duration;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class MeetMeListRoomsEvent extends ResponseEvent {
+@AsteriskName("MeetmeListRooms")
+public class MeetMeListRoomsEvent extends ManagerEvent {
     private String conference;
     private Integer parties;
     private String marked;

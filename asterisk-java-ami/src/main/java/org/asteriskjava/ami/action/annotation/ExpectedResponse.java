@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.annotation;
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
 
+import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 
@@ -31,6 +32,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * @author Stefan Reuter
  * @since 1.0.0
  */
+@Documented
 @Target(TYPE)
 @Retention(RUNTIME)
 public @interface ExpectedResponse {

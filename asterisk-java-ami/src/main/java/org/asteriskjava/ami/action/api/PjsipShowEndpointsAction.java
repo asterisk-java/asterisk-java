@@ -41,8 +41,8 @@ import org.asteriskjava.ami.action.api.response.event.EndpointListEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "EndpointList", value = EndpointListEvent.class),
-        @GeneratedEvents.Event(name = "EndpointListComplete", value = EndpointListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(EndpointListEvent.class),
+        @GeneratedEvents.Event(value = EndpointListCompleteEvent.class, complete = true)
 })
 public class PjsipShowEndpointsAction extends AbstractManagerAction {
     @Override

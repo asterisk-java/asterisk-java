@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.PjsipShowRegistrationInboundContactStatus
 import org.asteriskjava.ami.action.api.response.ContactStatus;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -33,7 +34,7 @@ import static java.time.temporal.ChronoUnit.MICROS;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class ContactStatusDetailEvent extends ResponseEvent {
+public class ContactStatusDetailEvent extends ManagerEvent {
     @AsteriskName("AOR")
     private String aor;
     @AsteriskName("URI")

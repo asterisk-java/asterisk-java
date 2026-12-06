@@ -42,7 +42,7 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.SUC
  */
 @ExpectedResponse(DefaultActionResponse.class)
 @GeneratedEvents(value = {
-        @GeneratedEvents.Event(name = "FAXSession", value = FaxSessionEvent.class, complete = true)
+        @GeneratedEvents.Event(value = FaxSessionEvent.class, complete = true)
 }, trigger = SUCCESS)
 public class FaxSessionAction extends AbstractManagerAction {
     private Integer sessionNumber;

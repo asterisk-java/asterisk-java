@@ -39,8 +39,8 @@ import org.asteriskjava.ami.action.api.response.event.ParkingLotsCompleteEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "Parkinglot", value = ParkingLotEvent.class),
-        @GeneratedEvents.Event(name = "ParkinglotsComplete", value = ParkingLotsCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(ParkingLotEvent.class),
+        @GeneratedEvents.Event(value = ParkingLotsCompleteEvent.class, complete = true)
 })
 public class ParkinglotsAction extends AbstractManagerAction {
     @Override

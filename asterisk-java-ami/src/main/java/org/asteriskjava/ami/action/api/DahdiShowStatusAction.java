@@ -41,8 +41,8 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.8.0", "22.0.0", "23.0.0", "24.0.0"})
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "DAHDIShowStatus", value = DahdiShowStatusEvent.class),
-        @GeneratedEvents.Event(name = "DAHDIShowStatusComplete", value = DahdiShowStatusCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(DahdiShowStatusEvent.class),
+        @GeneratedEvents.Event(value = DahdiShowStatusCompleteEvent.class, complete = true)
 })
 public class DahdiShowStatusAction extends AbstractManagerAction {
     @Override

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.ConfbridgeListRoomsAction;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code ConfbridgeListRooms}, sent in response to {@link ConfbridgeListRoomsAction}.
@@ -23,7 +24,7 @@ import org.asteriskjava.ami.action.api.ConfbridgeListRoomsAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class ConfbridgeListRoomsEvent extends ResponseEvent {
+public class ConfbridgeListRoomsEvent extends ManagerEvent {
     private String conference;
     private Integer parties;
     private Integer marked;

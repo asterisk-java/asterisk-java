@@ -16,10 +16,9 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.StatusAction;
-import org.asteriskjava.ami.databind.annotation.AsteriskDeserialize;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
-import org.asteriskjava.ami.databind.deserializer.AsteriskMapDeserializer;
+import org.asteriskjava.ami.event.api.AbstractChannelEvent;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -31,7 +30,7 @@ import java.util.Map;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class StatusEvent extends AbstractChannelResponseEvent {
+public class StatusEvent extends AbstractChannelEvent {
     private String type;
     @AsteriskName("DNID")
     private String dnid;
@@ -59,7 +58,6 @@ public class StatusEvent extends AbstractChannelResponseEvent {
     @AsteriskDuration
     private Duration seconds;
     @AsteriskName("Variable")
-    @AsteriskDeserialize(deserializer = AsteriskMapDeserializer.class)
     private Map<String, String> variables;
 
     /**

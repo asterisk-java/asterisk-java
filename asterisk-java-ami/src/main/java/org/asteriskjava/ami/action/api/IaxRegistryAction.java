@@ -37,8 +37,8 @@ import org.asteriskjava.ami.action.api.response.event.RegistryEntryEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "RegistryEntry", value = RegistryEntryEvent.class),
-        @GeneratedEvents.Event(name = "RegistrationsComplete", value = RegistrationsCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(RegistryEntryEvent.class),
+        @GeneratedEvents.Event(value = RegistrationsCompleteEvent.class, complete = true)
 })
 public class IaxRegistryAction extends AbstractManagerAction {
     @Override

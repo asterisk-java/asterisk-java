@@ -41,8 +41,8 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.5.0", "22.0.0", "23.0.0", "24.0.0"})
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "VoicemailBoxDetail", value = VoicemailBoxDetailEvent.class),
-        @GeneratedEvents.Event(name = "VoicemailBoxDetailComplete", value = VoicemailBoxDetailCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(VoicemailBoxDetailEvent.class),
+        @GeneratedEvents.Event(value = VoicemailBoxDetailCompleteEvent.class, complete = true)
 })
 public class VoicemailBoxSummaryAction extends AbstractManagerAction {
     private String context;

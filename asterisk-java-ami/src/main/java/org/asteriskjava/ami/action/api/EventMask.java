@@ -122,6 +122,11 @@ public enum EventMask {
     @AsteriskName("message")
     MESSAGE,
     /**
+     * All classes. Asterisk adds it to the {@code Privilege} of every event.
+     */
+    @AsteriskName("all")
+    ALL,
+    /**
      * Allows to receive all events.
      */
     @AsteriskName("on")
@@ -131,4 +136,8 @@ public enum EventMask {
      */
     @AsteriskName("off")
     OFF,
+    /**
+     * A class this library does not know, read from the {@code Privilege} of an event; never sent.
+     */
+    UNKNOWN,
 }

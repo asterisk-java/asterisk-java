@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.AorListEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "AorList", value = AorListEvent.class),
-        @GeneratedEvents.Event(name = "AorListComplete", value = AorListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(AorListEvent.class),
+        @GeneratedEvents.Event(value = AorListCompleteEvent.class, complete = true)
 })
 public class PjsipShowAorsAction extends AbstractManagerAction {
     @Override

@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.PjsipShowRegistrationsOutboundAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Duration;
 
@@ -27,7 +28,7 @@ import java.time.Duration;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class OutboundRegistrationDetailEvent extends ResponseEvent {
+public class OutboundRegistrationDetailEvent extends ManagerEvent {
     private String objectType;
     private String objectName;
     private Integer maxRetries;
@@ -44,7 +45,8 @@ public class OutboundRegistrationDetailEvent extends ResponseEvent {
     @AsteriskDuration
     private Duration expiration;
     private String transport;
-    private Boolean line;
+    @AsteriskName("Line")
+    private Boolean lineParameter;
     private String contactUser;
     private String endpoint;
     @AsteriskDuration
@@ -228,12 +230,12 @@ public class OutboundRegistrationDetailEvent extends ResponseEvent {
     /**
      * Whether to add a 'line' parameter to the Contact for inbound call matching.
      */
-    public Boolean getLine() {
-        return line;
+    public Boolean getLineParameter() {
+        return lineParameter;
     }
 
-    public OutboundRegistrationDetailEvent setLine(Boolean line) {
-        this.line = line;
+    public OutboundRegistrationDetailEvent setLineParameter(Boolean lineParameter) {
+        this.lineParameter = lineParameter;
         return this;
     }
 

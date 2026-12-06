@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.OriginateAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code OriginateResponse}, sent in response to {@link OriginateAction}.
@@ -24,7 +25,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class OriginateResponseEvent extends ResponseEvent {
+public class OriginateResponseEvent extends ManagerEvent {
     private OriginateResult response;
     private String channel;
     private String application;

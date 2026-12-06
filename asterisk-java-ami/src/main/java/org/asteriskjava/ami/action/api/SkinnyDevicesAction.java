@@ -39,8 +39,8 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.0.0"})
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "DeviceEntry", value = DeviceEntryEvent.class),
-        @GeneratedEvents.Event(name = "DevicelistComplete", value = DeviceListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(DeviceEntryEvent.class),
+        @GeneratedEvents.Event(value = DeviceListCompleteEvent.class, complete = true)
 })
 public class SkinnyDevicesAction extends AbstractManagerAction {
     @Override

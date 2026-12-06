@@ -39,6 +39,7 @@ import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
 import org.asteriskjava.ami.databind.AsteriskDecoder;
 import org.asteriskjava.ami.databind.AsteriskEncoder;
 import org.asteriskjava.ami.databind.utils.AsteriskBoolean;
+import org.asteriskjava.ami.event.ManagerEventTypes;
 import org.asteriskjava.ami.test.AmiFrame.Direction;
 
 import java.io.IOException;
@@ -358,8 +359,9 @@ public final class AmiTestClient implements AutoCloseable {
             return true;
         }
         if (generatedEvents != null) {
+            Class<?> eventClass = ManagerEventTypes.forName(event.eventName());
             for (GeneratedEvents.Event declared : generatedEvents.value()) {
-                if (declared.complete() && declared.name().equalsIgnoreCase(event.eventName())) {
+                if (declared.complete() && declared.value() == eventClass) {
                     return true;
                 }
             }
@@ -369,9 +371,10 @@ public final class AmiTestClient implements AutoCloseable {
 
     private static Class<?> eventClass(String eventName, GeneratedEvents generatedEvents) {
         if (generatedEvents != null) {
+            Class<?> eventClass = ManagerEventTypes.forName(eventName);
             for (GeneratedEvents.Event declared : generatedEvents.value()) {
-                if (declared.name().equalsIgnoreCase(eventName)) {
-                    return declared.value();
+                if (declared.value() == eventClass) {
+                    return eventClass;
                 }
             }
         }

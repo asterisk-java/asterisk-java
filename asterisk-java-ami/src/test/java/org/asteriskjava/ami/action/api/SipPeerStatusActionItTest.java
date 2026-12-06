@@ -16,8 +16,8 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
-import org.asteriskjava.ami.action.api.response.event.PeerStatusEvent;
 import org.asteriskjava.ami.action.api.response.event.SipPeerStatusCompleteEvent;
+import org.asteriskjava.ami.event.api.PeerStatusEvent;
 import org.asteriskjava.ami.utils.ActionsRunner;
 import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Disabled;

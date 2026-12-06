@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.ConfbridgeListEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "ConfbridgeList", value = ConfbridgeListEvent.class),
-        @GeneratedEvents.Event(name = "ConfbridgeListComplete", value = ConfbridgeListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(ConfbridgeListEvent.class),
+        @GeneratedEvents.Event(value = ConfbridgeListCompleteEvent.class, complete = true)
 })
 public class ConfbridgeListAction extends AbstractManagerAction {
     private String conference;

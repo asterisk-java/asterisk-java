@@ -42,8 +42,8 @@ import org.asteriskjava.core.HangupCause;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "ChannelHungup", value = ChannelHungupEvent.class),
-        @GeneratedEvents.Event(name = "ChannelsHungupListComplete", value = ChannelsHungupListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(ChannelHungupEvent.class),
+        @GeneratedEvents.Event(value = ChannelsHungupListCompleteEvent.class, complete = true)
 })
 public class HangupAction extends AbstractManagerAction {
     private String channel;

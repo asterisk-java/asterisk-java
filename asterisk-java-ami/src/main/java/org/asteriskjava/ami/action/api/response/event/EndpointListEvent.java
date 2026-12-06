@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.PjsipShowEndpointsAction;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.DeviceState;
 
 /**
@@ -24,7 +25,7 @@ import org.asteriskjava.core.DeviceState;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class EndpointListEvent extends ResponseEvent {
+public class EndpointListEvent extends ManagerEvent {
     private String objectType;
     private String objectName;
     private String transport;

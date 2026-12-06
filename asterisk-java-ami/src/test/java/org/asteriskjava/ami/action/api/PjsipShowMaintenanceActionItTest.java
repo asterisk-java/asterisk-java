@@ -17,7 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.PjsipMaintenanceStatusCompleteEvent;
-import org.asteriskjava.ami.action.api.response.event.PjsipMaintenanceStatusEvent;
+import org.asteriskjava.ami.event.api.PjsipMaintenanceStatusEvent;
 import org.asteriskjava.ami.utils.ActionsRunner;
 import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.junit.jupiter.api.Test;

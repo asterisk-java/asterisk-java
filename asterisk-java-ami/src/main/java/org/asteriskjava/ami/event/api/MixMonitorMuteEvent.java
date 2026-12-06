@@ -1,0 +1,72 @@
+/*
+ * Copyright 2004-2023 Asterisk Java contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.asteriskjava.ami.event.api;
+
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+
+/**
+ * Raised when monitoring is muted or unmuted on a channel.
+ * <p>
+ * Supported Asterisk versions:
+ * <ul>
+ *     <li>20 - <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/AMI_Events/MixMonitorMute/">MixMonitorMute</a></li>
+ *     <li>22 - <a href="https://docs.asterisk.org/Asterisk_22_Documentation/API_Documentation/AMI_Events/MixMonitorMute/">MixMonitorMute</a></li>
+ *     <li>23 - <a href="https://docs.asterisk.org/Asterisk_23_Documentation/API_Documentation/AMI_Events/MixMonitorMute/">MixMonitorMute</a></li>
+ *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Events/MixMonitorMute/">MixMonitorMute</a></li>
+ * </ul>
+ *
+ * @author Piotr Olaszewski
+ * @since 4.0.0
+ */
+public class MixMonitorMuteEvent extends AbstractChannelEvent {
+    private Direction direction;
+    private Boolean state;
+
+    public enum Direction {
+        @AsteriskName("read")
+        READ,
+        @AsteriskName("write")
+        WRITE,
+        @AsteriskName("both")
+        BOTH,
+        UNKNOWN,
+    }
+
+    /**
+     * Which part of the recording was muted or unmuted: read, write or both (from channel, to channel or both
+     * directions).
+     */
+    public Direction getDirection() {
+        return direction;
+    }
+
+    public MixMonitorMuteEvent setDirection(Direction direction) {
+        this.direction = direction;
+        return this;
+    }
+
+    /**
+     * If the monitoring was muted or unmuted: 1 when muted, 0 when unmuted.
+     */
+    public Boolean getState() {
+        return state;
+    }
+
+    public MixMonitorMuteEvent setState(Boolean state) {
+        this.state = state;
+        return this;
+    }
+}

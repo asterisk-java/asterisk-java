@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.DbGetTreeAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 /**
  * Event {@code DBGetTreeComplete}, completes the event list of {@link DbGetTreeAction}.
@@ -23,5 +24,6 @@ import org.asteriskjava.ami.action.api.DbGetTreeAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
+@AsteriskName("DBGetTreeComplete")
 public class DbGetTreeCompleteEvent extends ListCompleteEvent {
 }

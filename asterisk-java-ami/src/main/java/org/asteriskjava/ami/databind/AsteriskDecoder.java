@@ -15,8 +15,13 @@
  */
 package org.asteriskjava.ami.databind;
 
+import org.asteriskjava.ami.event.ManagerEventTypes;
+import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.asteriskjava.ami.event.api.UnknownEvent;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -29,10 +34,17 @@ import static org.apache.commons.lang3.StringUtils.EMPTY;
 import static org.asteriskjava.ami.databind.CodersConsts.NAME_VALUE_SEPARATOR_CHAR;
 
 /**
+ * Decodes AMI frames ({@code Name: value} lines) into actions, responses and events.
+ * <p>
+ * Asterisk writes some dates and times in its local time zone without the zone (e.g. the times of a {@code Cdr}
+ * event); they are read in the time zone given to {@link #AsteriskDecoder(ZoneId)}, UTC by default.
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
 public class AsteriskDecoder {
+    private static final String EVENT = "Event";
+
     /**
      * Handles values that look like a list. E.g.:
      * <pre>
@@ -46,7 +58,14 @@ public class AsteriskDecoder {
     private final JsonMapper jsonMapper;
 
     public AsteriskDecoder() {
-        jsonMapper = AsteriskJacksonFactory.create();
+        this(ZoneOffset.UTC);
+    }
+
+    /**
+     * @param asteriskZone time zone of Asterisk, used for the dates and times it writes without the zone
+     */
+    public AsteriskDecoder(ZoneId asteriskZone) {
+        jsonMapper = AsteriskJacksonFactory.create(asteriskZone);
     }
 
     /**
@@ -63,6 +82,38 @@ public class AsteriskDecoder {
 
     public <T> T decode(Map<String, Object> source, Class<T> target) {
         return jsonMapper.convertValue(source, target);
+    }
+
+    /**
+     * Decodes an event frame into the class registered in {@link ManagerEventTypes} for its {@code Event} header;
+     * {@link UnknownEvent} for a name without a class or a frame without the header.
+     */
+    public ManagerEvent decodeEvent(String source) {
+        return decodeEvent(source.split("\n"));
+    }
+
+    public ManagerEvent decodeEvent(String[] source) {
+        return decodeEvent(toMap(source));
+    }
+
+    public ManagerEvent decodeEvent(Map<String, Object> source) {
+        return decode(source, ManagerEventTypes.forName(eventName(source)));
+    }
+
+    private static String eventName(Map<String, Object> source) {
+        Object value = source.get(EVENT);
+        if (value == null) {
+            for (Map.Entry<String, Object> entry : source.entrySet()) {
+                if (entry.getKey().equalsIgnoreCase(EVENT)) {
+                    value = entry.getValue();
+                    break;
+                }
+            }
+        }
+        if (value instanceof List<?> list) {
+            value = list.isEmpty() ? null : list.get(0);
+        }
+        return value == null ? null : value.toString();
     }
 
     public static Map<String, Object> toMap(String[] source) {

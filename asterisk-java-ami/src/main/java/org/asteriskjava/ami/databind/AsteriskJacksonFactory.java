@@ -15,12 +15,19 @@
  */
 package org.asteriskjava.ami.databind;
 
-import org.asteriskjava.ami.databind.annotation.*;
+import org.asteriskjava.ami.databind.annotation.AsteriskAttributes;
+import org.asteriskjava.ami.databind.annotation.AsteriskBoolean;
+import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
+import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.asteriskjava.ami.databind.annotation.AsteriskFieldOrder;
+import org.asteriskjava.ami.databind.annotation.AsteriskLocalDateTime;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.databind.converter.CommaConverter;
 import org.asteriskjava.ami.databind.deserializer.AsteriskDurationDeserializer;
+import org.asteriskjava.ami.databind.deserializer.AsteriskLocalDateTimeDeserializer;
 import org.asteriskjava.ami.databind.serializer.AsteriskBooleanSerializer;
 import org.asteriskjava.ami.databind.serializer.AsteriskDurationSerializer;
 import tools.jackson.databind.PropertyName;
-import tools.jackson.databind.ValueDeserializer;
 import tools.jackson.databind.cfg.CoercionAction;
 import tools.jackson.databind.cfg.CoercionInputShape;
 import tools.jackson.databind.cfg.MapperConfig;
@@ -32,6 +39,9 @@ import tools.jackson.databind.introspect.AnnotatedMethod;
 import tools.jackson.databind.introspect.JacksonAnnotationIntrospector;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.type.LogicalType;
+
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 
 import static tools.jackson.databind.DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY;
 import static tools.jackson.databind.DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES;
@@ -51,6 +61,13 @@ public class AsteriskJacksonFactory {
     }
 
     public static JsonMapper create() {
+        return create(ZoneOffset.UTC);
+    }
+
+    /**
+     * A mapper that reads the local dates and times of Asterisk ({@link AsteriskLocalDateTime}) in the given time zone.
+     */
+    public static JsonMapper create(ZoneId asteriskZone) {
         return JsonMapper
                 .builder()
                 .addModule(new AsteriskModule())
@@ -67,7 +84,7 @@ public class AsteriskJacksonFactory {
                 .configure(SORT_PROPERTIES_ALPHABETICALLY, false)
                 .configure(FAIL_ON_NULL_FOR_PRIMITIVES, false)
                 .propertyNamingStrategy(UPPER_CAMEL_CASE)
-                .annotationIntrospector(new AsteriskJacksonAnnotationIntrospector())
+                .annotationIntrospector(new AsteriskJacksonAnnotationIntrospector(asteriskZone))
                 .build();
     }
 
@@ -77,6 +94,12 @@ public class AsteriskJacksonFactory {
 
     static class AsteriskJacksonAnnotationIntrospector extends JacksonAnnotationIntrospector {
         private static final String UNKNOWN_ENUM_VALUE = "UNKNOWN";
+
+        private final ZoneId asteriskZone;
+
+        AsteriskJacksonAnnotationIntrospector(ZoneId asteriskZone) {
+            this.asteriskZone = asteriskZone;
+        }
 
         @Override
         public String[] findEnumValues(MapperConfig<?> config, AnnotatedClass annotatedClass, Enum<?>[] enumValues, String[] names) {
@@ -106,9 +129,9 @@ public class AsteriskJacksonFactory {
             if (asteriskDuration != null) {
                 return new AsteriskDurationSerializer(asteriskDuration.value());
             }
-            AsteriskBooleanFormat asteriskBooleanFormat = a.getAnnotation(AsteriskBooleanFormat.class);
-            if (asteriskBooleanFormat != null) {
-                return new AsteriskBooleanSerializer(asteriskBooleanFormat.value());
+            AsteriskBoolean asteriskBoolean = a.getAnnotation(AsteriskBoolean.class);
+            if (asteriskBoolean != null) {
+                return new AsteriskBooleanSerializer(asteriskBoolean.value());
             }
             return super.findSerializer(config, a);
         }
@@ -154,35 +177,29 @@ public class AsteriskJacksonFactory {
             if (asteriskDuration != null) {
                 return new AsteriskDurationDeserializer(asteriskDuration.value());
             }
-            AsteriskDeserialize asteriskDeserialize = a.getAnnotation(AsteriskDeserialize.class);
-            if (asteriskDeserialize != null) {
-                @SuppressWarnings("rawtypes")
-                Class<? extends ValueDeserializer> deserClass = asteriskDeserialize.deserializer();
-                if (deserClass != ValueDeserializer.None.class) {
-                    return deserClass;
-                }
+            if (a.hasAnnotation(AsteriskLocalDateTime.class)) {
+                return new AsteriskLocalDateTimeDeserializer(asteriskZone);
             }
             return super.findDeserializer(config, a);
         }
 
         @Override
         public Object findSerializationConverter(MapperConfig<?> config, Annotated a) {
-            AsteriskConverter asteriskConverter = a.getAnnotation(AsteriskConverter.class);
-            if (asteriskConverter != null) {
-                return asteriskConverter.value();
+            if (a.hasAnnotation(AsteriskCommaSeparated.class)) {
+                return CommaConverter.class;
             }
             return super.findSerializationConverter(config, a);
         }
 
         @Override
         public boolean hasIgnoreMarker(MapperConfig<?> config, AnnotatedMember m) {
-            if (m instanceof AnnotatedMethod method && isAttributesBucketAccessor(method)) {
+            if (m instanceof AnnotatedMethod method && isAttributesAccessor(method)) {
                 return true;
             }
             return super.hasIgnoreMarker(config, m);
         }
 
-        private static boolean isAttributesBucketAccessor(AnnotatedMethod method) {
+        private static boolean isAttributesAccessor(AnnotatedMethod method) {
             String name = method.getName();
             int prefix = name.startsWith("get") || name.startsWith("set") ? 3 : name.startsWith("is") ? 2 : 0;
             if (prefix == 0 || name.length() == prefix) {
@@ -191,7 +208,7 @@ public class AsteriskJacksonFactory {
             String fieldName = Character.toLowerCase(name.charAt(prefix)) + name.substring(prefix + 1);
             for (Class<?> type = method.getDeclaringClass(); type != null; type = type.getSuperclass()) {
                 try {
-                    return type.getDeclaredField(fieldName).isAnnotationPresent(AsteriskAttributesBucket.class);
+                    return type.getDeclaredField(fieldName).isAnnotationPresent(AsteriskAttributes.class);
                 } catch (NoSuchFieldException e) {
                     // look in the superclass
                 }
@@ -201,8 +218,8 @@ public class AsteriskJacksonFactory {
 
         @Override
         public Boolean hasAnyGetter(MapperConfig<?> config, Annotated a) {
-            AsteriskAttributesBucket asteriskAttributesBucket = a.getAnnotation(AsteriskAttributesBucket.class);
-            if (asteriskAttributesBucket != null) {
+            AsteriskAttributes asteriskAttributes = a.getAnnotation(AsteriskAttributes.class);
+            if (asteriskAttributes != null) {
                 return true;
             }
             return super.hasAnyGetter(config, a);
@@ -210,8 +227,8 @@ public class AsteriskJacksonFactory {
 
         @Override
         public Boolean hasAnySetter(MapperConfig<?> config, Annotated a) {
-            AsteriskAttributesBucket asteriskAttributesBucket = a.getAnnotation(AsteriskAttributesBucket.class);
-            if (asteriskAttributesBucket != null) {
+            AsteriskAttributes asteriskAttributes = a.getAnnotation(AsteriskAttributes.class);
+            if (asteriskAttributes != null) {
                 return true;
             }
             return super.hasAnySetter(config, a);

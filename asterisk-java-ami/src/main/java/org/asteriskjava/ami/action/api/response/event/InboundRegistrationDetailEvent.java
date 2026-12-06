@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.PjsipShowRegistrationsInboundAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Duration;
 
@@ -26,7 +27,7 @@ import java.time.Duration;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class InboundRegistrationDetailEvent extends ResponseEvent {
+public class InboundRegistrationDetailEvent extends ManagerEvent {
     private String objectType;
     private String objectName;
     @AsteriskDuration

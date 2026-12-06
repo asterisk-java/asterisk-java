@@ -42,8 +42,8 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.4.0", "22.0.0", "23.0.0", "24.0.0"})
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "CoreShowChannelMap", value = CoreShowChannelMapEvent.class),
-        @GeneratedEvents.Event(name = "CoreShowChannelMapComplete", value = CoreShowChannelMapCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(CoreShowChannelMapEvent.class),
+        @GeneratedEvents.Event(value = CoreShowChannelMapCompleteEvent.class, complete = true)
 })
 public class CoreShowChannelMapAction extends AbstractManagerAction {
     private String channel;

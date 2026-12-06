@@ -16,6 +16,8 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.MwiGetAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code MWIGet}, sent in response to {@link MwiGetAction}.
@@ -23,7 +25,8 @@ import org.asteriskjava.ami.action.api.MwiGetAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class MwiGetEvent extends ResponseEvent {
+@AsteriskName("MWIGet")
+public class MwiGetEvent extends ManagerEvent {
     private String mailbox;
     private Integer oldMessages;
     private Integer newMessages;

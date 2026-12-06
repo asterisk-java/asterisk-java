@@ -15,26 +15,30 @@
  */
 package org.asteriskjava.ami.databind.annotation;
 
+import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 import java.time.temporal.ChronoUnit;
 
 import static java.lang.annotation.ElementType.FIELD;
 import static java.lang.annotation.RetentionPolicy.RUNTIME;
+import static java.time.temporal.ChronoUnit.SECONDS;
 
 /**
- * Maps a {@link java.time.Duration} field to a number of the given unit, e.g. {@code Timeout: 30} for seconds.
+ * Maps a {@link java.time.Duration} field to a number of the given unit, e.g. {@code Timeout: 30} for seconds or
+ * {@code @AsteriskDuration(MILLIS)} for {@code DurationMs: 300}.
  * <p>
  * Decoding also accepts fractions of the unit ({@code 3.000000}) and the {@code HH:MM:SS} form.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@Target({FIELD})
+@Documented
+@Target(FIELD)
 @Retention(RUNTIME)
 public @interface AsteriskDuration {
     /**
-     * Unit of the number on the wire.
+     * Unit of the number in the frame.
      */
-    ChronoUnit value() default ChronoUnit.SECONDS;
+    ChronoUnit value() default SECONDS;
 }
