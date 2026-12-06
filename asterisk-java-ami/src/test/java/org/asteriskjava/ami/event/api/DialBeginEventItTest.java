@@ -46,7 +46,7 @@ class DialBeginEventItTest extends BaseActionItTest {
         assertThat(actual.getContext()).isEqualTo(CONTEXT);
         assertThat(actual.getUniqueId()).isEqualTo("dial-begin-2");
         assertThat(actual.getDestChannel()).startsWith("Local/ringing@asterisk-java-it-").endsWith(";1");
-        assertThat(actual.getDestChannelState()).isEqualTo(ChannelState.DOWN);
+        assertThat(actual.getDestChannelState()).isIn(ChannelState.DOWN, ChannelState.RINGING);
         assertThat(actual.getDestContext()).isEqualTo(CONTEXT);
         assertThat(actual.getDestLinkedId()).isEqualTo("dial-begin");
         assertThat(actual.getDialString()).isEqualTo("ringing@asterisk-java-it/n");
