@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.ConfbridgeListAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.asteriskjava.ami.event.api.AbstractChannelEvent;
 
 import java.time.Duration;
 
@@ -26,7 +27,7 @@ import java.time.Duration;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class ConfbridgeListEvent extends AbstractChannelResponseEvent {
+public class ConfbridgeListEvent extends AbstractChannelEvent {
     private String conference;
     private Boolean admin;
     private Boolean markedUser;

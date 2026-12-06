@@ -39,8 +39,8 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.0.0"})
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "PeerEntry", value = PeerEntryEvent.class),
-        @GeneratedEvents.Event(name = "PeerlistComplete", value = PeerListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(PeerEntryEvent.class),
+        @GeneratedEvents.Event(value = PeerListCompleteEvent.class, complete = true)
 })
 public class SipPeersAction extends AbstractManagerAction {
     @Override

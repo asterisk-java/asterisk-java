@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.response.EventList;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Base class for the event that completes an event list ({@code EventList: Complete}).
@@ -23,7 +24,7 @@ import org.asteriskjava.ami.action.api.response.EventList;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public abstract class ListCompleteEvent extends ResponseEvent {
+public abstract class ListCompleteEvent extends ManagerEvent {
     private EventList eventList;
     private Integer listItems;
 

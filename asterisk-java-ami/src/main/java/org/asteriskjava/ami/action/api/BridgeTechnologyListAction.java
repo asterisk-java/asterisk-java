@@ -39,8 +39,8 @@ import org.asteriskjava.ami.action.api.response.event.BridgeTechnologyListItemEv
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "BridgeTechnologyListItem", value = BridgeTechnologyListItemEvent.class),
-        @GeneratedEvents.Event(name = "BridgeTechnologyListComplete", value = BridgeTechnologyListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(BridgeTechnologyListItemEvent.class),
+        @GeneratedEvents.Event(value = BridgeTechnologyListCompleteEvent.class, complete = true)
 })
 public class BridgeTechnologyListAction extends AbstractManagerAction {
     @Override

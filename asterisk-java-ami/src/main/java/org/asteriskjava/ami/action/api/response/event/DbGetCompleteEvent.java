@@ -15,9 +15,13 @@
  */
 package org.asteriskjava.ami.action.api.response.event;
 
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+
+
 /**
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
+@AsteriskName("DBGetComplete")
 public class DbGetCompleteEvent extends ListCompleteEvent {
 }

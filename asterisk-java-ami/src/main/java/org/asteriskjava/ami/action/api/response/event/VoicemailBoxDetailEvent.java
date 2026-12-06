@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.VoicemailBoxSummaryAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.annotation.Since;
 
 import java.time.Duration;
@@ -29,7 +30,7 @@ import java.time.Duration;
  * @since 4.0.0
  */
 @Since({"20.5.0", "22.0.0", "23.0.0", "24.0.0"})
-public class VoicemailBoxDetailEvent extends ResponseEvent {
+public class VoicemailBoxDetailEvent extends ManagerEvent {
     private String folder;
     @AsteriskName("CallerID")
     private String callerId;

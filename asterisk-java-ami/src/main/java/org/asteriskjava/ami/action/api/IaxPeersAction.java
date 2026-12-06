@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.PeerListCompleteEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "PeerEntry", value = PeerEntryEvent.class),
-        @GeneratedEvents.Event(name = "PeerlistComplete", value = PeerListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(PeerEntryEvent.class),
+        @GeneratedEvents.Event(value = PeerListCompleteEvent.class, complete = true)
 })
 public class IaxPeersAction extends AbstractManagerAction {
     @Override

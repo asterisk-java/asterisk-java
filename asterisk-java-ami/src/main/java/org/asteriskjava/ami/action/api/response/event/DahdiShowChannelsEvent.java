@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.DahdiShowChannelsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code DAHDIShowChannels}, sent in response to {@link DahdiShowChannelsAction}.
@@ -24,7 +25,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class DahdiShowChannelsEvent extends ResponseEvent {
+@AsteriskName("DAHDIShowChannels")
+public class DahdiShowChannelsEvent extends ManagerEvent {
     @AsteriskName("DAHDIChannel")
     private Integer dahdiChannel;
     private String channel;

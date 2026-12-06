@@ -15,12 +15,11 @@
  */
 package org.asteriskjava.ami.databind;
 
-import org.asteriskjava.ami.databind.annotation.AsteriskAttributesBucket;
-import org.asteriskjava.ami.databind.annotation.AsteriskBooleanFormat;
-import org.asteriskjava.ami.databind.annotation.AsteriskConverter;
+import org.asteriskjava.ami.databind.annotation.AsteriskAttributes;
+import org.asteriskjava.ami.databind.annotation.AsteriskBoolean;
+import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
-import org.asteriskjava.ami.databind.converter.CommaConverter;
 import org.asteriskjava.core.HangupCause;
 import org.junit.jupiter.api.Test;
 
@@ -229,12 +228,12 @@ class AsteriskEncoderTest {
 
         private AuthType authType;
 
-        @AsteriskConverter(CommaConverter.class)
+        @AsteriskCommaSeparated
         private List<String> codecs;
 
         private Map<String, String> variable;
 
-        @AsteriskConverter(CommaConverter.class)
+        @AsteriskCommaSeparated
         private EnumSet<AuthType> auths;
 
         private List<Config> configs;
@@ -340,9 +339,9 @@ class AsteriskEncoderTest {
     }
 
     public static class BooleanBean {
-        @AsteriskBooleanFormat(YES_NO)
+        @AsteriskBoolean(YES_NO)
         private Boolean members;
-        @AsteriskBooleanFormat(ON_OFF)
+        @AsteriskBoolean(ON_OFF)
         private Boolean state;
         private Boolean async;
 
@@ -373,7 +372,7 @@ class AsteriskEncoderTest {
 
     public static class BucketBean {
         private String name;
-        @AsteriskAttributesBucket
+        @AsteriskAttributes
         private Map<String, String> headers;
 
         public String getName() {

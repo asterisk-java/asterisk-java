@@ -15,7 +15,9 @@
  */
 package org.asteriskjava.ami.test;
 
+import com.github.dockerjava.api.command.InspectContainerResponse;
 import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.images.builder.Transferable;
 import org.testcontainers.utility.DockerImageName;
 import org.testcontainers.utility.MountableFile;
 
@@ -36,9 +38,11 @@ import static org.testcontainers.containers.wait.strategy.Wait.forLogMessage;
  */
 public final class AsteriskContainer extends GenericContainer<AsteriskContainer> {
     public static final int AMI_PORT = 5038;
+    public static final String TONE = "asterisk-java-it-tone";
 
     private static final List<String> CONFIGS = List.of("manager.conf", "queues.conf", "queuerules.conf",
-            "extensions.conf", "features.conf", "pjsip.conf", "sorcery.conf", "voicemail.conf", "agents.conf", "iax.conf");
+            "extensions.conf", "features.conf", "pjsip.conf", "sorcery.conf", "voicemail.conf", "agents.conf", "iax.conf",
+            "musiconhold.conf", "confbridge.conf", "cdr_manager.conf", "cel.conf");
 
     private final AsteriskSeries series;
 
@@ -48,6 +52,7 @@ public final class AsteriskContainer extends GenericContainer<AsteriskContainer>
         for (String config : CONFIGS) {
             withCopyFileToContainer(MountableFile.forClasspathResource(config), "/etc/asterisk/" + config);
         }
+        withCopyToContainer(Transferable.of(tone()), "/var/lib/asterisk/moh-asterisk-java-it/%s.sln".formatted(TONE));
         withExposedPorts(AMI_PORT);
         waitingFor(forLogMessage(".*Asterisk Ready.*", 1).withStartupTimeout(Duration.ofMinutes(2)));
     }
@@ -62,6 +67,26 @@ public final class AsteriskContainer extends GenericContainer<AsteriskContainer>
 
     public int amiPort() {
         return getMappedPort(AMI_PORT);
+    }
+
+    @Override
+    protected void containerIsStarted(InspectContainerResponse containerInfo) {
+        copyFileToContainer(Transferable.of(tone()), "/var/lib/asterisk/sounds/%s.sln".formatted(TONE));
+    }
+
+    /**
+     * Three seconds of a 440 Hz tone and three seconds of silence as signed linear 16-bit 8 kHz audio ({@code .sln}):
+     * a sound for talk detection, music on hold and queue announcements, which the images do not ship.
+     */
+    private static byte[] tone() {
+        int samples = 8000 * 6;
+        byte[] audio = new byte[samples * 2];
+        for (int i = 0; i < samples / 2; i++) {
+            short sample = (short) (8000 * Math.sin(2 * Math.PI * 440 * i / 8000));
+            audio[2 * i] = (byte) sample;
+            audio[2 * i + 1] = (byte) (sample >> 8);
+        }
+        return audio;
     }
 
     private static final class Shared {

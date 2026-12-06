@@ -37,8 +37,8 @@ import org.asteriskjava.ami.action.api.response.event.MwiGetEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "MWIGet", value = MwiGetEvent.class),
-        @GeneratedEvents.Event(name = "MWIGetComplete", value = MwiGetCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(MwiGetEvent.class),
+        @GeneratedEvents.Event(value = MwiGetCompleteEvent.class, complete = true)
 })
 public class MwiGetAction extends AbstractManagerAction {
     private String mailbox;

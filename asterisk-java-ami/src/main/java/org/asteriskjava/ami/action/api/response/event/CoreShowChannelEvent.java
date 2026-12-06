@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.CoreShowChannelsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.asteriskjava.ami.event.api.AbstractChannelEvent;
 
 import java.time.Duration;
 
@@ -26,7 +27,7 @@ import java.time.Duration;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class CoreShowChannelEvent extends AbstractChannelResponseEvent {
+public class CoreShowChannelEvent extends AbstractChannelEvent {
     private String application;
     private String applicationData;
     @AsteriskDuration

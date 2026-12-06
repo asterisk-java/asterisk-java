@@ -40,8 +40,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "BridgeInfoChannel", value = BridgeInfoChannelEvent.class),
-        @GeneratedEvents.Event(name = "BridgeInfoComplete", value = BridgeInfoCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(BridgeInfoChannelEvent.class),
+        @GeneratedEvents.Event(value = BridgeInfoCompleteEvent.class, complete = true)
 })
 public class BridgeInfoAction extends AbstractManagerAction {
     @AsteriskName("BridgeUniqueid")

@@ -41,8 +41,8 @@ import org.asteriskjava.ami.action.api.response.event.FaxSessionsEntryEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "FAXSessionsEntry", value = FaxSessionsEntryEvent.class),
-        @GeneratedEvents.Event(name = "FAXSessionsComplete", value = FaxSessionsCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(FaxSessionsEntryEvent.class),
+        @GeneratedEvents.Event(value = FaxSessionsCompleteEvent.class, complete = true)
 })
 public class FaxSessionsAction extends AbstractManagerAction {
     @Override

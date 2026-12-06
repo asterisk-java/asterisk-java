@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.CoreShowChannelsCompleteEv
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "CoreShowChannel", value = CoreShowChannelEvent.class),
-        @GeneratedEvents.Event(name = "CoreShowChannelsComplete", value = CoreShowChannelsCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(CoreShowChannelEvent.class),
+        @GeneratedEvents.Event(value = CoreShowChannelsCompleteEvent.class, complete = true)
 })
 public class CoreShowChannelsAction extends AbstractManagerAction {
     @Override

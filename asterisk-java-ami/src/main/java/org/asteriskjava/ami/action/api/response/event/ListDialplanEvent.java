@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.ShowDialPlanAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code ListDialplan}, sent in response to {@link ShowDialPlanAction}.
@@ -24,7 +25,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class ListDialplanEvent extends ResponseEvent {
+public class ListDialplanEvent extends ManagerEvent {
     private String context;
     private String extension;
     private String priority;

@@ -15,32 +15,37 @@
  */
 package org.asteriskjava.ami.databind.deserializer;
 
-import org.asteriskjava.ami.databind.annotation.AsteriskDeserialize;
 import tools.jackson.core.JsonParser;
-import tools.jackson.databind.BeanProperty;
+import tools.jackson.databind.BeanDescription;
+import tools.jackson.databind.DeserializationConfig;
 import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.KeyDeserializer;
 import tools.jackson.databind.ValueDeserializer;
+import tools.jackson.databind.deser.Deserializers;
 import tools.jackson.databind.deser.jdk.JDKKeyDeserializer;
+import tools.jackson.databind.jsontype.TypeDeserializer;
+import tools.jackson.databind.type.MapType;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
+ * Reads a map field from a header that Asterisk repeats with {@code name=value} values, e.g.
+ * {@code ChanVariable: A=b=c} (split on the first {@code =}, so the value is {@code b=c}). Keys and values are
+ * converted to the declared types (e.g. {@code Map<Integer, String>}). Registered by {@link Lookup} for every map field
+ * whose keys and values are simple values (strings, numbers, booleans, enums).
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
 public class AsteriskMapDeserializer extends ValueDeserializer<Map<Object, Object>> {
-    private final Class<?> keyAs;
-    private final Class<?> valueAs;
+    private final Class<?> keyType;
+    private final Class<?> valueType;
 
-    public AsteriskMapDeserializer() {
-        this(String.class, String.class);
-    }
-
-    private AsteriskMapDeserializer(Class<?> keyAs, Class<?> valueAs) {
-        this.keyAs = keyAs;
-        this.valueAs = valueAs;
+    private AsteriskMapDeserializer(Class<?> keyType, Class<?> valueType) {
+        this.keyType = keyType;
+        this.valueType = valueType;
     }
 
     @Override
@@ -57,17 +62,6 @@ public class AsteriskMapDeserializer extends ValueDeserializer<Map<Object, Objec
         return map;
     }
 
-    @Override
-    public ValueDeserializer<?> createContextual(DeserializationContext ctxt, BeanProperty property) {
-        AsteriskDeserialize deserialize = property == null ? null : property.getAnnotation(AsteriskDeserialize.class);
-        if (deserialize == null) {
-            return this;
-        }
-        Class<?> key = deserialize.keyAs() == Void.class ? String.class : deserialize.keyAs();
-        Class<?> value = deserialize.valueAs() == Void.class ? String.class : deserialize.valueAs();
-        return new AsteriskMapDeserializer(key, value);
-    }
-
     private void put(Map<Object, Object> map, DeserializationContext ctxt, String text) {
         if (text == null) {
             return;
@@ -75,8 +69,32 @@ public class AsteriskMapDeserializer extends ValueDeserializer<Map<Object, Objec
         int separator = text.indexOf('=');
         String rawKey = separator < 0 ? text : text.substring(0, separator);
         String rawValue = separator < 0 ? "" : text.substring(separator + 1);
-        Object key = JDKKeyDeserializer.forType(keyAs).deserializeKey(rawKey, ctxt);
-        Object value = valueAs == String.class ? rawValue : JDKKeyDeserializer.forType(valueAs).deserializeKey(rawValue, ctxt);
-        map.put(key, value);
+        map.put(convert(keyType, rawKey, ctxt), convert(valueType, rawValue, ctxt));
+    }
+
+    private static Object convert(Class<?> type, String text, DeserializationContext ctxt) {
+        return type == String.class ? text : JDKKeyDeserializer.forType(type).deserializeKey(text, ctxt);
+    }
+
+    public static class Lookup extends Deserializers.Base {
+        @Override
+        public ValueDeserializer<?> findMapDeserializer(MapType type, DeserializationConfig config,
+                                                        BeanDescription.Supplier beanDescRef,
+                                                        KeyDeserializer keyDeserializer,
+                                                        TypeDeserializer elementTypeDeserializer,
+                                                        ValueDeserializer<?> elementDeserializer) {
+            Class<?> keyType = type.getKeyType().getRawClass();
+            Class<?> valueType = type.getContentType().getRawClass();
+            return isSimple(keyType) && isSimple(valueType) ? new AsteriskMapDeserializer(keyType, valueType) : null;
+        }
+
+        @Override
+        public boolean hasDeserializerFor(DeserializationConfig config, Class<?> valueType) {
+            return false;
+        }
+
+        private static boolean isSimple(Class<?> type) {
+            return type == String.class || type.isEnum() || Number.class.isAssignableFrom(type) || type == Boolean.class;
+        }
     }
 }

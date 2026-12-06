@@ -16,12 +16,15 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.CoreStatusAction;
+import org.asteriskjava.core.annotation.Since;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 
 /**
  * Corresponds to a {@link CoreStatusAction} and contains the current status summary of the Asterisk server.
+ * <p>
+ * Asterisk sends the dates and times in its local time zone, without the zone.
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
@@ -33,7 +36,12 @@ public class CoreStatusActionResponse extends ManagerActionResponse {
     private LocalDate coreReloadDate;
     private LocalTime coreReloadTime;
     private Integer coreCurrentCalls;
+    @Since({"20.12.0", "22.2.0", "23.0.0", "24.0.0"})
+    private Integer coreProcessedCalls;
 
+    /**
+     * Date Asterisk started, in its local time zone.
+     */
     public LocalDate getCoreStartupDate() {
         return coreStartupDate;
     }
@@ -43,6 +51,9 @@ public class CoreStatusActionResponse extends ManagerActionResponse {
         return this;
     }
 
+    /**
+     * Time Asterisk started, in its local time zone.
+     */
     public LocalTime getCoreStartupTime() {
         return coreStartupTime;
     }
@@ -52,6 +63,9 @@ public class CoreStatusActionResponse extends ManagerActionResponse {
         return this;
     }
 
+    /**
+     * Date of the last reload, in the local time zone of Asterisk.
+     */
     public LocalDate getCoreReloadDate() {
         return coreReloadDate;
     }
@@ -61,6 +75,9 @@ public class CoreStatusActionResponse extends ManagerActionResponse {
         return this;
     }
 
+    /**
+     * Time of the last reload, in the local time zone of Asterisk.
+     */
     public LocalTime getCoreReloadTime() {
         return coreReloadTime;
     }
@@ -70,12 +87,27 @@ public class CoreStatusActionResponse extends ManagerActionResponse {
         return this;
     }
 
+    /**
+     * Number of active channels.
+     */
     public Integer getCoreCurrentCalls() {
         return coreCurrentCalls;
     }
 
     public CoreStatusActionResponse setCoreCurrentCalls(Integer coreCurrentCalls) {
         this.coreCurrentCalls = coreCurrentCalls;
+        return this;
+    }
+
+    /**
+     * Number of calls Asterisk has processed since it started.
+     */
+    public Integer getCoreProcessedCalls() {
+        return coreProcessedCalls;
+    }
+
+    public CoreStatusActionResponse setCoreProcessedCalls(Integer coreProcessedCalls) {
+        this.coreProcessedCalls = coreProcessedCalls;
         return this;
     }
 }

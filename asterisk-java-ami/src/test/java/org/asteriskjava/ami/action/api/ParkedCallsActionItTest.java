@@ -16,8 +16,8 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
-import org.asteriskjava.ami.action.api.response.event.ParkedCallEvent;
 import org.asteriskjava.ami.action.api.response.event.ParkedCallsCompleteEvent;
+import org.asteriskjava.ami.event.api.ParkedCallEvent;
 import org.asteriskjava.ami.utils.ActionsRunner;
 import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.asteriskjava.core.ChannelState;

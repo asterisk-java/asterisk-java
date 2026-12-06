@@ -42,8 +42,8 @@ import org.asteriskjava.ami.action.api.response.event.BridgeListItemEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "BridgeListItem", value = BridgeListItemEvent.class),
-        @GeneratedEvents.Event(name = "BridgeListComplete", value = BridgeListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(BridgeListItemEvent.class),
+        @GeneratedEvents.Event(value = BridgeListCompleteEvent.class, complete = true)
 })
 public class BridgeListAction extends AbstractManagerAction {
     private String bridgeType;

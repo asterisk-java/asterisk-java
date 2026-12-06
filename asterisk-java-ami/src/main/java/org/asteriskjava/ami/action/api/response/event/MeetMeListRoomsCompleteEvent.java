@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.MeetMeListRoomsAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 /**
  * Event {@code MeetmeListRoomsComplete}, completes the event list of {@link MeetMeListRoomsAction}.
@@ -23,5 +24,6 @@ import org.asteriskjava.ami.action.api.MeetMeListRoomsAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
+@AsteriskName("MeetmeListRoomsComplete")
 public class MeetMeListRoomsCompleteEvent extends ListCompleteEvent {
 }

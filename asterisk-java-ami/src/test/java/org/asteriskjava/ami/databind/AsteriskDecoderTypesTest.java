@@ -15,10 +15,8 @@
  */
 package org.asteriskjava.ami.databind;
 
-import org.asteriskjava.ami.databind.annotation.AsteriskDeserialize;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
-import org.asteriskjava.ami.databind.deserializer.AsteriskMapDeserializer;
 import org.asteriskjava.core.ChannelState;
 import org.asteriskjava.core.DeviceState;
 import org.asteriskjava.core.ExtensionState;
@@ -149,6 +147,28 @@ class AsteriskDecoderTypesTest {
     }
 
     @Test
+    void shouldReadIsoTimeWithAnyOffsetAsInstant() {
+        //given
+        String zulu = "Time: 2026-12-05T21:13:43.257Z";
+        String colon = "Time: 2026-12-05T22:13:43.257+01:00";
+        String noColon = "Time: 2026-12-05T22:13:43.257+0100";
+        String noOffset = "Time: 2026-12-05T21:13:43.257";
+
+        //when
+        TypesBean actualZulu = asteriskDecoder.decode(zulu, TypesBean.class);
+        TypesBean actualColon = asteriskDecoder.decode(colon, TypesBean.class);
+        TypesBean actualNoColon = asteriskDecoder.decode(noColon, TypesBean.class);
+        TypesBean actualNoOffset = asteriskDecoder.decode(noOffset, TypesBean.class);
+
+        //then
+        Instant expected = Instant.parse("2026-12-05T21:13:43.257Z");
+        assertThat(actualZulu.getTime()).isEqualTo(expected);
+        assertThat(actualColon.getTime()).isEqualTo(expected);
+        assertThat(actualNoColon.getTime()).isEqualTo(expected);
+        assertThat(actualNoOffset.getTime()).isNull();
+    }
+
+    @Test
     void shouldReadUnixTimeAsInstant() {
         //given
         String content = """
@@ -258,7 +278,6 @@ class AsteriskDecoderTypesTest {
         @AsteriskDuration
         private Duration elapsed;
         @AsteriskName("Variable")
-        @AsteriskDeserialize(deserializer = AsteriskMapDeserializer.class)
         private Map<String, String> variables;
         private ChannelState channelState;
         private ChannelState channelStateDesc;

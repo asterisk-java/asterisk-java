@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.AuthListEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "AuthList", value = AuthListEvent.class),
-        @GeneratedEvents.Event(name = "AuthListComplete", value = AuthListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(AuthListEvent.class),
+        @GeneratedEvents.Event(value = AuthListCompleteEvent.class, complete = true)
 })
 public class PjsipShowAuthsAction extends AbstractManagerAction {
     @Override

@@ -18,8 +18,8 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
-import org.asteriskjava.ami.action.api.response.event.PeerStatusEvent;
 import org.asteriskjava.ami.action.api.response.event.SipPeerStatusCompleteEvent;
+import org.asteriskjava.ami.event.api.PeerStatusEvent;
 import org.asteriskjava.core.annotation.Since;
 
 /**
@@ -39,8 +39,8 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.0.0"})
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "PeerStatus", value = PeerStatusEvent.class),
-        @GeneratedEvents.Event(name = "SIPpeerstatusComplete", value = SipPeerStatusCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(PeerStatusEvent.class),
+        @GeneratedEvents.Event(value = SipPeerStatusCompleteEvent.class, complete = true)
 })
 public class SipPeerStatusAction extends AbstractManagerAction {
     private String peer;

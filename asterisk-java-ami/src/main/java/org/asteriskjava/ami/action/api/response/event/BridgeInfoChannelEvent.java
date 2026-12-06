@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.BridgeInfoAction;
+import org.asteriskjava.ami.event.api.AbstractChannelEvent;
 
 /**
  * Event {@code BridgeInfoChannel}, sent in response to {@link BridgeInfoAction}.
@@ -23,5 +24,5 @@ import org.asteriskjava.ami.action.api.BridgeInfoAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class BridgeInfoChannelEvent extends AbstractChannelResponseEvent {
+public class BridgeInfoChannelEvent extends AbstractChannelEvent {
 }

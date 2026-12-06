@@ -18,11 +18,8 @@ package org.asteriskjava.ami.databind;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.asteriskjava.ami.databind.annotation.AsteriskAttributesBucket;
-import org.asteriskjava.ami.databind.annotation.AsteriskDeserialize;
+import org.asteriskjava.ami.databind.annotation.AsteriskAttributes;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
-import org.asteriskjava.ami.databind.deserializer.AsteriskBooleanDeserializer;
-import org.asteriskjava.ami.databind.deserializer.AsteriskMapDeserializer;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
@@ -342,7 +339,7 @@ class AsteriskDecoderTest {
 
         private String actionId;
 
-        @AsteriskAttributesBucket
+        @AsteriskAttributes
         private Map<String, String> unmatchedAttributes;
 
         public ResponseType getResponse() {
@@ -421,7 +418,6 @@ class AsteriskDecoderTest {
     public static class SimpleBean extends BaseBean {
         private String challenge;
 
-        @AsteriskDeserialize(deserializer = AsteriskBooleanDeserializer.class)
         private boolean httpEnabled;
 
         public String getChallenge() {
@@ -521,7 +517,6 @@ class AsteriskDecoderTest {
 
     public static class MapBean {
         @AsteriskName("Header")
-        @AsteriskDeserialize(deserializer = AsteriskMapDeserializer.class, keyAs = Integer.class, valueAs = String.class)
         private Map<Integer, String> headers;
 
         public Map<Integer, String> getHeaders() {

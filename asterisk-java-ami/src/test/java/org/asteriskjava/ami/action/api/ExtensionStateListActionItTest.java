@@ -17,7 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ExtensionStateListCompleteEvent;
-import org.asteriskjava.ami.action.api.response.event.ExtensionStatusEvent;
+import org.asteriskjava.ami.event.api.ExtensionStatusEvent;
 import org.asteriskjava.ami.utils.ActionsRunner;
 import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.asteriskjava.core.ExtensionState;

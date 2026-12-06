@@ -17,8 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.EventsActionResponse;
-import org.asteriskjava.ami.databind.annotation.AsteriskConverter;
-import org.asteriskjava.ami.databind.converter.CommaConverter;
+import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
 
 import java.util.EnumSet;
 
@@ -40,7 +39,7 @@ import java.util.EnumSet;
  */
 @ExpectedResponse(EventsActionResponse.class)
 public class EventsAction extends AbstractManagerAction {
-    @AsteriskConverter(CommaConverter.class)
+    @AsteriskCommaSeparated
     private EnumSet<EventMask> eventMask;
 
     @Override

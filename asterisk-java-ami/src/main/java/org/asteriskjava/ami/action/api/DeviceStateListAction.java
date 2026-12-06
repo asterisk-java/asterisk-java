@@ -18,8 +18,8 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
-import org.asteriskjava.ami.action.api.response.event.DeviceStateChangeEvent;
 import org.asteriskjava.ami.action.api.response.event.DeviceStateListCompleteEvent;
+import org.asteriskjava.ami.event.api.DeviceStateChangeEvent;
 
 /**
  * List the current known device states.
@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.DeviceStateListCompleteEve
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "DeviceStateChange", value = DeviceStateChangeEvent.class),
-        @GeneratedEvents.Event(name = "DeviceStateListComplete", value = DeviceStateListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(DeviceStateChangeEvent.class),
+        @GeneratedEvents.Event(value = DeviceStateListCompleteEvent.class, complete = true)
 })
 public class DeviceStateListAction extends AbstractManagerAction {
     @Override

@@ -15,18 +15,26 @@
  */
 package org.asteriskjava.ami.databind.annotation;
 
+import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 import static java.lang.annotation.ElementType.TYPE;
+import static java.lang.annotation.RetentionPolicy.RUNTIME;
 
 /**
+ * Headers that are written first, in the given order, e.g. {@code @AsteriskFieldOrder({"Action", "ActionID"})}; the
+ * other headers follow.
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@Target({TYPE})
-@Retention(RetentionPolicy.RUNTIME)
+@Documented
+@Target(TYPE)
+@Retention(RUNTIME)
 public @interface AsteriskFieldOrder {
-    String[] value() default {};
+    /**
+     * Names of the headers, as in the frame.
+     */
+    String[] value();
 }

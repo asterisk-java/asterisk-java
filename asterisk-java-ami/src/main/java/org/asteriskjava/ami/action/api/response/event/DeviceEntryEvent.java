@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.SkinnyDevicesAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.annotation.Since;
 
 /**
@@ -26,7 +27,7 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.0.0"})
-public class DeviceEntryEvent extends ResponseEvent {
+public class DeviceEntryEvent extends ManagerEvent {
     @AsteriskName("Channeltype")
     private String channelType;
     private String objectName;

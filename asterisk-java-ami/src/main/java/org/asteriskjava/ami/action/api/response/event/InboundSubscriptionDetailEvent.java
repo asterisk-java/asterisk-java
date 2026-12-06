@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.PjsipShowSubscriptionsInboundAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code InboundSubscriptionDetail}, sent in response to {@link PjsipShowSubscriptionsInboundAction}.
@@ -24,7 +25,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class InboundSubscriptionDetailEvent extends ResponseEvent {
+public class InboundSubscriptionDetailEvent extends ManagerEvent {
     private String role;
     private String endpoint;
     @AsteriskName("Callid")

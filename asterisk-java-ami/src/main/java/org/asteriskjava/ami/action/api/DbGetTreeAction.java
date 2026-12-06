@@ -37,8 +37,8 @@ import org.asteriskjava.ami.action.api.response.event.DbGetTreeResponseEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "DBGetTreeResponse", value = DbGetTreeResponseEvent.class),
-        @GeneratedEvents.Event(name = "DBGetTreeComplete", value = DbGetTreeCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(DbGetTreeResponseEvent.class),
+        @GeneratedEvents.Event(value = DbGetTreeCompleteEvent.class, complete = true)
 })
 public class DbGetTreeAction extends AbstractManagerAction {
     private String family;

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.PriShowSpansAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 /**
  * Event {@code PRIShowSpansComplete}, completes the event list of {@link PriShowSpansAction}.
@@ -23,6 +24,7 @@ import org.asteriskjava.ami.action.api.PriShowSpansAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
+@AsteriskName("PRIShowSpansComplete")
 public class PriShowSpansCompleteEvent extends ListCompleteEvent {
     private Integer items;
 

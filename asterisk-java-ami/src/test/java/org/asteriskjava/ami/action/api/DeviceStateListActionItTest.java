@@ -16,8 +16,8 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
-import org.asteriskjava.ami.action.api.response.event.DeviceStateChangeEvent;
 import org.asteriskjava.ami.action.api.response.event.DeviceStateListCompleteEvent;
+import org.asteriskjava.ami.event.api.DeviceStateChangeEvent;
 import org.asteriskjava.ami.utils.ActionsRunner;
 import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
 import org.asteriskjava.core.DeviceState;

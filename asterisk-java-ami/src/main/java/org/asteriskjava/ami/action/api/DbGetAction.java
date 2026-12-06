@@ -38,8 +38,8 @@ import org.asteriskjava.ami.action.api.response.event.DbGetResponseEvent;
  */
 @ExpectedResponse(DbGetActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "DBGetResponse", value = DbGetResponseEvent.class),
-        @GeneratedEvents.Event(name = "DBGetComplete", value = DbGetCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(DbGetResponseEvent.class),
+        @GeneratedEvents.Event(value = DbGetCompleteEvent.class, complete = true)
 })
 public class DbGetAction extends AbstractManagerAction {
     private String family;

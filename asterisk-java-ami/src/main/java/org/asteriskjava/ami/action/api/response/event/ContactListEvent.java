@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.PjsipShowContactsAction;
 import org.asteriskjava.ami.action.api.response.ContactStatus;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -31,7 +32,7 @@ import static java.time.temporal.ChronoUnit.MICROS;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class ContactListEvent extends ResponseEvent {
+public class ContactListEvent extends ManagerEvent {
     private String objectType;
     private String objectName;
     @AsteriskName("ViaAddr")

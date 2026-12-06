@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.DahdiShowStatusAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
 
 /**
@@ -25,6 +26,7 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.8.0", "22.0.0", "23.0.0", "24.0.0"})
+@AsteriskName("DAHDIShowStatusComplete")
 public class DahdiShowStatusCompleteEvent extends ListCompleteEvent {
     private Integer items;
 

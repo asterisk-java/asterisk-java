@@ -39,8 +39,8 @@ import org.asteriskjava.ami.action.api.response.event.PriShowSpansEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "PRIShowSpans", value = PriShowSpansEvent.class),
-        @GeneratedEvents.Event(name = "PRIShowSpansComplete", value = PriShowSpansCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(PriShowSpansEvent.class),
+        @GeneratedEvents.Event(value = PriShowSpansCompleteEvent.class, complete = true)
 })
 public class PriShowSpansAction extends AbstractManagerAction {
     private Integer span;

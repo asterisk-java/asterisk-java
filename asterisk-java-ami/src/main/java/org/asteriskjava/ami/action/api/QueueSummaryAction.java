@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.QueueSummaryEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "QueueSummary", value = QueueSummaryEvent.class),
-        @GeneratedEvents.Event(name = "QueueSummaryComplete", value = QueueSummaryCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(QueueSummaryEvent.class),
+        @GeneratedEvents.Event(value = QueueSummaryCompleteEvent.class, complete = true)
 })
 public class QueueSummaryAction extends AbstractManagerAction {
     private String queue;

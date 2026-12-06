@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.IaxPeerListAction;
 import org.asteriskjava.ami.action.api.IaxPeersAction;
 import org.asteriskjava.ami.action.api.SipPeersAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 /**
  * Event {@code PeerlistComplete}, completes the event list of {@link IaxPeerListAction}, {@link IaxPeersAction},
@@ -26,5 +27,6 @@ import org.asteriskjava.ami.action.api.SipPeersAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
+@AsteriskName("PeerlistComplete")
 public class PeerListCompleteEvent extends ListCompleteEvent {
 }

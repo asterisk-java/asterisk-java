@@ -17,7 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
-import org.asteriskjava.ami.databind.annotation.AsteriskBooleanFormat;
+import org.asteriskjava.ami.databind.annotation.AsteriskBoolean;
 
 import static org.asteriskjava.ami.databind.utils.BooleanFormat.YES_NO;
 
@@ -38,11 +38,11 @@ import static org.asteriskjava.ami.databind.utils.BooleanFormat.YES_NO;
 @ExpectedResponse(DefaultActionResponse.class)
 public class QueueReloadAction extends AbstractManagerAction {
     private String queue;
-    @AsteriskBooleanFormat(YES_NO)
+    @AsteriskBoolean(YES_NO)
     private Boolean members;
-    @AsteriskBooleanFormat(YES_NO)
+    @AsteriskBoolean(YES_NO)
     private Boolean rules;
-    @AsteriskBooleanFormat(YES_NO)
+    @AsteriskBoolean(YES_NO)
     private Boolean parameters;
 
     @Override

@@ -15,6 +15,7 @@
  */
 package org.asteriskjava.ami.action.api;
 
+import org.asteriskjava.ami.test.AmiTestClient;
 import org.asteriskjava.ami.test.AsteriskContainer;
 import org.asteriskjava.ami.utils.ActionsRunner;
 import org.junit.jupiter.api.AfterEach;
@@ -68,12 +69,37 @@ public abstract class BaseActionItTest {
      * hung up after the test.
      */
     protected OriginateAction originate(String actionId, String channelId, String exten) {
+        return originate(actionId, channelId, exten, "Wait", "30");
+    }
+
+    /**
+     * Like {@link #originate(String, String, String)}, but the channel {@code channelId} runs the given application.
+     */
+    protected OriginateAction originate(String actionId, String channelId, String exten, String application,
+            String data) {
         channelsCreated = true;
         return new OriginateAction()
                 .setActionId(actionId)
                 .setChannel("Local/%s@%s/n".formatted(exten, CONTEXT))
-                .setApplication("Wait")
-                .setData("30")
+                .setApplication(application)
+                .setData(data)
+                .setChannelId(channelId)
+                .setOtherChannelId(channelId + "-2");
+    }
+
+    /**
+     * Originate of {@code Local/<localExten>@asterisk-java-it} (without {@code /n}, so Asterisk may optimize it away)
+     * into the dialplan: the channel {@code channelId} runs {@code exten}, the other half {@code channelId-2} runs
+     * {@code localExten}. All channels are hung up after the test.
+     */
+    protected OriginateAction originateToExtension(String actionId, String channelId, String localExten, String exten) {
+        channelsCreated = true;
+        return new OriginateAction()
+                .setActionId(actionId)
+                .setChannel("Local/%s@%s".formatted(localExten, CONTEXT))
+                .setContext(CONTEXT)
+                .setExtension(exten)
+                .setPriority(1)
                 .setChannelId(channelId)
                 .setOtherChannelId(channelId + "-2");
     }
@@ -102,6 +128,18 @@ public abstract class BaseActionItTest {
         asteriskDocker.copyFileToContainer(Transferable.of(info), directory + "/msg0000.txt");
         asteriskDocker.copyFileToContainer(Transferable.of(new byte[16000]), directory + "/msg0000.wav");
         asteriskDocker.execInContainer("chown", "-R", "asterisk:asterisk", "/var/spool/asterisk/voicemail");
+    }
+
+    /**
+     * Sends the actions on a new connection, which is closed afterwards: for events about other sessions, e.g.
+     * security events. The connection is logged in only when the actions log in.
+     */
+    protected static void onAnotherConnection(ManagerAction... actions) {
+        try (AmiTestClient client = AmiTestClient.connect(asteriskDocker)) {
+            for (ManagerAction action : actions) {
+                client.send(action);
+            }
+        }
     }
 
     /**

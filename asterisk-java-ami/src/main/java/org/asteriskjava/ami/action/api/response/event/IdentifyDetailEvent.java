@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.PjsipShowEndpointAction;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code IdentifyDetail}, sent in response to {@link PjsipShowEndpointAction}.
@@ -23,7 +24,7 @@ import org.asteriskjava.ami.action.api.PjsipShowEndpointAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class IdentifyDetailEvent extends ResponseEvent {
+public class IdentifyDetailEvent extends ManagerEvent {
     private String objectType;
     private String objectName;
     private String match;

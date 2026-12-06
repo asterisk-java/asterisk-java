@@ -18,8 +18,8 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
-import org.asteriskjava.ami.action.api.response.event.PresenceStateChangeEvent;
 import org.asteriskjava.ami.action.api.response.event.PresenceStateListCompleteEvent;
+import org.asteriskjava.ami.event.api.PresenceStateChangeEvent;
 
 /**
  * List the current known presence states.
@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.PresenceStateListCompleteE
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "PresenceStateChange", value = PresenceStateChangeEvent.class),
-        @GeneratedEvents.Event(name = "PresenceStateListComplete", value = PresenceStateListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(PresenceStateChangeEvent.class),
+        @GeneratedEvents.Event(value = PresenceStateListCompleteEvent.class, complete = true)
 })
 public class PresenceStateListAction extends AbstractManagerAction {
     @Override

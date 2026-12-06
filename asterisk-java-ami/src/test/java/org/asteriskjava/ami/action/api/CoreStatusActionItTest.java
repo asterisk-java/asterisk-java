@@ -53,5 +53,6 @@ class CoreStatusActionItTest extends BaseActionItTest {
         assertThat(actual.getCoreReloadDate()).isInstanceOf(LocalDate.class).isNotNull();
         assertThat(actual.getCoreReloadTime()).isInstanceOf(LocalTime.class).isNotNull();
         assertThat(actual.getCoreCurrentCalls()).isEqualTo(0);
+        assertThat(actual.getCoreProcessedCalls()).isNotNegative();
     }
 }

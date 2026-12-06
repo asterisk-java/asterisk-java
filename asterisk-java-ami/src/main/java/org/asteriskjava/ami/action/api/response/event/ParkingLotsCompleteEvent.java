@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.ParkinglotsAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 /**
  * Event {@code ParkinglotsComplete}, completes the event list of {@link ParkinglotsAction}.
@@ -23,5 +24,6 @@ import org.asteriskjava.ami.action.api.ParkinglotsAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
+@AsteriskName("ParkinglotsComplete")
 public class ParkingLotsCompleteEvent extends ListCompleteEvent {
 }

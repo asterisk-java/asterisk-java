@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.MwiGetAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 /**
  * Event {@code MWIGetComplete}, completes the event list of {@link MwiGetAction}.
@@ -23,5 +24,6 @@ import org.asteriskjava.ami.action.api.MwiGetAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
+@AsteriskName("MWIGetComplete")
 public class MwiGetCompleteEvent extends ListCompleteEvent {
 }

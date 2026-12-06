@@ -48,13 +48,13 @@ import org.asteriskjava.ami.action.api.response.event.TransportDetailEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "EndpointDetail", value = EndpointDetailEvent.class),
-        @GeneratedEvents.Event(name = "AorDetail", value = AorDetailEvent.class),
-        @GeneratedEvents.Event(name = "AuthDetail", value = AuthDetailEvent.class),
-        @GeneratedEvents.Event(name = "TransportDetail", value = TransportDetailEvent.class),
-        @GeneratedEvents.Event(name = "IdentifyDetail", value = IdentifyDetailEvent.class),
-        @GeneratedEvents.Event(name = "ContactStatusDetail", value = ContactStatusDetailEvent.class),
-        @GeneratedEvents.Event(name = "EndpointDetailComplete", value = EndpointDetailCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(EndpointDetailEvent.class),
+        @GeneratedEvents.Event(AorDetailEvent.class),
+        @GeneratedEvents.Event(AuthDetailEvent.class),
+        @GeneratedEvents.Event(TransportDetailEvent.class),
+        @GeneratedEvents.Event(IdentifyDetailEvent.class),
+        @GeneratedEvents.Event(ContactStatusDetailEvent.class),
+        @GeneratedEvents.Event(value = EndpointDetailCompleteEvent.class, complete = true)
 })
 public class PjsipShowEndpointAction extends AbstractManagerAction {
     private String endpoint;

@@ -17,8 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
-import org.asteriskjava.ami.databind.annotation.AsteriskConverter;
-import org.asteriskjava.ami.databind.converter.CommaConverter;
+import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
 
 import java.util.EnumSet;
 
@@ -69,7 +68,7 @@ public class LoginAction extends AbstractManagerAction {
     private String secret;
     private AuthType authType;
     private String key;
-    @AsteriskConverter(CommaConverter.class)
+    @AsteriskCommaSeparated
     private EnumSet<EventMask> events;
 
     public LoginAction() {
@@ -83,6 +82,7 @@ public class LoginAction extends AbstractManagerAction {
      * @deprecated This method is not secure. <b>You should <u>NOT</u> use clear text secret if you are concerned about
      * security.</b> Use {@link ChallengeAction} or {@link #LoginAction(String, AuthType, String)} instead.
      */
+    @Deprecated
     public LoginAction(String username, String secret) {
         this.username = username;
         this.secret = secret;
@@ -129,6 +129,7 @@ public class LoginAction extends AbstractManagerAction {
     /**
      * @deprecated The secret is passed to Asterisk in <b>clear text</b>.
      */
+    @Deprecated
     public LoginAction setSecret(String secret) {
         this.secret = secret;
         return this;

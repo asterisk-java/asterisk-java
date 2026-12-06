@@ -44,7 +44,7 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.SUC
  */
 @ExpectedResponse(DefaultActionResponse.class)
 @GeneratedEvents(value = {
-        @GeneratedEvents.Event(name = "WaitEventComplete", value = WaitEventCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(value = WaitEventCompleteEvent.class, complete = true)
 }, trigger = SUCCESS)
 public class WaitEventAction extends AbstractManagerAction {
     @AsteriskDuration

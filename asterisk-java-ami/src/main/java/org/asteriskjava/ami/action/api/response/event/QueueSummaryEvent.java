@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.QueueSummaryAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Duration;
 
@@ -26,7 +27,7 @@ import java.time.Duration;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class QueueSummaryEvent extends ResponseEvent {
+public class QueueSummaryEvent extends ManagerEvent {
     private String queue;
     private Integer loggedIn;
     private Integer available;

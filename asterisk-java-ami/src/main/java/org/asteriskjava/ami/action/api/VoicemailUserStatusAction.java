@@ -37,8 +37,8 @@ import org.asteriskjava.ami.action.api.response.event.VoicemailUserDetailEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "VoicemailUserDetail", value = VoicemailUserDetailEvent.class),
-        @GeneratedEvents.Event(name = "VoicemailUserDetailComplete", value = VoicemailUserDetailCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(VoicemailUserDetailEvent.class),
+        @GeneratedEvents.Event(value = VoicemailUserDetailCompleteEvent.class, complete = true)
 })
 public class VoicemailUserStatusAction extends AbstractManagerAction {
     private String context;

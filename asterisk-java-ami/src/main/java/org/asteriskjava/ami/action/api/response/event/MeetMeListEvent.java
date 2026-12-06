@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.MeetMeListAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code MeetmeList}, sent in response to {@link MeetMeListAction}.
@@ -24,7 +25,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class MeetMeListEvent extends ResponseEvent {
+@AsteriskName("MeetmeList")
+public class MeetMeListEvent extends ManagerEvent {
     private String conference;
     private Integer userNumber;
     @AsteriskName("CallerIDNum")

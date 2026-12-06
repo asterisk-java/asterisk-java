@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.InboundRegistrationDetailE
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "InboundRegistrationDetail", value = InboundRegistrationDetailEvent.class),
-        @GeneratedEvents.Event(name = "InboundRegistrationDetailComplete", value = InboundRegistrationDetailCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(InboundRegistrationDetailEvent.class),
+        @GeneratedEvents.Event(value = InboundRegistrationDetailCompleteEvent.class, complete = true)
 })
 public class PjsipShowRegistrationsInboundAction extends AbstractManagerAction {
     @Override

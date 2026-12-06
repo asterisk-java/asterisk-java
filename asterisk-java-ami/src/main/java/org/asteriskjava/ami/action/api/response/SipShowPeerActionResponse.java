@@ -16,9 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.SipShowPeerAction;
-import org.asteriskjava.ami.databind.annotation.AsteriskDeserialize;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
-import org.asteriskjava.ami.databind.deserializer.AsteriskMapDeserializer;
 
 import java.util.Map;
 
@@ -129,7 +127,6 @@ public class SipShowPeerActionResponse extends ManagerActionResponse {
     @AsteriskName("Parkinglot")
     private String parkingLot;
     @AsteriskName("ChanVariable")
-    @AsteriskDeserialize(deserializer = AsteriskMapDeserializer.class)
     private Map<String, String> channelVariables;
     @AsteriskName("SIP-Use-Reason-Header")
     private Boolean sipUseReasonHeader;

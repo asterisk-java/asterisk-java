@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.BridgeListAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code BridgeListItem}, sent in response to {@link BridgeListAction}.
@@ -24,7 +25,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class BridgeListItemEvent extends ResponseEvent {
+public class BridgeListItemEvent extends ManagerEvent {
     @AsteriskName("BridgeUniqueid")
     private String bridgeUniqueId;
     private String bridgeType;

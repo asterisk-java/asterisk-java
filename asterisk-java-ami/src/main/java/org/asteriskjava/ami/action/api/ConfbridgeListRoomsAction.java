@@ -40,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.ConfbridgeListRoomsEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "ConfbridgeListRooms", value = ConfbridgeListRoomsEvent.class),
-        @GeneratedEvents.Event(name = "ConfbridgeListRoomsComplete", value = ConfbridgeListRoomsCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(ConfbridgeListRoomsEvent.class),
+        @GeneratedEvents.Event(value = ConfbridgeListRoomsCompleteEvent.class, complete = true)
 })
 public class ConfbridgeListRoomsAction extends AbstractManagerAction {
     @Override

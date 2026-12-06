@@ -18,8 +18,8 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
-import org.asteriskjava.ami.action.api.response.event.ParkedCallEvent;
 import org.asteriskjava.ami.action.api.response.event.ParkedCallsCompleteEvent;
+import org.asteriskjava.ami.event.api.ParkedCallEvent;
 
 /**
  * List parked calls.
@@ -38,8 +38,8 @@ import org.asteriskjava.ami.action.api.response.event.ParkedCallsCompleteEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "ParkedCall", value = ParkedCallEvent.class),
-        @GeneratedEvents.Event(name = "ParkedCallsComplete", value = ParkedCallsCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(ParkedCallEvent.class),
+        @GeneratedEvents.Event(value = ParkedCallsCompleteEvent.class, complete = true)
 })
 public class ParkedCallsAction extends AbstractManagerAction {
     private String parkingLot;

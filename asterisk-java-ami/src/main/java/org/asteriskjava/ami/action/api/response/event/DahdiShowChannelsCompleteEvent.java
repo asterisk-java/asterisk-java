@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.DahdiShowChannelsAction;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 /**
  * Event {@code DAHDIShowChannelsComplete}, completes the event list of {@link DahdiShowChannelsAction}.
@@ -23,6 +24,7 @@ import org.asteriskjava.ami.action.api.DahdiShowChannelsAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
+@AsteriskName("DAHDIShowChannelsComplete")
 public class DahdiShowChannelsCompleteEvent extends ListCompleteEvent {
     private Integer items;
 

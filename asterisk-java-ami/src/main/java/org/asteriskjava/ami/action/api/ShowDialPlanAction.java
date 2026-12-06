@@ -37,8 +37,8 @@ import org.asteriskjava.ami.action.api.response.event.ShowDialPlanCompleteEvent;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "ListDialplan", value = ListDialplanEvent.class),
-        @GeneratedEvents.Event(name = "ShowDialPlanComplete", value = ShowDialPlanCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(ListDialplanEvent.class),
+        @GeneratedEvents.Event(value = ShowDialPlanCompleteEvent.class, complete = true)
 })
 public class ShowDialPlanAction extends AbstractManagerAction {
     private String extension;

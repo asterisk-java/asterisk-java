@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.AgentsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.AbstractChannelEvent;
 
 import java.time.Instant;
 
@@ -26,7 +27,7 @@ import java.time.Instant;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class AgentsEvent extends AbstractChannelResponseEvent {
+public class AgentsEvent extends AbstractChannelEvent {
     private String agent;
     private String name;
     private AgentStatus status;

@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.IaxRegistryAction;
 import org.asteriskjava.ami.action.api.SipShowRegistryAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -29,7 +30,7 @@ import java.time.Instant;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class RegistryEntryEvent extends ResponseEvent {
+public class RegistryEntryEvent extends ManagerEvent {
     private String host;
     @AsteriskName("DNSmanager")
     private Boolean dnsManager;

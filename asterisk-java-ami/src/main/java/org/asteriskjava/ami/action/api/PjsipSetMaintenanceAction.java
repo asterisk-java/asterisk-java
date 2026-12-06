@@ -17,7 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
-import org.asteriskjava.ami.databind.annotation.AsteriskBooleanFormat;
+import org.asteriskjava.ami.databind.annotation.AsteriskBoolean;
 import org.asteriskjava.core.annotation.Since;
 
 import static org.asteriskjava.ami.databind.utils.BooleanFormat.ON_OFF;
@@ -45,7 +45,7 @@ import static org.asteriskjava.ami.databind.utils.BooleanFormat.ON_OFF;
 @ExpectedResponse(DefaultActionResponse.class)
 public class PjsipSetMaintenanceAction extends AbstractManagerAction {
     private String endpoint;
-    @AsteriskBooleanFormat(ON_OFF)
+    @AsteriskBoolean(ON_OFF)
     private Boolean state;
 
     @Override

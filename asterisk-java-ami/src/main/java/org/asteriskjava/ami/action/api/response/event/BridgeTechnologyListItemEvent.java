@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.BridgeTechnologyListAction;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code BridgeTechnologyListItem}, sent in response to {@link BridgeTechnologyListAction}.
@@ -23,7 +24,7 @@ import org.asteriskjava.ami.action.api.BridgeTechnologyListAction;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class BridgeTechnologyListItemEvent extends ResponseEvent {
+public class BridgeTechnologyListItemEvent extends ManagerEvent {
     private String bridgeTechnology;
     private String bridgeType;
     private Integer bridgePriority;

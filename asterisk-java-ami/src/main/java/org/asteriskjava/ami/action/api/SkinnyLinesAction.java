@@ -39,8 +39,8 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.0.0"})
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "LineEntry", value = LineEntryEvent.class),
-        @GeneratedEvents.Event(name = "LinelistComplete", value = LineListCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(LineEntryEvent.class),
+        @GeneratedEvents.Event(value = LineListCompleteEvent.class, complete = true)
 })
 public class SkinnyLinesAction extends AbstractManagerAction {
     @Override

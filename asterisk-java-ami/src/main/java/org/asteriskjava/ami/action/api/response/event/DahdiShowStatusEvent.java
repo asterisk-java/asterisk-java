@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.DahdiShowStatusAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.annotation.Since;
 
 /**
@@ -26,7 +27,8 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.8.0", "22.0.0", "23.0.0", "24.0.0"})
-public class DahdiShowStatusEvent extends ResponseEvent {
+@AsteriskName("DAHDIShowStatus")
+public class DahdiShowStatusEvent extends ManagerEvent {
     private Integer span;
     private String description;
     private String alarms;

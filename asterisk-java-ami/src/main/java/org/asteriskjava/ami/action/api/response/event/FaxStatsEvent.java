@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.FaxStatsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 /**
  * Event {@code FAXStats}, sent in response to {@link FaxStatsAction}.
@@ -24,7 +25,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class FaxStatsEvent extends ResponseEvent {
+@AsteriskName("FAXStats")
+public class FaxStatsEvent extends ManagerEvent {
     private Integer currentSessions;
     private Integer reservedSessions;
     private Integer transmitAttempts;

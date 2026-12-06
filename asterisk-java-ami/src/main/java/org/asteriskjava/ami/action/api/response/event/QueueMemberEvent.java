@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.QueueStatusAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.DeviceState;
 
 import java.time.Duration;
@@ -29,7 +30,7 @@ import java.time.Instant;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class QueueMemberEvent extends ResponseEvent {
+public class QueueMemberEvent extends ManagerEvent {
     private String queue;
     private String name;
     private String location;

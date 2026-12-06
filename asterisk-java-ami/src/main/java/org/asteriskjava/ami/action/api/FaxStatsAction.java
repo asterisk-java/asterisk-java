@@ -42,7 +42,7 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.SUC
  */
 @ExpectedResponse(DefaultActionResponse.class)
 @GeneratedEvents(value = {
-        @GeneratedEvents.Event(name = "FAXStats", value = FaxStatsEvent.class, complete = true)
+        @GeneratedEvents.Event(value = FaxStatsEvent.class, complete = true)
 }, trigger = SUCCESS)
 public class FaxStatsAction extends AbstractManagerAction {
     @Override

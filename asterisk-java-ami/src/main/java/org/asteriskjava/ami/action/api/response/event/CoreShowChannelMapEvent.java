@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.CoreShowChannelMapAction;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.annotation.Since;
 
 /**
@@ -25,7 +26,7 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.4.0", "22.0.0", "23.0.0", "24.0.0"})
-public class CoreShowChannelMapEvent extends ResponseEvent {
+public class CoreShowChannelMapEvent extends ManagerEvent {
     private String channel;
     private String connectedChannel;
 

@@ -17,6 +17,8 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.ParkinglotsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Duration;
 
@@ -26,7 +28,8 @@ import java.time.Duration;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public class ParkingLotEvent extends ResponseEvent {
+@AsteriskName("Parkinglot")
+public class ParkingLotEvent extends ManagerEvent {
     private String name;
     private String startSpace;
     private String stopSpace;

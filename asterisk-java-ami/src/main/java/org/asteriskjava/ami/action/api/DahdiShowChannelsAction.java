@@ -40,8 +40,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
-        @GeneratedEvents.Event(name = "DAHDIShowChannels", value = DahdiShowChannelsEvent.class),
-        @GeneratedEvents.Event(name = "DAHDIShowChannelsComplete", value = DahdiShowChannelsCompleteEvent.class, complete = true)
+        @GeneratedEvents.Event(DahdiShowChannelsEvent.class),
+        @GeneratedEvents.Event(value = DahdiShowChannelsCompleteEvent.class, complete = true)
 })
 public class DahdiShowChannelsAction extends AbstractManagerAction {
     @AsteriskName("DAHDIChannel")
