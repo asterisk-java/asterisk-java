@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
@@ -34,8 +33,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
-public class QueuePenaltyAction extends AbstractManagerAction {
+public class QueuePenaltyAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskName("Interface")
     private String iface;
     private Integer penalty;

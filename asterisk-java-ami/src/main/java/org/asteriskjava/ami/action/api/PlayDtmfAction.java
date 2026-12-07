@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 
@@ -38,8 +37,7 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
-public class PlayDtmfAction extends AbstractManagerAction {
+public class PlayDtmfAction extends AbstractManagerAction<DefaultActionResponse> {
     private String channel;
     private String digit;
     @AsteriskDuration(MILLIS)

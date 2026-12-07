@@ -97,7 +97,7 @@ public class ActionsRunner {
                 .setActionId("login-seq-1")
                 .setAuthType(MD5);
 
-        Function<ManagerActionResponse, ManagerAction> loginActionProvider = prevResponse -> {
+        Function<ManagerActionResponse, ManagerAction<?>> loginActionProvider = prevResponse -> {
             ChallengeActionResponse challengeActionResponse = (ChallengeActionResponse) prevResponse;
 
             String challenge = challengeActionResponse.getChallenge();
@@ -110,7 +110,8 @@ public class ActionsRunner {
                 .registerAction(LoginAction.class, loginActionProvider);
     }
 
-    public <A extends ManagerAction> ActionsRunner registerAction(Class<A> actionClass, Function<ManagerActionResponse, ManagerAction> actionProvider) {
+    public ActionsRunner registerAction(Class<? extends ManagerAction<?>> actionClass,
+            Function<ManagerActionResponse, ManagerAction<?>> actionProvider) {
         actions.add(new RegisteredAction(actionClass, actionProvider, null));
         return this;
     }
@@ -190,13 +191,13 @@ public class ActionsRunner {
         return event;
     }
 
-    public <A extends ManagerAction> ActionsRunner registerAction(Class<A> actionClass, ManagerAction managerAction) {
+    public ActionsRunner registerAction(Class<? extends ManagerAction<?>> actionClass, ManagerAction<?> managerAction) {
         registerAction(actionClass, managerActionResponse -> managerAction);
         return this;
     }
 
-    public <A extends ManagerAction> ActionsRunner registerAction(ManagerAction managerAction) {
-        registerAction(managerAction.getClass(), managerAction);
+    public ActionsRunner registerAction(ManagerAction<?> managerAction) {
+        actions.add(new RegisteredAction(managerAction.getClass(), managerActionResponse -> managerAction, null));
         return this;
     }
 
@@ -210,8 +211,8 @@ public class ActionsRunner {
                         registeredAction.await().accept(client, responseRecorder);
                         continue;
                     }
-                    ManagerAction managerAction = registeredAction.provider().apply(previousResponse);
-                    Class<? extends ManagerAction> actionClass = registeredAction.actionClass();
+                    ManagerAction<?> managerAction = registeredAction.provider().apply(previousResponse);
+                    Class<?> actionClass = registeredAction.actionClass();
                     if (!actionClass.isInstance(managerAction)) {
                         throw new IllegalStateException("Registered %s, but got %s"
                                 .formatted(actionClass.getSimpleName(), managerAction.getClass().getSimpleName()));
@@ -235,8 +236,8 @@ public class ActionsRunner {
     }
 
     private record RegisteredAction(
-            Class<? extends ManagerAction> actionClass,
-            Function<ManagerActionResponse, ManagerAction> provider,
+            Class<?> actionClass,
+            Function<ManagerActionResponse, ManagerAction<?>> provider,
             BiConsumer<AmiTestClient, ResponseRecorder> await
     ) {
     }

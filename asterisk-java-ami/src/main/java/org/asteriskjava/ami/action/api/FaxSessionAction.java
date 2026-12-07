@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.action.api.response.event.FaxSessionEvent;
@@ -40,11 +39,10 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.SUC
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
 @GeneratedEvents(value = {
         @GeneratedEvents.Event(value = FaxSessionEvent.class, complete = true)
 }, trigger = SUCCESS)
-public class FaxSessionAction extends AbstractManagerAction {
+public class FaxSessionAction extends AbstractManagerAction<DefaultActionResponse> {
     private Integer sessionNumber;
 
     @Override

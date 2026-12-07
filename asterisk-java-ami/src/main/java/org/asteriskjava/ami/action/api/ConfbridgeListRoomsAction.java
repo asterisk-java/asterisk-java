@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ConfbridgeListRoomsCompleteEvent;
@@ -38,12 +37,11 @@ import org.asteriskjava.ami.action.api.response.event.ConfbridgeListRoomsEvent;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(ConfbridgeListRoomsEvent.class),
         @GeneratedEvents.Event(value = ConfbridgeListRoomsCompleteEvent.class, complete = true)
 })
-public class ConfbridgeListRoomsAction extends AbstractManagerAction {
+public class ConfbridgeListRoomsAction extends AbstractManagerAction<EventListActionResponse> {
     @Override
     public String getAction() {
         return "ConfbridgeListRooms";

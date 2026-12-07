@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
+import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 /**
@@ -26,7 +27,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-public abstract class AbstractManagerAction implements ManagerAction {
+public abstract class AbstractManagerAction<R extends ManagerActionResponse> implements ManagerAction<R> {
     @AsteriskName("ActionID")
     private String actionId;
 
@@ -34,7 +35,7 @@ public abstract class AbstractManagerAction implements ManagerAction {
         return actionId;
     }
 
-    public AbstractManagerAction setActionId(String actionId) {
+    public AbstractManagerAction<R> setActionId(String actionId) {
         this.actionId = actionId;
         return this;
     }

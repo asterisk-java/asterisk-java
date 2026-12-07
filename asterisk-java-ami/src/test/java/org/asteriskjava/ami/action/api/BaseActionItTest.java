@@ -134,9 +134,9 @@ public abstract class BaseActionItTest {
      * Sends the actions on a new connection, which is closed afterwards: for events about other sessions, e.g.
      * security events. The connection is logged in only when the actions log in.
      */
-    protected static void onAnotherConnection(ManagerAction... actions) {
+    protected static void onAnotherConnection(ManagerAction<?>... actions) {
         try (AmiTestClient client = AmiTestClient.connect(asteriskDocker)) {
-            for (ManagerAction action : actions) {
+            for (ManagerAction<?> action : actions) {
                 client.send(action);
             }
         }

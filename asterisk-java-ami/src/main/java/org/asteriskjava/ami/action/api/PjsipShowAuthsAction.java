@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.AuthListCompleteEvent;
@@ -38,12 +37,11 @@ import org.asteriskjava.ami.action.api.response.event.AuthListEvent;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(AuthListEvent.class),
         @GeneratedEvents.Event(value = AuthListCompleteEvent.class, complete = true)
 })
-public class PjsipShowAuthsAction extends AbstractManagerAction {
+public class PjsipShowAuthsAction extends AbstractManagerAction<EventListActionResponse> {
     @Override
     public String getAction() {
         return "PJSIPShowAuths";

@@ -29,7 +29,7 @@ import io.netty.channel.socket.nio.NioSocketChannel;
 import io.netty.handler.codec.LineBasedFrameDecoder;
 import io.netty.handler.codec.string.StringDecoder;
 import io.netty.handler.codec.string.StringEncoder;
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
+import org.asteriskjava.ami.action.ManagerActionTypes;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.ChallengeAction;
 import org.asteriskjava.ami.action.api.LoginAction;
@@ -183,12 +183,9 @@ public final class AmiTestClient implements AutoCloseable {
     /**
      * Sends the action and waits until its exchange is finished. An action without {@code ActionID} gets one.
      */
-    public AmiExchange send(ManagerAction action) {
-        Class<? extends ManagerAction> actionClass = action.getClass();
-        ExpectedResponse expectedResponse = actionClass.getAnnotation(ExpectedResponse.class);
-        if (expectedResponse == null) {
-            throw new IllegalArgumentException("%s has no @ExpectedResponse".formatted(actionClass.getName()));
-        }
+    public AmiExchange send(ManagerAction<?> action) {
+        Class<?> actionClass = action.getClass();
+        Class<? extends ManagerActionResponse> responseType = ManagerActionTypes.responseType(actionClass);
         GeneratedEvents generatedEvents = actionClass.getAnnotation(GeneratedEvents.class);
 
         if (action.getActionId() == null) {
@@ -236,7 +233,7 @@ public final class AmiTestClient implements AutoCloseable {
             }
         }
 
-        ManagerActionResponse response = asteriskDecoder.decode(responseFrame.fields(), expectedResponse.value())
+        ManagerActionResponse response = asteriskDecoder.decode(responseFrame.fields(), responseType)
                 .setDateReceived(responseFrame.timestamp());
         List<Object> events = new ArrayList<>();
         for (AmiFrame eventFrame : eventFrames) {

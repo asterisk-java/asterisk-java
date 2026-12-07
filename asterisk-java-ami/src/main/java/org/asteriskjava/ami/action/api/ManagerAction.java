@@ -15,6 +15,7 @@
  */
 package org.asteriskjava.ami.action.api;
 
+import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskFieldOrder;
 
 /**
@@ -25,11 +26,13 @@ import org.asteriskjava.ami.databind.annotation.AsteriskFieldOrder;
  * <p>
  * There is one concrete subclass of ManagerAction per each supported Asterisk action.
  *
+ * @param <R> the response to the action; every action class gives it a class, see
+ *            {@link org.asteriskjava.ami.action.ManagerActionTypes}
  * @author Stefan Reuter
  * @since 1.0.0
  */
 @AsteriskFieldOrder({"Action", "ActionID"})
-public interface ManagerAction {
+public interface ManagerAction<R extends ManagerActionResponse> {
     String getAction();
 
     String getActionId();
@@ -45,5 +48,5 @@ public interface ManagerAction {
      * or response events on your own, your application must set a unique {@code ActionID} using this method.
      * Otherwise, the {@code ActionID} of the responses and response event objects passed to your application will be null.
      */
-    ManagerAction setActionId(String actionId);
+    ManagerAction<R> setActionId(String actionId);
 }

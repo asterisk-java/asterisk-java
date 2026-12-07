@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.action.api.response.event.OriginateResponseEvent;
@@ -51,11 +50,10 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.ACT
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
 @GeneratedEvents(value = {
         @GeneratedEvents.Event(value = OriginateResponseEvent.class, complete = true)
 }, trigger = ACTION_FIELD, field = "Async")
-public class OriginateAction extends AbstractManagerAction {
+public class OriginateAction extends AbstractManagerAction<DefaultActionResponse> {
     private String channel;
     @AsteriskName("Exten")
     private String extension;

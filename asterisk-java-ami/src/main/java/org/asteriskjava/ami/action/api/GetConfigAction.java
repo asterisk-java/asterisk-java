@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.GetConfigActionResponse;
 
 /**
@@ -39,8 +38,7 @@ import org.asteriskjava.ami.action.api.response.GetConfigActionResponse;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(GetConfigActionResponse.class)
-public class GetConfigAction extends AbstractManagerAction {
+public class GetConfigAction extends AbstractManagerAction<GetConfigActionResponse> {
     private String filename;
     private String category;
     private String filter;

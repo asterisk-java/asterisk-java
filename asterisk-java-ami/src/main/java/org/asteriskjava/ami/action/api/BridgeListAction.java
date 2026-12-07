@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.BridgeListCompleteEvent;
@@ -40,12 +39,11 @@ import org.asteriskjava.ami.action.api.response.event.BridgeListItemEvent;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(BridgeListItemEvent.class),
         @GeneratedEvents.Event(value = BridgeListCompleteEvent.class, complete = true)
 })
-public class BridgeListAction extends AbstractManagerAction {
+public class BridgeListAction extends AbstractManagerAction<EventListActionResponse> {
     private String bridgeType;
 
     @Override

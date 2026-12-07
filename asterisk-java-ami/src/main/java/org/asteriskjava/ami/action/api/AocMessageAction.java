@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
@@ -34,8 +33,7 @@ import org.asteriskjava.core.annotation.Since;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
-public class AocMessageAction extends AbstractManagerAction {
+public class AocMessageAction extends AbstractManagerAction<DefaultActionResponse> {
     private String channel;
     private String channelPrefix;
     @AsteriskName("MsgType")

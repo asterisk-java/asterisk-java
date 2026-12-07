@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
@@ -37,8 +36,7 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.5.0", "22.0.0", "23.0.0", "24.0.0"})
-@ExpectedResponse(DefaultActionResponse.class)
-public class VoicemailMoveAction extends AbstractManagerAction {
+public class VoicemailMoveAction extends AbstractManagerAction<DefaultActionResponse> {
     private String context;
     private String mailbox;
     private String folder;

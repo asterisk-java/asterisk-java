@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ChannelHungupEvent;
@@ -42,12 +41,11 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.6.0", "22.0.0", "23.0.0", "24.0.0"})
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(ChannelHungupEvent.class),
         @GeneratedEvents.Event(value = ChannelsHungupListCompleteEvent.class, complete = true)
 })
-public class PjsipHangupAction extends AbstractManagerAction {
+public class PjsipHangupAction extends AbstractManagerAction<EventListActionResponse> {
     private String channel;
     private Integer cause;
 

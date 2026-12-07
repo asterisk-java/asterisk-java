@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.EventsActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
 
@@ -37,8 +36,7 @@ import java.util.EnumSet;
  * @author Stefan Reuter
  * @since 1.0.0
  */
-@ExpectedResponse(EventsActionResponse.class)
-public class EventsAction extends AbstractManagerAction {
+public class EventsAction extends AbstractManagerAction<EventsActionResponse> {
     @AsteriskCommaSeparated
     private EnumSet<EventMask> eventMask;
 

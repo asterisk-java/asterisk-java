@@ -69,7 +69,7 @@ class LoginActionItTest extends BaseActionItTest {
                 .setActionId("id-1")
                 .setAuthType(MD5);
 
-        Function<ManagerActionResponse, ManagerAction> loginActionProvider = prevResponse -> {
+        Function<ManagerActionResponse, ManagerAction<?>> loginActionProvider = prevResponse -> {
             ChallengeActionResponse challengeActionResponse = (ChallengeActionResponse) prevResponse;
 
             String challenge = challengeActionResponse.getChallenge();

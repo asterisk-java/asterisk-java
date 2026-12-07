@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.SkinnyShowDeviceActionResponse;
 import org.asteriskjava.core.annotation.Since;
 
@@ -33,8 +32,7 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.0.0"})
-@ExpectedResponse(SkinnyShowDeviceActionResponse.class)
-public class SkinnyShowDeviceAction extends AbstractManagerAction {
+public class SkinnyShowDeviceAction extends AbstractManagerAction<SkinnyShowDeviceActionResponse> {
     private String device;
 
     @Override

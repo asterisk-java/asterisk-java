@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ListDialplanEvent;
@@ -35,12 +34,11 @@ import org.asteriskjava.ami.action.api.response.event.ShowDialPlanCompleteEvent;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(ListDialplanEvent.class),
         @GeneratedEvents.Event(value = ShowDialPlanCompleteEvent.class, complete = true)
 })
-public class ShowDialPlanAction extends AbstractManagerAction {
+public class ShowDialPlanAction extends AbstractManagerAction<EventListActionResponse> {
     private String extension;
     private String context;
 

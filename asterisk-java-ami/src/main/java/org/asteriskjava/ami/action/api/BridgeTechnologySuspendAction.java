@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 
 /**
@@ -34,8 +33,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
-public class BridgeTechnologySuspendAction extends AbstractManagerAction {
+public class BridgeTechnologySuspendAction extends AbstractManagerAction<DefaultActionResponse> {
     private String bridgeTechnology;
 
     @Override

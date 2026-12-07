@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
@@ -36,8 +35,7 @@ import java.util.Map;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
-public class MessageSendAction extends AbstractManagerAction {
+public class MessageSendAction extends AbstractManagerAction<DefaultActionResponse> {
     private String destination;
     private String to;
     private String from;

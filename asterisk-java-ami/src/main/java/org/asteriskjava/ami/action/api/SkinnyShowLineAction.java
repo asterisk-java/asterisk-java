@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.SkinnyShowLineActionResponse;
 import org.asteriskjava.core.annotation.Since;
 
@@ -33,8 +32,7 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.0.0"})
-@ExpectedResponse(SkinnyShowLineActionResponse.class)
-public class SkinnyShowLineAction extends AbstractManagerAction {
+public class SkinnyShowLineAction extends AbstractManagerAction<SkinnyShowLineActionResponse> {
     private String line;
 
     @Override

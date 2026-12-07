@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.CommandActionResponse;
 
 /**
@@ -45,8 +44,7 @@ import org.asteriskjava.ami.action.api.response.CommandActionResponse;
  * @author Stefan Reuter
  * @since 1.0.0
  */
-@ExpectedResponse(CommandActionResponse.class)
-public class CommandAction extends AbstractManagerAction {
+public class CommandAction extends AbstractManagerAction<CommandActionResponse> {
     private String command;
 
     public CommandAction() {

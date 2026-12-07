@@ -278,7 +278,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         });
     }
 
-    private CompletableFuture<AmiFrame> send(ManagerAction action, Duration timeout) {
+    private CompletableFuture<AmiFrame> send(ManagerAction<?> action, Duration timeout) {
         String actionId = ACTION_ID_PREFIX + ++actionIdSequence;
         action.setActionId(actionId);
         String encoded = encoder.encode(action);
@@ -299,7 +299,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         return response;
     }
 
-    private void timeOut(ManagerAction action, Duration timeout) {
+    private void timeOut(ManagerAction<?> action, Duration timeout) {
         Pending timedOut = pending.remove(action.getActionId());
         if (timedOut != null) {
             timedOut.response().completeExceptionally(new TimeoutException("No response to %s (ActionID %s) within %s"

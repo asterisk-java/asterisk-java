@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.AgentsCompleteEvent;
@@ -38,12 +37,11 @@ import org.asteriskjava.ami.action.api.response.event.AgentsEvent;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(AgentsEvent.class),
         @GeneratedEvents.Event(value = AgentsCompleteEvent.class, complete = true)
 })
-public class AgentsAction extends AbstractManagerAction {
+public class AgentsAction extends AbstractManagerAction<EventListActionResponse> {
     @Override
     public String getAction() {
         return "Agents";

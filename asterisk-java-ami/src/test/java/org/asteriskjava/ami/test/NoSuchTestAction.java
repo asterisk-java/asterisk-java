@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.test;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.AbstractManagerAction;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 
@@ -25,8 +24,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
-public class NoSuchTestAction extends AbstractManagerAction {
+public class NoSuchTestAction extends AbstractManagerAction<DefaultActionResponse> {
     @Override
     public String getAction() {
         return "AsteriskJavaItNoSuchAction";

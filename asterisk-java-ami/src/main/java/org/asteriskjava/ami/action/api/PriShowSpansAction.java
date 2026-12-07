@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.PriShowSpansCompleteEvent;
@@ -37,12 +36,11 @@ import org.asteriskjava.ami.action.api.response.event.PriShowSpansEvent;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(PriShowSpansEvent.class),
         @GeneratedEvents.Event(value = PriShowSpansCompleteEvent.class, complete = true)
 })
-public class PriShowSpansAction extends AbstractManagerAction {
+public class PriShowSpansAction extends AbstractManagerAction<EventListActionResponse> {
     private Integer span;
 
     @Override

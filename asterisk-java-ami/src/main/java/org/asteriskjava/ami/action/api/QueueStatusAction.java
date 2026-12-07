@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.QueueEntryEvent;
@@ -40,14 +39,13 @@ import org.asteriskjava.ami.action.api.response.event.QueueStatusCompleteEvent;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(QueueParamsEvent.class),
         @GeneratedEvents.Event(QueueMemberEvent.class),
         @GeneratedEvents.Event(QueueEntryEvent.class),
         @GeneratedEvents.Event(value = QueueStatusCompleteEvent.class, complete = true)
 })
-public class QueueStatusAction extends AbstractManagerAction {
+public class QueueStatusAction extends AbstractManagerAction<EventListActionResponse> {
     private String queue;
     private String member;
 

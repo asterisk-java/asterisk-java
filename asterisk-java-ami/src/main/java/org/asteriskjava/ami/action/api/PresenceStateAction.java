@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.PresenceStateActionResponse;
 
 /**
@@ -34,8 +33,7 @@ import org.asteriskjava.ami.action.api.response.PresenceStateActionResponse;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(PresenceStateActionResponse.class)
-public class PresenceStateAction extends AbstractManagerAction {
+public class PresenceStateAction extends AbstractManagerAction<PresenceStateActionResponse> {
     private String provider;
 
     @Override

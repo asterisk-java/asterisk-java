@@ -21,20 +21,14 @@ import org.asteriskjava.ami.event.api.DtmfBeginEvent;
 import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.ami.event.api.NewChannelEvent;
 import org.asteriskjava.ami.event.api.UnknownEvent;
+import org.asteriskjava.ami.utils.PackageClasses;
 import org.junit.jupiter.api.Test;
 
-import java.io.IOException;
 import java.lang.reflect.Modifier;
-import java.net.URISyntaxException;
-import java.net.URL;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Stream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -129,10 +123,10 @@ class ManagerEventTypesTest {
         assertThat(missing).isEqualTo(UnknownEvent.class);
     }
 
-    private static List<Class<?>> eventClasses() throws IOException, URISyntaxException {
+    private static List<Class<?>> eventClasses() {
         List<Class<?>> classes = new ArrayList<>();
         for (String eventPackage : EVENT_PACKAGES) {
-            classesOf(eventPackage).stream()
+            PackageClasses.of(eventPackage).stream()
                     .filter(ManagerEvent.class::isAssignableFrom)
                     .filter(type -> !Modifier.isAbstract(type.getModifiers()))
                     .filter(type -> type != UnknownEvent.class)
@@ -144,27 +138,5 @@ class ManagerEventTypesTest {
     private static String withoutEventSuffix(Class<?> type) {
         String name = type.getSimpleName();
         return name.endsWith("Event") ? name.substring(0, name.length() - "Event".length()) : name;
-    }
-
-    private static List<Class<?>> classesOf(String eventPackage) throws IOException, URISyntaxException {
-        List<Class<?>> classes = new ArrayList<>();
-        for (URL directory : Collections.list(ManagerEventTypesTest.class.getClassLoader()
-                .getResources(eventPackage.replace('.', '/')))) {
-            try (Stream<Path> files = Files.list(Path.of(directory.toURI()))) {
-                files.map(file -> file.getFileName().toString())
-                        .filter(name -> name.endsWith(".class") && !name.contains("$"))
-                        .map(name -> load(eventPackage + "." + name.substring(0, name.length() - ".class".length())))
-                        .forEach(classes::add);
-            }
-        }
-        return classes;
-    }
-
-    private static Class<?> load(String className) {
-        try {
-            return Class.forName(className);
-        } catch (ClassNotFoundException e) {
-            throw new IllegalStateException(e);
-        }
     }
 }

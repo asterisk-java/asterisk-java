@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.CoreShowChannelMapCompleteEvent;
@@ -40,12 +39,11 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.4.0", "22.0.0", "23.0.0", "24.0.0"})
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(CoreShowChannelMapEvent.class),
         @GeneratedEvents.Event(value = CoreShowChannelMapCompleteEvent.class, complete = true)
 })
-public class CoreShowChannelMapAction extends AbstractManagerAction {
+public class CoreShowChannelMapAction extends AbstractManagerAction<EventListActionResponse> {
     private String channel;
 
     @Override

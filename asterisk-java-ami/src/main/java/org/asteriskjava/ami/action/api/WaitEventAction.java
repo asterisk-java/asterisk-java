@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.action.api.response.event.WaitEventCompleteEvent;
@@ -42,11 +41,10 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.SUC
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
 @GeneratedEvents(value = {
         @GeneratedEvents.Event(value = WaitEventCompleteEvent.class, complete = true)
 }, trigger = SUCCESS)
-public class WaitEventAction extends AbstractManagerAction {
+public class WaitEventAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskDuration
     private Duration timeout;
 

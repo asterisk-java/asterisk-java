@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.MailboxCountActionResponse;
 
 /**
@@ -35,8 +34,7 @@ import org.asteriskjava.ami.action.api.response.MailboxCountActionResponse;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(MailboxCountActionResponse.class)
-public class MailboxCountAction extends AbstractManagerAction {
+public class MailboxCountAction extends AbstractManagerAction<MailboxCountActionResponse> {
     private String mailbox;
 
     @Override
