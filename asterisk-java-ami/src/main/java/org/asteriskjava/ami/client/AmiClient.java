@@ -149,7 +149,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
                 .group(eventLoop)
                 .channel(NioSocketChannel.class)
                 .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, (int) Math.min(Integer.MAX_VALUE,
-                        config.connectTimeout().toMillis()))
+                        MILLISECONDS.convert(config.connectTimeout())))
                 .option(ChannelOption.TCP_NODELAY, true)
                 .option(ChannelOption.SO_KEEPALIVE, true);
     }
@@ -189,7 +189,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
      * @throws IllegalStateException      when the client is not started or is closed
      */
     public void awaitConnected(Duration timeout) {
-        long deadline = System.nanoTime() + requireNonNull(timeout, "timeout").toNanos();
+        long deadline = System.nanoTime() + NANOSECONDS.convert(requireNonNull(timeout, "timeout"));
         stateLock.lock();
         try {
             while (true) {
@@ -380,7 +380,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
     }
 
     private void scheduleAttempt(Duration delay) {
-        retryTask = eventLoop.schedule(this::connectAttempt, delay.toNanos(), NANOSECONDS);
+        retryTask = eventLoop.schedule(this::connectAttempt, NANOSECONDS.convert(delay), NANOSECONDS);
     }
 
     private boolean isConnecting() {
@@ -394,7 +394,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         AmiConnectException timedOut = new AmiConnectException("Could not connect to %s and log in within %s"
                 .formatted(config.address(), config.connectTimeout()));
         ScheduledFuture<?> deadline = eventLoop.schedule(() -> result.completeExceptionally(timedOut),
-                config.connectTimeout().toNanos(), NANOSECONDS);
+                NANOSECONDS.convert(config.connectTimeout()), NANOSECONDS);
         bootstrap.clone()
                 .handler(new ChannelInitializer<>() {
                     @Override
@@ -534,11 +534,16 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         CompletableFuture<ActionExchange> exchange = new CompletableFuture<>();
         try {
             eventLoop.execute(() -> {
-                AmiConnection current = connection;
-                if (current == null || state != CONNECTED) {
-                    exchange.completeExceptionally(notConnected(request));
-                } else {
-                    current.send(request, exchange);
+                try {
+                    AmiConnection current = connection;
+                    if (current == null || state != CONNECTED) {
+                        exchange.completeExceptionally(notConnected(request));
+                    } else {
+                        current.send(request, exchange);
+                    }
+                } catch (Throwable e) {
+                    exchange.completeExceptionally(e);
+                    throw e;
                 }
             });
         } catch (RejectedExecutionException e) {

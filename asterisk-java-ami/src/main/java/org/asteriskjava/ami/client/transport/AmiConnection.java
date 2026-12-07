@@ -168,7 +168,8 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         }
         Pending sent = new Pending(request, result);
         if (request.timeout() != null) {
-            sent.timeout = ctx.executor().schedule(() -> timeOut(sent), request.timeout().toNanos(), NANOSECONDS);
+            sent.timeout = ctx.executor().schedule(() -> timeOut(sent), NANOSECONDS.convert(request.timeout()),
+                    NANOSECONDS);
         }
         pending.put(request.actionId(), sent);
         result.whenComplete((exchange, error) -> {
@@ -353,8 +354,8 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
 
     private void startKeepAlive() {
         if (settings.keepAlive()) {
-            IdleStateHandler idleStateHandler = new IdleStateHandler(settings.keepAliveInterval().toNanos(), 0, 0,
-                    NANOSECONDS);
+            IdleStateHandler idleStateHandler = new IdleStateHandler(NANOSECONDS.convert(settings.keepAliveInterval()),
+                    0, 0, NANOSECONDS);
             ctx.pipeline().addBefore(ctx.name(), KEEP_ALIVE_HANDLER, idleStateHandler);
         }
     }

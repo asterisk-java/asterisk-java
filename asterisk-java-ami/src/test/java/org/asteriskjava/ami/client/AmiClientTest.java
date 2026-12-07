@@ -26,7 +26,9 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.time.Duration;
+import java.time.temporal.ChronoUnit;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CountDownLatch;
 
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.asteriskjava.ami.client.AmiConnectionState.CLOSED;
@@ -211,9 +213,39 @@ class AmiClientTest {
         }
     }
 
+    @Test
+    void shouldRetryWithTimesTooLongForNanoseconds() throws Exception {
+        //given
+        Duration forever = ChronoUnit.FOREVER.getDuration();
+        CountDownLatch attempts = new CountDownLatch(2);
+        try (ServerSocket server = new ServerSocket(0);
+             AmiClient client = AmiClient.builder().host("localhost").port(server.getLocalPort())
+                     .credentials("admin", "secret").connectTimeout(forever)
+                     .reconnect(Duration.ofMillis(20), forever).build()) {
+            CompletableFuture.runAsync(() -> closeEach(server, attempts));
+
+            //when
+            client.start();
+
+            //then
+            assertThat(attempts.await(5, SECONDS)).isTrue();
+        }
+    }
+
     private static int freePort() throws IOException {
         try (ServerSocket socket = new ServerSocket(0)) {
             return socket.getLocalPort();
+        }
+    }
+
+    private static void closeEach(ServerSocket server, CountDownLatch accepted) {
+        while (true) {
+            try {
+                server.accept().close();
+                accepted.countDown();
+            } catch (IOException e) {
+                return;
+            }
         }
     }
 

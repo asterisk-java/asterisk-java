@@ -31,6 +31,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -42,6 +43,7 @@ import static org.asteriskjava.ami.test.AmiTestClient.SECRET;
 import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 
 class AmiClientActionsItTest {
     private static final AsteriskContainer asteriskDocker = AsteriskContainer.shared();
@@ -189,6 +191,32 @@ class AmiClientActionsItTest {
 
         //then
         assertThat(nested.get(10, SECONDS).getPing()).isEqualTo("Pong");
+    }
+
+    @Test
+    void shouldSendWithTimesTooLongForNanoseconds() {
+        //given
+        Duration forever = ChronoUnit.FOREVER.getDuration();
+        try (AmiClient foreverClient = AmiClient.builder()
+                .host(asteriskDocker.getHost())
+                .port(asteriskDocker.amiPort())
+                .credentials(USERNAME, SECRET)
+                .connectTimeout(forever)
+                .actionTimeout(forever)
+                .keepAlive(forever, forever)
+                .reconnect(forever, forever)
+                .build()) {
+            foreverClient.start();
+
+            //when
+            PingActionResponse actual = assertTimeoutPreemptively(Duration.ofSeconds(10), () -> {
+                foreverClient.awaitConnected(forever);
+                return foreverClient.send(new PingAction());
+            });
+
+            //then
+            assertThat(actual.getPing()).isEqualTo("Pong");
+        }
     }
 
     @Test
