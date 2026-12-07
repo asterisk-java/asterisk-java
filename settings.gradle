@@ -20,6 +20,8 @@ dependencyResolutionManagement {
             library('netty-handler', 'io.netty:netty-handler:4.2.21.Final')
             library('netty-transport', 'io.netty:netty-transport:4.2.21.Final')
 
+            library('errorprone-core', 'com.google.errorprone:error_prone_core:2.53.0')
+
             library('jackson-databind', 'tools.jackson.core:jackson-databind:3.3.0')
 
             library('slf4j-api', 'org.slf4j:slf4j-api:2.0.20')

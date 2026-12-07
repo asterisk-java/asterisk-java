@@ -52,7 +52,6 @@ import static org.assertj.core.api.Assertions.catchThrowable;
  * @author Piotr Olaszewski
  */
 class AmiClientReconnectItTest {
-    private static final AsteriskContainer asteriskDocker = AsteriskContainer.shared();
     private static final ToxiproxyContainer toxiproxyDocker = new ToxiproxyContainer("ghcr.io/shopify/toxiproxy:2.12.0")
             .withNetwork(Network.SHARED);
     private static final int PROXY_PORT = 8666;
@@ -63,7 +62,8 @@ class AmiClientReconnectItTest {
     private Proxy proxy;
 
     @BeforeAll
-    static void startToxiproxy() {
+    static void startContainers() {
+        AsteriskContainer.shared();
         toxiproxyDocker.start();
         toxiproxyClient = new ToxiproxyClient(toxiproxyDocker.getHost(), toxiproxyDocker.getControlPort());
     }

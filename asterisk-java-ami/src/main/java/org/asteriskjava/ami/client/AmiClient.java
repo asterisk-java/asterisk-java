@@ -280,7 +280,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
             return response;
         }
         CompletableFuture<ActionExchange> exchange = dispatch(prepared.request());
-        exchange.whenComplete((result, error) -> runLaterOrNow(() -> {
+        var unused = exchange.whenComplete((result, error) -> runLaterOrNow(() -> {
             if (error != null) {
                 response.completeExceptionally(unwrap(error));
                 return;
@@ -294,7 +294,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
                 throw e;
             }
         }));
-        response.whenComplete((result, error) -> {
+        var unusedCancel = response.whenComplete((result, error) -> {
             if (response.isCancelled()) {
                 exchange.cancel(false);
             }
@@ -352,7 +352,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         if (!isConnecting()) {
             return;
         }
-        openConnection().whenComplete((opened, error) -> {
+        var unused = openConnection().whenComplete((opened, error) -> {
             if (!isConnecting()) {
                 if (opened != null) {
                     opened.close();
@@ -412,7 +412,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
                                 "Could not connect to %s".formatted(config.address()), future.cause()));
                         return;
                     }
-                    attempt.loggedIn().whenComplete((ignored, error) -> {
+                    var unused = attempt.loggedIn().whenComplete((ignored, error) -> {
                         if (error == null) {
                             result.complete(attempt);
                         } else {
@@ -421,7 +421,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
                     });
                 });
         CompletableFuture<AmiConnection> opened = new CompletableFuture<>();
-        result.whenComplete((connected, error) -> {
+        var unused = result.whenComplete((connected, error) -> {
             deadline.cancel(false);
             if (opening == attempt) {
                 opening = null;
@@ -471,7 +471,8 @@ public final class AmiClient implements AmiActions, AutoCloseable {
             if (current == null) {
                 disconnected.complete(null);
             } else {
-                current.logoff(config.actionTimeout()).whenComplete((ignored, error) -> disconnected.complete(null));
+                var unused = current.logoff(config.actionTimeout())
+                        .whenComplete((ignored, error) -> disconnected.complete(null));
             }
         } catch (RuntimeException e) {
             disconnected.complete(null);
@@ -764,6 +765,8 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         }
 
         /**
+         * Creates the client; it connects after {@link AmiClient#start()}.
+         *
          * @throws IllegalStateException when the host or the credentials are missing
          */
         public AmiClient build() {

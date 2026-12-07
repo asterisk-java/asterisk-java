@@ -18,6 +18,8 @@ package org.asteriskjava.ami.action.api.response;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 /**
+ * Value of the {@code EventList} field: the start or the end of the events that answer an action.
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */

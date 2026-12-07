@@ -50,7 +50,7 @@ public class AsteriskDurationDeserializer extends StdDeserializer<Duration> {
         String value = text.trim();
         try {
             if (value.indexOf(':') >= 0) {
-                String[] parts = value.split(":");
+                String[] parts = value.split(":", -1);
                 long seconds = 0;
                 for (String part : parts) {
                     seconds = seconds * 60 + Long.parseLong(part);

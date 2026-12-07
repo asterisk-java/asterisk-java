@@ -1,14 +1,28 @@
 plugins {
     id 'java-library'
-}
-
-java {
-    sourceCompatibility = '17'
-    targetCompatibility = '17'
+    id 'net.ltgt.errorprone'
 }
 
 repositories {
     mavenCentral()
+}
+
+def libs = versionCatalogs.named('libs')
+def errorProneEnabled = JavaVersion.current() >= JavaVersion.VERSION_21
+
+dependencies {
+    if (errorProneEnabled) {
+        errorprone libs.findLibrary('errorprone-core').get()
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.compilerArgs += ['-Werror']
+    options.errorprone {
+        enabled = errorProneEnabled
+        disableWarningsInGeneratedCode = true
+    }
 }
 
 tasks.named('test') {
