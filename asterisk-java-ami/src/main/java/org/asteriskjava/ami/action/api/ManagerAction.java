@@ -40,13 +40,13 @@ public interface ManagerAction<R extends ManagerActionResponse> {
     /**
      * Sets the Asterisk argument: {@code ActionID}.
      * <p>
-     * If the {@code ActionID} is set and sent to Asterisk, any response returned by Asterisk will include the same ID.
-     * This way, the {@code ActionID} can be used to track actions and their corresponding responses and response events.
+     * Asterisk repeats the {@code ActionID} in the response and in the events of the action. The client sends the
+     * action with this {@code ActionID}, which must not be used by another action that is still pending, or with one
+     * of its own ({@code asterisk-java-ami-1}, ...) when it is not set; it does not change the action. Either way, the
+     * response carries the {@code ActionID} the action was sent with.
      * <p>
-     * Note that Asterisk Java uses its own internal {@code ActionID} to match actions with the corresponding responses
-     * and events. Although the internal action is never exposed to the application code, if you want to handle responses
-     * or response events on your own, your application must set a unique {@code ActionID} using this method.
-     * Otherwise, the {@code ActionID} of the responses and response event objects passed to your application will be null.
+     * Do not reuse the {@code ActionID} of an action the client stopped waiting for, because it timed out or was
+     * cancelled: Asterisk may still answer it, and that late answer would be taken as the answer of the new action.
      */
     ManagerAction<R> setActionId(String actionId);
 }

@@ -18,6 +18,7 @@ package org.asteriskjava.ami.client;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
+import java.time.temporal.ChronoUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -41,5 +42,16 @@ class BackoffTest {
         assertThat(backoff.delay(0, 0.5)).isEqualTo(Duration.ofMillis(750));
         assertThat(backoff.delay(0, 0.999_999)).isBetween(Duration.ofMillis(999), Duration.ofSeconds(1));
         assertThat(backoff.delay(10, 0.999_999)).isBetween(Duration.ofMillis(29_999), Duration.ofSeconds(30));
+    }
+
+    @Test
+    void shouldLimitDelaysTooLongForNanosecondsToLongestDelay() {
+        //given
+        Duration forever = ChronoUnit.FOREVER.getDuration();
+
+        //when/then
+        assertThat(new Backoff(Duration.ofSeconds(1), forever).delay(100, 0))
+                .isEqualTo(Duration.ofNanos(Long.MAX_VALUE / 2));
+        assertThat(new Backoff(forever, forever).delay(0, 0)).isEqualTo(Duration.ofNanos(Long.MAX_VALUE / 2));
     }
 }

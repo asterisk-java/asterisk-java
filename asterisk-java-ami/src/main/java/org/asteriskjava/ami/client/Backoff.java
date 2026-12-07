@@ -17,6 +17,8 @@ package org.asteriskjava.ami.client;
 
 import java.time.Duration;
 
+import static java.util.concurrent.TimeUnit.NANOSECONDS;
+
 /**
  * Delays between reconnect attempts: doubled after each failed attempt up to the maximum, each randomized between half
  * and all of its value so that many clients do not reconnect at the same moment.
@@ -30,8 +32,8 @@ record Backoff(Duration initialDelay, Duration maxDelay) {
      * @param jitter  a random number from {@code [0, 1)}
      */
     Duration delay(int attempt, double jitter) {
-        long maxNanos = maxDelay.toNanos();
-        long base = initialDelay.toNanos();
+        long maxNanos = NANOSECONDS.convert(maxDelay);
+        long base = NANOSECONDS.convert(initialDelay);
         for (int i = 0; i < attempt && base < maxNanos; i++) {
             base = base > maxNanos / 2 ? maxNanos : base * 2;
         }

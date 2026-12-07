@@ -18,14 +18,20 @@ package org.asteriskjava.ami.action.api.response;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Represents a response received from the Asterisk server as the result of a previously sent {@link ManagerAction}.
  * <p>
  * The response can be linked with the action that caused it by looking at the {@code ActionID} attribute, which will
  * match the action id of the corresponding action.
+ * <p>
+ * Some actions are answered with events after the response, e.g. the list of {@code CoreShowChannels}; the client
+ * collects them in {@link #events()}.
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
@@ -37,6 +43,7 @@ public class ManagerActionResponse {
     @AsteriskName("ActionID")
     private String actionId;
     private String message;
+    private List<ManagerEvent> actionEvents = List.of();
 
     public ResponseType getResponse() {
         return response;
@@ -71,6 +78,35 @@ public class ManagerActionResponse {
 
     public ManagerActionResponse setMessage(String message) {
         this.message = message;
+        return this;
+    }
+
+    /**
+     * The events Asterisk sent with the {@code ActionID} of the action after this response, in the order they came,
+     * including the one that ends a list (e.g. {@code CoreShowChannelsComplete}); empty when the action has none.
+     */
+    public List<ManagerEvent> events() {
+        return actionEvents;
+    }
+
+    /**
+     * The events of {@link #events()} that are instances of the given class, in the same order.
+     */
+    public <E extends ManagerEvent> List<E> events(Class<E> type) {
+        List<E> matching = new ArrayList<>();
+        for (ManagerEvent event : actionEvents) {
+            if (type.isInstance(event)) {
+                matching.add(type.cast(event));
+            }
+        }
+        return matching;
+    }
+
+    /**
+     * Sets {@link #events()}; the client calls it when the exchange of the action is complete.
+     */
+    public ManagerActionResponse withEvents(List<? extends ManagerEvent> events) {
+        this.actionEvents = List.copyOf(events);
         return this;
     }
 

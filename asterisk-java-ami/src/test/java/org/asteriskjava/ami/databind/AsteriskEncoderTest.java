@@ -15,6 +15,7 @@
  */
 package org.asteriskjava.ami.databind;
 
+import org.asteriskjava.ami.action.api.DbGetAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskAttributes;
 import org.asteriskjava.ami.databind.annotation.AsteriskBoolean;
 import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
@@ -38,6 +39,20 @@ import static org.asteriskjava.ami.databind.AsteriskEncoderTest.SimpleBean.AuthT
 import static org.asteriskjava.ami.databind.AsteriskEncoderTest.SimpleBean.AuthType.SHA1;
 
 class AsteriskEncoderTest {
+    @Test
+    void shouldEncodeActionWithGivenActionIdAfterAction() {
+        //given
+        AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
+        DbGetAction action = new DbGetAction().setActionId("own").setFamily("family").setKey("key");
+
+        //when
+        String actual = asteriskEncoder.encode(action, "given");
+
+        //then
+        assertThat(actual).isEqualTo("Action: DBGet\r\nActionID: given\r\nFamily: family\r\nKey: key\r\n\r\n");
+        assertThat(action.getActionId()).isEqualTo("own");
+    }
+
     @Test
     void shouldRejectLineBreakInValue() {
         //given

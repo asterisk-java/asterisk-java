@@ -47,6 +47,19 @@ class AmiFrameTest {
     }
 
     @Test
+    void shouldTellResponseFromEventByFirstField() {
+        //given
+        AmiFrame response = new AmiFrame(List.of("Response: Success", "ActionID: ami-1"));
+        AmiFrame event = new AmiFrame(List.of("Event: OriginateResponse", "ActionID: ami-1", "Response: Success"));
+
+        //when/then
+        assertThat(response.isResponse()).isTrue();
+        assertThat(response.isEvent()).isFalse();
+        assertThat(event.isResponse()).isFalse();
+        assertThat(event.isEvent()).isTrue();
+    }
+
+    @Test
     void shouldGiveFieldsForDecoder() {
         //given
         AmiFrame frame = new AmiFrame(List.of("Response: Success", "Category-000000: general",
