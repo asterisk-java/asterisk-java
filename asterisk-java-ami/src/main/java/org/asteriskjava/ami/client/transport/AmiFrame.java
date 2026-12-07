@@ -45,8 +45,18 @@ record AmiFrame(List<String> lines) {
         return null;
     }
 
+    /**
+     * Whether the frame is a response to an action: its first field is {@code Response}.
+     */
     boolean isResponse() {
-        return get("Response") != null;
+        return startsWithField("Response");
+    }
+
+    /**
+     * Whether the frame is an event: its first field is {@code Event}.
+     */
+    boolean isEvent() {
+        return startsWithField("Event");
     }
 
     String actionId() {
@@ -58,6 +68,15 @@ record AmiFrame(List<String> lines) {
      */
     Map<String, Object> fields() {
         return AsteriskDecoder.toMap(lines.toArray(String[]::new));
+    }
+
+    private boolean startsWithField(String name) {
+        if (lines.isEmpty()) {
+            return false;
+        }
+        String first = lines.get(0);
+        return first.length() > name.length() && first.charAt(name.length()) == ':'
+                && first.regionMatches(true, 0, name, 0, name.length());
     }
 
     @Override

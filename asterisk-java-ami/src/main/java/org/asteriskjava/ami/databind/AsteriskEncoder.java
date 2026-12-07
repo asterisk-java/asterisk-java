@@ -15,9 +15,11 @@
  */
 package org.asteriskjava.ami.databind;
 
+import org.asteriskjava.ami.action.api.ManagerAction;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -30,6 +32,9 @@ import static org.asteriskjava.ami.databind.LineDelimiter.CRLF;
  * @since 4.0.0
  */
 public class AsteriskEncoder {
+    private static final String ACTION = "Action";
+    private static final String ACTION_ID = "ActionID";
+
     private final JsonMapper jsonMapper;
 
     public AsteriskEncoder() {
@@ -40,6 +45,26 @@ public class AsteriskEncoder {
         Map<String, Object> map = jsonMapper.convertValue(source, new TypeReference<>() {
         });
         return encode(map);
+    }
+
+    /**
+     * Encodes an action with the given {@code ActionID} in place of its own, right after {@code Action}; the action
+     * is not changed.
+     */
+    public String encode(ManagerAction<?> action, String actionId) {
+        Map<String, Object> fields = jsonMapper.convertValue(action, new TypeReference<>() {
+        });
+        Map<String, Object> withActionId = new LinkedHashMap<>();
+        for (Entry<String, Object> field : fields.entrySet()) {
+            if (!ACTION_ID.equals(field.getKey())) {
+                withActionId.put(field.getKey(), field.getValue());
+                if (ACTION.equals(field.getKey())) {
+                    withActionId.put(ACTION_ID, actionId);
+                }
+            }
+        }
+        withActionId.putIfAbsent(ACTION_ID, actionId);
+        return encode(withActionId);
     }
 
     public String encode(Map<String, Object> source) {

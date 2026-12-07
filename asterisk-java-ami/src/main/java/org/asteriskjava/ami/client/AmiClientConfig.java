@@ -35,6 +35,7 @@ record AmiClientConfig(
         String secret,
         AuthType authType,
         Duration connectTimeout,
+        Duration actionTimeout,
         Duration keepAliveInterval,
         Duration keepAliveTimeout,
         Duration reconnectInitialDelay,
@@ -59,8 +60,9 @@ record AmiClientConfig(
     @Override
     public String toString() {
         return ("AmiClientConfig[host=%s, port=%d, username=%s, secret=***, authType=%s, connectTimeout=%s, "
-                + "keepAliveInterval=%s, keepAliveTimeout=%s, reconnectInitialDelay=%s, reconnectMaxDelay=%s]")
+                + "actionTimeout=%s, keepAliveInterval=%s, keepAliveTimeout=%s, reconnectInitialDelay=%s, "
+                + "reconnectMaxDelay=%s]")
                 .formatted(host, port, username, authType == null ? "plain" : authType, connectTimeout,
-                        keepAliveInterval, keepAliveTimeout, reconnectInitialDelay, reconnectMaxDelay);
+                        actionTimeout, keepAliveInterval, keepAliveTimeout, reconnectInitialDelay, reconnectMaxDelay);
     }
 }

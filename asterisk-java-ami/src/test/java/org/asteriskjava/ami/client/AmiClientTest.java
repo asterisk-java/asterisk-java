@@ -16,6 +16,10 @@
 package org.asteriskjava.ami.client;
 
 import org.asteriskjava.ami.action.api.AuthType;
+import org.asteriskjava.ami.action.api.LoginAction;
+import org.asteriskjava.ami.action.api.LogoffAction;
+import org.asteriskjava.ami.action.api.PingAction;
+import org.asteriskjava.ami.action.api.response.PingActionResponse;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -52,6 +56,8 @@ class AmiClientTest {
         //when/then
         assertThatThrownBy(() -> builder.port(0)).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> builder.connectTimeout(Duration.ZERO)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> builder.actionTimeout(Duration.ofSeconds(-1)))
+                .isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> builder.keepAlive(Duration.ofSeconds(1), Duration.ofSeconds(-1)))
                 .isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> builder.reconnect(Duration.ofSeconds(10), Duration.ofSeconds(1)))
@@ -63,7 +69,7 @@ class AmiClientTest {
     void shouldNotShowSecret() {
         //given
         AmiClientConfig config = new AmiClientConfig("pbx", 5038, "admin", "top-secret", AuthType.MD5,
-                Duration.ofSeconds(10), null, null, null, null);
+                Duration.ofSeconds(10), Duration.ofSeconds(10), null, null, null, null);
 
         //when/then
         assertThat(config.toString()).contains("username=admin").doesNotContain("top-secret");
@@ -76,6 +82,42 @@ class AmiClientTest {
             assertThatThrownBy(() -> client.awaitConnected(Duration.ofSeconds(1)))
                     .isInstanceOf(IllegalStateException.class)
                     .hasMessageEndingWith("is not started");
+        }
+    }
+
+    @Test
+    void shouldNotSendWhenNotConnected() {
+        try (AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build()) {
+            //when
+            CompletableFuture<PingActionResponse> async = client.sendAsync(new PingAction().setActionId("a-2"));
+
+            //then
+            assertThatThrownBy(() -> client.send(new PingAction().setActionId("a-1")))
+                    .isInstanceOf(AmiNotConnectedException.class)
+                    .hasMessage("Ping (ActionID a-1) was not sent, AmiClient[admin@localhost:5038, DISCONNECTED]");
+            assertThat(async).failsWithin(Duration.ZERO)
+                    .withThrowableOfType(Exception.class)
+                    .havingCause()
+                    .isInstanceOf(AmiNotConnectedException.class);
+        }
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    void shouldRejectActionsOfSession() {
+        try (AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build()) {
+            //when
+            CompletableFuture<?> login = client.sendAsync(new LoginAction("admin", "secret"));
+
+            //then
+            assertThatThrownBy(() -> client.send(new LogoffAction()))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessage("Logoff is sent by the client itself");
+            assertThat(login).failsWithin(Duration.ZERO)
+                    .withThrowableOfType(Exception.class)
+                    .havingCause()
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .withMessage("Login is sent by the client itself");
         }
     }
 

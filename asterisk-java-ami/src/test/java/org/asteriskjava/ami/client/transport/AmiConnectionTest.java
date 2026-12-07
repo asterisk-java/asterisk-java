@@ -19,10 +19,25 @@ import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.embedded.EmbeddedChannel;
 import org.asteriskjava.ami.action.api.AuthType;
+import org.asteriskjava.ami.action.api.CoreShowChannelsAction;
+import org.asteriskjava.ami.action.api.FaxStatsAction;
+import org.asteriskjava.ami.action.api.ManagerAction;
+import org.asteriskjava.ami.action.api.OriginateAction;
+import org.asteriskjava.ami.action.api.PingAction;
+import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.asteriskjava.ami.action.api.response.EventListActionResponse;
+import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
+import org.asteriskjava.ami.action.api.response.PingActionResponse;
+import org.asteriskjava.ami.action.api.response.event.CoreShowChannelEvent;
+import org.asteriskjava.ami.action.api.response.event.CoreShowChannelsCompleteEvent;
+import org.asteriskjava.ami.action.api.response.event.FaxStatsEvent;
 import org.asteriskjava.ami.client.AmiAuthenticationException;
 import org.asteriskjava.ami.client.AmiConnectException;
 import org.asteriskjava.ami.client.AmiConnectionLostException;
+import org.asteriskjava.ami.client.AmiTimeoutException;
+import org.asteriskjava.ami.databind.AsteriskDecoder;
 import org.asteriskjava.ami.databind.AsteriskEncoder;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
@@ -31,14 +46,21 @@ import java.util.concurrent.CompletableFuture;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.concurrent.TimeUnit.NANOSECONDS;
 import static org.apache.commons.codec.digest.DigestUtils.md5Hex;
+import static org.asteriskjava.ami.action.api.response.ResponseType.ERROR;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class AmiConnectionTest {
     private static final String BANNER = "Asterisk Call Manager/13.0.0\r\n";
     private static final Duration KEEP_ALIVE_INTERVAL = Duration.ofSeconds(20);
     private static final Duration KEEP_ALIVE_TIMEOUT = Duration.ofSeconds(10);
+    private static final Duration ACTION_TIMEOUT = Duration.ofSeconds(5);
+    private static final String CORE_SHOW_CHANNELS_STARTED = "Response: Success\r\nActionID: a-1\r\n"
+            + "EventList: start\r\nMessage: Channels will follow\r\n\r\n";
+    private static final String CORE_SHOW_CHANNELS_COMPLETE = "Event: CoreShowChannelsComplete\r\nActionID: a-1\r\n"
+            + "EventList: Complete\r\nListItems: 1\r\n\r\n";
 
     private final RecordingListener listener = new RecordingListener();
+    private final AsteriskEncoder encoder = new AsteriskEncoder();
 
     private EmbeddedChannel channel;
     private AmiConnection connection;
@@ -57,8 +79,9 @@ class AmiConnectionTest {
                 .formatted(actionId(login)));
 
         //then
-        assertThat(challenge).isEqualTo("Action: Challenge\r\nActionID: ami-1\r\nAuthType: MD5\r\n\r\n");
-        assertThat(login).isEqualTo("Action: Login\r\nActionID: ami-2\r\nUsername: admin\r\nAuthType: MD5\r\n"
+        assertThat(challenge).isEqualTo("Action: Challenge\r\nActionID: asterisk-java-ami-1\r\nAuthType: MD5\r\n\r\n");
+        assertThat(login).isEqualTo("Action: Login\r\nActionID: asterisk-java-ami-2\r\nUsername: admin\r\n"
+                + "AuthType: MD5\r\n"
                 + "Key: %s\r\nEvents: off\r\n\r\n".formatted(md5Hex("840212355" + "secret")));
         assertThat(connection.loggedIn()).isCompleted();
         assertThat(channel.isOpen()).isTrue();
@@ -72,10 +95,11 @@ class AmiConnectionTest {
         //when
         receive(BANNER);
         String login = sent();
-        receive("Response: Success\r\nActionID: ami-1\r\nMessage: Authentication accepted\r\n\r\n");
+        receive("Response: Success\r\nActionID: asterisk-java-ami-1\r\nMessage: Authentication accepted\r\n\r\n");
 
         //then
-        assertThat(login).isEqualTo("Action: Login\r\nActionID: ami-1\r\nUsername: admin\r\nSecret: secret\r\n"
+        assertThat(login).isEqualTo("Action: Login\r\nActionID: asterisk-java-ami-1\r\nUsername: admin\r\n"
+                + "Secret: secret\r\n"
                 + "Events: off\r\n\r\n");
         assertThat(connection.loggedIn()).isCompleted();
     }
@@ -99,10 +123,10 @@ class AmiConnectionTest {
         //given
         open(KEEP_ALIVE_INTERVAL);
         receive(BANNER);
-        receive("Response: Success\r\nActionID: ami-1\r\nChallenge: 840212355\r\n\r\n");
+        receive("Response: Success\r\nActionID: asterisk-java-ami-1\r\nChallenge: 840212355\r\n\r\n");
 
         //when
-        receive("Response: Error\r\nActionID: ami-2\r\nMessage: Authentication failed\r\n\r\n");
+        receive("Response: Error\r\nActionID: asterisk-java-ami-2\r\nMessage: Authentication failed\r\n\r\n");
 
         //then
         assertThat(connection.loggedIn()).failsWithin(Duration.ZERO)
@@ -158,11 +182,12 @@ class AmiConnectionTest {
         //when
         elapse(KEEP_ALIVE_INTERVAL);
         String ping = sent();
-        receive("Response: Success\r\nActionID: ami-3\r\nPing: Pong\r\nTimestamp: 1796557850.542174\r\n\r\n");
+        receive("Response: Success\r\nActionID: asterisk-java-ami-3\r\nPing: Pong\r\n"
+                + "Timestamp: 1796557850.542174\r\n\r\n");
         elapse(KEEP_ALIVE_TIMEOUT);
 
         //then
-        assertThat(ping).isEqualTo("Action: Ping\r\nActionID: ami-3\r\n\r\n");
+        assertThat(ping).isEqualTo("Action: Ping\r\nActionID: asterisk-java-ami-3\r\n\r\n");
         assertThat(channel.isOpen()).isTrue();
     }
 
@@ -210,7 +235,7 @@ class AmiConnectionTest {
         //when
         elapse(KEEP_ALIVE_INTERVAL);
         elapse(KEEP_ALIVE_INTERVAL);
-        receive("Response: Success\r\nActionID: ami-3\r\nPing: Pong\r\n\r\n");
+        receive("Response: Success\r\nActionID: asterisk-java-ami-3\r\nPing: Pong\r\n\r\n");
 
         //then
         assertThat((Object) channel.readOutbound()).isNull();
@@ -240,10 +265,10 @@ class AmiConnectionTest {
         //when
         CompletableFuture<Void> loggedOff = connection.logoff(Duration.ofSeconds(5));
         String logoff = sent();
-        receive("Response: Goodbye\r\nActionID: ami-3\r\nMessage: Thanks for all the fish.\r\n\r\n");
+        receive("Response: Goodbye\r\nActionID: asterisk-java-ami-3\r\nMessage: Thanks for all the fish.\r\n\r\n");
 
         //then
-        assertThat(logoff).isEqualTo("Action: Logoff\r\nActionID: ami-3\r\n\r\n");
+        assertThat(logoff).isEqualTo("Action: Logoff\r\nActionID: asterisk-java-ami-3\r\n\r\n");
         assertThat(loggedOff).isCompleted();
         assertThat(channel.isOpen()).isFalse();
     }
@@ -263,6 +288,231 @@ class AmiConnectionTest {
         assertThat(channel.isOpen()).isFalse();
     }
 
+    @Test
+    void shouldSendActionWithGivenActionIdAndCompleteOnResponse() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        PingAction ping = new PingAction();
+
+        //when
+        CompletableFuture<ActionExchange> exchange = send(ping, "a-1");
+        String sent = sent();
+        receive("Response: Success\r\nActionID: a-1\r\nPing: Pong\r\nTimestamp: 1796557850.542174\r\n\r\n");
+
+        //then
+        assertThat(sent).isEqualTo("Action: Ping\r\nActionID: a-1\r\n\r\n");
+        assertThat(ping.getActionId()).isNull();
+        PingActionResponse response = decode(exchange, PingActionResponse.class);
+        assertThat(response.getPing()).isEqualTo("Pong");
+        assertThat(response.getActionId()).isEqualTo("a-1");
+        assertThat(response.getDateReceived()).isNotNull();
+        assertThat(response.events()).isEmpty();
+    }
+
+    @Test
+    void shouldMatchResponsesByActionIdInAnyOrder() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        CompletableFuture<ActionExchange> first = send(new PingAction(), "a-1");
+        CompletableFuture<ActionExchange> second = send(new PingAction(), "a-2");
+
+        //when
+        receive("Response: Success\r\nActionID: a-2\r\nPing: Pong\r\n\r\n");
+        boolean firstDoneEarly = first.isDone();
+        receive("Response: Success\r\nActionID: a-1\r\nPing: Pong\r\n\r\n");
+
+        //then
+        assertThat(firstDoneEarly).isFalse();
+        assertThat(decode(first, PingActionResponse.class).getActionId()).isEqualTo("a-1");
+        assertThat(decode(second, PingActionResponse.class).getActionId()).isEqualTo("a-2");
+    }
+
+    @Test
+    void shouldMatchResponseWithoutActionIdToOldestActionAwaitingResponse() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        CompletableFuture<ActionExchange> list = send(new CoreShowChannelsAction(), "a-1");
+        receive(CORE_SHOW_CHANNELS_STARTED);
+        CompletableFuture<ActionExchange> ping = send(new PingAction(), "a-2");
+
+        //when
+        receive("Response: Success\r\nPing: Pong\r\n\r\n");
+
+        //then
+        assertThat(list).isNotDone();
+        assertThat(decode(ping, PingActionResponse.class).getPing()).isEqualTo("Pong");
+    }
+
+    @Test
+    void shouldCollectEventsOfListUntilItIsComplete() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        CompletableFuture<ActionExchange> exchange = send(new CoreShowChannelsAction(), "a-1");
+
+        //when
+        receive(CORE_SHOW_CHANNELS_STARTED);
+        receive("Event: CoreShowChannel\r\nActionID: a-1\r\nChannel: PJSIP/100-00000001\r\n\r\n");
+        receive("Event: Newchannel\r\nChannel: PJSIP/200-00000002\r\n\r\n");
+        receive("Event: CoreShowChannel\r\nActionID: other\r\nChannel: PJSIP/300-00000003\r\n\r\n");
+        boolean doneBeforeComplete = exchange.isDone();
+        receive(CORE_SHOW_CHANNELS_COMPLETE);
+
+        //then
+        assertThat(doneBeforeComplete).isFalse();
+        EventListActionResponse response = decode(exchange, EventListActionResponse.class);
+        assertThat(response.events()).extracting(ManagerEvent::getClass)
+                .containsExactly(CoreShowChannelEvent.class, CoreShowChannelsCompleteEvent.class);
+        assertThat(response.events(CoreShowChannelEvent.class)).singleElement()
+                .extracting(CoreShowChannelEvent::getChannel)
+                .isEqualTo("PJSIP/100-00000001");
+        assertThat(response.events(CoreShowChannelsCompleteEvent.class)).singleElement()
+                .extracting(CoreShowChannelsCompleteEvent::getListItems)
+                .isEqualTo(1);
+    }
+
+    @Test
+    void shouldEndEventsAfterSuccessOnDeclaredLastEvent() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        CompletableFuture<ActionExchange> exchange = send(new FaxStatsAction(), "a-1");
+
+        //when
+        receive("Response: Success\r\nActionID: a-1\r\n\r\n");
+        boolean doneAfterResponse = exchange.isDone();
+        receive("Event: FAXStats\r\nActionID: a-1\r\nCurrentSessions: 0\r\n\r\n");
+
+        //then
+        assertThat(doneAfterResponse).isFalse();
+        assertThat(decode(exchange, DefaultActionResponse.class).events()).singleElement()
+                .isInstanceOf(FaxStatsEvent.class);
+    }
+
+    @Test
+    void shouldNotWaitForOriginateResponse() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        OriginateAction originate = new OriginateAction().setChannel("PJSIP/100").setAsync(true);
+
+        //when
+        CompletableFuture<ActionExchange> exchange = send(originate, "a-1");
+        receive("Response: Success\r\nActionID: a-1\r\nMessage: Originate successfully queued\r\n\r\n");
+
+        //then
+        assertThat(decode(exchange, DefaultActionResponse.class).events()).isEmpty();
+    }
+
+    @Test
+    void shouldCompleteOnErrorWithoutWaitingForEvents() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        CompletableFuture<ActionExchange> exchange = send(new CoreShowChannelsAction(), "a-1");
+
+        //when
+        receive("Response: Error\r\nActionID: a-1\r\nMessage: Permission denied\r\n\r\n");
+
+        //then
+        EventListActionResponse response = decode(exchange, EventListActionResponse.class);
+        assertThat(response.getResponse()).isEqualTo(ERROR);
+        assertThat(response.getMessage()).isEqualTo("Permission denied");
+    }
+
+    @Test
+    void shouldTimeOutWhenEventsDoNotComplete() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        CompletableFuture<ActionExchange> exchange = send(new CoreShowChannelsAction(), "a-1");
+        receive(CORE_SHOW_CHANNELS_STARTED);
+
+        //when
+        elapse(ACTION_TIMEOUT);
+        receive(CORE_SHOW_CHANNELS_COMPLETE);
+
+        //then
+        assertThat(exchange).failsWithin(Duration.ZERO)
+                .withThrowableOfType(Exception.class)
+                .havingCause()
+                .isInstanceOf(AmiTimeoutException.class)
+                .withMessage("No complete answer to CoreShowChannels (ActionID a-1) from pbx:5038 within PT5S");
+        assertThat(channel.isOpen()).isTrue();
+    }
+
+    @Test
+    void shouldForgetCancelledAction() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        CompletableFuture<ActionExchange> cancelled = send(new PingAction(), "a-1");
+        CompletableFuture<ActionExchange> next = send(new PingAction(), "a-2");
+
+        //when
+        cancelled.cancel(false);
+        channel.runPendingTasks();
+        receive("Response: Success\r\nPing: Pong\r\n\r\n");
+
+        //then
+        assertThat(decode(next, PingActionResponse.class).getPing()).isEqualTo("Pong");
+    }
+
+    @Test
+    void shouldNotSendActionThatIsAlreadyCancelled() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        CompletableFuture<ActionExchange> exchange = new CompletableFuture<>();
+        exchange.cancel(false);
+
+        //when
+        connection.send(ActionRequest.of(new PingAction(), "a-1", encoder, ACTION_TIMEOUT), exchange);
+
+        //then
+        assertThat((Object) channel.readOutbound()).isNull();
+    }
+
+    @Test
+    void shouldRejectActionIdOfPendingAction() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        send(new PingAction(), "a-1");
+        sent();
+
+        //when
+        CompletableFuture<ActionExchange> duplicate = send(new PingAction(), "a-1");
+
+        //then
+        assertThat(duplicate).failsWithin(Duration.ZERO)
+                .withThrowableOfType(Exception.class)
+                .havingCause()
+                .isInstanceOf(IllegalArgumentException.class)
+                .withMessage("ActionID a-1 is used by another pending action");
+        assertThat((Object) channel.readOutbound()).isNull();
+    }
+
+    @Test
+    void shouldFailPendingActionsWhenConnectionCloses() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        CompletableFuture<ActionExchange> exchange = send(new PingAction(), "a-1");
+
+        //when
+        channel.close();
+
+        //then
+        assertThat(exchange).failsWithin(Duration.ZERO)
+                .withThrowableOfType(Exception.class)
+                .havingCause()
+                .isInstanceOf(AmiConnectionLostException.class);
+    }
+
     private void open(Duration keepAliveInterval) {
         open(keepAliveInterval, keepAliveInterval == null ? null : KEEP_ALIVE_TIMEOUT);
     }
@@ -274,17 +524,29 @@ class AmiConnectionTest {
     private void open(AuthType authType, Duration keepAliveInterval, Duration keepAliveTimeout) {
         AmiSessionSettings settings = new AmiSessionSettings("pbx:5038", "admin", "secret", authType,
                 keepAliveInterval, keepAliveTimeout);
-        connection = new AmiConnection(settings, new AsteriskEncoder(), listener);
+        connection = new AmiConnection(settings, encoder, new ActionIds(), listener);
         channel = new EmbeddedChannel(new AmiFrameDecoder(), connection);
     }
 
     private void logIn() {
         receive(BANNER);
         sent();
-        receive("Response: Success\r\nActionID: ami-1\r\nChallenge: 840212355\r\n\r\n");
+        receive("Response: Success\r\nActionID: asterisk-java-ami-1\r\nChallenge: 840212355\r\n\r\n");
         sent();
-        receive("Response: Success\r\nActionID: ami-2\r\nMessage: Authentication accepted\r\n\r\n");
+        receive("Response: Success\r\nActionID: asterisk-java-ami-2\r\nMessage: Authentication accepted\r\n\r\n");
         assertThat(connection.loggedIn()).isCompleted();
+    }
+
+    private CompletableFuture<ActionExchange> send(ManagerAction<?> action, String actionId) {
+        CompletableFuture<ActionExchange> exchange = new CompletableFuture<>();
+        connection.send(ActionRequest.of(action, actionId, encoder, ACTION_TIMEOUT), exchange);
+        return exchange;
+    }
+
+    private static <R extends ManagerActionResponse> R decode(CompletableFuture<ActionExchange> exchange,
+            Class<R> responseType) {
+        assertThat(exchange).isCompleted();
+        return exchange.join().decode(new AsteriskDecoder(), responseType);
     }
 
     private void receive(String text) {
