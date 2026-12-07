@@ -1,12 +1,3 @@
 plugins {
     id 'groovy-gradle-plugin'
 }
-
-repositories {
-    mavenCentral()
-    gradlePluginPortal()
-}
-
-dependencies {
-    implementation 'com.vanniktech:gradle-maven-publish-plugin:0.37.0'
-}

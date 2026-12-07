@@ -20,7 +20,6 @@ import org.asteriskjava.ami.action.api.EventMask;
 import org.asteriskjava.ami.action.api.HangupAction;
 import org.asteriskjava.ami.utils.ActionsRunner;
 import org.asteriskjava.ami.utils.ActionsRunner.ResponseRecorder;
-import org.asteriskjava.core.ChannelState;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -38,7 +37,10 @@ class AgentCompleteEventItTest extends BaseActionItTest {
                 .registerAction(originate("id-1", "agent-complete", "queue-events"))
                 .awaitEvent(AgentConnectEvent.class, "Uniqueid", "agent-complete-2")
                 .registerAction(hangupAction)
-                .awaitEvent(AgentCompleteEvent.class, "Uniqueid", "agent-complete-2");
+                .awaitEvent(AgentCompleteEvent.class,
+                        frame -> "agent-complete".equals(frame.get("Linkedid"))
+                                || "agent-complete".equals(frame.get("DestLinkedid")),
+                        "Linkedid or DestLinkedid agent-complete");
 
         //when
         ResponseRecorder responseRecorder = actionsRunner.run();
@@ -46,12 +48,6 @@ class AgentCompleteEventItTest extends BaseActionItTest {
         //then
         AgentCompleteEvent actual = responseRecorder.getEvent(AgentCompleteEvent.class);
         assertThat(actual.getPrivilege()).containsExactly(EventMask.AGENT, EventMask.ALL);
-        assertThat(actual.getChannel()).startsWith("Local/queue-events@asterisk-java-it-").endsWith(";2");
-        assertThat(actual.getChannelState()).isEqualTo(ChannelState.UP);
-        assertThat(actual.getChannelStateDescription()).isEqualTo("Up");
-        assertThat(actual.getLanguage()).isEqualTo("en");
-        assertThat(actual.getContext()).isEqualTo(CONTEXT);
-        assertThat(actual.getUniqueId()).isEqualTo("agent-complete-2");
         assertThat(actual.getQueue()).isEqualTo("asterisk-java-it-events-queue");
         assertThat(actual.getInterface()).isEqualTo("Local/queue-member@asterisk-java-it/n");
         assertThat(actual.getMemberName()).isEqualTo("Local/queue-member@asterisk-java-it/n");

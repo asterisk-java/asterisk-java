@@ -1,13 +1,5 @@
 plugins {
     id 'java-conventions'
-    id 'release-conventions'
-}
-
-mavenPublishing {
-    pom {
-        name = 'Asterisk-Java AMI'
-        description = 'Asterisk Manager Interface (AMI) support for Asterisk-Java: actions, responses, events and the wire codec.'
-    }
 }
 
 dependencies {
