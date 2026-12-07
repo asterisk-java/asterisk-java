@@ -87,6 +87,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         private AmiFrame response;
         private Instant received;
         private List<AmiFrame> events;
+        private boolean lastEventReceived;
 
         private Pending(ActionRequest request, CompletableFuture<ActionExchange> result) {
             this.request = request;
@@ -291,7 +292,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         }
         match.response = frame;
         match.received = Instant.now();
-        if (!match.request.rules().followedByEvents(frame)) {
+        if (match.lastEventReceived || !match.request.rules().followedByEvents(frame)) {
             complete(match);
         }
     }
@@ -303,8 +304,11 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
             return;
         }
         match.addEvent(frame);
-        if (match.response != null && match.request.rules().isLast(frame)) {
-            complete(match);
+        if (match.request.rules().isLast(frame)) {
+            match.lastEventReceived = true;
+            if (match.response != null) {
+                complete(match);
+            }
         }
     }
 

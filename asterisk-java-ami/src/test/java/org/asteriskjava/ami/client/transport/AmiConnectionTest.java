@@ -399,6 +399,24 @@ class AmiConnectionTest {
     }
 
     @Test
+    void shouldCompleteOnResponseWhenLastEventCameFirst() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        CompletableFuture<ActionExchange> exchange = send(new FaxStatsAction(), "a-1");
+
+        //when
+        receive("Event: FAXStats\r\nActionID: a-1\r\nCurrentSessions: 0\r\n\r\n");
+        boolean doneAfterEvent = exchange.isDone();
+        receive("Response: Success\r\nActionID: a-1\r\n\r\n");
+
+        //then
+        assertThat(doneAfterEvent).isFalse();
+        assertThat(decode(exchange, DefaultActionResponse.class).events()).singleElement()
+                .isInstanceOf(FaxStatsEvent.class);
+    }
+
+    @Test
     void shouldNotWaitForOriginateResponse() {
         //given
         open(KEEP_ALIVE_INTERVAL);
