@@ -17,6 +17,7 @@ package org.asteriskjava.ami.test;
 
 import com.github.dockerjava.api.command.InspectContainerResponse;
 import org.testcontainers.containers.GenericContainer;
+import org.testcontainers.containers.Network;
 import org.testcontainers.images.builder.Transferable;
 import org.testcontainers.utility.DockerImageName;
 import org.testcontainers.utility.MountableFile;
@@ -38,6 +39,10 @@ import static org.testcontainers.containers.wait.strategy.Wait.forLogMessage;
  */
 public final class AsteriskContainer extends GenericContainer<AsteriskContainer> {
     public static final int AMI_PORT = 5038;
+    /**
+     * Host name of the container in {@link Network#SHARED}, for other containers such as a proxy in front of AMI.
+     */
+    public static final String NETWORK_ALIAS = "asterisk";
     public static final String TONE = "asterisk-java-it-tone";
 
     private static final List<String> CONFIGS = List.of("manager.conf", "queues.conf", "queuerules.conf",
@@ -54,6 +59,8 @@ public final class AsteriskContainer extends GenericContainer<AsteriskContainer>
         }
         withCopyToContainer(Transferable.of(tone()), "/var/lib/asterisk/moh-asterisk-java-it/%s.sln".formatted(TONE));
         withExposedPorts(AMI_PORT);
+        withNetwork(Network.SHARED);
+        withNetworkAliases(NETWORK_ALIAS);
         waitingFor(forLogMessage(".*Asterisk Ready.*", 1).withStartupTimeout(Duration.ofMinutes(2)));
     }
 

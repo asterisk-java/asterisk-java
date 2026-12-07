@@ -1,0 +1,189 @@
+/*
+ * Copyright 2004-2026 Asterisk Java contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.asteriskjava.ami.client;
+
+import eu.rekawek.toxiproxy.Proxy;
+import eu.rekawek.toxiproxy.ToxiproxyClient;
+import eu.rekawek.toxiproxy.model.ToxicDirection;
+import org.asteriskjava.ami.test.AsteriskContainer;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.testcontainers.containers.Network;
+import org.testcontainers.toxiproxy.ToxiproxyContainer;
+
+import java.io.IOException;
+import java.time.Duration;
+
+import static org.asteriskjava.ami.client.AmiConnectionState.CLOSED;
+import static org.asteriskjava.ami.client.AmiConnectionState.CONNECTED;
+import static org.asteriskjava.ami.client.AmiConnectionState.DISCONNECTED;
+import static org.asteriskjava.ami.client.AmiConnectionState.RECONNECTING;
+import static org.asteriskjava.ami.test.AmiTestClient.SECRET;
+import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+/**
+ * Breaks the connection between the client and Asterisk with Toxiproxy (a TCP proxy that can cut, freeze or delay
+ * connections) to check keepalive and reconnect.
+ */
+class AmiClientReconnectItTest {
+    private static final AsteriskContainer asteriskDocker = AsteriskContainer.shared();
+    private static final ToxiproxyContainer toxiproxyDocker = new ToxiproxyContainer("ghcr.io/shopify/toxiproxy:2.12.0")
+            .withNetwork(Network.SHARED);
+    private static final int PROXY_PORT = 8666;
+    private static final Duration CONNECT_WAIT = Duration.ofSeconds(10);
+
+    private static ToxiproxyClient toxiproxyClient;
+
+    private Proxy proxy;
+
+    @BeforeAll
+    static void startToxiproxy() {
+        toxiproxyDocker.start();
+        toxiproxyClient = new ToxiproxyClient(toxiproxyDocker.getHost(), toxiproxyDocker.getControlPort());
+    }
+
+    @AfterAll
+    static void stopToxiproxy() {
+        toxiproxyDocker.stop();
+    }
+
+    @BeforeEach
+    void createProxy() throws IOException {
+        proxy = toxiproxyClient.createProxy("ami", "0.0.0.0:%d".formatted(PROXY_PORT),
+                "%s:%d".formatted(AsteriskContainer.NETWORK_ALIAS, AsteriskContainer.AMI_PORT));
+    }
+
+    @AfterEach
+    void deleteProxy() throws IOException {
+        proxy.delete();
+    }
+
+    @Test
+    void shouldConnectWhenAsteriskBecomesReachable() throws Exception {
+        //given
+        proxy.disable();
+        try (AmiClient client = clientBuilder().build()) {
+            client.start();
+            assertThatThrownBy(() -> client.awaitConnected(Duration.ofMillis(500)))
+                    .isInstanceOf(AmiConnectException.class);
+
+            //when
+            proxy.enable();
+
+            //then
+            client.awaitConnected(CONNECT_WAIT);
+            assertThat(client.state()).isEqualTo(CONNECTED);
+        }
+    }
+
+    @Test
+    void shouldReconnectWhenConnectionIsCut() throws Exception {
+        //given
+        StateRecorder stateRecorder = new StateRecorder();
+        try (AmiClient client = clientBuilder().build()) {
+            client.addStateListener(stateRecorder);
+            client.start();
+            client.awaitConnected(CONNECT_WAIT);
+
+            //when
+            proxy.disable();
+            AmiConnectionStateChange lost = stateRecorder.await(RECONNECTING);
+            proxy.enable();
+
+            //then
+            assertThat(lost.cause()).isInstanceOf(AmiConnectionLostException.class);
+            assertThat(stateRecorder.await(CONNECTED).previous()).isEqualTo(RECONNECTING);
+            assertThat(client.state()).isEqualTo(CONNECTED);
+        }
+    }
+
+    @Test
+    void shouldReconnectWhenAsteriskStopsAnswering() throws Exception {
+        //given
+        StateRecorder stateRecorder = new StateRecorder();
+        try (AmiClient client = clientBuilder().build()) {
+            client.addStateListener(stateRecorder);
+            client.start();
+            client.awaitConnected(CONNECT_WAIT);
+
+            //when
+            proxy.toxics().timeout("freeze", ToxicDirection.DOWNSTREAM, 0);
+            AmiConnectionStateChange lost = stateRecorder.await(RECONNECTING);
+            proxy.toxics().get("freeze").remove();
+
+            //then
+            assertThat(lost.cause())
+                    .isInstanceOf(AmiConnectionLostException.class)
+                    .hasMessageContaining("did not answer Ping within PT0.5S");
+            stateRecorder.await(CONNECTED);
+            assertThat(client.state()).isEqualTo(CONNECTED);
+        }
+    }
+
+    @Test
+    void shouldBecomeDisconnectedWhenReconnectIsOff() throws Exception {
+        //given
+        StateRecorder stateRecorder = new StateRecorder();
+        try (AmiClient client = clientBuilder().noReconnect().build()) {
+            client.addStateListener(stateRecorder);
+            client.start();
+            client.awaitConnected(CONNECT_WAIT);
+
+            //when
+            proxy.disable();
+
+            //then
+            assertThat(stateRecorder.await(DISCONNECTED).cause()).isInstanceOf(AmiConnectionLostException.class);
+            assertThat(client.state()).isEqualTo(DISCONNECTED);
+        }
+    }
+
+    @Test
+    void shouldStopReconnectingWhenClosed() throws Exception {
+        //given
+        StateRecorder stateRecorder = new StateRecorder();
+        AmiClient client = clientBuilder().build();
+        client.addStateListener(stateRecorder);
+        client.start();
+        client.awaitConnected(CONNECT_WAIT);
+        proxy.disable();
+        stateRecorder.await(RECONNECTING);
+
+        //when
+        client.close();
+        proxy.enable();
+        Thread.sleep(500);
+
+        //then
+        stateRecorder.await(CLOSED);
+        assertThat(stateRecorder.states()).endsWith(RECONNECTING, AmiConnectionState.CLOSING, CLOSED);
+    }
+
+    private static AmiClient.Builder clientBuilder() {
+        return AmiClient.builder()
+                .host(toxiproxyDocker.getHost())
+                .port(toxiproxyDocker.getMappedPort(PROXY_PORT))
+                .credentials(USERNAME, SECRET)
+                .connectTimeout(Duration.ofSeconds(1))
+                .keepAlive(Duration.ofMillis(200), Duration.ofMillis(500))
+                .reconnect(Duration.ofMillis(100), Duration.ofMillis(400));
+    }
+}

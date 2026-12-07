@@ -31,7 +31,7 @@ import java.util.EnumSet;
  * <p>
  * Username and secret must be configured in Asterisk's {@code manager.conf}
  * <p>
- * Set to {@link EventMask#on} if all events should be sent, {@link EventMask#off} if not events should be sent or
+ * Set to {@link EventMask#ON} if all events should be sent, {@link EventMask#OFF} if not events should be sent or
  * combination of other flags from {@link EventMask}.
  * <p>
  * Supported Asterisk versions:
