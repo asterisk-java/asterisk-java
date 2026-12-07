@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ParkingLotEvent;
 import org.asteriskjava.ami.action.api.response.event.ParkingLotsCompleteEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Get a list of parking lots.
@@ -47,7 +48,7 @@ public class ParkinglotsAction extends AbstractManagerAction<EventListActionResp
     }
 
     @Override
-    public ParkinglotsAction setActionId(String actionId) {
+    public ParkinglotsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

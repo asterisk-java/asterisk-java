@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Stop recording a call through MixMonitor, and free the recording's file handle.
@@ -36,9 +37,9 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class StopMixMonitorAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
+    private @Nullable String channel;
     @AsteriskName("MixMonitorID")
-    private String mixMonitorId;
+    private @Nullable String mixMonitorId;
 
     @Override
     public String getAction() {
@@ -46,31 +47,31 @@ public class StopMixMonitorAction extends AbstractManagerAction<DefaultActionRes
     }
 
     @Override
-    public StopMixMonitorAction setActionId(String actionId) {
+    public StopMixMonitorAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * The name of the channel monitored.
      */
-    public StopMixMonitorAction setChannel(String channel) {
+    public StopMixMonitorAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getMixMonitorId() {
+    public @Nullable String getMixMonitorId() {
         return mixMonitorId;
     }
 
     /**
      * If a valid ID is provided, then this command will stop only that specific MixMonitor.
      */
-    public StopMixMonitorAction setMixMonitorId(String mixMonitorId) {
+    public StopMixMonitorAction setMixMonitorId(@Nullable String mixMonitorId) {
         this.mixMonitorId = mixMonitorId;
         return this;
     }

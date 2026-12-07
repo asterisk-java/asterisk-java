@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.MixMonitorAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Corresponds to a {@link MixMonitorAction}.
@@ -27,16 +28,16 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class MixMonitorActionResponse extends ManagerActionResponse {
     @AsteriskName("MixMonitorID")
-    private String mixMonitorId;
+    private @Nullable String mixMonitorId;
 
     /**
      * ID of the MixMonitor, present when the {@code i} option sets one.
      */
-    public String getMixMonitorId() {
+    public @Nullable String getMixMonitorId() {
         return mixMonitorId;
     }
 
-    public MixMonitorActionResponse setMixMonitorId(String mixMonitorId) {
+    public MixMonitorActionResponse setMixMonitorId(@Nullable String mixMonitorId) {
         this.mixMonitorId = mixMonitorId;
         return this;
     }

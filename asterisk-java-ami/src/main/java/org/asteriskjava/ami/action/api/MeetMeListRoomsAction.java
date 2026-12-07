@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.MeetMeListRoomsCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.MeetMeListRoomsEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List active conferences.
@@ -48,7 +49,7 @@ public class MeetMeListRoomsAction extends AbstractManagerAction<EventListAction
     }
 
     @Override
-    public MeetMeListRoomsAction setActionId(String actionId) {
+    public MeetMeListRoomsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.PjsipShowRegistrationsOutboundAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -32,32 +33,32 @@ import java.time.Duration;
  * @since 4.0.0
  */
 public class AuthDetailEvent extends ManagerEvent {
-    private String objectType;
-    private String objectName;
-    private String oauthSecret;
-    private String passwordDigest;
-    private String supportedAlgorithmsUas;
-    private String refreshToken;
-    private String username;
-    private String md5Cred;
-    private String realm;
-    private String authType;
-    private String password;
-    private String supportedAlgorithmsUac;
+    private @Nullable String objectType;
+    private @Nullable String objectName;
+    private @Nullable String oauthSecret;
+    private @Nullable String passwordDigest;
+    private @Nullable String supportedAlgorithmsUas;
+    private @Nullable String refreshToken;
+    private @Nullable String username;
+    private @Nullable String md5Cred;
+    private @Nullable String realm;
+    private @Nullable String authType;
+    private @Nullable String password;
+    private @Nullable String supportedAlgorithmsUac;
     @AsteriskDuration
-    private Duration nonceLifetime;
+    private @Nullable Duration nonceLifetime;
     @AsteriskName("OauthClientid")
-    private String oauthClientId;
-    private String endpointName;
+    private @Nullable String oauthClientId;
+    private @Nullable String endpointName;
 
     /**
      * The object's type.
      */
-    public String getObjectType() {
+    public @Nullable String getObjectType() {
         return objectType;
     }
 
-    public AuthDetailEvent setObjectType(String objectType) {
+    public AuthDetailEvent setObjectType(@Nullable String objectType) {
         this.objectType = objectType;
         return this;
     }
@@ -65,11 +66,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * The name of this object.
      */
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public AuthDetailEvent setObjectName(String objectName) {
+    public AuthDetailEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
@@ -77,11 +78,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * OAuth 2.0 application's secret.
      */
-    public String getOauthSecret() {
+    public @Nullable String getOauthSecret() {
         return oauthSecret;
     }
 
-    public AuthDetailEvent setOauthSecret(String oauthSecret) {
+    public AuthDetailEvent setOauthSecret(@Nullable String oauthSecret) {
         this.oauthSecret = oauthSecret;
         return this;
     }
@@ -89,11 +90,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * One or more pre-computed hashes used for authentication.
      */
-    public String getPasswordDigest() {
+    public @Nullable String getPasswordDigest() {
         return passwordDigest;
     }
 
-    public AuthDetailEvent setPasswordDigest(String passwordDigest) {
+    public AuthDetailEvent setPasswordDigest(@Nullable String passwordDigest) {
         this.passwordDigest = passwordDigest;
         return this;
     }
@@ -101,11 +102,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * Comma separated list of algorithms to support when this auth is used as a UAS.
      */
-    public String getSupportedAlgorithmsUas() {
+    public @Nullable String getSupportedAlgorithmsUas() {
         return supportedAlgorithmsUas;
     }
 
-    public AuthDetailEvent setSupportedAlgorithmsUas(String supportedAlgorithmsUas) {
+    public AuthDetailEvent setSupportedAlgorithmsUas(@Nullable String supportedAlgorithmsUas) {
         this.supportedAlgorithmsUas = supportedAlgorithmsUas;
         return this;
     }
@@ -113,11 +114,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * OAuth 2.0 refresh token.
      */
-    public String getRefreshToken() {
+    public @Nullable String getRefreshToken() {
         return refreshToken;
     }
 
-    public AuthDetailEvent setRefreshToken(String refreshToken) {
+    public AuthDetailEvent setRefreshToken(@Nullable String refreshToken) {
         this.refreshToken = refreshToken;
         return this;
     }
@@ -125,11 +126,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * Username to use for account.
      */
-    public String getUsername() {
+    public @Nullable String getUsername() {
         return username;
     }
 
-    public AuthDetailEvent setUsername(String username) {
+    public AuthDetailEvent setUsername(@Nullable String username) {
         this.username = username;
         return this;
     }
@@ -137,11 +138,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * MD5 Hash used for authentication.
      */
-    public String getMd5Cred() {
+    public @Nullable String getMd5Cred() {
         return md5Cred;
     }
 
-    public AuthDetailEvent setMd5Cred(String md5Cred) {
+    public AuthDetailEvent setMd5Cred(@Nullable String md5Cred) {
         this.md5Cred = md5Cred;
         return this;
     }
@@ -149,11 +150,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * SIP realm for endpoint.
      */
-    public String getRealm() {
+    public @Nullable String getRealm() {
         return realm;
     }
 
-    public AuthDetailEvent setRealm(String realm) {
+    public AuthDetailEvent setRealm(@Nullable String realm) {
         this.realm = realm;
         return this;
     }
@@ -161,11 +162,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * Authentication type.
      */
-    public String getAuthType() {
+    public @Nullable String getAuthType() {
         return authType;
     }
 
-    public AuthDetailEvent setAuthType(String authType) {
+    public AuthDetailEvent setAuthType(@Nullable String authType) {
         this.authType = authType;
         return this;
     }
@@ -173,11 +174,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * Username to use for account.
      */
-    public String getPassword() {
+    public @Nullable String getPassword() {
         return password;
     }
 
-    public AuthDetailEvent setPassword(String password) {
+    public AuthDetailEvent setPassword(@Nullable String password) {
         this.password = password;
         return this;
     }
@@ -185,11 +186,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * Comma separated list of algorithms to support when this auth is used as a UAC.
      */
-    public String getSupportedAlgorithmsUac() {
+    public @Nullable String getSupportedAlgorithmsUac() {
         return supportedAlgorithmsUac;
     }
 
-    public AuthDetailEvent setSupportedAlgorithmsUac(String supportedAlgorithmsUac) {
+    public AuthDetailEvent setSupportedAlgorithmsUac(@Nullable String supportedAlgorithmsUac) {
         this.supportedAlgorithmsUac = supportedAlgorithmsUac;
         return this;
     }
@@ -197,11 +198,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * Lifetime of a nonce associated with this authentication config.
      */
-    public Duration getNonceLifetime() {
+    public @Nullable Duration getNonceLifetime() {
         return nonceLifetime;
     }
 
-    public AuthDetailEvent setNonceLifetime(Duration nonceLifetime) {
+    public AuthDetailEvent setNonceLifetime(@Nullable Duration nonceLifetime) {
         this.nonceLifetime = nonceLifetime;
         return this;
     }
@@ -209,11 +210,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * OAuth 2.0 application's client id.
      */
-    public String getOauthClientId() {
+    public @Nullable String getOauthClientId() {
         return oauthClientId;
     }
 
-    public AuthDetailEvent setOauthClientId(String oauthClientId) {
+    public AuthDetailEvent setOauthClientId(@Nullable String oauthClientId) {
         this.oauthClientId = oauthClientId;
         return this;
     }
@@ -221,11 +222,11 @@ public class AuthDetailEvent extends ManagerEvent {
     /**
      * The name of the endpoint associated with this information.
      */
-    public String getEndpointName() {
+    public @Nullable String getEndpointName() {
         return endpointName;
     }
 
-    public AuthDetailEvent setEndpointName(String endpointName) {
+    public AuthDetailEvent setEndpointName(@Nullable String endpointName) {
         this.endpointName = endpointName;
         return this;
     }

@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.action.api.response;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Response that starts an event list ({@code EventList: start}); the items follow as response events.
  *
@@ -22,13 +24,13 @@ package org.asteriskjava.ami.action.api.response;
  * @since 4.0.0
  */
 public class EventListActionResponse extends ManagerActionResponse {
-    private EventList eventList;
+    private @Nullable EventList eventList;
 
-    public EventList getEventList() {
+    public @Nullable EventList getEventList() {
         return eventList;
     }
 
-    public EventListActionResponse setEventList(EventList eventList) {
+    public EventListActionResponse setEventList(@Nullable EventList eventList) {
         this.eventList = eventList;
         return this;
     }

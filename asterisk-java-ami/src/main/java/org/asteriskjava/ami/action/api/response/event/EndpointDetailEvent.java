@@ -20,6 +20,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.DeviceState;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -31,170 +32,170 @@ import java.time.Duration;
  * @since 4.0.0
  */
 public class EndpointDetailEvent extends ManagerEvent {
-    private String objectType;
-    private String objectName;
-    private Boolean rpidImmediate;
-    private Boolean webrtc;
-    private Boolean ignore183WithoutSdp;
-    private Boolean sendAoc;
-    private Integer deviceStateBusyAt;
+    private @Nullable String objectType;
+    private @Nullable String objectName;
+    private @Nullable Boolean rpidImmediate;
+    private @Nullable Boolean webrtc;
+    private @Nullable Boolean ignore183WithoutSdp;
+    private @Nullable Boolean sendAoc;
+    private @Nullable Integer deviceStateBusyAt;
     @AsteriskName("T38UdptlMaxdatagram")
-    private Integer t38UdptlMaxDatagram;
-    private String codecPrefsIncomingAnswer;
-    private String securityNegotiation;
-    private Integer dtlsRekey;
-    private Integer rtpPortEnd;
-    private String namedPickupGroup;
-    private String directMediaMethod;
-    private Boolean sendRpid;
-    private String pickupGroup;
-    private String sdpSession;
-    private String dtlsVerify;
-    private String messageContext;
+    private @Nullable Integer t38UdptlMaxDatagram;
+    private @Nullable String codecPrefsIncomingAnswer;
+    private @Nullable String securityNegotiation;
+    private @Nullable Integer dtlsRekey;
+    private @Nullable Integer rtpPortEnd;
+    private @Nullable String namedPickupGroup;
+    private @Nullable String directMediaMethod;
+    private @Nullable Boolean sendRpid;
+    private @Nullable String pickupGroup;
+    private @Nullable String sdpSession;
+    private @Nullable String dtlsVerify;
+    private @Nullable String messageContext;
     @AsteriskName("Tenantid")
-    private String tenantId;
-    private String mailboxes;
-    private String recordOnFeature;
-    private String dtlsPrivateKey;
-    private String dtlsFingerprint;
-    private String overlapContext;
-    private String outgoingCallOfferPref;
-    private Integer rtpPortStart;
-    private String fromDomain;
+    private @Nullable String tenantId;
+    private @Nullable String mailboxes;
+    private @Nullable String recordOnFeature;
+    private @Nullable String dtlsPrivateKey;
+    private @Nullable String dtlsFingerprint;
+    private @Nullable String overlapContext;
+    private @Nullable String outgoingCallOfferPref;
+    private @Nullable Integer rtpPortStart;
+    private @Nullable String fromDomain;
     @AsteriskDuration
-    private Duration timersSessExpires;
-    private String namedCallGroup;
-    private String dtlsCipher;
-    private Boolean mediaEncryptionOptimistic;
-    private Boolean suppressQ850ReasonHeaders;
-    private String aors;
-    private String identifyBy;
+    private @Nullable Duration timersSessExpires;
+    private @Nullable String namedCallGroup;
+    private @Nullable String dtlsCipher;
+    private @Nullable Boolean mediaEncryptionOptimistic;
+    private @Nullable Boolean suppressQ850ReasonHeaders;
+    private @Nullable String aors;
+    private @Nullable String identifyBy;
     @AsteriskName("CalleridPrivacy")
-    private String callerIdPrivacy;
-    private Boolean mwiSubscribeReplacesUnsolicited;
-    private Integer cosAudio;
-    private Boolean followEarlyMediaFork;
-    private String context;
-    private Boolean rtpSymmetric;
-    private String transport;
-    private String mohSuggest;
-    private Boolean t38Udptl;
-    private Boolean faxDetect;
-    private Boolean t38BindUdptlToMediaAddress;
-    private Integer tosVideo;
-    private Boolean srtpTag32;
-    private Boolean referBlindProgress;
-    private Integer maxAudioStreams;
-    private Boolean bundle;
-    private Boolean useAvpf;
-    private String callGroup;
-    private Boolean sendConnectedLine;
+    private @Nullable String callerIdPrivacy;
+    private @Nullable Boolean mwiSubscribeReplacesUnsolicited;
+    private @Nullable Integer cosAudio;
+    private @Nullable Boolean followEarlyMediaFork;
+    private @Nullable String context;
+    private @Nullable Boolean rtpSymmetric;
+    private @Nullable String transport;
+    private @Nullable String mohSuggest;
+    private @Nullable Boolean t38Udptl;
+    private @Nullable Boolean faxDetect;
+    private @Nullable Boolean t38BindUdptlToMediaAddress;
+    private @Nullable Integer tosVideo;
+    private @Nullable Boolean srtpTag32;
+    private @Nullable Boolean referBlindProgress;
+    private @Nullable Integer maxAudioStreams;
+    private @Nullable Boolean bundle;
+    private @Nullable Boolean useAvpf;
+    private @Nullable String callGroup;
+    private @Nullable Boolean sendConnectedLine;
     @AsteriskDuration
-    private Duration faxDetectTimeout;
-    private String sdpOwner;
-    private Boolean forceRport;
+    private @Nullable Duration faxDetectTimeout;
+    private @Nullable String sdpOwner;
+    private @Nullable Boolean forceRport;
     @AsteriskName("CalleridTag")
-    private String callerIdTag;
+    private @Nullable String callerIdTag;
     @AsteriskDuration
-    private Duration rtpTimeoutHold;
-    private Boolean suppressMohOnSendonly;
-    private Boolean usePtime;
-    private String mediaAddress;
-    private String voicemailExtension;
+    private @Nullable Duration rtpTimeoutHold;
+    private @Nullable Boolean suppressMohOnSendonly;
+    private @Nullable Boolean usePtime;
+    private @Nullable String mediaAddress;
+    private @Nullable String voicemailExtension;
     @AsteriskDuration
-    private Duration rtpTimeout;
-    private String stirShaken;
-    private String setVar;
-    private String contactAcl;
-    private Boolean preferredCodecOnly;
-    private String geolocOutgoingCallProfile;
-    private Boolean forceAvp;
-    private String recordOffFeature;
-    private String fromUser;
-    private Boolean sendDiversion;
-    private Boolean sendHistoryInfo;
-    private Boolean t38UdptlIpv6;
-    private String toneZone;
-    private String language;
-    private Boolean allowSubscribe;
-    private Boolean rtpIpv6;
+    private @Nullable Duration rtpTimeout;
+    private @Nullable String stirShaken;
+    private @Nullable String setVar;
+    private @Nullable String contactAcl;
+    private @Nullable Boolean preferredCodecOnly;
+    private @Nullable String geolocOutgoingCallProfile;
+    private @Nullable Boolean forceAvp;
+    private @Nullable String recordOffFeature;
+    private @Nullable String fromUser;
+    private @Nullable Boolean sendDiversion;
+    private @Nullable Boolean sendHistoryInfo;
+    private @Nullable Boolean t38UdptlIpv6;
+    private @Nullable String toneZone;
+    private @Nullable String language;
+    private @Nullable Boolean allowSubscribe;
+    private @Nullable Boolean rtpIpv6;
     @AsteriskName("Callerid")
-    private String callerId;
-    private Boolean mohPassthrough;
-    private Integer cosVideo;
-    private Boolean dtlsAutoGenerateCert;
-    private Boolean asymmetricRtpCodec;
-    private String geolocIncomingCallProfile;
-    private Boolean iceSupport;
-    private Boolean aggregateMwi;
-    private Boolean oneTouchRecording;
-    private String mwiFromUser;
-    private String redirectMethod;
+    private @Nullable String callerId;
+    private @Nullable Boolean mohPassthrough;
+    private @Nullable Integer cosVideo;
+    private @Nullable Boolean dtlsAutoGenerateCert;
+    private @Nullable Boolean asymmetricRtpCodec;
+    private @Nullable String geolocIncomingCallProfile;
+    private @Nullable Boolean iceSupport;
+    private @Nullable Boolean aggregateMwi;
+    private @Nullable Boolean oneTouchRecording;
+    private @Nullable String mwiFromUser;
+    private @Nullable String redirectMethod;
     @AsteriskName("Accountcode")
-    private String accountCode;
-    private String codecPrefsOutgoingAnswer;
-    private String allow;
-    private Boolean rewriteContact;
-    private Boolean userEqPhone;
-    private String rtpEngine;
-    private String followRedirectMethods;
-    private String subscribeContext;
-    private Boolean notifyEarlyInuseRinging;
-    private String incomingMwiMailbox;
-    private String incomingCallOfferPref;
-    private Boolean allowUnauthenticatedOptions;
-    private String auth;
-    private String directMediaGlareMitigation;
-    private Boolean trustIdInbound;
-    private String stirShakenProfile;
-    private Boolean bindRtpToMediaAddress;
-    private Boolean disableDirectMediaOnNat;
-    private String mediaEncryption;
-    private Boolean mediaUseReceivedTransport;
-    private Boolean allowOverlap;
-    private String dtmfMode;
-    private String outboundAuth;
-    private Integer tosAudio;
-    private String dtlsCertFile;
-    private String dtlsCaPath;
-    private String dtlsSetup;
-    private String connectedLineMethod;
-    private Boolean g726NonStandard;
+    private @Nullable String accountCode;
+    private @Nullable String codecPrefsOutgoingAnswer;
+    private @Nullable String allow;
+    private @Nullable Boolean rewriteContact;
+    private @Nullable Boolean userEqPhone;
+    private @Nullable String rtpEngine;
+    private @Nullable String followRedirectMethods;
+    private @Nullable String subscribeContext;
+    private @Nullable Boolean notifyEarlyInuseRinging;
+    private @Nullable String incomingMwiMailbox;
+    private @Nullable String incomingCallOfferPref;
+    private @Nullable Boolean allowUnauthenticatedOptions;
+    private @Nullable String auth;
+    private @Nullable String directMediaGlareMitigation;
+    private @Nullable Boolean trustIdInbound;
+    private @Nullable String stirShakenProfile;
+    private @Nullable Boolean bindRtpToMediaAddress;
+    private @Nullable Boolean disableDirectMediaOnNat;
+    private @Nullable String mediaEncryption;
+    private @Nullable Boolean mediaUseReceivedTransport;
+    private @Nullable Boolean allowOverlap;
+    private @Nullable String dtmfMode;
+    private @Nullable String outboundAuth;
+    private @Nullable Integer tosAudio;
+    private @Nullable String dtlsCertFile;
+    private @Nullable String dtlsCaPath;
+    private @Nullable String dtlsSetup;
+    private @Nullable String connectedLineMethod;
+    private @Nullable Boolean g726NonStandard;
     @AsteriskName("100rel")
-    private String rel100;
-    private String timers;
-    private Boolean directMedia;
-    private String acl;
+    private @Nullable String rel100;
+    private @Nullable String timers;
+    private @Nullable Boolean directMedia;
+    private @Nullable String acl;
     @AsteriskDuration
-    private Duration timersMinSe;
-    private Boolean trustIdOutbound;
-    private Integer subMinExpiry;
-    private Boolean rtcpMux;
-    private Integer maxVideoStreams;
-    private Boolean acceptMultipleSdpAnswers;
-    private String codecPrefsIncomingOffer;
-    private String codecPrefsOutgoingOffer;
-    private Boolean trustConnectedLine;
-    private Boolean sendPai;
+    private @Nullable Duration timersMinSe;
+    private @Nullable Boolean trustIdOutbound;
+    private @Nullable Integer subMinExpiry;
+    private @Nullable Boolean rtcpMux;
+    private @Nullable Integer maxVideoStreams;
+    private @Nullable Boolean acceptMultipleSdpAnswers;
+    private @Nullable String codecPrefsIncomingOffer;
+    private @Nullable String codecPrefsOutgoingOffer;
+    private @Nullable Boolean trustConnectedLine;
+    private @Nullable Boolean sendPai;
     @AsteriskDuration
-    private Duration rtpKeepalive;
-    private String t38UdptlEc;
-    private Boolean t38UdptlNat;
-    private Boolean allowTransfer;
-    private String dtlsCaFile;
-    private String outboundProxy;
-    private Boolean inbandProgress;
-    private DeviceState deviceState;
-    private Integer activeChannels;
+    private @Nullable Duration rtpKeepalive;
+    private @Nullable String t38UdptlEc;
+    private @Nullable Boolean t38UdptlNat;
+    private @Nullable Boolean allowTransfer;
+    private @Nullable String dtlsCaFile;
+    private @Nullable String outboundProxy;
+    private @Nullable Boolean inbandProgress;
+    private @Nullable DeviceState deviceState;
+    private @Nullable Integer activeChannels;
 
     /**
      * The object's type.
      */
-    public String getObjectType() {
+    public @Nullable String getObjectType() {
         return objectType;
     }
 
-    public EndpointDetailEvent setObjectType(String objectType) {
+    public EndpointDetailEvent setObjectType(@Nullable String objectType) {
         this.objectType = objectType;
         return this;
     }
@@ -202,11 +203,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The name of this object.
      */
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public EndpointDetailEvent setObjectName(String objectName) {
+    public EndpointDetailEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
@@ -214,11 +215,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Immediately send connected line updates on unanswered incoming calls.
      */
-    public Boolean getRpidImmediate() {
+    public @Nullable Boolean getRpidImmediate() {
         return rpidImmediate;
     }
 
-    public EndpointDetailEvent setRpidImmediate(Boolean rpidImmediate) {
+    public EndpointDetailEvent setRpidImmediate(@Nullable Boolean rpidImmediate) {
         this.rpidImmediate = rpidImmediate;
         return this;
     }
@@ -226,11 +227,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Defaults and enables some options that are relevant to WebRTC.
      */
-    public Boolean getWebrtc() {
+    public @Nullable Boolean getWebrtc() {
         return webrtc;
     }
 
-    public EndpointDetailEvent setWebrtc(Boolean webrtc) {
+    public EndpointDetailEvent setWebrtc(@Nullable Boolean webrtc) {
         this.webrtc = webrtc;
         return this;
     }
@@ -238,11 +239,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Do not forward 183 when it doesn't contain SDP.
      */
-    public Boolean getIgnore183WithoutSdp() {
+    public @Nullable Boolean getIgnore183WithoutSdp() {
         return ignore183WithoutSdp;
     }
 
-    public EndpointDetailEvent setIgnore183WithoutSdp(Boolean ignore183WithoutSdp) {
+    public EndpointDetailEvent setIgnore183WithoutSdp(@Nullable Boolean ignore183WithoutSdp) {
         this.ignore183WithoutSdp = ignore183WithoutSdp;
         return this;
     }
@@ -250,11 +251,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Send Advice-of-Charge messages.
      */
-    public Boolean getSendAoc() {
+    public @Nullable Boolean getSendAoc() {
         return sendAoc;
     }
 
-    public EndpointDetailEvent setSendAoc(Boolean sendAoc) {
+    public EndpointDetailEvent setSendAoc(@Nullable Boolean sendAoc) {
         this.sendAoc = sendAoc;
         return this;
     }
@@ -262,11 +263,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The number of in-use channels which will cause busy to be returned as device state.
      */
-    public Integer getDeviceStateBusyAt() {
+    public @Nullable Integer getDeviceStateBusyAt() {
         return deviceStateBusyAt;
     }
 
-    public EndpointDetailEvent setDeviceStateBusyAt(Integer deviceStateBusyAt) {
+    public EndpointDetailEvent setDeviceStateBusyAt(@Nullable Integer deviceStateBusyAt) {
         this.deviceStateBusyAt = deviceStateBusyAt;
         return this;
     }
@@ -274,11 +275,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * T.38 UDPTL maximum datagram size.
      */
-    public Integer getT38UdptlMaxDatagram() {
+    public @Nullable Integer getT38UdptlMaxDatagram() {
         return t38UdptlMaxDatagram;
     }
 
-    public EndpointDetailEvent setT38UdptlMaxDatagram(Integer t38UdptlMaxDatagram) {
+    public EndpointDetailEvent setT38UdptlMaxDatagram(@Nullable Integer t38UdptlMaxDatagram) {
         this.t38UdptlMaxDatagram = t38UdptlMaxDatagram;
         return this;
     }
@@ -286,11 +287,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Codec negotiation prefs for incoming answers.
      */
-    public String getCodecPrefsIncomingAnswer() {
+    public @Nullable String getCodecPrefsIncomingAnswer() {
         return codecPrefsIncomingAnswer;
     }
 
-    public EndpointDetailEvent setCodecPrefsIncomingAnswer(String codecPrefsIncomingAnswer) {
+    public EndpointDetailEvent setCodecPrefsIncomingAnswer(@Nullable String codecPrefsIncomingAnswer) {
         this.codecPrefsIncomingAnswer = codecPrefsIncomingAnswer;
         return this;
     }
@@ -298,11 +299,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The kind of security agreement negotiation to use.
      */
-    public String getSecurityNegotiation() {
+    public @Nullable String getSecurityNegotiation() {
         return securityNegotiation;
     }
 
-    public EndpointDetailEvent setSecurityNegotiation(String securityNegotiation) {
+    public EndpointDetailEvent setSecurityNegotiation(@Nullable String securityNegotiation) {
         this.securityNegotiation = securityNegotiation;
         return this;
     }
@@ -310,11 +311,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Interval at which to renegotiate the TLS session and rekey the SRTP session.
      */
-    public Integer getDtlsRekey() {
+    public @Nullable Integer getDtlsRekey() {
         return dtlsRekey;
     }
 
-    public EndpointDetailEvent setDtlsRekey(Integer dtlsRekey) {
+    public EndpointDetailEvent setDtlsRekey(@Nullable Integer dtlsRekey) {
         this.dtlsRekey = dtlsRekey;
         return this;
     }
@@ -322,11 +323,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Per-endpoint ending RTP port number.
      */
-    public Integer getRtpPortEnd() {
+    public @Nullable Integer getRtpPortEnd() {
         return rtpPortEnd;
     }
 
-    public EndpointDetailEvent setRtpPortEnd(Integer rtpPortEnd) {
+    public EndpointDetailEvent setRtpPortEnd(@Nullable Integer rtpPortEnd) {
         this.rtpPortEnd = rtpPortEnd;
         return this;
     }
@@ -334,11 +335,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The named pickup groups that a channel can pickup.
      */
-    public String getNamedPickupGroup() {
+    public @Nullable String getNamedPickupGroup() {
         return namedPickupGroup;
     }
 
-    public EndpointDetailEvent setNamedPickupGroup(String namedPickupGroup) {
+    public EndpointDetailEvent setNamedPickupGroup(@Nullable String namedPickupGroup) {
         this.namedPickupGroup = namedPickupGroup;
         return this;
     }
@@ -346,11 +347,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Direct Media method type.
      */
-    public String getDirectMediaMethod() {
+    public @Nullable String getDirectMediaMethod() {
         return directMediaMethod;
     }
 
-    public EndpointDetailEvent setDirectMediaMethod(String directMediaMethod) {
+    public EndpointDetailEvent setDirectMediaMethod(@Nullable String directMediaMethod) {
         this.directMediaMethod = directMediaMethod;
         return this;
     }
@@ -358,11 +359,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Send the Remote-Party-ID header.
      */
-    public Boolean getSendRpid() {
+    public @Nullable Boolean getSendRpid() {
         return sendRpid;
     }
 
-    public EndpointDetailEvent setSendRpid(Boolean sendRpid) {
+    public EndpointDetailEvent setSendRpid(@Nullable Boolean sendRpid) {
         this.sendRpid = sendRpid;
         return this;
     }
@@ -370,11 +371,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The numeric pickup groups that a channel can pickup.
      */
-    public String getPickupGroup() {
+    public @Nullable String getPickupGroup() {
         return pickupGroup;
     }
 
-    public EndpointDetailEvent setPickupGroup(String pickupGroup) {
+    public EndpointDetailEvent setPickupGroup(@Nullable String pickupGroup) {
         this.pickupGroup = pickupGroup;
         return this;
     }
@@ -382,11 +383,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * String used for the SDP session (s=) line.
      */
-    public String getSdpSession() {
+    public @Nullable String getSdpSession() {
         return sdpSession;
     }
 
-    public EndpointDetailEvent setSdpSession(String sdpSession) {
+    public EndpointDetailEvent setSdpSession(@Nullable String sdpSession) {
         this.sdpSession = sdpSession;
         return this;
     }
@@ -394,11 +395,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Verify that the provided peer certificate is valid.
      */
-    public String getDtlsVerify() {
+    public @Nullable String getDtlsVerify() {
         return dtlsVerify;
     }
 
-    public EndpointDetailEvent setDtlsVerify(String dtlsVerify) {
+    public EndpointDetailEvent setDtlsVerify(@Nullable String dtlsVerify) {
         this.dtlsVerify = dtlsVerify;
         return this;
     }
@@ -406,11 +407,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Context to route incoming MESSAGE requests to.
      */
-    public String getMessageContext() {
+    public @Nullable String getMessageContext() {
         return messageContext;
     }
 
-    public EndpointDetailEvent setMessageContext(String messageContext) {
+    public EndpointDetailEvent setMessageContext(@Nullable String messageContext) {
         this.messageContext = messageContext;
         return this;
     }
@@ -418,11 +419,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The tenant ID for this endpoint.
      */
-    public String getTenantId() {
+    public @Nullable String getTenantId() {
         return tenantId;
     }
 
-    public EndpointDetailEvent setTenantId(String tenantId) {
+    public EndpointDetailEvent setTenantId(@Nullable String tenantId) {
         this.tenantId = tenantId;
         return this;
     }
@@ -430,11 +431,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * NOTIFY the endpoint when state changes for any of the specified mailboxes.
      */
-    public String getMailboxes() {
+    public @Nullable String getMailboxes() {
         return mailboxes;
     }
 
-    public EndpointDetailEvent setMailboxes(String mailboxes) {
+    public EndpointDetailEvent setMailboxes(@Nullable String mailboxes) {
         this.mailboxes = mailboxes;
         return this;
     }
@@ -442,11 +443,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The feature to enact when one-touch recording is turned on.
      */
-    public String getRecordOnFeature() {
+    public @Nullable String getRecordOnFeature() {
         return recordOnFeature;
     }
 
-    public EndpointDetailEvent setRecordOnFeature(String recordOnFeature) {
+    public EndpointDetailEvent setRecordOnFeature(@Nullable String recordOnFeature) {
         this.recordOnFeature = recordOnFeature;
         return this;
     }
@@ -454,11 +455,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Path to private key for certificate file.
      */
-    public String getDtlsPrivateKey() {
+    public @Nullable String getDtlsPrivateKey() {
         return dtlsPrivateKey;
     }
 
-    public EndpointDetailEvent setDtlsPrivateKey(String dtlsPrivateKey) {
+    public EndpointDetailEvent setDtlsPrivateKey(@Nullable String dtlsPrivateKey) {
         this.dtlsPrivateKey = dtlsPrivateKey;
         return this;
     }
@@ -466,11 +467,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Type of hash to use for the DTLS fingerprint in the SDP.
      */
-    public String getDtlsFingerprint() {
+    public @Nullable String getDtlsFingerprint() {
         return dtlsFingerprint;
     }
 
-    public EndpointDetailEvent setDtlsFingerprint(String dtlsFingerprint) {
+    public EndpointDetailEvent setDtlsFingerprint(@Nullable String dtlsFingerprint) {
         this.dtlsFingerprint = dtlsFingerprint;
         return this;
     }
@@ -478,11 +479,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Dialplan context to use for RFC3578 overlap dialing.
      */
-    public String getOverlapContext() {
+    public @Nullable String getOverlapContext() {
         return overlapContext;
     }
 
-    public EndpointDetailEvent setOverlapContext(String overlapContext) {
+    public EndpointDetailEvent setOverlapContext(@Nullable String overlapContext) {
         this.overlapContext = overlapContext;
         return this;
     }
@@ -490,11 +491,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Preferences for selecting codecs for an outgoing call.
      */
-    public String getOutgoingCallOfferPref() {
+    public @Nullable String getOutgoingCallOfferPref() {
         return outgoingCallOfferPref;
     }
 
-    public EndpointDetailEvent setOutgoingCallOfferPref(String outgoingCallOfferPref) {
+    public EndpointDetailEvent setOutgoingCallOfferPref(@Nullable String outgoingCallOfferPref) {
         this.outgoingCallOfferPref = outgoingCallOfferPref;
         return this;
     }
@@ -502,11 +503,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Per-endpoint starting RTP port number.
      */
-    public Integer getRtpPortStart() {
+    public @Nullable Integer getRtpPortStart() {
         return rtpPortStart;
     }
 
-    public EndpointDetailEvent setRtpPortStart(Integer rtpPortStart) {
+    public EndpointDetailEvent setRtpPortStart(@Nullable Integer rtpPortStart) {
         this.rtpPortStart = rtpPortStart;
         return this;
     }
@@ -514,11 +515,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Domain to use in From header for requests to this endpoint.
      */
-    public String getFromDomain() {
+    public @Nullable String getFromDomain() {
         return fromDomain;
     }
 
-    public EndpointDetailEvent setFromDomain(String fromDomain) {
+    public EndpointDetailEvent setFromDomain(@Nullable String fromDomain) {
         this.fromDomain = fromDomain;
         return this;
     }
@@ -526,11 +527,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Maximum session timer expiration period.
      */
-    public Duration getTimersSessExpires() {
+    public @Nullable Duration getTimersSessExpires() {
         return timersSessExpires;
     }
 
-    public EndpointDetailEvent setTimersSessExpires(Duration timersSessExpires) {
+    public EndpointDetailEvent setTimersSessExpires(@Nullable Duration timersSessExpires) {
         this.timersSessExpires = timersSessExpires;
         return this;
     }
@@ -538,11 +539,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The named pickup groups for a channel.
      */
-    public String getNamedCallGroup() {
+    public @Nullable String getNamedCallGroup() {
         return namedCallGroup;
     }
 
-    public EndpointDetailEvent setNamedCallGroup(String namedCallGroup) {
+    public EndpointDetailEvent setNamedCallGroup(@Nullable String namedCallGroup) {
         this.namedCallGroup = namedCallGroup;
         return this;
     }
@@ -550,11 +551,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Cipher to use for DTLS negotiation.
      */
-    public String getDtlsCipher() {
+    public @Nullable String getDtlsCipher() {
         return dtlsCipher;
     }
 
-    public EndpointDetailEvent setDtlsCipher(String dtlsCipher) {
+    public EndpointDetailEvent setDtlsCipher(@Nullable String dtlsCipher) {
         this.dtlsCipher = dtlsCipher;
         return this;
     }
@@ -562,11 +563,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Determines whether encryption should be used if possible but does not terminate the session if not achieved.
      */
-    public Boolean getMediaEncryptionOptimistic() {
+    public @Nullable Boolean getMediaEncryptionOptimistic() {
         return mediaEncryptionOptimistic;
     }
 
-    public EndpointDetailEvent setMediaEncryptionOptimistic(Boolean mediaEncryptionOptimistic) {
+    public EndpointDetailEvent setMediaEncryptionOptimistic(@Nullable Boolean mediaEncryptionOptimistic) {
         this.mediaEncryptionOptimistic = mediaEncryptionOptimistic;
         return this;
     }
@@ -574,11 +575,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Suppress Q.850 Reason headers for this endpoint.
      */
-    public Boolean getSuppressQ850ReasonHeaders() {
+    public @Nullable Boolean getSuppressQ850ReasonHeaders() {
         return suppressQ850ReasonHeaders;
     }
 
-    public EndpointDetailEvent setSuppressQ850ReasonHeaders(Boolean suppressQ850ReasonHeaders) {
+    public EndpointDetailEvent setSuppressQ850ReasonHeaders(@Nullable Boolean suppressQ850ReasonHeaders) {
         this.suppressQ850ReasonHeaders = suppressQ850ReasonHeaders;
         return this;
     }
@@ -586,11 +587,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * AoR(s) to be used with the endpoint.
      */
-    public String getAors() {
+    public @Nullable String getAors() {
         return aors;
     }
 
-    public EndpointDetailEvent setAors(String aors) {
+    public EndpointDetailEvent setAors(@Nullable String aors) {
         this.aors = aors;
         return this;
     }
@@ -598,11 +599,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Way(s) for the endpoint to be identified.
      */
-    public String getIdentifyBy() {
+    public @Nullable String getIdentifyBy() {
         return identifyBy;
     }
 
-    public EndpointDetailEvent setIdentifyBy(String identifyBy) {
+    public EndpointDetailEvent setIdentifyBy(@Nullable String identifyBy) {
         this.identifyBy = identifyBy;
         return this;
     }
@@ -610,11 +611,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Default privacy level.
      */
-    public String getCallerIdPrivacy() {
+    public @Nullable String getCallerIdPrivacy() {
         return callerIdPrivacy;
     }
 
-    public EndpointDetailEvent setCallerIdPrivacy(String callerIdPrivacy) {
+    public EndpointDetailEvent setCallerIdPrivacy(@Nullable String callerIdPrivacy) {
         this.callerIdPrivacy = callerIdPrivacy;
         return this;
     }
@@ -622,11 +623,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * An MWI subscribe will replace sending unsolicited NOTIFYs.
      */
-    public Boolean getMwiSubscribeReplacesUnsolicited() {
+    public @Nullable Boolean getMwiSubscribeReplacesUnsolicited() {
         return mwiSubscribeReplacesUnsolicited;
     }
 
-    public EndpointDetailEvent setMwiSubscribeReplacesUnsolicited(Boolean mwiSubscribeReplacesUnsolicited) {
+    public EndpointDetailEvent setMwiSubscribeReplacesUnsolicited(@Nullable Boolean mwiSubscribeReplacesUnsolicited) {
         this.mwiSubscribeReplacesUnsolicited = mwiSubscribeReplacesUnsolicited;
         return this;
     }
@@ -634,11 +635,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Priority for audio streams.
      */
-    public Integer getCosAudio() {
+    public @Nullable Integer getCosAudio() {
         return cosAudio;
     }
 
-    public EndpointDetailEvent setCosAudio(Integer cosAudio) {
+    public EndpointDetailEvent setCosAudio(@Nullable Integer cosAudio) {
         this.cosAudio = cosAudio;
         return this;
     }
@@ -646,11 +647,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Follow SDP forked media when To tag is different.
      */
-    public Boolean getFollowEarlyMediaFork() {
+    public @Nullable Boolean getFollowEarlyMediaFork() {
         return followEarlyMediaFork;
     }
 
-    public EndpointDetailEvent setFollowEarlyMediaFork(Boolean followEarlyMediaFork) {
+    public EndpointDetailEvent setFollowEarlyMediaFork(@Nullable Boolean followEarlyMediaFork) {
         this.followEarlyMediaFork = followEarlyMediaFork;
         return this;
     }
@@ -658,11 +659,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Dialplan context for inbound sessions.
      */
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public EndpointDetailEvent setContext(String context) {
+    public EndpointDetailEvent setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
@@ -670,11 +671,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Enforce that RTP must be symmetric.
      */
-    public Boolean getRtpSymmetric() {
+    public @Nullable Boolean getRtpSymmetric() {
         return rtpSymmetric;
     }
 
-    public EndpointDetailEvent setRtpSymmetric(Boolean rtpSymmetric) {
+    public EndpointDetailEvent setRtpSymmetric(@Nullable Boolean rtpSymmetric) {
         this.rtpSymmetric = rtpSymmetric;
         return this;
     }
@@ -682,11 +683,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Explicit transport configuration to use.
      */
-    public String getTransport() {
+    public @Nullable String getTransport() {
         return transport;
     }
 
-    public EndpointDetailEvent setTransport(String transport) {
+    public EndpointDetailEvent setTransport(@Nullable String transport) {
         this.transport = transport;
         return this;
     }
@@ -694,11 +695,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Default Music On Hold class.
      */
-    public String getMohSuggest() {
+    public @Nullable String getMohSuggest() {
         return mohSuggest;
     }
 
-    public EndpointDetailEvent setMohSuggest(String mohSuggest) {
+    public EndpointDetailEvent setMohSuggest(@Nullable String mohSuggest) {
         this.mohSuggest = mohSuggest;
         return this;
     }
@@ -706,11 +707,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Whether T.38 UDPTL support is enabled or not.
      */
-    public Boolean getT38Udptl() {
+    public @Nullable Boolean getT38Udptl() {
         return t38Udptl;
     }
 
-    public EndpointDetailEvent setT38Udptl(Boolean t38Udptl) {
+    public EndpointDetailEvent setT38Udptl(@Nullable Boolean t38Udptl) {
         this.t38Udptl = t38Udptl;
         return this;
     }
@@ -718,11 +719,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Whether CNG tone detection is enabled.
      */
-    public Boolean getFaxDetect() {
+    public @Nullable Boolean getFaxDetect() {
         return faxDetect;
     }
 
-    public EndpointDetailEvent setFaxDetect(Boolean faxDetect) {
+    public EndpointDetailEvent setFaxDetect(@Nullable Boolean faxDetect) {
         this.faxDetect = faxDetect;
         return this;
     }
@@ -730,11 +731,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Bind the UDPTL instance to the media_adress.
      */
-    public Boolean getT38BindUdptlToMediaAddress() {
+    public @Nullable Boolean getT38BindUdptlToMediaAddress() {
         return t38BindUdptlToMediaAddress;
     }
 
-    public EndpointDetailEvent setT38BindUdptlToMediaAddress(Boolean t38BindUdptlToMediaAddress) {
+    public EndpointDetailEvent setT38BindUdptlToMediaAddress(@Nullable Boolean t38BindUdptlToMediaAddress) {
         this.t38BindUdptlToMediaAddress = t38BindUdptlToMediaAddress;
         return this;
     }
@@ -742,11 +743,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * DSCP TOS bits for video streams.
      */
-    public Integer getTosVideo() {
+    public @Nullable Integer getTosVideo() {
         return tosVideo;
     }
 
-    public EndpointDetailEvent setTosVideo(Integer tosVideo) {
+    public EndpointDetailEvent setTosVideo(@Nullable Integer tosVideo) {
         this.tosVideo = tosVideo;
         return this;
     }
@@ -754,11 +755,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Determines whether 32 byte tags should be used instead of 80 byte tags.
      */
-    public Boolean getSrtpTag32() {
+    public @Nullable Boolean getSrtpTag32() {
         return srtpTag32;
     }
 
-    public EndpointDetailEvent setSrtpTag32(Boolean srtpTag32) {
+    public EndpointDetailEvent setSrtpTag32(@Nullable Boolean srtpTag32) {
         this.srtpTag32 = srtpTag32;
         return this;
     }
@@ -766,11 +767,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Whether to notifies all the progress details on blind transfer.
      */
-    public Boolean getReferBlindProgress() {
+    public @Nullable Boolean getReferBlindProgress() {
         return referBlindProgress;
     }
 
-    public EndpointDetailEvent setReferBlindProgress(Boolean referBlindProgress) {
+    public EndpointDetailEvent setReferBlindProgress(@Nullable Boolean referBlindProgress) {
         this.referBlindProgress = referBlindProgress;
         return this;
     }
@@ -778,11 +779,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The maximum number of allowed audio streams for the endpoint.
      */
-    public Integer getMaxAudioStreams() {
+    public @Nullable Integer getMaxAudioStreams() {
         return maxAudioStreams;
     }
 
-    public EndpointDetailEvent setMaxAudioStreams(Integer maxAudioStreams) {
+    public EndpointDetailEvent setMaxAudioStreams(@Nullable Integer maxAudioStreams) {
         this.maxAudioStreams = maxAudioStreams;
         return this;
     }
@@ -790,11 +791,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Enable RTP bundling.
      */
-    public Boolean getBundle() {
+    public @Nullable Boolean getBundle() {
         return bundle;
     }
 
-    public EndpointDetailEvent setBundle(Boolean bundle) {
+    public EndpointDetailEvent setBundle(@Nullable Boolean bundle) {
         this.bundle = bundle;
         return this;
     }
@@ -802,11 +803,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Determines whether res_pjsip will use and enforce usage of AVPF for this endpoint.
      */
-    public Boolean getUseAvpf() {
+    public @Nullable Boolean getUseAvpf() {
         return useAvpf;
     }
 
-    public EndpointDetailEvent setUseAvpf(Boolean useAvpf) {
+    public EndpointDetailEvent setUseAvpf(@Nullable Boolean useAvpf) {
         this.useAvpf = useAvpf;
         return this;
     }
@@ -814,11 +815,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The numeric pickup groups for a channel.
      */
-    public String getCallGroup() {
+    public @Nullable String getCallGroup() {
         return callGroup;
     }
 
-    public EndpointDetailEvent setCallGroup(String callGroup) {
+    public EndpointDetailEvent setCallGroup(@Nullable String callGroup) {
         this.callGroup = callGroup;
         return this;
     }
@@ -826,11 +827,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Send Connected Line updates to this endpoint.
      */
-    public Boolean getSendConnectedLine() {
+    public @Nullable Boolean getSendConnectedLine() {
         return sendConnectedLine;
     }
 
-    public EndpointDetailEvent setSendConnectedLine(Boolean sendConnectedLine) {
+    public EndpointDetailEvent setSendConnectedLine(@Nullable Boolean sendConnectedLine) {
         this.sendConnectedLine = sendConnectedLine;
         return this;
     }
@@ -838,11 +839,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * How long into a call before fax_detect is disabled for the call.
      */
-    public Duration getFaxDetectTimeout() {
+    public @Nullable Duration getFaxDetectTimeout() {
         return faxDetectTimeout;
     }
 
-    public EndpointDetailEvent setFaxDetectTimeout(Duration faxDetectTimeout) {
+    public EndpointDetailEvent setFaxDetectTimeout(@Nullable Duration faxDetectTimeout) {
         this.faxDetectTimeout = faxDetectTimeout;
         return this;
     }
@@ -850,11 +851,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * String placed as the username portion of an SDP origin (o=) line.
      */
-    public String getSdpOwner() {
+    public @Nullable String getSdpOwner() {
         return sdpOwner;
     }
 
-    public EndpointDetailEvent setSdpOwner(String sdpOwner) {
+    public EndpointDetailEvent setSdpOwner(@Nullable String sdpOwner) {
         this.sdpOwner = sdpOwner;
         return this;
     }
@@ -862,11 +863,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Force use of return port.
      */
-    public Boolean getForceRport() {
+    public @Nullable Boolean getForceRport() {
         return forceRport;
     }
 
-    public EndpointDetailEvent setForceRport(Boolean forceRport) {
+    public EndpointDetailEvent setForceRport(@Nullable Boolean forceRport) {
         this.forceRport = forceRport;
         return this;
     }
@@ -874,11 +875,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Internal id_tag for the endpoint.
      */
-    public String getCallerIdTag() {
+    public @Nullable String getCallerIdTag() {
         return callerIdTag;
     }
 
-    public EndpointDetailEvent setCallerIdTag(String callerIdTag) {
+    public EndpointDetailEvent setCallerIdTag(@Nullable String callerIdTag) {
         this.callerIdTag = callerIdTag;
         return this;
     }
@@ -886,11 +887,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Maximum number of seconds without receiving RTP (while on hold) before terminating call.
      */
-    public Duration getRtpTimeoutHold() {
+    public @Nullable Duration getRtpTimeoutHold() {
         return rtpTimeoutHold;
     }
 
-    public EndpointDetailEvent setRtpTimeoutHold(Duration rtpTimeoutHold) {
+    public EndpointDetailEvent setRtpTimeoutHold(@Nullable Duration rtpTimeoutHold) {
         this.rtpTimeoutHold = rtpTimeoutHold;
         return this;
     }
@@ -898,11 +899,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Suppress playing MOH to party A if party B sends "sendonly" or "inactive" in an SDP.
      */
-    public Boolean getSuppressMohOnSendonly() {
+    public @Nullable Boolean getSuppressMohOnSendonly() {
         return suppressMohOnSendonly;
     }
 
-    public EndpointDetailEvent setSuppressMohOnSendonly(Boolean suppressMohOnSendonly) {
+    public EndpointDetailEvent setSuppressMohOnSendonly(@Nullable Boolean suppressMohOnSendonly) {
         this.suppressMohOnSendonly = suppressMohOnSendonly;
         return this;
     }
@@ -910,11 +911,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Use Endpoint's requested packetization interval.
      */
-    public Boolean getUsePtime() {
+    public @Nullable Boolean getUsePtime() {
         return usePtime;
     }
 
-    public EndpointDetailEvent setUsePtime(Boolean usePtime) {
+    public EndpointDetailEvent setUsePtime(@Nullable Boolean usePtime) {
         this.usePtime = usePtime;
         return this;
     }
@@ -922,11 +923,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * IP address used in SDP for media handling.
      */
-    public String getMediaAddress() {
+    public @Nullable String getMediaAddress() {
         return mediaAddress;
     }
 
-    public EndpointDetailEvent setMediaAddress(String mediaAddress) {
+    public EndpointDetailEvent setMediaAddress(@Nullable String mediaAddress) {
         this.mediaAddress = mediaAddress;
         return this;
     }
@@ -934,11 +935,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The voicemail extension to send in the NOTIFY Message-Account header.
      */
-    public String getVoicemailExtension() {
+    public @Nullable String getVoicemailExtension() {
         return voicemailExtension;
     }
 
-    public EndpointDetailEvent setVoicemailExtension(String voicemailExtension) {
+    public EndpointDetailEvent setVoicemailExtension(@Nullable String voicemailExtension) {
         this.voicemailExtension = voicemailExtension;
         return this;
     }
@@ -946,11 +947,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Maximum number of seconds without receiving RTP (while off hold) before terminating call.
      */
-    public Duration getRtpTimeout() {
+    public @Nullable Duration getRtpTimeout() {
         return rtpTimeout;
     }
 
-    public EndpointDetailEvent setRtpTimeout(Duration rtpTimeout) {
+    public EndpointDetailEvent setRtpTimeout(@Nullable Duration rtpTimeout) {
         this.rtpTimeout = rtpTimeout;
         return this;
     }
@@ -958,11 +959,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Enable STIR/SHAKEN support on this endpoint.
      */
-    public String getStirShaken() {
+    public @Nullable String getStirShaken() {
         return stirShaken;
     }
 
-    public EndpointDetailEvent setStirShaken(String stirShaken) {
+    public EndpointDetailEvent setStirShaken(@Nullable String stirShaken) {
         this.stirShaken = stirShaken;
         return this;
     }
@@ -970,11 +971,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Variable set on a channel involving the endpoint.
      */
-    public String getSetVar() {
+    public @Nullable String getSetVar() {
         return setVar;
     }
 
-    public EndpointDetailEvent setSetVar(String setVar) {
+    public EndpointDetailEvent setSetVar(@Nullable String setVar) {
         this.setVar = setVar;
         return this;
     }
@@ -982,11 +983,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * List of Contact ACL section names in acl.conf.
      */
-    public String getContactAcl() {
+    public @Nullable String getContactAcl() {
         return contactAcl;
     }
 
-    public EndpointDetailEvent setContactAcl(String contactAcl) {
+    public EndpointDetailEvent setContactAcl(@Nullable String contactAcl) {
         this.contactAcl = contactAcl;
         return this;
     }
@@ -994,11 +995,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Respond to a SIP invite with the single most preferred codec (DEPRECATED).
      */
-    public Boolean getPreferredCodecOnly() {
+    public @Nullable Boolean getPreferredCodecOnly() {
         return preferredCodecOnly;
     }
 
-    public EndpointDetailEvent setPreferredCodecOnly(Boolean preferredCodecOnly) {
+    public EndpointDetailEvent setPreferredCodecOnly(@Nullable Boolean preferredCodecOnly) {
         this.preferredCodecOnly = preferredCodecOnly;
         return this;
     }
@@ -1006,11 +1007,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Geolocation profile to apply to outgoing calls.
      */
-    public String getGeolocOutgoingCallProfile() {
+    public @Nullable String getGeolocOutgoingCallProfile() {
         return geolocOutgoingCallProfile;
     }
 
-    public EndpointDetailEvent setGeolocOutgoingCallProfile(String geolocOutgoingCallProfile) {
+    public EndpointDetailEvent setGeolocOutgoingCallProfile(@Nullable String geolocOutgoingCallProfile) {
         this.geolocOutgoingCallProfile = geolocOutgoingCallProfile;
         return this;
     }
@@ -1019,11 +1020,11 @@ public class EndpointDetailEvent extends ManagerEvent {
      * Determines whether res_pjsip will use and enforce usage of AVP, regardless of the RTP profile in use for this
      * endpoint.
      */
-    public Boolean getForceAvp() {
+    public @Nullable Boolean getForceAvp() {
         return forceAvp;
     }
 
-    public EndpointDetailEvent setForceAvp(Boolean forceAvp) {
+    public EndpointDetailEvent setForceAvp(@Nullable Boolean forceAvp) {
         this.forceAvp = forceAvp;
         return this;
     }
@@ -1031,11 +1032,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The feature to enact when one-touch recording is turned off.
      */
-    public String getRecordOffFeature() {
+    public @Nullable String getRecordOffFeature() {
         return recordOffFeature;
     }
 
-    public EndpointDetailEvent setRecordOffFeature(String recordOffFeature) {
+    public EndpointDetailEvent setRecordOffFeature(@Nullable String recordOffFeature) {
         this.recordOffFeature = recordOffFeature;
         return this;
     }
@@ -1043,11 +1044,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Username to use in From header for requests to this endpoint.
      */
-    public String getFromUser() {
+    public @Nullable String getFromUser() {
         return fromUser;
     }
 
-    public EndpointDetailEvent setFromUser(String fromUser) {
+    public EndpointDetailEvent setFromUser(@Nullable String fromUser) {
         this.fromUser = fromUser;
         return this;
     }
@@ -1055,11 +1056,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Send the Diversion header, conveying the diversion information to the called user agent.
      */
-    public Boolean getSendDiversion() {
+    public @Nullable Boolean getSendDiversion() {
         return sendDiversion;
     }
 
-    public EndpointDetailEvent setSendDiversion(Boolean sendDiversion) {
+    public EndpointDetailEvent setSendDiversion(@Nullable Boolean sendDiversion) {
         this.sendDiversion = sendDiversion;
         return this;
     }
@@ -1067,11 +1068,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Send the History-Info header, conveying the diversion information to the called and calling user agents.
      */
-    public Boolean getSendHistoryInfo() {
+    public @Nullable Boolean getSendHistoryInfo() {
         return sendHistoryInfo;
     }
 
-    public EndpointDetailEvent setSendHistoryInfo(Boolean sendHistoryInfo) {
+    public EndpointDetailEvent setSendHistoryInfo(@Nullable Boolean sendHistoryInfo) {
         this.sendHistoryInfo = sendHistoryInfo;
         return this;
     }
@@ -1079,11 +1080,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Whether IPv6 is used for UDPTL Sessions.
      */
-    public Boolean getT38UdptlIpv6() {
+    public @Nullable Boolean getT38UdptlIpv6() {
         return t38UdptlIpv6;
     }
 
-    public EndpointDetailEvent setT38UdptlIpv6(Boolean t38UdptlIpv6) {
+    public EndpointDetailEvent setT38UdptlIpv6(@Nullable Boolean t38UdptlIpv6) {
         this.t38UdptlIpv6 = t38UdptlIpv6;
         return this;
     }
@@ -1091,11 +1092,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Set which country's indications to use for channels created for this endpoint.
      */
-    public String getToneZone() {
+    public @Nullable String getToneZone() {
         return toneZone;
     }
 
-    public EndpointDetailEvent setToneZone(String toneZone) {
+    public EndpointDetailEvent setToneZone(@Nullable String toneZone) {
         this.toneZone = toneZone;
         return this;
     }
@@ -1103,11 +1104,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Set the default language to use for channels created for this endpoint.
      */
-    public String getLanguage() {
+    public @Nullable String getLanguage() {
         return language;
     }
 
-    public EndpointDetailEvent setLanguage(String language) {
+    public EndpointDetailEvent setLanguage(@Nullable String language) {
         this.language = language;
         return this;
     }
@@ -1115,11 +1116,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Determines if endpoint is allowed to initiate subscriptions with Asterisk.
      */
-    public Boolean getAllowSubscribe() {
+    public @Nullable Boolean getAllowSubscribe() {
         return allowSubscribe;
     }
 
-    public EndpointDetailEvent setAllowSubscribe(Boolean allowSubscribe) {
+    public EndpointDetailEvent setAllowSubscribe(@Nullable Boolean allowSubscribe) {
         this.allowSubscribe = allowSubscribe;
         return this;
     }
@@ -1127,11 +1128,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Allow use of IPv6 for RTP traffic.
      */
-    public Boolean getRtpIpv6() {
+    public @Nullable Boolean getRtpIpv6() {
         return rtpIpv6;
     }
 
-    public EndpointDetailEvent setRtpIpv6(Boolean rtpIpv6) {
+    public EndpointDetailEvent setRtpIpv6(@Nullable Boolean rtpIpv6) {
         this.rtpIpv6 = rtpIpv6;
         return this;
     }
@@ -1139,11 +1140,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * CallerID information for the endpoint.
      */
-    public String getCallerId() {
+    public @Nullable String getCallerId() {
         return callerId;
     }
 
-    public EndpointDetailEvent setCallerId(String callerId) {
+    public EndpointDetailEvent setCallerId(@Nullable String callerId) {
         this.callerId = callerId;
         return this;
     }
@@ -1152,11 +1153,11 @@ public class EndpointDetailEvent extends ManagerEvent {
      * Determines whether hold and unhold will be passed through using re-INVITEs with recvonly and sendrecv to the
      * remote side.
      */
-    public Boolean getMohPassthrough() {
+    public @Nullable Boolean getMohPassthrough() {
         return mohPassthrough;
     }
 
-    public EndpointDetailEvent setMohPassthrough(Boolean mohPassthrough) {
+    public EndpointDetailEvent setMohPassthrough(@Nullable Boolean mohPassthrough) {
         this.mohPassthrough = mohPassthrough;
         return this;
     }
@@ -1164,11 +1165,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Priority for video streams.
      */
-    public Integer getCosVideo() {
+    public @Nullable Integer getCosVideo() {
         return cosVideo;
     }
 
-    public EndpointDetailEvent setCosVideo(Integer cosVideo) {
+    public EndpointDetailEvent setCosVideo(@Nullable Integer cosVideo) {
         this.cosVideo = cosVideo;
         return this;
     }
@@ -1176,11 +1177,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Whether or not to automatically generate an ephemeral X.509 certificate.
      */
-    public Boolean getDtlsAutoGenerateCert() {
+    public @Nullable Boolean getDtlsAutoGenerateCert() {
         return dtlsAutoGenerateCert;
     }
 
-    public EndpointDetailEvent setDtlsAutoGenerateCert(Boolean dtlsAutoGenerateCert) {
+    public EndpointDetailEvent setDtlsAutoGenerateCert(@Nullable Boolean dtlsAutoGenerateCert) {
         this.dtlsAutoGenerateCert = dtlsAutoGenerateCert;
         return this;
     }
@@ -1188,11 +1189,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Allow the sending and receiving RTP codec to differ.
      */
-    public Boolean getAsymmetricRtpCodec() {
+    public @Nullable Boolean getAsymmetricRtpCodec() {
         return asymmetricRtpCodec;
     }
 
-    public EndpointDetailEvent setAsymmetricRtpCodec(Boolean asymmetricRtpCodec) {
+    public EndpointDetailEvent setAsymmetricRtpCodec(@Nullable Boolean asymmetricRtpCodec) {
         this.asymmetricRtpCodec = asymmetricRtpCodec;
         return this;
     }
@@ -1200,11 +1201,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Geolocation profile to apply to incoming calls.
      */
-    public String getGeolocIncomingCallProfile() {
+    public @Nullable String getGeolocIncomingCallProfile() {
         return geolocIncomingCallProfile;
     }
 
-    public EndpointDetailEvent setGeolocIncomingCallProfile(String geolocIncomingCallProfile) {
+    public EndpointDetailEvent setGeolocIncomingCallProfile(@Nullable String geolocIncomingCallProfile) {
         this.geolocIncomingCallProfile = geolocIncomingCallProfile;
         return this;
     }
@@ -1212,11 +1213,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Enable the ICE mechanism to help traverse NAT.
      */
-    public Boolean getIceSupport() {
+    public @Nullable Boolean getIceSupport() {
         return iceSupport;
     }
 
-    public EndpointDetailEvent setIceSupport(Boolean iceSupport) {
+    public EndpointDetailEvent setIceSupport(@Nullable Boolean iceSupport) {
         this.iceSupport = iceSupport;
         return this;
     }
@@ -1224,11 +1225,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Condense MWI notifications into a single NOTIFY.
      */
-    public Boolean getAggregateMwi() {
+    public @Nullable Boolean getAggregateMwi() {
         return aggregateMwi;
     }
 
-    public EndpointDetailEvent setAggregateMwi(Boolean aggregateMwi) {
+    public EndpointDetailEvent setAggregateMwi(@Nullable Boolean aggregateMwi) {
         this.aggregateMwi = aggregateMwi;
         return this;
     }
@@ -1236,11 +1237,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Determines whether one-touch recording is allowed for this endpoint.
      */
-    public Boolean getOneTouchRecording() {
+    public @Nullable Boolean getOneTouchRecording() {
         return oneTouchRecording;
     }
 
-    public EndpointDetailEvent setOneTouchRecording(Boolean oneTouchRecording) {
+    public EndpointDetailEvent setOneTouchRecording(@Nullable Boolean oneTouchRecording) {
         this.oneTouchRecording = oneTouchRecording;
         return this;
     }
@@ -1248,11 +1249,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Username to use in From header for unsolicited MWI NOTIFYs to this endpoint.
      */
-    public String getMwiFromUser() {
+    public @Nullable String getMwiFromUser() {
         return mwiFromUser;
     }
 
-    public EndpointDetailEvent setMwiFromUser(String mwiFromUser) {
+    public EndpointDetailEvent setMwiFromUser(@Nullable String mwiFromUser) {
         this.mwiFromUser = mwiFromUser;
         return this;
     }
@@ -1260,11 +1261,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * How redirects received from an endpoint are handled.
      */
-    public String getRedirectMethod() {
+    public @Nullable String getRedirectMethod() {
         return redirectMethod;
     }
 
-    public EndpointDetailEvent setRedirectMethod(String redirectMethod) {
+    public EndpointDetailEvent setRedirectMethod(@Nullable String redirectMethod) {
         this.redirectMethod = redirectMethod;
         return this;
     }
@@ -1272,11 +1273,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * An accountcode to set automatically on any channels created for this endpoint.
      */
-    public String getAccountCode() {
+    public @Nullable String getAccountCode() {
         return accountCode;
     }
 
-    public EndpointDetailEvent setAccountCode(String accountCode) {
+    public EndpointDetailEvent setAccountCode(@Nullable String accountCode) {
         this.accountCode = accountCode;
         return this;
     }
@@ -1284,11 +1285,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Codec negotiation prefs for outgoing answers.
      */
-    public String getCodecPrefsOutgoingAnswer() {
+    public @Nullable String getCodecPrefsOutgoingAnswer() {
         return codecPrefsOutgoingAnswer;
     }
 
-    public EndpointDetailEvent setCodecPrefsOutgoingAnswer(String codecPrefsOutgoingAnswer) {
+    public EndpointDetailEvent setCodecPrefsOutgoingAnswer(@Nullable String codecPrefsOutgoingAnswer) {
         this.codecPrefsOutgoingAnswer = codecPrefsOutgoingAnswer;
         return this;
     }
@@ -1296,11 +1297,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Media Codec(s) to allow.
      */
-    public String getAllow() {
+    public @Nullable String getAllow() {
         return allow;
     }
 
-    public EndpointDetailEvent setAllow(String allow) {
+    public EndpointDetailEvent setAllow(@Nullable String allow) {
         this.allow = allow;
         return this;
     }
@@ -1308,11 +1309,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Allow Contact header to be rewritten with the source IP address-port.
      */
-    public Boolean getRewriteContact() {
+    public @Nullable Boolean getRewriteContact() {
         return rewriteContact;
     }
 
-    public EndpointDetailEvent setRewriteContact(Boolean rewriteContact) {
+    public EndpointDetailEvent setRewriteContact(@Nullable Boolean rewriteContact) {
         this.rewriteContact = rewriteContact;
         return this;
     }
@@ -1321,11 +1322,11 @@ public class EndpointDetailEvent extends ManagerEvent {
      * Determines whether a user=phone parameter is placed into the request URI if the user is determined to be a phone
      * number.
      */
-    public Boolean getUserEqPhone() {
+    public @Nullable Boolean getUserEqPhone() {
         return userEqPhone;
     }
 
-    public EndpointDetailEvent setUserEqPhone(Boolean userEqPhone) {
+    public EndpointDetailEvent setUserEqPhone(@Nullable Boolean userEqPhone) {
         this.userEqPhone = userEqPhone;
         return this;
     }
@@ -1333,20 +1334,20 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Name of the RTP engine to use for channels created for this endpoint.
      */
-    public String getRtpEngine() {
+    public @Nullable String getRtpEngine() {
         return rtpEngine;
     }
 
-    public EndpointDetailEvent setRtpEngine(String rtpEngine) {
+    public EndpointDetailEvent setRtpEngine(@Nullable String rtpEngine) {
         this.rtpEngine = rtpEngine;
         return this;
     }
 
-    public String getFollowRedirectMethods() {
+    public @Nullable String getFollowRedirectMethods() {
         return followRedirectMethods;
     }
 
-    public EndpointDetailEvent setFollowRedirectMethods(String followRedirectMethods) {
+    public EndpointDetailEvent setFollowRedirectMethods(@Nullable String followRedirectMethods) {
         this.followRedirectMethods = followRedirectMethods;
         return this;
     }
@@ -1354,11 +1355,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Context for incoming MESSAGE requests.
      */
-    public String getSubscribeContext() {
+    public @Nullable String getSubscribeContext() {
         return subscribeContext;
     }
 
-    public EndpointDetailEvent setSubscribeContext(String subscribeContext) {
+    public EndpointDetailEvent setSubscribeContext(@Nullable String subscribeContext) {
         this.subscribeContext = subscribeContext;
         return this;
     }
@@ -1366,11 +1367,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Whether to notifies dialog-info 'early' on InUse&amp;Ringing state.
      */
-    public Boolean getNotifyEarlyInuseRinging() {
+    public @Nullable Boolean getNotifyEarlyInuseRinging() {
         return notifyEarlyInuseRinging;
     }
 
-    public EndpointDetailEvent setNotifyEarlyInuseRinging(Boolean notifyEarlyInuseRinging) {
+    public EndpointDetailEvent setNotifyEarlyInuseRinging(@Nullable Boolean notifyEarlyInuseRinging) {
         this.notifyEarlyInuseRinging = notifyEarlyInuseRinging;
         return this;
     }
@@ -1378,11 +1379,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Mailbox name to use when incoming MWI NOTIFYs are received.
      */
-    public String getIncomingMwiMailbox() {
+    public @Nullable String getIncomingMwiMailbox() {
         return incomingMwiMailbox;
     }
 
-    public EndpointDetailEvent setIncomingMwiMailbox(String incomingMwiMailbox) {
+    public EndpointDetailEvent setIncomingMwiMailbox(@Nullable String incomingMwiMailbox) {
         this.incomingMwiMailbox = incomingMwiMailbox;
         return this;
     }
@@ -1390,11 +1391,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Preferences for selecting codecs for an incoming call.
      */
-    public String getIncomingCallOfferPref() {
+    public @Nullable String getIncomingCallOfferPref() {
         return incomingCallOfferPref;
     }
 
-    public EndpointDetailEvent setIncomingCallOfferPref(String incomingCallOfferPref) {
+    public EndpointDetailEvent setIncomingCallOfferPref(@Nullable String incomingCallOfferPref) {
         this.incomingCallOfferPref = incomingCallOfferPref;
         return this;
     }
@@ -1402,11 +1403,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Skip authentication when receiving OPTIONS requests.
      */
-    public Boolean getAllowUnauthenticatedOptions() {
+    public @Nullable Boolean getAllowUnauthenticatedOptions() {
         return allowUnauthenticatedOptions;
     }
 
-    public EndpointDetailEvent setAllowUnauthenticatedOptions(Boolean allowUnauthenticatedOptions) {
+    public EndpointDetailEvent setAllowUnauthenticatedOptions(@Nullable Boolean allowUnauthenticatedOptions) {
         this.allowUnauthenticatedOptions = allowUnauthenticatedOptions;
         return this;
     }
@@ -1414,11 +1415,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Authentication Object(s) associated with the endpoint.
      */
-    public String getAuth() {
+    public @Nullable String getAuth() {
         return auth;
     }
 
-    public EndpointDetailEvent setAuth(String auth) {
+    public EndpointDetailEvent setAuth(@Nullable String auth) {
         this.auth = auth;
         return this;
     }
@@ -1426,11 +1427,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Mitigation of direct media (re)INVITE glare.
      */
-    public String getDirectMediaGlareMitigation() {
+    public @Nullable String getDirectMediaGlareMitigation() {
         return directMediaGlareMitigation;
     }
 
-    public EndpointDetailEvent setDirectMediaGlareMitigation(String directMediaGlareMitigation) {
+    public EndpointDetailEvent setDirectMediaGlareMitigation(@Nullable String directMediaGlareMitigation) {
         this.directMediaGlareMitigation = directMediaGlareMitigation;
         return this;
     }
@@ -1438,11 +1439,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Accept identification information received from this endpoint.
      */
-    public Boolean getTrustIdInbound() {
+    public @Nullable Boolean getTrustIdInbound() {
         return trustIdInbound;
     }
 
-    public EndpointDetailEvent setTrustIdInbound(Boolean trustIdInbound) {
+    public EndpointDetailEvent setTrustIdInbound(@Nullable Boolean trustIdInbound) {
         this.trustIdInbound = trustIdInbound;
         return this;
     }
@@ -1450,11 +1451,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * STIR/SHAKEN profile containing additional configuration options.
      */
-    public String getStirShakenProfile() {
+    public @Nullable String getStirShakenProfile() {
         return stirShakenProfile;
     }
 
-    public EndpointDetailEvent setStirShakenProfile(String stirShakenProfile) {
+    public EndpointDetailEvent setStirShakenProfile(@Nullable String stirShakenProfile) {
         this.stirShakenProfile = stirShakenProfile;
         return this;
     }
@@ -1462,11 +1463,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Bind the RTP instance to the media_address.
      */
-    public Boolean getBindRtpToMediaAddress() {
+    public @Nullable Boolean getBindRtpToMediaAddress() {
         return bindRtpToMediaAddress;
     }
 
-    public EndpointDetailEvent setBindRtpToMediaAddress(Boolean bindRtpToMediaAddress) {
+    public EndpointDetailEvent setBindRtpToMediaAddress(@Nullable Boolean bindRtpToMediaAddress) {
         this.bindRtpToMediaAddress = bindRtpToMediaAddress;
         return this;
     }
@@ -1474,11 +1475,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Disable direct media session refreshes when NAT obstructs the media session.
      */
-    public Boolean getDisableDirectMediaOnNat() {
+    public @Nullable Boolean getDisableDirectMediaOnNat() {
         return disableDirectMediaOnNat;
     }
 
-    public EndpointDetailEvent setDisableDirectMediaOnNat(Boolean disableDirectMediaOnNat) {
+    public EndpointDetailEvent setDisableDirectMediaOnNat(@Nullable Boolean disableDirectMediaOnNat) {
         this.disableDirectMediaOnNat = disableDirectMediaOnNat;
         return this;
     }
@@ -1486,11 +1487,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Determines whether res_pjsip will use and enforce usage of media encryption for this endpoint.
      */
-    public String getMediaEncryption() {
+    public @Nullable String getMediaEncryption() {
         return mediaEncryption;
     }
 
-    public EndpointDetailEvent setMediaEncryption(String mediaEncryption) {
+    public EndpointDetailEvent setMediaEncryption(@Nullable String mediaEncryption) {
         this.mediaEncryption = mediaEncryption;
         return this;
     }
@@ -1499,11 +1500,11 @@ public class EndpointDetailEvent extends ManagerEvent {
      * Determines whether res_pjsip will use the media transport received in the offer SDP in the corresponding answer
      * SDP.
      */
-    public Boolean getMediaUseReceivedTransport() {
+    public @Nullable Boolean getMediaUseReceivedTransport() {
         return mediaUseReceivedTransport;
     }
 
-    public EndpointDetailEvent setMediaUseReceivedTransport(Boolean mediaUseReceivedTransport) {
+    public EndpointDetailEvent setMediaUseReceivedTransport(@Nullable Boolean mediaUseReceivedTransport) {
         this.mediaUseReceivedTransport = mediaUseReceivedTransport;
         return this;
     }
@@ -1511,11 +1512,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Enable RFC3578 overlap dialing support.
      */
-    public Boolean getAllowOverlap() {
+    public @Nullable Boolean getAllowOverlap() {
         return allowOverlap;
     }
 
-    public EndpointDetailEvent setAllowOverlap(Boolean allowOverlap) {
+    public EndpointDetailEvent setAllowOverlap(@Nullable Boolean allowOverlap) {
         this.allowOverlap = allowOverlap;
         return this;
     }
@@ -1523,11 +1524,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * DTMF mode.
      */
-    public String getDtmfMode() {
+    public @Nullable String getDtmfMode() {
         return dtmfMode;
     }
 
-    public EndpointDetailEvent setDtmfMode(String dtmfMode) {
+    public EndpointDetailEvent setDtmfMode(@Nullable String dtmfMode) {
         this.dtmfMode = dtmfMode;
         return this;
     }
@@ -1535,11 +1536,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Authentication object(s) used for outbound requests.
      */
-    public String getOutboundAuth() {
+    public @Nullable String getOutboundAuth() {
         return outboundAuth;
     }
 
-    public EndpointDetailEvent setOutboundAuth(String outboundAuth) {
+    public EndpointDetailEvent setOutboundAuth(@Nullable String outboundAuth) {
         this.outboundAuth = outboundAuth;
         return this;
     }
@@ -1547,11 +1548,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * DSCP TOS bits for audio streams.
      */
-    public Integer getTosAudio() {
+    public @Nullable Integer getTosAudio() {
         return tosAudio;
     }
 
-    public EndpointDetailEvent setTosAudio(Integer tosAudio) {
+    public EndpointDetailEvent setTosAudio(@Nullable Integer tosAudio) {
         this.tosAudio = tosAudio;
         return this;
     }
@@ -1559,11 +1560,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Path to certificate file to present to peer.
      */
-    public String getDtlsCertFile() {
+    public @Nullable String getDtlsCertFile() {
         return dtlsCertFile;
     }
 
-    public EndpointDetailEvent setDtlsCertFile(String dtlsCertFile) {
+    public EndpointDetailEvent setDtlsCertFile(@Nullable String dtlsCertFile) {
         this.dtlsCertFile = dtlsCertFile;
         return this;
     }
@@ -1571,11 +1572,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Path to a directory containing certificate authority certificates.
      */
-    public String getDtlsCaPath() {
+    public @Nullable String getDtlsCaPath() {
         return dtlsCaPath;
     }
 
-    public EndpointDetailEvent setDtlsCaPath(String dtlsCaPath) {
+    public EndpointDetailEvent setDtlsCaPath(@Nullable String dtlsCaPath) {
         this.dtlsCaPath = dtlsCaPath;
         return this;
     }
@@ -1583,11 +1584,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Whether we are willing to accept connections, connect to the other party, or both.
      */
-    public String getDtlsSetup() {
+    public @Nullable String getDtlsSetup() {
         return dtlsSetup;
     }
 
-    public EndpointDetailEvent setDtlsSetup(String dtlsSetup) {
+    public EndpointDetailEvent setDtlsSetup(@Nullable String dtlsSetup) {
         this.dtlsSetup = dtlsSetup;
         return this;
     }
@@ -1595,11 +1596,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Connected line method type.
      */
-    public String getConnectedLineMethod() {
+    public @Nullable String getConnectedLineMethod() {
         return connectedLineMethod;
     }
 
-    public EndpointDetailEvent setConnectedLineMethod(String connectedLineMethod) {
+    public EndpointDetailEvent setConnectedLineMethod(@Nullable String connectedLineMethod) {
         this.connectedLineMethod = connectedLineMethod;
         return this;
     }
@@ -1607,11 +1608,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Force g.726 to use AAL2 packing order when negotiating g.726 audio.
      */
-    public Boolean getG726NonStandard() {
+    public @Nullable Boolean getG726NonStandard() {
         return g726NonStandard;
     }
 
-    public EndpointDetailEvent setG726NonStandard(Boolean g726NonStandard) {
+    public EndpointDetailEvent setG726NonStandard(@Nullable Boolean g726NonStandard) {
         this.g726NonStandard = g726NonStandard;
         return this;
     }
@@ -1619,11 +1620,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Allow support for RFC3262 provisional ACK tags.
      */
-    public String getRel100() {
+    public @Nullable String getRel100() {
         return rel100;
     }
 
-    public EndpointDetailEvent setRel100(String rel100) {
+    public EndpointDetailEvent setRel100(@Nullable String rel100) {
         this.rel100 = rel100;
         return this;
     }
@@ -1631,11 +1632,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Session timers for SIP packets.
      */
-    public String getTimers() {
+    public @Nullable String getTimers() {
         return timers;
     }
 
-    public EndpointDetailEvent setTimers(String timers) {
+    public EndpointDetailEvent setTimers(@Nullable String timers) {
         this.timers = timers;
         return this;
     }
@@ -1643,11 +1644,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Determines whether media may flow directly between endpoints.
      */
-    public Boolean getDirectMedia() {
+    public @Nullable Boolean getDirectMedia() {
         return directMedia;
     }
 
-    public EndpointDetailEvent setDirectMedia(Boolean directMedia) {
+    public EndpointDetailEvent setDirectMedia(@Nullable Boolean directMedia) {
         this.directMedia = directMedia;
         return this;
     }
@@ -1655,11 +1656,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * List of IP ACL section names in acl.conf.
      */
-    public String getAcl() {
+    public @Nullable String getAcl() {
         return acl;
     }
 
-    public EndpointDetailEvent setAcl(String acl) {
+    public EndpointDetailEvent setAcl(@Nullable String acl) {
         this.acl = acl;
         return this;
     }
@@ -1667,11 +1668,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Minimum session timers expiration period.
      */
-    public Duration getTimersMinSe() {
+    public @Nullable Duration getTimersMinSe() {
         return timersMinSe;
     }
 
-    public EndpointDetailEvent setTimersMinSe(Duration timersMinSe) {
+    public EndpointDetailEvent setTimersMinSe(@Nullable Duration timersMinSe) {
         this.timersMinSe = timersMinSe;
         return this;
     }
@@ -1679,11 +1680,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Send private identification details to the endpoint.
      */
-    public Boolean getTrustIdOutbound() {
+    public @Nullable Boolean getTrustIdOutbound() {
         return trustIdOutbound;
     }
 
-    public EndpointDetailEvent setTrustIdOutbound(Boolean trustIdOutbound) {
+    public EndpointDetailEvent setTrustIdOutbound(@Nullable Boolean trustIdOutbound) {
         this.trustIdOutbound = trustIdOutbound;
         return this;
     }
@@ -1691,11 +1692,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The minimum allowed expiry time for subscriptions initiated by the endpoint.
      */
-    public Integer getSubMinExpiry() {
+    public @Nullable Integer getSubMinExpiry() {
         return subMinExpiry;
     }
 
-    public EndpointDetailEvent setSubMinExpiry(Integer subMinExpiry) {
+    public EndpointDetailEvent setSubMinExpiry(@Nullable Integer subMinExpiry) {
         this.subMinExpiry = subMinExpiry;
         return this;
     }
@@ -1703,11 +1704,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Enable RFC 5761 RTCP multiplexing on the RTP port.
      */
-    public Boolean getRtcpMux() {
+    public @Nullable Boolean getRtcpMux() {
         return rtcpMux;
     }
 
-    public EndpointDetailEvent setRtcpMux(Boolean rtcpMux) {
+    public EndpointDetailEvent setRtcpMux(@Nullable Boolean rtcpMux) {
         this.rtcpMux = rtcpMux;
         return this;
     }
@@ -1715,11 +1716,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The maximum number of allowed video streams for the endpoint.
      */
-    public Integer getMaxVideoStreams() {
+    public @Nullable Integer getMaxVideoStreams() {
         return maxVideoStreams;
     }
 
-    public EndpointDetailEvent setMaxVideoStreams(Integer maxVideoStreams) {
+    public EndpointDetailEvent setMaxVideoStreams(@Nullable Integer maxVideoStreams) {
         this.maxVideoStreams = maxVideoStreams;
         return this;
     }
@@ -1727,11 +1728,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Accept multiple SDP answers on non-100rel responses.
      */
-    public Boolean getAcceptMultipleSdpAnswers() {
+    public @Nullable Boolean getAcceptMultipleSdpAnswers() {
         return acceptMultipleSdpAnswers;
     }
 
-    public EndpointDetailEvent setAcceptMultipleSdpAnswers(Boolean acceptMultipleSdpAnswers) {
+    public EndpointDetailEvent setAcceptMultipleSdpAnswers(@Nullable Boolean acceptMultipleSdpAnswers) {
         this.acceptMultipleSdpAnswers = acceptMultipleSdpAnswers;
         return this;
     }
@@ -1739,11 +1740,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Codec negotiation prefs for incoming offers.
      */
-    public String getCodecPrefsIncomingOffer() {
+    public @Nullable String getCodecPrefsIncomingOffer() {
         return codecPrefsIncomingOffer;
     }
 
-    public EndpointDetailEvent setCodecPrefsIncomingOffer(String codecPrefsIncomingOffer) {
+    public EndpointDetailEvent setCodecPrefsIncomingOffer(@Nullable String codecPrefsIncomingOffer) {
         this.codecPrefsIncomingOffer = codecPrefsIncomingOffer;
         return this;
     }
@@ -1751,11 +1752,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Codec negotiation prefs for outgoing offers.
      */
-    public String getCodecPrefsOutgoingOffer() {
+    public @Nullable String getCodecPrefsOutgoingOffer() {
         return codecPrefsOutgoingOffer;
     }
 
-    public EndpointDetailEvent setCodecPrefsOutgoingOffer(String codecPrefsOutgoingOffer) {
+    public EndpointDetailEvent setCodecPrefsOutgoingOffer(@Nullable String codecPrefsOutgoingOffer) {
         this.codecPrefsOutgoingOffer = codecPrefsOutgoingOffer;
         return this;
     }
@@ -1763,11 +1764,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Accept Connected Line updates from this endpoint.
      */
-    public Boolean getTrustConnectedLine() {
+    public @Nullable Boolean getTrustConnectedLine() {
         return trustConnectedLine;
     }
 
-    public EndpointDetailEvent setTrustConnectedLine(Boolean trustConnectedLine) {
+    public EndpointDetailEvent setTrustConnectedLine(@Nullable Boolean trustConnectedLine) {
         this.trustConnectedLine = trustConnectedLine;
         return this;
     }
@@ -1775,11 +1776,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Send the P-Asserted-Identity header.
      */
-    public Boolean getSendPai() {
+    public @Nullable Boolean getSendPai() {
         return sendPai;
     }
 
-    public EndpointDetailEvent setSendPai(Boolean sendPai) {
+    public EndpointDetailEvent setSendPai(@Nullable Boolean sendPai) {
         this.sendPai = sendPai;
         return this;
     }
@@ -1787,11 +1788,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Number of seconds between RTP comfort noise keepalive packets.
      */
-    public Duration getRtpKeepalive() {
+    public @Nullable Duration getRtpKeepalive() {
         return rtpKeepalive;
     }
 
-    public EndpointDetailEvent setRtpKeepalive(Duration rtpKeepalive) {
+    public EndpointDetailEvent setRtpKeepalive(@Nullable Duration rtpKeepalive) {
         this.rtpKeepalive = rtpKeepalive;
         return this;
     }
@@ -1799,11 +1800,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * T.38 UDPTL error correction method.
      */
-    public String getT38UdptlEc() {
+    public @Nullable String getT38UdptlEc() {
         return t38UdptlEc;
     }
 
-    public EndpointDetailEvent setT38UdptlEc(String t38UdptlEc) {
+    public EndpointDetailEvent setT38UdptlEc(@Nullable String t38UdptlEc) {
         this.t38UdptlEc = t38UdptlEc;
         return this;
     }
@@ -1811,11 +1812,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Whether NAT support is enabled on UDPTL sessions.
      */
-    public Boolean getT38UdptlNat() {
+    public @Nullable Boolean getT38UdptlNat() {
         return t38UdptlNat;
     }
 
-    public EndpointDetailEvent setT38UdptlNat(Boolean t38UdptlNat) {
+    public EndpointDetailEvent setT38UdptlNat(@Nullable Boolean t38UdptlNat) {
         this.t38UdptlNat = t38UdptlNat;
         return this;
     }
@@ -1823,11 +1824,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Determines whether SIP REFER transfers are allowed for this endpoint.
      */
-    public Boolean getAllowTransfer() {
+    public @Nullable Boolean getAllowTransfer() {
         return allowTransfer;
     }
 
-    public EndpointDetailEvent setAllowTransfer(Boolean allowTransfer) {
+    public EndpointDetailEvent setAllowTransfer(@Nullable Boolean allowTransfer) {
         this.allowTransfer = allowTransfer;
         return this;
     }
@@ -1835,11 +1836,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Path to certificate authority certificate.
      */
-    public String getDtlsCaFile() {
+    public @Nullable String getDtlsCaFile() {
         return dtlsCaFile;
     }
 
-    public EndpointDetailEvent setDtlsCaFile(String dtlsCaFile) {
+    public EndpointDetailEvent setDtlsCaFile(@Nullable String dtlsCaFile) {
         this.dtlsCaFile = dtlsCaFile;
         return this;
     }
@@ -1847,11 +1848,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Full SIP URI of the outbound proxy used to send requests.
      */
-    public String getOutboundProxy() {
+    public @Nullable String getOutboundProxy() {
         return outboundProxy;
     }
 
-    public EndpointDetailEvent setOutboundProxy(String outboundProxy) {
+    public EndpointDetailEvent setOutboundProxy(@Nullable String outboundProxy) {
         this.outboundProxy = outboundProxy;
         return this;
     }
@@ -1859,11 +1860,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * Determines whether chan_pjsip will indicate ringing using inband progress.
      */
-    public Boolean getInbandProgress() {
+    public @Nullable Boolean getInbandProgress() {
         return inbandProgress;
     }
 
-    public EndpointDetailEvent setInbandProgress(Boolean inbandProgress) {
+    public EndpointDetailEvent setInbandProgress(@Nullable Boolean inbandProgress) {
         this.inbandProgress = inbandProgress;
         return this;
     }
@@ -1871,11 +1872,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The aggregate device state for this endpoint.
      */
-    public DeviceState getDeviceState() {
+    public @Nullable DeviceState getDeviceState() {
         return deviceState;
     }
 
-    public EndpointDetailEvent setDeviceState(DeviceState deviceState) {
+    public EndpointDetailEvent setDeviceState(@Nullable DeviceState deviceState) {
         this.deviceState = deviceState;
         return this;
     }
@@ -1883,11 +1884,11 @@ public class EndpointDetailEvent extends ManagerEvent {
     /**
      * The number of active channels associated with this endpoint.
      */
-    public Integer getActiveChannels() {
+    public @Nullable Integer getActiveChannels() {
         return activeChannels;
     }
 
-    public EndpointDetailEvent setActiveChannels(Integer activeChannels) {
+    public EndpointDetailEvent setActiveChannels(@Nullable Integer activeChannels) {
         this.activeChannels = activeChannels;
         return this;
     }

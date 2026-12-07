@@ -17,6 +17,7 @@ package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a SIP session times out.
@@ -31,7 +32,7 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.0.0"})
 public class SessionTimeoutEvent extends AbstractChannelEvent {
-    private Source source;
+    private @Nullable Source source;
 
     public enum Source {
         @AsteriskName("RTPTimeout")
@@ -44,11 +45,11 @@ public class SessionTimeoutEvent extends AbstractChannelEvent {
     /**
      * The source of the session timeout.
      */
-    public Source getSource() {
+    public @Nullable Source getSource() {
         return source;
     }
 
-    public SessionTimeoutEvent setSource(Source source) {
+    public SessionTimeoutEvent setSource(@Nullable Source source) {
         this.source = source;
         return this;
     }

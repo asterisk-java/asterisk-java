@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a DTMF digit has started on a channel.
@@ -33,26 +34,26 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @AsteriskName("DTMFBegin")
 public class DtmfBeginEvent extends AbstractChannelEvent {
-    private String digit;
-    private DtmfDirection direction;
+    private @Nullable String digit;
+    private @Nullable DtmfDirection direction;
 
     /**
      * DTMF digit received or transmitted (0-9, A-E, # or *.
      */
-    public String getDigit() {
+    public @Nullable String getDigit() {
         return digit;
     }
 
-    public DtmfBeginEvent setDigit(String digit) {
+    public DtmfBeginEvent setDigit(@Nullable String digit) {
         this.digit = digit;
         return this;
     }
 
-    public DtmfDirection getDirection() {
+    public @Nullable DtmfDirection getDirection() {
         return direction;
     }
 
-    public DtmfBeginEvent setDirection(DtmfDirection direction) {
+    public DtmfBeginEvent setDirection(@Nullable DtmfDirection direction) {
         this.direction = direction;
         return this;
     }

@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Redirect (transfer) a call.
@@ -34,16 +35,16 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class RedirectAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private String extraChannel;
+    private @Nullable String channel;
+    private @Nullable String extraChannel;
     @AsteriskName("Exten")
-    private String extension;
+    private @Nullable String extension;
     @AsteriskName("ExtraExten")
-    private String extraExtension;
-    private String context;
-    private String extraContext;
-    private String priority;
-    private String extraPriority;
+    private @Nullable String extraExtension;
+    private @Nullable String context;
+    private @Nullable String extraContext;
+    private @Nullable String priority;
+    private @Nullable String extraPriority;
 
     @Override
     public String getAction() {
@@ -51,91 +52,91 @@ public class RedirectAction extends AbstractManagerAction<DefaultActionResponse>
     }
 
     @Override
-    public RedirectAction setActionId(String actionId) {
+    public RedirectAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel to redirect.
      */
-    public RedirectAction setChannel(String channel) {
+    public RedirectAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getExtraChannel() {
+    public @Nullable String getExtraChannel() {
         return extraChannel;
     }
 
     /**
      * Second call leg to transfer (optional).
      */
-    public RedirectAction setExtraChannel(String extraChannel) {
+    public RedirectAction setExtraChannel(@Nullable String extraChannel) {
         this.extraChannel = extraChannel;
         return this;
     }
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
     /**
      * Extension to transfer to.
      */
-    public RedirectAction setExtension(String extension) {
+    public RedirectAction setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
 
-    public String getExtraExtension() {
+    public @Nullable String getExtraExtension() {
         return extraExtension;
     }
 
     /**
      * Extension to transfer extrachannel to (optional).
      */
-    public RedirectAction setExtraExtension(String extraExtension) {
+    public RedirectAction setExtraExtension(@Nullable String extraExtension) {
         this.extraExtension = extraExtension;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * Context to transfer to.
      */
-    public RedirectAction setContext(String context) {
+    public RedirectAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getExtraContext() {
+    public @Nullable String getExtraContext() {
         return extraContext;
     }
 
     /**
      * Context to transfer extrachannel to (optional).
      */
-    public RedirectAction setExtraContext(String extraContext) {
+    public RedirectAction setExtraContext(@Nullable String extraContext) {
         this.extraContext = extraContext;
         return this;
     }
 
-    public String getPriority() {
+    public @Nullable String getPriority() {
         return priority;
     }
 
     /**
      * Priority to transfer to. A number or a label of the priority.
      */
-    public RedirectAction setPriority(String priority) {
+    public RedirectAction setPriority(@Nullable String priority) {
         this.priority = priority;
         return this;
     }
@@ -143,19 +144,19 @@ public class RedirectAction extends AbstractManagerAction<DefaultActionResponse>
     /**
      * Priority to transfer to. As a number.
      */
-    public RedirectAction setPriority(Integer priority) {
+    public RedirectAction setPriority(@Nullable Integer priority) {
         this.priority = priority == null ? null : priority.toString();
         return this;
     }
 
-    public String getExtraPriority() {
+    public @Nullable String getExtraPriority() {
         return extraPriority;
     }
 
     /**
      * Priority to transfer extrachannel to (optional). A number or a label of the priority.
      */
-    public RedirectAction setExtraPriority(String extraPriority) {
+    public RedirectAction setExtraPriority(@Nullable String extraPriority) {
         this.extraPriority = extraPriority;
         return this;
     }
@@ -163,7 +164,7 @@ public class RedirectAction extends AbstractManagerAction<DefaultActionResponse>
     /**
      * Priority to transfer extrachannel to (optional). As a number.
      */
-    public RedirectAction setExtraPriority(Integer extraPriority) {
+    public RedirectAction setExtraPriority(@Nullable Integer extraPriority) {
         this.extraPriority = extraPriority == null ? null : extraPriority.toString();
         return this;
     }

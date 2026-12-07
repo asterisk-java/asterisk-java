@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a received AGI command completes processing.
@@ -33,19 +34,19 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @AsteriskName("AGIExecEnd")
 public class AgiExecEndEvent extends AbstractChannelEvent {
-    private String command;
-    private String commandId;
-    private Integer resultCode;
-    private String result;
+    private @Nullable String command;
+    private @Nullable String commandId;
+    private @Nullable Integer resultCode;
+    private @Nullable String result;
 
     /**
      * The AGI command as received from the external source.
      */
-    public String getCommand() {
+    public @Nullable String getCommand() {
         return command;
     }
 
-    public AgiExecEndEvent setCommand(String command) {
+    public AgiExecEndEvent setCommand(@Nullable String command) {
         this.command = command;
         return this;
     }
@@ -53,11 +54,11 @@ public class AgiExecEndEvent extends AbstractChannelEvent {
     /**
      * Random identification number assigned to the execution of this command.
      */
-    public String getCommandId() {
+    public @Nullable String getCommandId() {
         return commandId;
     }
 
-    public AgiExecEndEvent setCommandId(String commandId) {
+    public AgiExecEndEvent setCommandId(@Nullable String commandId) {
         this.commandId = commandId;
         return this;
     }
@@ -65,11 +66,11 @@ public class AgiExecEndEvent extends AbstractChannelEvent {
     /**
      * The numeric result code from AGI.
      */
-    public Integer getResultCode() {
+    public @Nullable Integer getResultCode() {
         return resultCode;
     }
 
-    public AgiExecEndEvent setResultCode(Integer resultCode) {
+    public AgiExecEndEvent setResultCode(@Nullable Integer resultCode) {
         this.resultCode = resultCode;
         return this;
     }
@@ -77,11 +78,11 @@ public class AgiExecEndEvent extends AbstractChannelEvent {
     /**
      * The text result reason from AGI.
      */
-    public String getResult() {
+    public @Nullable String getResult() {
         return result;
     }
 
-    public AgiExecEndEvent setResult(String result) {
+    public AgiExecEndEvent setResult(@Nullable String result) {
         this.result = result;
         return this;
     }

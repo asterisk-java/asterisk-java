@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {{@literal @}code CCMonitorFailed}.
@@ -34,23 +35,23 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("CCMonitorFailed")
 public class CcMonitorFailedEvent extends ManagerEvent {
     @AsteriskName("CoreID")
-    private Integer coreId;
-    private String callee;
+    private @Nullable Integer coreId;
+    private @Nullable String callee;
 
-    public Integer getCoreId() {
+    public @Nullable Integer getCoreId() {
         return coreId;
     }
 
-    public CcMonitorFailedEvent setCoreId(Integer coreId) {
+    public CcMonitorFailedEvent setCoreId(@Nullable Integer coreId) {
         this.coreId = coreId;
         return this;
     }
 
-    public String getCallee() {
+    public @Nullable String getCallee() {
         return callee;
     }
 
-    public CcMonitorFailedEvent setCallee(String callee) {
+    public CcMonitorFailedEvent setCallee(@Nullable String callee) {
         this.callee = callee;
         return this;
     }

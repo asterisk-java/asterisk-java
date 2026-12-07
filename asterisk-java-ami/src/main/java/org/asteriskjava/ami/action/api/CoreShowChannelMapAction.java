@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.CoreShowChannelMapCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.CoreShowChannelMapEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List all channels connected to the specified channel.
@@ -44,7 +45,7 @@ import org.asteriskjava.core.annotation.Since;
         @GeneratedEvents.Event(value = CoreShowChannelMapCompleteEvent.class, complete = true)
 })
 public class CoreShowChannelMapAction extends AbstractManagerAction<EventListActionResponse> {
-    private String channel;
+    private @Nullable String channel;
 
     @Override
     public String getAction() {
@@ -52,19 +53,19 @@ public class CoreShowChannelMapAction extends AbstractManagerAction<EventListAct
     }
 
     @Override
-    public CoreShowChannelMapAction setActionId(String actionId) {
+    public CoreShowChannelMapAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * The channel to get the mapping for.
      */
-    public CoreShowChannelMapAction setChannel(String channel) {
+    public CoreShowChannelMapAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }

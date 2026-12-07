@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Published when a malicious call ID request arrives.
@@ -34,288 +35,288 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("MCID")
 public class McidEvent extends AbstractChannelEvent {
     @AsteriskName("MCallerIDNumValid")
-    private String mCallerIdNumValid;
+    private @Nullable String mCallerIdNumValid;
     @AsteriskName("MCallerIDNum")
-    private String mCallerIdNum;
+    private @Nullable String mCallerIdNum;
     @AsteriskName("MCallerIDton")
-    private String mCallerIdTon;
+    private @Nullable String mCallerIdTon;
     @AsteriskName("MCallerIDNumPlan")
-    private String mCallerIdNumPlan;
+    private @Nullable String mCallerIdNumPlan;
     @AsteriskName("MCallerIDNumPres")
-    private String mCallerIdNumPres;
+    private @Nullable String mCallerIdNumPres;
     @AsteriskName("MCallerIDNameValid")
-    private String mCallerIdNameValid;
+    private @Nullable String mCallerIdNameValid;
     @AsteriskName("MCallerIDName")
-    private String mCallerIdName;
+    private @Nullable String mCallerIdName;
     @AsteriskName("MCallerIDNameCharSet")
-    private String mCallerIdNameCharSet;
+    private @Nullable String mCallerIdNameCharSet;
     @AsteriskName("MCallerIDNamePres")
-    private String mCallerIdNamePres;
+    private @Nullable String mCallerIdNamePres;
     @AsteriskName("MCallerIDSubaddr")
-    private String mCallerIdSubaddr;
+    private @Nullable String mCallerIdSubaddr;
     @AsteriskName("MCallerIDSubaddrType")
-    private String mCallerIdSubaddrType;
+    private @Nullable String mCallerIdSubaddrType;
     @AsteriskName("MCallerIDSubaddrOdd")
-    private String mCallerIdSubaddrOdd;
+    private @Nullable String mCallerIdSubaddrOdd;
     @AsteriskName("MCallerIDPres")
-    private String mCallerIdPres;
+    private @Nullable String mCallerIdPres;
     @AsteriskName("MConnectedIDNumValid")
-    private String mConnectedIdNumValid;
+    private @Nullable String mConnectedIdNumValid;
     @AsteriskName("MConnectedIDNum")
-    private String mConnectedIdNum;
+    private @Nullable String mConnectedIdNum;
     @AsteriskName("MConnectedIDton")
-    private String mConnectedIdTon;
+    private @Nullable String mConnectedIdTon;
     @AsteriskName("MConnectedIDNumPlan")
-    private String mConnectedIdNumPlan;
+    private @Nullable String mConnectedIdNumPlan;
     @AsteriskName("MConnectedIDNumPres")
-    private String mConnectedIdNumPres;
+    private @Nullable String mConnectedIdNumPres;
     @AsteriskName("MConnectedIDNameValid")
-    private String mConnectedIdNameValid;
+    private @Nullable String mConnectedIdNameValid;
     @AsteriskName("MConnectedIDName")
-    private String mConnectedIdName;
+    private @Nullable String mConnectedIdName;
     @AsteriskName("MConnectedIDNameCharSet")
-    private String mConnectedIdNameCharSet;
+    private @Nullable String mConnectedIdNameCharSet;
     @AsteriskName("MConnectedIDNamePres")
-    private String mConnectedIdNamePres;
+    private @Nullable String mConnectedIdNamePres;
     @AsteriskName("MConnectedIDSubaddr")
-    private String mConnectedIdSubaddr;
+    private @Nullable String mConnectedIdSubaddr;
     @AsteriskName("MConnectedIDSubaddrType")
-    private String mConnectedIdSubaddrType;
+    private @Nullable String mConnectedIdSubaddrType;
     @AsteriskName("MConnectedIDSubaddrOdd")
-    private String mConnectedIdSubaddrOdd;
+    private @Nullable String mConnectedIdSubaddrOdd;
     @AsteriskName("MConnectedIDPres")
-    private String mConnectedIdPres;
+    private @Nullable String mConnectedIdPres;
 
-    public String getMCallerIdNumValid() {
+    public @Nullable String getMCallerIdNumValid() {
         return mCallerIdNumValid;
     }
 
-    public McidEvent setMCallerIdNumValid(String mCallerIdNumValid) {
+    public McidEvent setMCallerIdNumValid(@Nullable String mCallerIdNumValid) {
         this.mCallerIdNumValid = mCallerIdNumValid;
         return this;
     }
 
-    public String getMCallerIdNum() {
+    public @Nullable String getMCallerIdNum() {
         return mCallerIdNum;
     }
 
-    public McidEvent setMCallerIdNum(String mCallerIdNum) {
+    public McidEvent setMCallerIdNum(@Nullable String mCallerIdNum) {
         this.mCallerIdNum = mCallerIdNum;
         return this;
     }
 
-    public String getMCallerIdTon() {
+    public @Nullable String getMCallerIdTon() {
         return mCallerIdTon;
     }
 
-    public McidEvent setMCallerIdTon(String mCallerIdTon) {
+    public McidEvent setMCallerIdTon(@Nullable String mCallerIdTon) {
         this.mCallerIdTon = mCallerIdTon;
         return this;
     }
 
-    public String getMCallerIdNumPlan() {
+    public @Nullable String getMCallerIdNumPlan() {
         return mCallerIdNumPlan;
     }
 
-    public McidEvent setMCallerIdNumPlan(String mCallerIdNumPlan) {
+    public McidEvent setMCallerIdNumPlan(@Nullable String mCallerIdNumPlan) {
         this.mCallerIdNumPlan = mCallerIdNumPlan;
         return this;
     }
 
-    public String getMCallerIdNumPres() {
+    public @Nullable String getMCallerIdNumPres() {
         return mCallerIdNumPres;
     }
 
-    public McidEvent setMCallerIdNumPres(String mCallerIdNumPres) {
+    public McidEvent setMCallerIdNumPres(@Nullable String mCallerIdNumPres) {
         this.mCallerIdNumPres = mCallerIdNumPres;
         return this;
     }
 
-    public String getMCallerIdNameValid() {
+    public @Nullable String getMCallerIdNameValid() {
         return mCallerIdNameValid;
     }
 
-    public McidEvent setMCallerIdNameValid(String mCallerIdNameValid) {
+    public McidEvent setMCallerIdNameValid(@Nullable String mCallerIdNameValid) {
         this.mCallerIdNameValid = mCallerIdNameValid;
         return this;
     }
 
-    public String getMCallerIdName() {
+    public @Nullable String getMCallerIdName() {
         return mCallerIdName;
     }
 
-    public McidEvent setMCallerIdName(String mCallerIdName) {
+    public McidEvent setMCallerIdName(@Nullable String mCallerIdName) {
         this.mCallerIdName = mCallerIdName;
         return this;
     }
 
-    public String getMCallerIdNameCharSet() {
+    public @Nullable String getMCallerIdNameCharSet() {
         return mCallerIdNameCharSet;
     }
 
-    public McidEvent setMCallerIdNameCharSet(String mCallerIdNameCharSet) {
+    public McidEvent setMCallerIdNameCharSet(@Nullable String mCallerIdNameCharSet) {
         this.mCallerIdNameCharSet = mCallerIdNameCharSet;
         return this;
     }
 
-    public String getMCallerIdNamePres() {
+    public @Nullable String getMCallerIdNamePres() {
         return mCallerIdNamePres;
     }
 
-    public McidEvent setMCallerIdNamePres(String mCallerIdNamePres) {
+    public McidEvent setMCallerIdNamePres(@Nullable String mCallerIdNamePres) {
         this.mCallerIdNamePres = mCallerIdNamePres;
         return this;
     }
 
-    public String getMCallerIdSubaddr() {
+    public @Nullable String getMCallerIdSubaddr() {
         return mCallerIdSubaddr;
     }
 
-    public McidEvent setMCallerIdSubaddr(String mCallerIdSubaddr) {
+    public McidEvent setMCallerIdSubaddr(@Nullable String mCallerIdSubaddr) {
         this.mCallerIdSubaddr = mCallerIdSubaddr;
         return this;
     }
 
-    public String getMCallerIdSubaddrType() {
+    public @Nullable String getMCallerIdSubaddrType() {
         return mCallerIdSubaddrType;
     }
 
-    public McidEvent setMCallerIdSubaddrType(String mCallerIdSubaddrType) {
+    public McidEvent setMCallerIdSubaddrType(@Nullable String mCallerIdSubaddrType) {
         this.mCallerIdSubaddrType = mCallerIdSubaddrType;
         return this;
     }
 
-    public String getMCallerIdSubaddrOdd() {
+    public @Nullable String getMCallerIdSubaddrOdd() {
         return mCallerIdSubaddrOdd;
     }
 
-    public McidEvent setMCallerIdSubaddrOdd(String mCallerIdSubaddrOdd) {
+    public McidEvent setMCallerIdSubaddrOdd(@Nullable String mCallerIdSubaddrOdd) {
         this.mCallerIdSubaddrOdd = mCallerIdSubaddrOdd;
         return this;
     }
 
-    public String getMCallerIdPres() {
+    public @Nullable String getMCallerIdPres() {
         return mCallerIdPres;
     }
 
-    public McidEvent setMCallerIdPres(String mCallerIdPres) {
+    public McidEvent setMCallerIdPres(@Nullable String mCallerIdPres) {
         this.mCallerIdPres = mCallerIdPres;
         return this;
     }
 
-    public String getMConnectedIdNumValid() {
+    public @Nullable String getMConnectedIdNumValid() {
         return mConnectedIdNumValid;
     }
 
-    public McidEvent setMConnectedIdNumValid(String mConnectedIdNumValid) {
+    public McidEvent setMConnectedIdNumValid(@Nullable String mConnectedIdNumValid) {
         this.mConnectedIdNumValid = mConnectedIdNumValid;
         return this;
     }
 
-    public String getMConnectedIdNum() {
+    public @Nullable String getMConnectedIdNum() {
         return mConnectedIdNum;
     }
 
-    public McidEvent setMConnectedIdNum(String mConnectedIdNum) {
+    public McidEvent setMConnectedIdNum(@Nullable String mConnectedIdNum) {
         this.mConnectedIdNum = mConnectedIdNum;
         return this;
     }
 
-    public String getMConnectedIdTon() {
+    public @Nullable String getMConnectedIdTon() {
         return mConnectedIdTon;
     }
 
-    public McidEvent setMConnectedIdTon(String mConnectedIdTon) {
+    public McidEvent setMConnectedIdTon(@Nullable String mConnectedIdTon) {
         this.mConnectedIdTon = mConnectedIdTon;
         return this;
     }
 
-    public String getMConnectedIdNumPlan() {
+    public @Nullable String getMConnectedIdNumPlan() {
         return mConnectedIdNumPlan;
     }
 
-    public McidEvent setMConnectedIdNumPlan(String mConnectedIdNumPlan) {
+    public McidEvent setMConnectedIdNumPlan(@Nullable String mConnectedIdNumPlan) {
         this.mConnectedIdNumPlan = mConnectedIdNumPlan;
         return this;
     }
 
-    public String getMConnectedIdNumPres() {
+    public @Nullable String getMConnectedIdNumPres() {
         return mConnectedIdNumPres;
     }
 
-    public McidEvent setMConnectedIdNumPres(String mConnectedIdNumPres) {
+    public McidEvent setMConnectedIdNumPres(@Nullable String mConnectedIdNumPres) {
         this.mConnectedIdNumPres = mConnectedIdNumPres;
         return this;
     }
 
-    public String getMConnectedIdNameValid() {
+    public @Nullable String getMConnectedIdNameValid() {
         return mConnectedIdNameValid;
     }
 
-    public McidEvent setMConnectedIdNameValid(String mConnectedIdNameValid) {
+    public McidEvent setMConnectedIdNameValid(@Nullable String mConnectedIdNameValid) {
         this.mConnectedIdNameValid = mConnectedIdNameValid;
         return this;
     }
 
-    public String getMConnectedIdName() {
+    public @Nullable String getMConnectedIdName() {
         return mConnectedIdName;
     }
 
-    public McidEvent setMConnectedIdName(String mConnectedIdName) {
+    public McidEvent setMConnectedIdName(@Nullable String mConnectedIdName) {
         this.mConnectedIdName = mConnectedIdName;
         return this;
     }
 
-    public String getMConnectedIdNameCharSet() {
+    public @Nullable String getMConnectedIdNameCharSet() {
         return mConnectedIdNameCharSet;
     }
 
-    public McidEvent setMConnectedIdNameCharSet(String mConnectedIdNameCharSet) {
+    public McidEvent setMConnectedIdNameCharSet(@Nullable String mConnectedIdNameCharSet) {
         this.mConnectedIdNameCharSet = mConnectedIdNameCharSet;
         return this;
     }
 
-    public String getMConnectedIdNamePres() {
+    public @Nullable String getMConnectedIdNamePres() {
         return mConnectedIdNamePres;
     }
 
-    public McidEvent setMConnectedIdNamePres(String mConnectedIdNamePres) {
+    public McidEvent setMConnectedIdNamePres(@Nullable String mConnectedIdNamePres) {
         this.mConnectedIdNamePres = mConnectedIdNamePres;
         return this;
     }
 
-    public String getMConnectedIdSubaddr() {
+    public @Nullable String getMConnectedIdSubaddr() {
         return mConnectedIdSubaddr;
     }
 
-    public McidEvent setMConnectedIdSubaddr(String mConnectedIdSubaddr) {
+    public McidEvent setMConnectedIdSubaddr(@Nullable String mConnectedIdSubaddr) {
         this.mConnectedIdSubaddr = mConnectedIdSubaddr;
         return this;
     }
 
-    public String getMConnectedIdSubaddrType() {
+    public @Nullable String getMConnectedIdSubaddrType() {
         return mConnectedIdSubaddrType;
     }
 
-    public McidEvent setMConnectedIdSubaddrType(String mConnectedIdSubaddrType) {
+    public McidEvent setMConnectedIdSubaddrType(@Nullable String mConnectedIdSubaddrType) {
         this.mConnectedIdSubaddrType = mConnectedIdSubaddrType;
         return this;
     }
 
-    public String getMConnectedIdSubaddrOdd() {
+    public @Nullable String getMConnectedIdSubaddrOdd() {
         return mConnectedIdSubaddrOdd;
     }
 
-    public McidEvent setMConnectedIdSubaddrOdd(String mConnectedIdSubaddrOdd) {
+    public McidEvent setMConnectedIdSubaddrOdd(@Nullable String mConnectedIdSubaddrOdd) {
         this.mConnectedIdSubaddrOdd = mConnectedIdSubaddrOdd;
         return this;
     }
 
-    public String getMConnectedIdPres() {
+    public @Nullable String getMConnectedIdPres() {
         return mConnectedIdPres;
     }
 
-    public McidEvent setMConnectedIdPres(String mConnectedIdPres) {
+    public McidEvent setMConnectedIdPres(@Nullable String mConnectedIdPres) {
         this.mConnectedIdPres = mConnectedIdPres;
         return this;
     }

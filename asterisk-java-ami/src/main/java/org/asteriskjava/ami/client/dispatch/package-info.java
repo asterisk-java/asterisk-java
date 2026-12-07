@@ -17,4 +17,7 @@
  * Delivery of callbacks of the AMI client to user code, off the I/O thread. Not part of the API: it may change in any
  * release.
  */
+@NullMarked
 package org.asteriskjava.ami.client.dispatch;
+
+import org.jspecify.annotations.NullMarked;

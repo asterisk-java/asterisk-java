@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.SipShowRegistryAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -32,105 +33,105 @@ import java.time.Instant;
  * @since 4.0.0
  */
 public class RegistryEntryEvent extends ManagerEvent {
-    private String host;
+    private @Nullable String host;
     @AsteriskName("DNSmanager")
-    private Boolean dnsManager;
-    private String username;
-    private String perceived;
+    private @Nullable Boolean dnsManager;
+    private @Nullable String username;
+    private @Nullable String perceived;
     @AsteriskDuration
-    private Duration refresh;
-    private String state;
-    private Integer port;
-    private String domain;
-    private Integer domainPort;
-    private Instant registrationTime;
+    private @Nullable Duration refresh;
+    private @Nullable String state;
+    private @Nullable Integer port;
+    private @Nullable String domain;
+    private @Nullable Integer domainPort;
+    private @Nullable Instant registrationTime;
 
-    public String getHost() {
+    public @Nullable String getHost() {
         return host;
     }
 
-    public RegistryEntryEvent setHost(String host) {
+    public RegistryEntryEvent setHost(@Nullable String host) {
         this.host = host;
         return this;
     }
 
-    public Boolean getDnsManager() {
+    public @Nullable Boolean getDnsManager() {
         return dnsManager;
     }
 
-    public RegistryEntryEvent setDnsManager(Boolean dnsManager) {
+    public RegistryEntryEvent setDnsManager(@Nullable Boolean dnsManager) {
         this.dnsManager = dnsManager;
         return this;
     }
 
-    public String getUsername() {
+    public @Nullable String getUsername() {
         return username;
     }
 
-    public RegistryEntryEvent setUsername(String username) {
+    public RegistryEntryEvent setUsername(@Nullable String username) {
         this.username = username;
         return this;
     }
 
-    public String getPerceived() {
+    public @Nullable String getPerceived() {
         return perceived;
     }
 
-    public RegistryEntryEvent setPerceived(String perceived) {
+    public RegistryEntryEvent setPerceived(@Nullable String perceived) {
         this.perceived = perceived;
         return this;
     }
 
-    public Duration getRefresh() {
+    public @Nullable Duration getRefresh() {
         return refresh;
     }
 
-    public RegistryEntryEvent setRefresh(Duration refresh) {
+    public RegistryEntryEvent setRefresh(@Nullable Duration refresh) {
         this.refresh = refresh;
         return this;
     }
 
-    public String getState() {
+    public @Nullable String getState() {
         return state;
     }
 
-    public RegistryEntryEvent setState(String state) {
+    public RegistryEntryEvent setState(@Nullable String state) {
         this.state = state;
         return this;
     }
 
-    public Integer getPort() {
+    public @Nullable Integer getPort() {
         return port;
     }
 
-    public RegistryEntryEvent setPort(Integer port) {
+    public RegistryEntryEvent setPort(@Nullable Integer port) {
         this.port = port;
         return this;
     }
 
-    public String getDomain() {
+    public @Nullable String getDomain() {
         return domain;
     }
 
-    public RegistryEntryEvent setDomain(String domain) {
+    public RegistryEntryEvent setDomain(@Nullable String domain) {
         this.domain = domain;
         return this;
     }
 
-    public Integer getDomainPort() {
+    public @Nullable Integer getDomainPort() {
         return domainPort;
     }
 
-    public RegistryEntryEvent setDomainPort(Integer domainPort) {
+    public RegistryEntryEvent setDomainPort(@Nullable Integer domainPort) {
         this.domainPort = domainPort;
         return this;
     }
 
-    public Instant getRegistrationTime() {
+    public @Nullable Instant getRegistrationTime() {
         return registrationTime;
     }
 
-    public RegistryEntryEvent setRegistrationTime(Instant registrationTime) {
+    public RegistryEntryEvent setRegistrationTime(@Nullable Instant registrationTime) {
         this.registrationTime = registrationTime;
         return this;
     }

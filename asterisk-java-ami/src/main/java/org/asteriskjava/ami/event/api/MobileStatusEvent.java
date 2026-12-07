@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Event {{@literal @}code MobileStatus}.
  * <p>
@@ -30,23 +32,23 @@ package org.asteriskjava.ami.event.api;
  * @since 4.0.0
  */
 public class MobileStatusEvent extends ManagerEvent {
-    private String status;
-    private String device;
+    private @Nullable String status;
+    private @Nullable String device;
 
-    public String getStatus() {
+    public @Nullable String getStatus() {
         return status;
     }
 
-    public MobileStatusEvent setStatus(String status) {
+    public MobileStatusEvent setStatus(@Nullable String status) {
         this.status = status;
         return this;
     }
 
-    public String getDevice() {
+    public @Nullable String getDevice() {
         return device;
     }
 
-    public MobileStatusEvent setDevice(String device) {
+    public MobileStatusEvent setDevice(@Nullable String device) {
         this.device = device;
         return this;
     }

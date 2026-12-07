@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.CommandAction;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -27,23 +28,23 @@ import java.util.List;
  * @since 1.0.0
  */
 public class CommandActionResponse extends ManagerActionResponse {
-    private String privilege;
-    private List<String> output;
+    private @Nullable String privilege;
+    private @Nullable List<String> output;
 
-    public String getPrivilege() {
+    public @Nullable String getPrivilege() {
         return privilege;
     }
 
-    public CommandActionResponse setPrivilege(String privilege) {
+    public CommandActionResponse setPrivilege(@Nullable String privilege) {
         this.privilege = privilege;
         return this;
     }
 
-    public List<String> getOutput() {
+    public @Nullable List<String> getOutput() {
         return output;
     }
 
-    public CommandActionResponse setOutput(List<String> output) {
+    public CommandActionResponse setOutput(@Nullable List<String> output) {
         this.output = output;
         return this;
     }

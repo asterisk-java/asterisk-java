@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.CoreSettingsActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The {@link CoreSettingsActionResponse} requests a settings summary from the server. The settings include the version,
@@ -40,7 +41,7 @@ public class CoreSettingsAction extends AbstractManagerAction<CoreSettingsAction
     }
 
     @Override
-    public CoreSettingsAction setActionId(String actionId) {
+    public CoreSettingsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

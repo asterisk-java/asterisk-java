@@ -18,6 +18,7 @@ package org.asteriskjava.ami.event.api;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.ChannelState;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -38,67 +39,67 @@ import java.util.Map;
  * @since 1.0.0
  */
 public class LocalOptimizationEndEvent extends ManagerEvent {
-    private String localOneChannel;
-    private ChannelState localOneChannelState;
+    private @Nullable String localOneChannel;
+    private @Nullable ChannelState localOneChannelState;
     @AsteriskName("LocalOneChannelStateDesc")
-    private String localOneChannelStateDescription;
+    private @Nullable String localOneChannelStateDescription;
     @AsteriskName("LocalOneCallerIDNum")
-    private String localOneCallerIdNum;
+    private @Nullable String localOneCallerIdNum;
     @AsteriskName("LocalOneCallerIDName")
-    private String localOneCallerIdName;
-    private String localOneConnectedLineNum;
-    private String localOneConnectedLineName;
-    private String localOneLanguage;
-    private String localOneAccountCode;
-    private String localOneContext;
+    private @Nullable String localOneCallerIdName;
+    private @Nullable String localOneConnectedLineNum;
+    private @Nullable String localOneConnectedLineName;
+    private @Nullable String localOneLanguage;
+    private @Nullable String localOneAccountCode;
+    private @Nullable String localOneContext;
     @AsteriskName("LocalOneExten")
-    private String localOneExtension;
-    private Integer localOnePriority;
+    private @Nullable String localOneExtension;
+    private @Nullable Integer localOnePriority;
     @AsteriskName("LocalOneUniqueid")
-    private String localOneUniqueId;
+    private @Nullable String localOneUniqueId;
     @AsteriskName("LocalOneLinkedid")
-    private String localOneLinkedId;
+    private @Nullable String localOneLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("LocalOneTenantid")
-    private String localOneTenantId;
+    private @Nullable String localOneTenantId;
     @AsteriskName("LocalOneChanVariable")
-    private Map<String, String> localOneChannelVariables;
-    private String localTwoChannel;
-    private ChannelState localTwoChannelState;
+    private @Nullable Map<String, String> localOneChannelVariables;
+    private @Nullable String localTwoChannel;
+    private @Nullable ChannelState localTwoChannelState;
     @AsteriskName("LocalTwoChannelStateDesc")
-    private String localTwoChannelStateDescription;
+    private @Nullable String localTwoChannelStateDescription;
     @AsteriskName("LocalTwoCallerIDNum")
-    private String localTwoCallerIdNum;
+    private @Nullable String localTwoCallerIdNum;
     @AsteriskName("LocalTwoCallerIDName")
-    private String localTwoCallerIdName;
-    private String localTwoConnectedLineNum;
-    private String localTwoConnectedLineName;
-    private String localTwoLanguage;
-    private String localTwoAccountCode;
-    private String localTwoContext;
+    private @Nullable String localTwoCallerIdName;
+    private @Nullable String localTwoConnectedLineNum;
+    private @Nullable String localTwoConnectedLineName;
+    private @Nullable String localTwoLanguage;
+    private @Nullable String localTwoAccountCode;
+    private @Nullable String localTwoContext;
     @AsteriskName("LocalTwoExten")
-    private String localTwoExtension;
-    private Integer localTwoPriority;
+    private @Nullable String localTwoExtension;
+    private @Nullable Integer localTwoPriority;
     @AsteriskName("LocalTwoUniqueid")
-    private String localTwoUniqueId;
+    private @Nullable String localTwoUniqueId;
     @AsteriskName("LocalTwoLinkedid")
-    private String localTwoLinkedId;
+    private @Nullable String localTwoLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("LocalTwoTenantid")
-    private String localTwoTenantId;
+    private @Nullable String localTwoTenantId;
     @AsteriskName("LocalTwoChanVariable")
-    private Map<String, String> localTwoChannelVariables;
-    private Boolean success;
-    private Integer id;
+    private @Nullable Map<String, String> localTwoChannelVariables;
+    private @Nullable Boolean success;
+    private @Nullable Integer id;
 
     /**
      * Name of the first local channel (;1).
      */
-    public String getLocalOneChannel() {
+    public @Nullable String getLocalOneChannel() {
         return localOneChannel;
     }
 
-    public LocalOptimizationEndEvent setLocalOneChannel(String localOneChannel) {
+    public LocalOptimizationEndEvent setLocalOneChannel(@Nullable String localOneChannel) {
         this.localOneChannel = localOneChannel;
         return this;
     }
@@ -106,11 +107,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * State of the first local channel (;1).
      */
-    public ChannelState getLocalOneChannelState() {
+    public @Nullable ChannelState getLocalOneChannelState() {
         return localOneChannelState;
     }
 
-    public LocalOptimizationEndEvent setLocalOneChannelState(ChannelState localOneChannelState) {
+    public LocalOptimizationEndEvent setLocalOneChannelState(@Nullable ChannelState localOneChannelState) {
         this.localOneChannelState = localOneChannelState;
         return this;
     }
@@ -118,11 +119,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * State of the first local channel (;1) as text, e.g. {@code Up}.
      */
-    public String getLocalOneChannelStateDescription() {
+    public @Nullable String getLocalOneChannelStateDescription() {
         return localOneChannelStateDescription;
     }
 
-    public LocalOptimizationEndEvent setLocalOneChannelStateDescription(String localOneChannelStateDescription) {
+    public LocalOptimizationEndEvent setLocalOneChannelStateDescription(@Nullable String localOneChannelStateDescription) {
         this.localOneChannelStateDescription = localOneChannelStateDescription;
         return this;
     }
@@ -130,11 +131,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Caller ID number of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneCallerIdNum() {
+    public @Nullable String getLocalOneCallerIdNum() {
         return localOneCallerIdNum;
     }
 
-    public LocalOptimizationEndEvent setLocalOneCallerIdNum(String localOneCallerIdNum) {
+    public LocalOptimizationEndEvent setLocalOneCallerIdNum(@Nullable String localOneCallerIdNum) {
         this.localOneCallerIdNum = localOneCallerIdNum;
         return this;
     }
@@ -142,11 +143,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Caller ID name of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneCallerIdName() {
+    public @Nullable String getLocalOneCallerIdName() {
         return localOneCallerIdName;
     }
 
-    public LocalOptimizationEndEvent setLocalOneCallerIdName(String localOneCallerIdName) {
+    public LocalOptimizationEndEvent setLocalOneCallerIdName(@Nullable String localOneCallerIdName) {
         this.localOneCallerIdName = localOneCallerIdName;
         return this;
     }
@@ -154,11 +155,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Connected line number of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneConnectedLineNum() {
+    public @Nullable String getLocalOneConnectedLineNum() {
         return localOneConnectedLineNum;
     }
 
-    public LocalOptimizationEndEvent setLocalOneConnectedLineNum(String localOneConnectedLineNum) {
+    public LocalOptimizationEndEvent setLocalOneConnectedLineNum(@Nullable String localOneConnectedLineNum) {
         this.localOneConnectedLineNum = localOneConnectedLineNum;
         return this;
     }
@@ -166,11 +167,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Connected line name of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneConnectedLineName() {
+    public @Nullable String getLocalOneConnectedLineName() {
         return localOneConnectedLineName;
     }
 
-    public LocalOptimizationEndEvent setLocalOneConnectedLineName(String localOneConnectedLineName) {
+    public LocalOptimizationEndEvent setLocalOneConnectedLineName(@Nullable String localOneConnectedLineName) {
         this.localOneConnectedLineName = localOneConnectedLineName;
         return this;
     }
@@ -178,11 +179,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Language of the first local channel (;1).
      */
-    public String getLocalOneLanguage() {
+    public @Nullable String getLocalOneLanguage() {
         return localOneLanguage;
     }
 
-    public LocalOptimizationEndEvent setLocalOneLanguage(String localOneLanguage) {
+    public LocalOptimizationEndEvent setLocalOneLanguage(@Nullable String localOneLanguage) {
         this.localOneLanguage = localOneLanguage;
         return this;
     }
@@ -190,11 +191,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Account code of the first local channel (;1).
      */
-    public String getLocalOneAccountCode() {
+    public @Nullable String getLocalOneAccountCode() {
         return localOneAccountCode;
     }
 
-    public LocalOptimizationEndEvent setLocalOneAccountCode(String localOneAccountCode) {
+    public LocalOptimizationEndEvent setLocalOneAccountCode(@Nullable String localOneAccountCode) {
         this.localOneAccountCode = localOneAccountCode;
         return this;
     }
@@ -202,11 +203,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Dialplan context of the first local channel (;1).
      */
-    public String getLocalOneContext() {
+    public @Nullable String getLocalOneContext() {
         return localOneContext;
     }
 
-    public LocalOptimizationEndEvent setLocalOneContext(String localOneContext) {
+    public LocalOptimizationEndEvent setLocalOneContext(@Nullable String localOneContext) {
         this.localOneContext = localOneContext;
         return this;
     }
@@ -214,11 +215,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Dialplan extension of the first local channel (;1).
      */
-    public String getLocalOneExtension() {
+    public @Nullable String getLocalOneExtension() {
         return localOneExtension;
     }
 
-    public LocalOptimizationEndEvent setLocalOneExtension(String localOneExtension) {
+    public LocalOptimizationEndEvent setLocalOneExtension(@Nullable String localOneExtension) {
         this.localOneExtension = localOneExtension;
         return this;
     }
@@ -226,11 +227,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Dialplan priority of the first local channel (;1).
      */
-    public Integer getLocalOnePriority() {
+    public @Nullable Integer getLocalOnePriority() {
         return localOnePriority;
     }
 
-    public LocalOptimizationEndEvent setLocalOnePriority(Integer localOnePriority) {
+    public LocalOptimizationEndEvent setLocalOnePriority(@Nullable Integer localOnePriority) {
         this.localOnePriority = localOnePriority;
         return this;
     }
@@ -238,11 +239,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Unique id of the first local channel (;1).
      */
-    public String getLocalOneUniqueId() {
+    public @Nullable String getLocalOneUniqueId() {
         return localOneUniqueId;
     }
 
-    public LocalOptimizationEndEvent setLocalOneUniqueId(String localOneUniqueId) {
+    public LocalOptimizationEndEvent setLocalOneUniqueId(@Nullable String localOneUniqueId) {
         this.localOneUniqueId = localOneUniqueId;
         return this;
     }
@@ -250,11 +251,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the first local channel (;1).
      */
-    public String getLocalOneLinkedId() {
+    public @Nullable String getLocalOneLinkedId() {
         return localOneLinkedId;
     }
 
-    public LocalOptimizationEndEvent setLocalOneLinkedId(String localOneLinkedId) {
+    public LocalOptimizationEndEvent setLocalOneLinkedId(@Nullable String localOneLinkedId) {
         this.localOneLinkedId = localOneLinkedId;
         return this;
     }
@@ -262,11 +263,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Tenant id of the first local channel (;1), present when set.
      */
-    public String getLocalOneTenantId() {
+    public @Nullable String getLocalOneTenantId() {
         return localOneTenantId;
     }
 
-    public LocalOptimizationEndEvent setLocalOneTenantId(String localOneTenantId) {
+    public LocalOptimizationEndEvent setLocalOneTenantId(@Nullable String localOneTenantId) {
         this.localOneTenantId = localOneTenantId;
         return this;
     }
@@ -274,11 +275,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Variables of the first local channel (;1) listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getLocalOneChannelVariables() {
+    public @Nullable Map<String, String> getLocalOneChannelVariables() {
         return localOneChannelVariables;
     }
 
-    public LocalOptimizationEndEvent setLocalOneChannelVariables(Map<String, String> localOneChannelVariables) {
+    public LocalOptimizationEndEvent setLocalOneChannelVariables(@Nullable Map<String, String> localOneChannelVariables) {
         this.localOneChannelVariables = localOneChannelVariables;
         return this;
     }
@@ -286,11 +287,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Name of the second local channel (;2).
      */
-    public String getLocalTwoChannel() {
+    public @Nullable String getLocalTwoChannel() {
         return localTwoChannel;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoChannel(String localTwoChannel) {
+    public LocalOptimizationEndEvent setLocalTwoChannel(@Nullable String localTwoChannel) {
         this.localTwoChannel = localTwoChannel;
         return this;
     }
@@ -298,11 +299,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * State of the second local channel (;2).
      */
-    public ChannelState getLocalTwoChannelState() {
+    public @Nullable ChannelState getLocalTwoChannelState() {
         return localTwoChannelState;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoChannelState(ChannelState localTwoChannelState) {
+    public LocalOptimizationEndEvent setLocalTwoChannelState(@Nullable ChannelState localTwoChannelState) {
         this.localTwoChannelState = localTwoChannelState;
         return this;
     }
@@ -310,11 +311,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * State of the second local channel (;2) as text, e.g. {@code Up}.
      */
-    public String getLocalTwoChannelStateDescription() {
+    public @Nullable String getLocalTwoChannelStateDescription() {
         return localTwoChannelStateDescription;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoChannelStateDescription(String localTwoChannelStateDescription) {
+    public LocalOptimizationEndEvent setLocalTwoChannelStateDescription(@Nullable String localTwoChannelStateDescription) {
         this.localTwoChannelStateDescription = localTwoChannelStateDescription;
         return this;
     }
@@ -322,11 +323,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Caller ID number of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoCallerIdNum() {
+    public @Nullable String getLocalTwoCallerIdNum() {
         return localTwoCallerIdNum;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoCallerIdNum(String localTwoCallerIdNum) {
+    public LocalOptimizationEndEvent setLocalTwoCallerIdNum(@Nullable String localTwoCallerIdNum) {
         this.localTwoCallerIdNum = localTwoCallerIdNum;
         return this;
     }
@@ -334,11 +335,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Caller ID name of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoCallerIdName() {
+    public @Nullable String getLocalTwoCallerIdName() {
         return localTwoCallerIdName;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoCallerIdName(String localTwoCallerIdName) {
+    public LocalOptimizationEndEvent setLocalTwoCallerIdName(@Nullable String localTwoCallerIdName) {
         this.localTwoCallerIdName = localTwoCallerIdName;
         return this;
     }
@@ -346,11 +347,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Connected line number of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoConnectedLineNum() {
+    public @Nullable String getLocalTwoConnectedLineNum() {
         return localTwoConnectedLineNum;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoConnectedLineNum(String localTwoConnectedLineNum) {
+    public LocalOptimizationEndEvent setLocalTwoConnectedLineNum(@Nullable String localTwoConnectedLineNum) {
         this.localTwoConnectedLineNum = localTwoConnectedLineNum;
         return this;
     }
@@ -358,11 +359,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Connected line name of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoConnectedLineName() {
+    public @Nullable String getLocalTwoConnectedLineName() {
         return localTwoConnectedLineName;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoConnectedLineName(String localTwoConnectedLineName) {
+    public LocalOptimizationEndEvent setLocalTwoConnectedLineName(@Nullable String localTwoConnectedLineName) {
         this.localTwoConnectedLineName = localTwoConnectedLineName;
         return this;
     }
@@ -370,11 +371,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Language of the second local channel (;2).
      */
-    public String getLocalTwoLanguage() {
+    public @Nullable String getLocalTwoLanguage() {
         return localTwoLanguage;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoLanguage(String localTwoLanguage) {
+    public LocalOptimizationEndEvent setLocalTwoLanguage(@Nullable String localTwoLanguage) {
         this.localTwoLanguage = localTwoLanguage;
         return this;
     }
@@ -382,11 +383,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Account code of the second local channel (;2).
      */
-    public String getLocalTwoAccountCode() {
+    public @Nullable String getLocalTwoAccountCode() {
         return localTwoAccountCode;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoAccountCode(String localTwoAccountCode) {
+    public LocalOptimizationEndEvent setLocalTwoAccountCode(@Nullable String localTwoAccountCode) {
         this.localTwoAccountCode = localTwoAccountCode;
         return this;
     }
@@ -394,11 +395,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Dialplan context of the second local channel (;2).
      */
-    public String getLocalTwoContext() {
+    public @Nullable String getLocalTwoContext() {
         return localTwoContext;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoContext(String localTwoContext) {
+    public LocalOptimizationEndEvent setLocalTwoContext(@Nullable String localTwoContext) {
         this.localTwoContext = localTwoContext;
         return this;
     }
@@ -406,11 +407,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Dialplan extension of the second local channel (;2).
      */
-    public String getLocalTwoExtension() {
+    public @Nullable String getLocalTwoExtension() {
         return localTwoExtension;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoExtension(String localTwoExtension) {
+    public LocalOptimizationEndEvent setLocalTwoExtension(@Nullable String localTwoExtension) {
         this.localTwoExtension = localTwoExtension;
         return this;
     }
@@ -418,11 +419,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Dialplan priority of the second local channel (;2).
      */
-    public Integer getLocalTwoPriority() {
+    public @Nullable Integer getLocalTwoPriority() {
         return localTwoPriority;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoPriority(Integer localTwoPriority) {
+    public LocalOptimizationEndEvent setLocalTwoPriority(@Nullable Integer localTwoPriority) {
         this.localTwoPriority = localTwoPriority;
         return this;
     }
@@ -430,11 +431,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Unique id of the second local channel (;2).
      */
-    public String getLocalTwoUniqueId() {
+    public @Nullable String getLocalTwoUniqueId() {
         return localTwoUniqueId;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoUniqueId(String localTwoUniqueId) {
+    public LocalOptimizationEndEvent setLocalTwoUniqueId(@Nullable String localTwoUniqueId) {
         this.localTwoUniqueId = localTwoUniqueId;
         return this;
     }
@@ -442,11 +443,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the second local channel (;2).
      */
-    public String getLocalTwoLinkedId() {
+    public @Nullable String getLocalTwoLinkedId() {
         return localTwoLinkedId;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoLinkedId(String localTwoLinkedId) {
+    public LocalOptimizationEndEvent setLocalTwoLinkedId(@Nullable String localTwoLinkedId) {
         this.localTwoLinkedId = localTwoLinkedId;
         return this;
     }
@@ -454,11 +455,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Tenant id of the second local channel (;2), present when set.
      */
-    public String getLocalTwoTenantId() {
+    public @Nullable String getLocalTwoTenantId() {
         return localTwoTenantId;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoTenantId(String localTwoTenantId) {
+    public LocalOptimizationEndEvent setLocalTwoTenantId(@Nullable String localTwoTenantId) {
         this.localTwoTenantId = localTwoTenantId;
         return this;
     }
@@ -466,11 +467,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Variables of the second local channel (;2) listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getLocalTwoChannelVariables() {
+    public @Nullable Map<String, String> getLocalTwoChannelVariables() {
         return localTwoChannelVariables;
     }
 
-    public LocalOptimizationEndEvent setLocalTwoChannelVariables(Map<String, String> localTwoChannelVariables) {
+    public LocalOptimizationEndEvent setLocalTwoChannelVariables(@Nullable Map<String, String> localTwoChannelVariables) {
         this.localTwoChannelVariables = localTwoChannelVariables;
         return this;
     }
@@ -478,11 +479,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Indicates whether the local optimization succeeded.
      */
-    public Boolean getSuccess() {
+    public @Nullable Boolean getSuccess() {
         return success;
     }
 
-    public LocalOptimizationEndEvent setSuccess(Boolean success) {
+    public LocalOptimizationEndEvent setSuccess(@Nullable Boolean success) {
         this.success = success;
         return this;
     }
@@ -490,11 +491,11 @@ public class LocalOptimizationEndEvent extends ManagerEvent {
     /**
      * Identification for the optimization operation.
      */
-    public Integer getId() {
+    public @Nullable Integer getId() {
         return id;
     }
 
-    public LocalOptimizationEndEvent setId(Integer id) {
+    public LocalOptimizationEndEvent setId(@Nullable Integer id) {
         this.id = id;
         return this;
     }

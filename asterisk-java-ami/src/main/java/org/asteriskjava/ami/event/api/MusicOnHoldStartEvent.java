@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when music on hold has started on a channel.
@@ -33,16 +34,16 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class MusicOnHoldStartEvent extends AbstractChannelEvent {
     @AsteriskName("Class")
-    private String musicClass;
+    private @Nullable String musicClass;
 
     /**
      * The class of music being played on the channel.
      */
-    public String getMusicClass() {
+    public @Nullable String getMusicClass() {
         return musicClass;
     }
 
-    public MusicOnHoldStartEvent setMusicClass(String musicClass) {
+    public MusicOnHoldStartEvent setMusicClass(@Nullable String musicClass) {
         this.musicClass = musicClass;
         return this;
     }

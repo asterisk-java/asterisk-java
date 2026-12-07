@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.DbGetActionResponse;
 import org.asteriskjava.ami.action.api.response.event.DbGetCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.DbGetResponseEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Get DB Entry.
@@ -40,8 +41,8 @@ import org.asteriskjava.ami.action.api.response.event.DbGetResponseEvent;
         @GeneratedEvents.Event(value = DbGetCompleteEvent.class, complete = true)
 })
 public class DbGetAction extends AbstractManagerAction<DbGetActionResponse> {
-    private String family;
-    private String key;
+    private @Nullable String family;
+    private @Nullable String key;
 
     @Override
     public String getAction() {
@@ -49,25 +50,25 @@ public class DbGetAction extends AbstractManagerAction<DbGetActionResponse> {
     }
 
     @Override
-    public DbGetAction setActionId(String actionId) {
+    public DbGetAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getFamily() {
+    public @Nullable String getFamily() {
         return family;
     }
 
-    public DbGetAction setFamily(String family) {
+    public DbGetAction setFamily(@Nullable String family) {
         this.family = family;
         return this;
     }
 
-    public String getKey() {
+    public @Nullable String getKey() {
         return key;
     }
 
-    public DbGetAction setKey(String key) {
+    public DbGetAction setKey(@Nullable String key) {
         this.key = key;
         return this;
     }

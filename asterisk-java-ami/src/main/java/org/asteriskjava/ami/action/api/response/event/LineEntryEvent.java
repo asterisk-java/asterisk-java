@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.SkinnyLinesAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code LineEntry}, sent in response to {@link SkinnyLinesAction}.
@@ -29,63 +30,63 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.0.0"})
 public class LineEntryEvent extends ManagerEvent {
     @AsteriskName("Channeltype")
-    private String channelType;
-    private String objectName;
-    private String channelObjectType;
-    private String device;
-    private Integer instance;
-    private String label;
+    private @Nullable String channelType;
+    private @Nullable String objectName;
+    private @Nullable String channelObjectType;
+    private @Nullable String device;
+    private @Nullable Integer instance;
+    private @Nullable String label;
 
-    public String getChannelType() {
+    public @Nullable String getChannelType() {
         return channelType;
     }
 
-    public LineEntryEvent setChannelType(String channelType) {
+    public LineEntryEvent setChannelType(@Nullable String channelType) {
         this.channelType = channelType;
         return this;
     }
 
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public LineEntryEvent setObjectName(String objectName) {
+    public LineEntryEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
 
-    public String getChannelObjectType() {
+    public @Nullable String getChannelObjectType() {
         return channelObjectType;
     }
 
-    public LineEntryEvent setChannelObjectType(String channelObjectType) {
+    public LineEntryEvent setChannelObjectType(@Nullable String channelObjectType) {
         this.channelObjectType = channelObjectType;
         return this;
     }
 
-    public String getDevice() {
+    public @Nullable String getDevice() {
         return device;
     }
 
-    public LineEntryEvent setDevice(String device) {
+    public LineEntryEvent setDevice(@Nullable String device) {
         this.device = device;
         return this;
     }
 
-    public Integer getInstance() {
+    public @Nullable Integer getInstance() {
         return instance;
     }
 
-    public LineEntryEvent setInstance(Integer instance) {
+    public LineEntryEvent setInstance(@Nullable Integer instance) {
         this.instance = instance;
         return this;
     }
 
-    public String getLabel() {
+    public @Nullable String getLabel() {
         return label;
     }
 
-    public LineEntryEvent setLabel(String label) {
+    public LineEntryEvent setLabel(@Nullable String label) {
         this.label = label;
         return this;
     }

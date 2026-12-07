@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Disables file output for PRI debug messages.
@@ -38,7 +39,7 @@ public class PriDebugFileUnsetAction extends AbstractManagerAction<DefaultAction
     }
 
     @Override
-    public PriDebugFileUnsetAction setActionId(String actionId) {
+    public PriDebugFileUnsetAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

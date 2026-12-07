@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.GetVarActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Gets a channel variable or function value.
@@ -33,8 +34,8 @@ import org.asteriskjava.ami.action.api.response.GetVarActionResponse;
  * @since 4.0.0
  */
 public class GetVarAction extends AbstractManagerAction<GetVarActionResponse> {
-    private String channel;
-    private String variable;
+    private @Nullable String channel;
+    private @Nullable String variable;
 
     @Override
     public String getAction() {
@@ -42,31 +43,31 @@ public class GetVarAction extends AbstractManagerAction<GetVarActionResponse> {
     }
 
     @Override
-    public GetVarAction setActionId(String actionId) {
+    public GetVarAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel to read variable from.
      */
-    public GetVarAction setChannel(String channel) {
+    public GetVarAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getVariable() {
+    public @Nullable String getVariable() {
         return variable;
     }
 
     /**
      * Variable name, function or expression.
      */
-    public GetVarAction setVariable(String variable) {
+    public GetVarAction setVariable(@Nullable String variable) {
         this.variable = variable;
         return this;
     }

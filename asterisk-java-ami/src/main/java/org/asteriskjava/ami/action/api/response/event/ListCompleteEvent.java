@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.response.EventList;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Base class for the event that completes an event list ({@code EventList: Complete}).
@@ -25,14 +26,14 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * @since 4.0.0
  */
 public abstract class ListCompleteEvent extends ManagerEvent {
-    private EventList eventList;
-    private Integer listItems;
+    private @Nullable EventList eventList;
+    private @Nullable Integer listItems;
 
-    public EventList getEventList() {
+    public @Nullable EventList getEventList() {
         return eventList;
     }
 
-    public ListCompleteEvent setEventList(EventList eventList) {
+    public ListCompleteEvent setEventList(@Nullable EventList eventList) {
         this.eventList = eventList;
         return this;
     }
@@ -40,11 +41,11 @@ public abstract class ListCompleteEvent extends ManagerEvent {
     /**
      * Number of items in the list.
      */
-    public Integer getListItems() {
+    public @Nullable Integer getListItems() {
         return listItems;
     }
 
-    public ListCompleteEvent setListItems(Integer listItems) {
+    public ListCompleteEvent setListItems(@Nullable Integer listItems) {
         this.listItems = listItems;
         return this;
     }

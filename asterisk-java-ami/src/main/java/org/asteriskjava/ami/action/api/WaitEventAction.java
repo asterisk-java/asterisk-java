@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.action.api.response.event.WaitEventCompleteEvent;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -46,7 +47,7 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.SUC
 }, trigger = SUCCESS)
 public class WaitEventAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskDuration
-    private Duration timeout;
+    private @Nullable Duration timeout;
 
     @Override
     public String getAction() {
@@ -54,19 +55,19 @@ public class WaitEventAction extends AbstractManagerAction<DefaultActionResponse
     }
 
     @Override
-    public WaitEventAction setActionId(String actionId) {
+    public WaitEventAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public Duration getTimeout() {
+    public @Nullable Duration getTimeout() {
         return timeout;
     }
 
     /**
      * Maximum time (in seconds) to wait for events, -1 means forever.
      */
-    public WaitEventAction setTimeout(Duration timeout) {
+    public WaitEventAction setTimeout(@Nullable Duration timeout) {
         this.timeout = timeout;
         return this;
     }

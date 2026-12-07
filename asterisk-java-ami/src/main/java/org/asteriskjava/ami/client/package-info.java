@@ -16,4 +16,7 @@
 /**
  * Client of the Asterisk Manager Interface (AMI). Start with {@link org.asteriskjava.ami.client.AmiClient#builder()}.
  */
+@NullMarked
 package org.asteriskjava.ami.client;
+
+import org.jspecify.annotations.NullMarked;

@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.BridgeTechnologyListCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.BridgeTechnologyListItemEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List available bridging technologies and their statuses.
@@ -47,7 +48,7 @@ public class BridgeTechnologyListAction extends AbstractManagerAction<EventListA
     }
 
     @Override
-    public BridgeTechnologyListAction setActionId(String actionId) {
+    public BridgeTechnologyListAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.PjsipShowRegistrationsInboundAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -28,38 +29,38 @@ import java.time.Duration;
  * @since 4.0.0
  */
 public class InboundRegistrationDetailEvent extends ManagerEvent {
-    private String objectType;
-    private String objectName;
+    private @Nullable String objectType;
+    private @Nullable String objectName;
     @AsteriskDuration
-    private Duration minimumExpiration;
+    private @Nullable Duration minimumExpiration;
     @AsteriskDuration
-    private Duration defaultExpiration;
+    private @Nullable Duration defaultExpiration;
     @AsteriskDuration
-    private Duration qualifyTimeout;
-    private Boolean qualify2xxOnly;
-    private String mailboxes;
-    private Boolean supportPath;
-    private Boolean removeUnavailable;
-    private String voicemailExtension;
-    private Integer maxContacts;
-    private Boolean authenticateQualify;
-    private String contact;
+    private @Nullable Duration qualifyTimeout;
+    private @Nullable Boolean qualify2xxOnly;
+    private @Nullable String mailboxes;
+    private @Nullable Boolean supportPath;
+    private @Nullable Boolean removeUnavailable;
+    private @Nullable String voicemailExtension;
+    private @Nullable Integer maxContacts;
+    private @Nullable Boolean authenticateQualify;
+    private @Nullable String contact;
     @AsteriskDuration
-    private Duration maximumExpiration;
+    private @Nullable Duration maximumExpiration;
     @AsteriskDuration
-    private Duration qualifyFrequency;
-    private Boolean removeExisting;
-    private String outboundProxy;
-    private String contacts;
+    private @Nullable Duration qualifyFrequency;
+    private @Nullable Boolean removeExisting;
+    private @Nullable String outboundProxy;
+    private @Nullable String contacts;
 
     /**
      * The object's type.
      */
-    public String getObjectType() {
+    public @Nullable String getObjectType() {
         return objectType;
     }
 
-    public InboundRegistrationDetailEvent setObjectType(String objectType) {
+    public InboundRegistrationDetailEvent setObjectType(@Nullable String objectType) {
         this.objectType = objectType;
         return this;
     }
@@ -67,11 +68,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * The name of this object.
      */
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public InboundRegistrationDetailEvent setObjectName(String objectName) {
+    public InboundRegistrationDetailEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
@@ -79,11 +80,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Minimum keep alive time for an AoR.
      */
-    public Duration getMinimumExpiration() {
+    public @Nullable Duration getMinimumExpiration() {
         return minimumExpiration;
     }
 
-    public InboundRegistrationDetailEvent setMinimumExpiration(Duration minimumExpiration) {
+    public InboundRegistrationDetailEvent setMinimumExpiration(@Nullable Duration minimumExpiration) {
         this.minimumExpiration = minimumExpiration;
         return this;
     }
@@ -91,11 +92,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Default expiration time in seconds for contacts that are dynamically bound to an AoR.
      */
-    public Duration getDefaultExpiration() {
+    public @Nullable Duration getDefaultExpiration() {
         return defaultExpiration;
     }
 
-    public InboundRegistrationDetailEvent setDefaultExpiration(Duration defaultExpiration) {
+    public InboundRegistrationDetailEvent setDefaultExpiration(@Nullable Duration defaultExpiration) {
         this.defaultExpiration = defaultExpiration;
         return this;
     }
@@ -103,11 +104,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Timeout for qualify.
      */
-    public Duration getQualifyTimeout() {
+    public @Nullable Duration getQualifyTimeout() {
         return qualifyTimeout;
     }
 
-    public InboundRegistrationDetailEvent setQualifyTimeout(Duration qualifyTimeout) {
+    public InboundRegistrationDetailEvent setQualifyTimeout(@Nullable Duration qualifyTimeout) {
         this.qualifyTimeout = qualifyTimeout;
         return this;
     }
@@ -115,11 +116,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Only qualify contact if OPTIONS request returns 2XX.
      */
-    public Boolean getQualify2xxOnly() {
+    public @Nullable Boolean getQualify2xxOnly() {
         return qualify2xxOnly;
     }
 
-    public InboundRegistrationDetailEvent setQualify2xxOnly(Boolean qualify2xxOnly) {
+    public InboundRegistrationDetailEvent setQualify2xxOnly(@Nullable Boolean qualify2xxOnly) {
         this.qualify2xxOnly = qualify2xxOnly;
         return this;
     }
@@ -127,11 +128,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Allow subscriptions for the specified mailbox(es).
      */
-    public String getMailboxes() {
+    public @Nullable String getMailboxes() {
         return mailboxes;
     }
 
-    public InboundRegistrationDetailEvent setMailboxes(String mailboxes) {
+    public InboundRegistrationDetailEvent setMailboxes(@Nullable String mailboxes) {
         this.mailboxes = mailboxes;
         return this;
     }
@@ -139,11 +140,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Enables Path support for REGISTER requests and Route support for other requests.
      */
-    public Boolean getSupportPath() {
+    public @Nullable Boolean getSupportPath() {
         return supportPath;
     }
 
-    public InboundRegistrationDetailEvent setSupportPath(Boolean supportPath) {
+    public InboundRegistrationDetailEvent setSupportPath(@Nullable Boolean supportPath) {
         this.supportPath = supportPath;
         return this;
     }
@@ -151,11 +152,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Determines whether new contacts should replace unavailable ones.
      */
-    public Boolean getRemoveUnavailable() {
+    public @Nullable Boolean getRemoveUnavailable() {
         return removeUnavailable;
     }
 
-    public InboundRegistrationDetailEvent setRemoveUnavailable(Boolean removeUnavailable) {
+    public InboundRegistrationDetailEvent setRemoveUnavailable(@Nullable Boolean removeUnavailable) {
         this.removeUnavailable = removeUnavailable;
         return this;
     }
@@ -163,11 +164,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * The voicemail extension to send in the NOTIFY Message-Account header.
      */
-    public String getVoicemailExtension() {
+    public @Nullable String getVoicemailExtension() {
         return voicemailExtension;
     }
 
-    public InboundRegistrationDetailEvent setVoicemailExtension(String voicemailExtension) {
+    public InboundRegistrationDetailEvent setVoicemailExtension(@Nullable String voicemailExtension) {
         this.voicemailExtension = voicemailExtension;
         return this;
     }
@@ -175,11 +176,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Maximum number of contacts that can bind to an AoR.
      */
-    public Integer getMaxContacts() {
+    public @Nullable Integer getMaxContacts() {
         return maxContacts;
     }
 
-    public InboundRegistrationDetailEvent setMaxContacts(Integer maxContacts) {
+    public InboundRegistrationDetailEvent setMaxContacts(@Nullable Integer maxContacts) {
         this.maxContacts = maxContacts;
         return this;
     }
@@ -187,11 +188,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Authenticates a qualify challenge response if needed.
      */
-    public Boolean getAuthenticateQualify() {
+    public @Nullable Boolean getAuthenticateQualify() {
         return authenticateQualify;
     }
 
-    public InboundRegistrationDetailEvent setAuthenticateQualify(Boolean authenticateQualify) {
+    public InboundRegistrationDetailEvent setAuthenticateQualify(@Nullable Boolean authenticateQualify) {
         this.authenticateQualify = authenticateQualify;
         return this;
     }
@@ -199,11 +200,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * The specific contact associated with this registration.
      */
-    public String getContact() {
+    public @Nullable String getContact() {
         return contact;
     }
 
-    public InboundRegistrationDetailEvent setContact(String contact) {
+    public InboundRegistrationDetailEvent setContact(@Nullable String contact) {
         this.contact = contact;
         return this;
     }
@@ -211,11 +212,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Maximum time to keep an AoR.
      */
-    public Duration getMaximumExpiration() {
+    public @Nullable Duration getMaximumExpiration() {
         return maximumExpiration;
     }
 
-    public InboundRegistrationDetailEvent setMaximumExpiration(Duration maximumExpiration) {
+    public InboundRegistrationDetailEvent setMaximumExpiration(@Nullable Duration maximumExpiration) {
         this.maximumExpiration = maximumExpiration;
         return this;
     }
@@ -223,11 +224,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Interval at which to qualify an AoR.
      */
-    public Duration getQualifyFrequency() {
+    public @Nullable Duration getQualifyFrequency() {
         return qualifyFrequency;
     }
 
-    public InboundRegistrationDetailEvent setQualifyFrequency(Duration qualifyFrequency) {
+    public InboundRegistrationDetailEvent setQualifyFrequency(@Nullable Duration qualifyFrequency) {
         this.qualifyFrequency = qualifyFrequency;
         return this;
     }
@@ -235,11 +236,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Determines whether new contacts replace existing ones.
      */
-    public Boolean getRemoveExisting() {
+    public @Nullable Boolean getRemoveExisting() {
         return removeExisting;
     }
 
-    public InboundRegistrationDetailEvent setRemoveExisting(Boolean removeExisting) {
+    public InboundRegistrationDetailEvent setRemoveExisting(@Nullable Boolean removeExisting) {
         this.removeExisting = removeExisting;
         return this;
     }
@@ -247,11 +248,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Outbound proxy used when sending OPTIONS request.
      */
-    public String getOutboundProxy() {
+    public @Nullable String getOutboundProxy() {
         return outboundProxy;
     }
 
-    public InboundRegistrationDetailEvent setOutboundProxy(String outboundProxy) {
+    public InboundRegistrationDetailEvent setOutboundProxy(@Nullable String outboundProxy) {
         this.outboundProxy = outboundProxy;
         return this;
     }
@@ -259,11 +260,11 @@ public class InboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * A comma-separated list of contacts associated with this AoR.
      */
-    public String getContacts() {
+    public @Nullable String getContacts() {
         return contacts;
     }
 
-    public InboundRegistrationDetailEvent setContacts(String contacts) {
+    public InboundRegistrationDetailEvent setContacts(@Nullable String contacts) {
         this.contacts = contacts;
         return this;
     }

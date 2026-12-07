@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 /**
  * The value of a database key, sent in answer to a {@code DBGet} action.
  *
@@ -26,34 +27,34 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  */
 @AsteriskName("DBGetResponse")
 public class DbGetResponseEvent extends ManagerEvent {
-    private String family;
-    private String key;
+    private @Nullable String family;
+    private @Nullable String key;
     @AsteriskName("Val")
-    private String value;
+    private @Nullable String value;
 
-    public String getFamily() {
+    public @Nullable String getFamily() {
         return family;
     }
 
-    public DbGetResponseEvent setFamily(String family) {
+    public DbGetResponseEvent setFamily(@Nullable String family) {
         this.family = family;
         return this;
     }
 
-    public String getKey() {
+    public @Nullable String getKey() {
         return key;
     }
 
-    public DbGetResponseEvent setKey(String key) {
+    public DbGetResponseEvent setKey(@Nullable String key) {
         this.key = key;
         return this;
     }
 
-    public String getValue() {
+    public @Nullable String getValue() {
         return value;
     }
 
-    public DbGetResponseEvent setValue(String value) {
+    public DbGetResponseEvent setValue(@Nullable String value) {
         this.value = value;
         return this;
     }

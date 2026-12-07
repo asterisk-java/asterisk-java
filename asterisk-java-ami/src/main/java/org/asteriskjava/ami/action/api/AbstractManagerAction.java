@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * This class implements the {@link ManagerAction} interface and can serve as the base class for your concrete action
@@ -29,15 +30,15 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public abstract class AbstractManagerAction<R extends ManagerActionResponse> implements ManagerAction<R> {
     @AsteriskName("ActionID")
-    private String actionId;
+    private @Nullable String actionId;
 
     @Override
-    public String getActionId() {
+    public @Nullable String getActionId() {
         return actionId;
     }
 
     @Override
-    public AbstractManagerAction<R> setActionId(String actionId) {
+    public AbstractManagerAction<R> setActionId(@Nullable String actionId) {
         this.actionId = actionId;
         return this;
     }

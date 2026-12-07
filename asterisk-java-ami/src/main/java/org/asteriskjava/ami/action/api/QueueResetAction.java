@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Reset queue statistics.
@@ -36,7 +37,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class QueueResetAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String queue;
+    private @Nullable String queue;
 
     @Override
     public String getAction() {
@@ -44,19 +45,19 @@ public class QueueResetAction extends AbstractManagerAction<DefaultActionRespons
     }
 
     @Override
-    public QueueResetAction setActionId(String actionId) {
+    public QueueResetAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
     /**
      * The name of the queue on which to reset statistics.
      */
-    public QueueResetAction setQueue(String queue) {
+    public QueueResetAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }

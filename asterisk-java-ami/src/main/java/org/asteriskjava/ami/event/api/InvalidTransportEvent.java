@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a request attempts to use a transport not allowed by the Asterisk service.
  * <p>
@@ -31,16 +33,16 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class InvalidTransportEvent extends AbstractSecurityEvent {
-    private String attemptedTransport;
+    private @Nullable String attemptedTransport;
 
     /**
      * The transport type that the request attempted to use.
      */
-    public String getAttemptedTransport() {
+    public @Nullable String getAttemptedTransport() {
         return attemptedTransport;
     }
 
-    public InvalidTransportEvent setAttemptedTransport(String attemptedTransport) {
+    public InvalidTransportEvent setAttemptedTransport(@Nullable String attemptedTransport) {
         this.attemptedTransport = attemptedTransport;
         return this;
     }

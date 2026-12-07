@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.PjsipShowEndpointsAction;
 import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.DeviceState;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code EndpointList}, sent in response to {@link PjsipShowEndpointsAction}.
@@ -27,24 +28,24 @@ import org.asteriskjava.core.DeviceState;
  * @since 4.0.0
  */
 public class EndpointListEvent extends ManagerEvent {
-    private String objectType;
-    private String objectName;
-    private String transport;
-    private String aor;
-    private String auths;
-    private String outboundAuths;
-    private String contacts;
-    private DeviceState deviceState;
-    private Integer activeChannels;
+    private @Nullable String objectType;
+    private @Nullable String objectName;
+    private @Nullable String transport;
+    private @Nullable String aor;
+    private @Nullable String auths;
+    private @Nullable String outboundAuths;
+    private @Nullable String contacts;
+    private @Nullable DeviceState deviceState;
+    private @Nullable Integer activeChannels;
 
     /**
      * The object's type.
      */
-    public String getObjectType() {
+    public @Nullable String getObjectType() {
         return objectType;
     }
 
-    public EndpointListEvent setObjectType(String objectType) {
+    public EndpointListEvent setObjectType(@Nullable String objectType) {
         this.objectType = objectType;
         return this;
     }
@@ -52,11 +53,11 @@ public class EndpointListEvent extends ManagerEvent {
     /**
      * The name of this object.
      */
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public EndpointListEvent setObjectName(String objectName) {
+    public EndpointListEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
@@ -64,11 +65,11 @@ public class EndpointListEvent extends ManagerEvent {
     /**
      * The transport configurations associated with this endpoint.
      */
-    public String getTransport() {
+    public @Nullable String getTransport() {
         return transport;
     }
 
-    public EndpointListEvent setTransport(String transport) {
+    public EndpointListEvent setTransport(@Nullable String transport) {
         this.transport = transport;
         return this;
     }
@@ -76,11 +77,11 @@ public class EndpointListEvent extends ManagerEvent {
     /**
      * The aor configurations associated with this endpoint.
      */
-    public String getAor() {
+    public @Nullable String getAor() {
         return aor;
     }
 
-    public EndpointListEvent setAor(String aor) {
+    public EndpointListEvent setAor(@Nullable String aor) {
         this.aor = aor;
         return this;
     }
@@ -88,11 +89,11 @@ public class EndpointListEvent extends ManagerEvent {
     /**
      * The inbound authentication configurations associated with this endpoint.
      */
-    public String getAuths() {
+    public @Nullable String getAuths() {
         return auths;
     }
 
-    public EndpointListEvent setAuths(String auths) {
+    public EndpointListEvent setAuths(@Nullable String auths) {
         this.auths = auths;
         return this;
     }
@@ -100,11 +101,11 @@ public class EndpointListEvent extends ManagerEvent {
     /**
      * The outbound authentication configurations associated with this endpoint.
      */
-    public String getOutboundAuths() {
+    public @Nullable String getOutboundAuths() {
         return outboundAuths;
     }
 
-    public EndpointListEvent setOutboundAuths(String outboundAuths) {
+    public EndpointListEvent setOutboundAuths(@Nullable String outboundAuths) {
         this.outboundAuths = outboundAuths;
         return this;
     }
@@ -112,11 +113,11 @@ public class EndpointListEvent extends ManagerEvent {
     /**
      * A comma-separated list of contacts associated with this AoR.
      */
-    public String getContacts() {
+    public @Nullable String getContacts() {
         return contacts;
     }
 
-    public EndpointListEvent setContacts(String contacts) {
+    public EndpointListEvent setContacts(@Nullable String contacts) {
         this.contacts = contacts;
         return this;
     }
@@ -124,11 +125,11 @@ public class EndpointListEvent extends ManagerEvent {
     /**
      * The aggregate device state for this endpoint.
      */
-    public DeviceState getDeviceState() {
+    public @Nullable DeviceState getDeviceState() {
         return deviceState;
     }
 
-    public EndpointListEvent setDeviceState(DeviceState deviceState) {
+    public EndpointListEvent setDeviceState(@Nullable DeviceState deviceState) {
         this.deviceState = deviceState;
         return this;
     }
@@ -136,11 +137,11 @@ public class EndpointListEvent extends ManagerEvent {
     /**
      * The number of active channels associated with this endpoint.
      */
-    public Integer getActiveChannels() {
+    public @Nullable Integer getActiveChannels() {
         return activeChannels;
     }
 
-    public EndpointListEvent setActiveChannels(Integer activeChannels) {
+    public EndpointListEvent setActiveChannels(@Nullable Integer activeChannels) {
         this.activeChannels = activeChannels;
         return this;
     }

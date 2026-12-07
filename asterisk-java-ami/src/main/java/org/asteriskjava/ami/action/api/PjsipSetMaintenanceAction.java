@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskBoolean;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import static org.asteriskjava.ami.databind.utils.BooleanFormat.ON_OFF;
 
@@ -42,9 +43,9 @@ import static org.asteriskjava.ami.databind.utils.BooleanFormat.ON_OFF;
  */
 @Since({"20.20.0", "22.10.0", "23.4.0", "24.0.0"})
 public class PjsipSetMaintenanceAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String endpoint;
+    private @Nullable String endpoint;
     @AsteriskBoolean(ON_OFF)
-    private Boolean state;
+    private @Nullable Boolean state;
 
     @Override
     public String getAction() {
@@ -52,31 +53,31 @@ public class PjsipSetMaintenanceAction extends AbstractManagerAction<DefaultActi
     }
 
     @Override
-    public PjsipSetMaintenanceAction setActionId(String actionId) {
+    public PjsipSetMaintenanceAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getEndpoint() {
+    public @Nullable String getEndpoint() {
         return endpoint;
     }
 
     /**
      * The PJSIP endpoint name, or all to toggle maintenance mode for every configured endpoint.
      */
-    public PjsipSetMaintenanceAction setEndpoint(String endpoint) {
+    public PjsipSetMaintenanceAction setEndpoint(@Nullable String endpoint) {
         this.endpoint = endpoint;
         return this;
     }
 
-    public Boolean getState() {
+    public @Nullable Boolean getState() {
         return state;
     }
 
     /**
      * Desired maintenance state.
      */
-    public PjsipSetMaintenanceAction setState(Boolean state) {
+    public PjsipSetMaintenanceAction setState(@Nullable Boolean state) {
         this.state = state;
         return this;
     }

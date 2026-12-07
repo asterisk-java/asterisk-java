@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when AsyncAGI completes an AGI command.
@@ -34,17 +35,17 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("AsyncAGIExec")
 public class AsyncAgiExecEvent extends AbstractChannelEvent {
     @AsteriskName("CommandID")
-    private String commandId;
-    private String result;
+    private @Nullable String commandId;
+    private @Nullable String result;
 
     /**
      * Optional command ID sent by the AsyncAGI server to identify the command.
      */
-    public String getCommandId() {
+    public @Nullable String getCommandId() {
         return commandId;
     }
 
-    public AsyncAgiExecEvent setCommandId(String commandId) {
+    public AsyncAgiExecEvent setCommandId(@Nullable String commandId) {
         this.commandId = commandId;
         return this;
     }
@@ -52,11 +53,11 @@ public class AsyncAgiExecEvent extends AbstractChannelEvent {
     /**
      * URL encoded result string from the executed AGI command.
      */
-    public String getResult() {
+    public @Nullable String getResult() {
         return result;
     }
 
-    public AsyncAgiExecEvent setResult(String result) {
+    public AsyncAgiExecEvent setResult(@Nullable String result) {
         this.result = result;
         return this;
     }

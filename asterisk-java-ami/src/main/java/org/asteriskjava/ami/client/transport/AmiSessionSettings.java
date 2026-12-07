@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.client.transport;
 
 import org.asteriskjava.ami.action.api.AuthType;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -35,14 +36,10 @@ public record AmiSessionSettings(
         String address,
         String username,
         String secret,
-        AuthType authType,
-        Duration keepAliveInterval,
-        Duration keepAliveTimeout
+        @Nullable AuthType authType,
+        @Nullable Duration keepAliveInterval,
+        @Nullable Duration keepAliveTimeout
 ) {
-    boolean keepAlive() {
-        return keepAliveInterval != null;
-    }
-
     @Override
     public String toString() {
         return ("AmiSessionSettings[address=%s, username=%s, secret=***, authType=%s, keepAliveInterval=%s, "

@@ -22,6 +22,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.util.List;
@@ -56,28 +57,28 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.ACT
         @GeneratedEvents.Event(value = OriginateResponseEvent.class, complete = true)
 }, trigger = ACTION_FIELD, field = "Async")
 public class OriginateAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
+    private @Nullable String channel;
     @AsteriskName("Exten")
-    private String extension;
-    private String context;
-    private String priority;
-    private String application;
-    private String data;
+    private @Nullable String extension;
+    private @Nullable String context;
+    private @Nullable String priority;
+    private @Nullable String application;
+    private @Nullable String data;
     @AsteriskDuration(MILLIS)
-    private Duration timeout;
+    private @Nullable Duration timeout;
     @AsteriskName("CallerID")
-    private String callerId;
+    private @Nullable String callerId;
     @AsteriskName("Variable")
-    private Map<String, String> variables;
-    private String account;
-    private Boolean earlyMedia;
-    private Boolean async;
+    private @Nullable Map<String, String> variables;
+    private @Nullable String account;
+    private @Nullable Boolean earlyMedia;
+    private @Nullable Boolean async;
     @AsteriskCommaSeparated
-    private List<String> codecs;
-    private String channelId;
-    private String otherChannelId;
+    private @Nullable List<String> codecs;
+    private @Nullable String channelId;
+    private @Nullable String otherChannelId;
     @Since({"20.8.0", "22.0.0", "23.0.0", "24.0.0"})
-    private String preDialGoSub;
+    private @Nullable String preDialGoSub;
 
     @Override
     public String getAction() {
@@ -85,55 +86,55 @@ public class OriginateAction extends AbstractManagerAction<DefaultActionResponse
     }
 
     @Override
-    public OriginateAction setActionId(String actionId) {
+    public OriginateAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel name to call.
      */
-    public OriginateAction setChannel(String channel) {
+    public OriginateAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
     /**
      * Extension to use (requires Context and Priority).
      */
-    public OriginateAction setExtension(String extension) {
+    public OriginateAction setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * Context to use (requires Exten and Priority).
      */
-    public OriginateAction setContext(String context) {
+    public OriginateAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getPriority() {
+    public @Nullable String getPriority() {
         return priority;
     }
 
     /**
      * Priority to use (requires Exten and Context). A number or a label of the priority.
      */
-    public OriginateAction setPriority(String priority) {
+    public OriginateAction setPriority(@Nullable String priority) {
         this.priority = priority;
         return this;
     }
@@ -141,151 +142,151 @@ public class OriginateAction extends AbstractManagerAction<DefaultActionResponse
     /**
      * Priority to use (requires Exten and Context). As a number.
      */
-    public OriginateAction setPriority(Integer priority) {
+    public OriginateAction setPriority(@Nullable Integer priority) {
         this.priority = priority == null ? null : priority.toString();
         return this;
     }
 
-    public String getApplication() {
+    public @Nullable String getApplication() {
         return application;
     }
 
     /**
      * Application to execute.
      */
-    public OriginateAction setApplication(String application) {
+    public OriginateAction setApplication(@Nullable String application) {
         this.application = application;
         return this;
     }
 
-    public String getData() {
+    public @Nullable String getData() {
         return data;
     }
 
     /**
      * Data to use (requires Application).
      */
-    public OriginateAction setData(String data) {
+    public OriginateAction setData(@Nullable String data) {
         this.data = data;
         return this;
     }
 
-    public Duration getTimeout() {
+    public @Nullable Duration getTimeout() {
         return timeout;
     }
 
     /**
      * How long to wait for call to be answered (in ms.).
      */
-    public OriginateAction setTimeout(Duration timeout) {
+    public OriginateAction setTimeout(@Nullable Duration timeout) {
         this.timeout = timeout;
         return this;
     }
 
-    public String getCallerId() {
+    public @Nullable String getCallerId() {
         return callerId;
     }
 
     /**
      * Caller ID to be set on the outgoing channel.
      */
-    public OriginateAction setCallerId(String callerId) {
+    public OriginateAction setCallerId(@Nullable String callerId) {
         this.callerId = callerId;
         return this;
     }
 
-    public Map<String, String> getVariables() {
+    public @Nullable Map<String, String> getVariables() {
         return variables;
     }
 
     /**
      * Channel variable to set, multiple Variable: headers are allowed.
      */
-    public OriginateAction setVariables(Map<String, String> variables) {
+    public OriginateAction setVariables(@Nullable Map<String, String> variables) {
         this.variables = variables;
         return this;
     }
 
-    public String getAccount() {
+    public @Nullable String getAccount() {
         return account;
     }
 
     /**
      * Account code.
      */
-    public OriginateAction setAccount(String account) {
+    public OriginateAction setAccount(@Nullable String account) {
         this.account = account;
         return this;
     }
 
-    public Boolean getEarlyMedia() {
+    public @Nullable Boolean getEarlyMedia() {
         return earlyMedia;
     }
 
     /**
      * Set to true to force call bridge on early media..
      */
-    public OriginateAction setEarlyMedia(Boolean earlyMedia) {
+    public OriginateAction setEarlyMedia(@Nullable Boolean earlyMedia) {
         this.earlyMedia = earlyMedia;
         return this;
     }
 
-    public Boolean getAsync() {
+    public @Nullable Boolean getAsync() {
         return async;
     }
 
     /**
      * Set to true for fast origination.
      */
-    public OriginateAction setAsync(Boolean async) {
+    public OriginateAction setAsync(@Nullable Boolean async) {
         this.async = async;
         return this;
     }
 
-    public List<String> getCodecs() {
+    public @Nullable List<String> getCodecs() {
         return codecs;
     }
 
     /**
      * Comma-separated list of codecs to use for this call.
      */
-    public OriginateAction setCodecs(List<String> codecs) {
+    public OriginateAction setCodecs(@Nullable List<String> codecs) {
         this.codecs = codecs;
         return this;
     }
 
-    public String getChannelId() {
+    public @Nullable String getChannelId() {
         return channelId;
     }
 
     /**
      * Channel UniqueId to be set on the channel.
      */
-    public OriginateAction setChannelId(String channelId) {
+    public OriginateAction setChannelId(@Nullable String channelId) {
         this.channelId = channelId;
         return this;
     }
 
-    public String getOtherChannelId() {
+    public @Nullable String getOtherChannelId() {
         return otherChannelId;
     }
 
     /**
      * Channel UniqueId to be set on the second local channel.
      */
-    public OriginateAction setOtherChannelId(String otherChannelId) {
+    public OriginateAction setOtherChannelId(@Nullable String otherChannelId) {
         this.otherChannelId = otherChannelId;
         return this;
     }
 
-    public String getPreDialGoSub() {
+    public @Nullable String getPreDialGoSub() {
         return preDialGoSub;
     }
 
     /**
      * PreDialGoSub Context,Extension,Priority to set options/headers needed before start the outgoing extension.
      */
-    public OriginateAction setPreDialGoSub(String preDialGoSub) {
+    public OriginateAction setPreDialGoSub(@Nullable String preDialGoSub) {
         this.preDialGoSub = preDialGoSub;
         return this;
     }

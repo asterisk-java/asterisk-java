@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.AgentsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.AbstractChannelEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 
@@ -29,13 +30,13 @@ import java.time.Instant;
  * @since 4.0.0
  */
 public class AgentsEvent extends AbstractChannelEvent {
-    private String agent;
-    private String name;
-    private AgentStatus status;
-    private Instant loggedInTime;
+    private @Nullable String agent;
+    private @Nullable String name;
+    private @Nullable AgentStatus status;
+    private @Nullable Instant loggedInTime;
     @AsteriskName("TalkingToChan")
-    private String talkingToChannel;
-    private Instant callStarted;
+    private @Nullable String talkingToChannel;
+    private @Nullable Instant callStarted;
 
     public enum AgentStatus {
         AGENT_LOGGEDOFF,
@@ -47,11 +48,11 @@ public class AgentsEvent extends AbstractChannelEvent {
     /**
      * Agent ID of the agent.
      */
-    public String getAgent() {
+    public @Nullable String getAgent() {
         return agent;
     }
 
-    public AgentsEvent setAgent(String agent) {
+    public AgentsEvent setAgent(@Nullable String agent) {
         this.agent = agent;
         return this;
     }
@@ -59,11 +60,11 @@ public class AgentsEvent extends AbstractChannelEvent {
     /**
      * User friendly name of the agent.
      */
-    public String getName() {
+    public @Nullable String getName() {
         return name;
     }
 
-    public AgentsEvent setName(String name) {
+    public AgentsEvent setName(@Nullable String name) {
         this.name = name;
         return this;
     }
@@ -71,11 +72,11 @@ public class AgentsEvent extends AbstractChannelEvent {
     /**
      * Current status of the agent.
      */
-    public AgentStatus getStatus() {
+    public @Nullable AgentStatus getStatus() {
         return status;
     }
 
-    public AgentsEvent setStatus(AgentStatus status) {
+    public AgentsEvent setStatus(@Nullable AgentStatus status) {
         this.status = status;
         return this;
     }
@@ -83,11 +84,11 @@ public class AgentsEvent extends AbstractChannelEvent {
     /**
      * Epoch time when the agent logged in.
      */
-    public Instant getLoggedInTime() {
+    public @Nullable Instant getLoggedInTime() {
         return loggedInTime;
     }
 
-    public AgentsEvent setLoggedInTime(Instant loggedInTime) {
+    public AgentsEvent setLoggedInTime(@Nullable Instant loggedInTime) {
         this.loggedInTime = loggedInTime;
         return this;
     }
@@ -95,11 +96,11 @@ public class AgentsEvent extends AbstractChannelEvent {
     /**
      * BRIDGEPEER value on agent channel.
      */
-    public String getTalkingToChannel() {
+    public @Nullable String getTalkingToChannel() {
         return talkingToChannel;
     }
 
-    public AgentsEvent setTalkingToChannel(String talkingToChannel) {
+    public AgentsEvent setTalkingToChannel(@Nullable String talkingToChannel) {
         this.talkingToChannel = talkingToChannel;
         return this;
     }
@@ -107,11 +108,11 @@ public class AgentsEvent extends AbstractChannelEvent {
     /**
      * Epoch time when the agent started talking with the caller.
      */
-    public Instant getCallStarted() {
+    public @Nullable Instant getCallStarted() {
         return callStarted;
     }
 
-    public AgentsEvent setCallStarted(Instant callStarted) {
+    public AgentsEvent setCallStarted(@Nullable Instant callStarted) {
         this.callStarted = callStarted;
         return this;
     }

@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.PjsipShowEndpointAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -32,51 +33,51 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  * @since 4.0.0
  */
 public class TransportDetailEvent extends ManagerEvent {
-    private String objectType;
-    private String objectName;
-    private String externalSignalingHostname;
+    private @Nullable String objectType;
+    private @Nullable String objectName;
+    private @Nullable String externalSignalingHostname;
     @AsteriskDuration(MILLIS)
-    private Duration websocketWriteTimeout;
-    private Integer cos;
-    private Boolean tcpKeepaliveEnable;
-    private String protocol;
-    private Boolean symmetricTransport;
-    private String domain;
-    private Boolean verifyServer;
-    private String localNet;
-    private String bind;
-    private Boolean allowWildcardCerts;
+    private @Nullable Duration websocketWriteTimeout;
+    private @Nullable Integer cos;
+    private @Nullable Boolean tcpKeepaliveEnable;
+    private @Nullable String protocol;
+    private @Nullable Boolean symmetricTransport;
+    private @Nullable String domain;
+    private @Nullable Boolean verifyServer;
+    private @Nullable String localNet;
+    private @Nullable String bind;
+    private @Nullable Boolean allowWildcardCerts;
     @AsteriskDuration
-    private Duration tcpKeepaliveIntervalTime;
-    private Integer asyncOperations;
-    private String externalMediaAddress;
-    private String method;
-    private String externalSignalingAddress;
-    private Boolean requireClientCert;
+    private @Nullable Duration tcpKeepaliveIntervalTime;
+    private @Nullable Integer asyncOperations;
+    private @Nullable String externalMediaAddress;
+    private @Nullable String method;
+    private @Nullable String externalSignalingAddress;
+    private @Nullable Boolean requireClientCert;
     @AsteriskDuration
-    private Duration tcpKeepaliveIdleTime;
-    private Integer tos;
-    private String caListPath;
-    private String cipher;
-    private String certFile;
-    private Integer externalSignalingPort;
-    private String password;
-    private Boolean allowReload;
-    private Boolean verifyClient;
-    private Integer tcpKeepaliveProbeCount;
+    private @Nullable Duration tcpKeepaliveIdleTime;
+    private @Nullable Integer tos;
+    private @Nullable String caListPath;
+    private @Nullable String cipher;
+    private @Nullable String certFile;
+    private @Nullable Integer externalSignalingPort;
+    private @Nullable String password;
+    private @Nullable Boolean allowReload;
+    private @Nullable Boolean verifyClient;
+    private @Nullable Integer tcpKeepaliveProbeCount;
     @AsteriskName("PrivKeyFile")
-    private String privateKeyFile;
-    private String caListFile;
-    private String endpointName;
+    private @Nullable String privateKeyFile;
+    private @Nullable String caListFile;
+    private @Nullable String endpointName;
 
     /**
      * The object's type.
      */
-    public String getObjectType() {
+    public @Nullable String getObjectType() {
         return objectType;
     }
 
-    public TransportDetailEvent setObjectType(String objectType) {
+    public TransportDetailEvent setObjectType(@Nullable String objectType) {
         this.objectType = objectType;
         return this;
     }
@@ -84,11 +85,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * The name of this object.
      */
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public TransportDetailEvent setObjectName(String objectName) {
+    public TransportDetailEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
@@ -96,11 +97,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Value to use in SIP Contact and Via headers as hostname.
      */
-    public String getExternalSignalingHostname() {
+    public @Nullable String getExternalSignalingHostname() {
         return externalSignalingHostname;
     }
 
-    public TransportDetailEvent setExternalSignalingHostname(String externalSignalingHostname) {
+    public TransportDetailEvent setExternalSignalingHostname(@Nullable String externalSignalingHostname) {
         this.externalSignalingHostname = externalSignalingHostname;
         return this;
     }
@@ -108,11 +109,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * The timeout (in milliseconds) to set on WebSocket connections.
      */
-    public Duration getWebsocketWriteTimeout() {
+    public @Nullable Duration getWebsocketWriteTimeout() {
         return websocketWriteTimeout;
     }
 
-    public TransportDetailEvent setWebsocketWriteTimeout(Duration websocketWriteTimeout) {
+    public TransportDetailEvent setWebsocketWriteTimeout(@Nullable Duration websocketWriteTimeout) {
         this.websocketWriteTimeout = websocketWriteTimeout;
         return this;
     }
@@ -120,11 +121,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Enable COS for the signalling sent over this transport.
      */
-    public Integer getCos() {
+    public @Nullable Integer getCos() {
         return cos;
     }
 
-    public TransportDetailEvent setCos(Integer cos) {
+    public TransportDetailEvent setCos(@Nullable Integer cos) {
         this.cos = cos;
         return this;
     }
@@ -132,11 +133,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Enable TCP keepalive.
      */
-    public Boolean getTcpKeepaliveEnable() {
+    public @Nullable Boolean getTcpKeepaliveEnable() {
         return tcpKeepaliveEnable;
     }
 
-    public TransportDetailEvent setTcpKeepaliveEnable(Boolean tcpKeepaliveEnable) {
+    public TransportDetailEvent setTcpKeepaliveEnable(@Nullable Boolean tcpKeepaliveEnable) {
         this.tcpKeepaliveEnable = tcpKeepaliveEnable;
         return this;
     }
@@ -144,11 +145,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Protocol to use for SIP traffic.
      */
-    public String getProtocol() {
+    public @Nullable String getProtocol() {
         return protocol;
     }
 
-    public TransportDetailEvent setProtocol(String protocol) {
+    public TransportDetailEvent setProtocol(@Nullable String protocol) {
         this.protocol = protocol;
         return this;
     }
@@ -156,11 +157,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Use the same transport for outgoing requests as incoming ones.
      */
-    public Boolean getSymmetricTransport() {
+    public @Nullable Boolean getSymmetricTransport() {
         return symmetricTransport;
     }
 
-    public TransportDetailEvent setSymmetricTransport(Boolean symmetricTransport) {
+    public TransportDetailEvent setSymmetricTransport(@Nullable Boolean symmetricTransport) {
         this.symmetricTransport = symmetricTransport;
         return this;
     }
@@ -168,11 +169,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Domain the transport comes from.
      */
-    public String getDomain() {
+    public @Nullable String getDomain() {
         return domain;
     }
 
-    public TransportDetailEvent setDomain(String domain) {
+    public TransportDetailEvent setDomain(@Nullable String domain) {
         this.domain = domain;
         return this;
     }
@@ -180,11 +181,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Require verification of server certificate (TLS ONLY, not WSS).
      */
-    public Boolean getVerifyServer() {
+    public @Nullable Boolean getVerifyServer() {
         return verifyServer;
     }
 
-    public TransportDetailEvent setVerifyServer(Boolean verifyServer) {
+    public TransportDetailEvent setVerifyServer(@Nullable Boolean verifyServer) {
         this.verifyServer = verifyServer;
         return this;
     }
@@ -192,11 +193,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Network to consider local (used for NAT purposes).
      */
-    public String getLocalNet() {
+    public @Nullable String getLocalNet() {
         return localNet;
     }
 
-    public TransportDetailEvent setLocalNet(String localNet) {
+    public TransportDetailEvent setLocalNet(@Nullable String localNet) {
         this.localNet = localNet;
         return this;
     }
@@ -204,11 +205,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * IP Address and optional port to bind to for this transport.
      */
-    public String getBind() {
+    public @Nullable String getBind() {
         return bind;
     }
 
-    public TransportDetailEvent setBind(String bind) {
+    public TransportDetailEvent setBind(@Nullable String bind) {
         this.bind = bind;
         return this;
     }
@@ -216,11 +217,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Allow use of wildcards in certificates (TLS ONLY).
      */
-    public Boolean getAllowWildcardCerts() {
+    public @Nullable Boolean getAllowWildcardCerts() {
         return allowWildcardCerts;
     }
 
-    public TransportDetailEvent setAllowWildcardCerts(Boolean allowWildcardCerts) {
+    public TransportDetailEvent setAllowWildcardCerts(@Nullable Boolean allowWildcardCerts) {
         this.allowWildcardCerts = allowWildcardCerts;
         return this;
     }
@@ -228,20 +229,20 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Interval between TCP keepalive probes.
      */
-    public Duration getTcpKeepaliveIntervalTime() {
+    public @Nullable Duration getTcpKeepaliveIntervalTime() {
         return tcpKeepaliveIntervalTime;
     }
 
-    public TransportDetailEvent setTcpKeepaliveIntervalTime(Duration tcpKeepaliveIntervalTime) {
+    public TransportDetailEvent setTcpKeepaliveIntervalTime(@Nullable Duration tcpKeepaliveIntervalTime) {
         this.tcpKeepaliveIntervalTime = tcpKeepaliveIntervalTime;
         return this;
     }
 
-    public Integer getAsyncOperations() {
+    public @Nullable Integer getAsyncOperations() {
         return asyncOperations;
     }
 
-    public TransportDetailEvent setAsyncOperations(Integer asyncOperations) {
+    public TransportDetailEvent setAsyncOperations(@Nullable Integer asyncOperations) {
         this.asyncOperations = asyncOperations;
         return this;
     }
@@ -249,11 +250,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * External IP address to use in RTP handling.
      */
-    public String getExternalMediaAddress() {
+    public @Nullable String getExternalMediaAddress() {
         return externalMediaAddress;
     }
 
-    public TransportDetailEvent setExternalMediaAddress(String externalMediaAddress) {
+    public TransportDetailEvent setExternalMediaAddress(@Nullable String externalMediaAddress) {
         this.externalMediaAddress = externalMediaAddress;
         return this;
     }
@@ -261,11 +262,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Method of SSL transport (TLS ONLY, not WSS).
      */
-    public String getMethod() {
+    public @Nullable String getMethod() {
         return method;
     }
 
-    public TransportDetailEvent setMethod(String method) {
+    public TransportDetailEvent setMethod(@Nullable String method) {
         this.method = method;
         return this;
     }
@@ -273,11 +274,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * External address for SIP signalling.
      */
-    public String getExternalSignalingAddress() {
+    public @Nullable String getExternalSignalingAddress() {
         return externalSignalingAddress;
     }
 
-    public TransportDetailEvent setExternalSignalingAddress(String externalSignalingAddress) {
+    public TransportDetailEvent setExternalSignalingAddress(@Nullable String externalSignalingAddress) {
         this.externalSignalingAddress = externalSignalingAddress;
         return this;
     }
@@ -285,11 +286,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Require client certificate (TLS ONLY, not WSS).
      */
-    public Boolean getRequireClientCert() {
+    public @Nullable Boolean getRequireClientCert() {
         return requireClientCert;
     }
 
-    public TransportDetailEvent setRequireClientCert(Boolean requireClientCert) {
+    public TransportDetailEvent setRequireClientCert(@Nullable Boolean requireClientCert) {
         this.requireClientCert = requireClientCert;
         return this;
     }
@@ -297,11 +298,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Idle time before the first TCP keepalive probe is sent.
      */
-    public Duration getTcpKeepaliveIdleTime() {
+    public @Nullable Duration getTcpKeepaliveIdleTime() {
         return tcpKeepaliveIdleTime;
     }
 
-    public TransportDetailEvent setTcpKeepaliveIdleTime(Duration tcpKeepaliveIdleTime) {
+    public TransportDetailEvent setTcpKeepaliveIdleTime(@Nullable Duration tcpKeepaliveIdleTime) {
         this.tcpKeepaliveIdleTime = tcpKeepaliveIdleTime;
         return this;
     }
@@ -309,11 +310,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Enable TOS for the signalling sent over this transport.
      */
-    public Integer getTos() {
+    public @Nullable Integer getTos() {
         return tos;
     }
 
-    public TransportDetailEvent setTos(Integer tos) {
+    public TransportDetailEvent setTos(@Nullable Integer tos) {
         this.tos = tos;
         return this;
     }
@@ -321,11 +322,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Path to directory containing a list of certificates to read (TLS ONLY, not WSS).
      */
-    public String getCaListPath() {
+    public @Nullable String getCaListPath() {
         return caListPath;
     }
 
-    public TransportDetailEvent setCaListPath(String caListPath) {
+    public TransportDetailEvent setCaListPath(@Nullable String caListPath) {
         this.caListPath = caListPath;
         return this;
     }
@@ -333,11 +334,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Preferred cryptography cipher names (TLS ONLY, not WSS).
      */
-    public String getCipher() {
+    public @Nullable String getCipher() {
         return cipher;
     }
 
-    public TransportDetailEvent setCipher(String cipher) {
+    public TransportDetailEvent setCipher(@Nullable String cipher) {
         this.cipher = cipher;
         return this;
     }
@@ -345,11 +346,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Certificate file for endpoint (TLS ONLY, not WSS).
      */
-    public String getCertFile() {
+    public @Nullable String getCertFile() {
         return certFile;
     }
 
-    public TransportDetailEvent setCertFile(String certFile) {
+    public TransportDetailEvent setCertFile(@Nullable String certFile) {
         this.certFile = certFile;
         return this;
     }
@@ -357,11 +358,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * External port for SIP signalling.
      */
-    public Integer getExternalSignalingPort() {
+    public @Nullable Integer getExternalSignalingPort() {
         return externalSignalingPort;
     }
 
-    public TransportDetailEvent setExternalSignalingPort(Integer externalSignalingPort) {
+    public TransportDetailEvent setExternalSignalingPort(@Nullable Integer externalSignalingPort) {
         this.externalSignalingPort = externalSignalingPort;
         return this;
     }
@@ -369,11 +370,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Password required for transport.
      */
-    public String getPassword() {
+    public @Nullable String getPassword() {
         return password;
     }
 
-    public TransportDetailEvent setPassword(String password) {
+    public TransportDetailEvent setPassword(@Nullable String password) {
         this.password = password;
         return this;
     }
@@ -381,11 +382,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Allow this transport to be reloaded.
      */
-    public Boolean getAllowReload() {
+    public @Nullable Boolean getAllowReload() {
         return allowReload;
     }
 
-    public TransportDetailEvent setAllowReload(Boolean allowReload) {
+    public TransportDetailEvent setAllowReload(@Nullable Boolean allowReload) {
         this.allowReload = allowReload;
         return this;
     }
@@ -393,11 +394,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Require verification of client certificate (TLS ONLY, not WSS).
      */
-    public Boolean getVerifyClient() {
+    public @Nullable Boolean getVerifyClient() {
         return verifyClient;
     }
 
-    public TransportDetailEvent setVerifyClient(Boolean verifyClient) {
+    public TransportDetailEvent setVerifyClient(@Nullable Boolean verifyClient) {
         this.verifyClient = verifyClient;
         return this;
     }
@@ -405,11 +406,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Maximum number of TCP keepalive probes.
      */
-    public Integer getTcpKeepaliveProbeCount() {
+    public @Nullable Integer getTcpKeepaliveProbeCount() {
         return tcpKeepaliveProbeCount;
     }
 
-    public TransportDetailEvent setTcpKeepaliveProbeCount(Integer tcpKeepaliveProbeCount) {
+    public TransportDetailEvent setTcpKeepaliveProbeCount(@Nullable Integer tcpKeepaliveProbeCount) {
         this.tcpKeepaliveProbeCount = tcpKeepaliveProbeCount;
         return this;
     }
@@ -417,11 +418,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * Private key file (TLS ONLY, not WSS).
      */
-    public String getPrivateKeyFile() {
+    public @Nullable String getPrivateKeyFile() {
         return privateKeyFile;
     }
 
-    public TransportDetailEvent setPrivateKeyFile(String privateKeyFile) {
+    public TransportDetailEvent setPrivateKeyFile(@Nullable String privateKeyFile) {
         this.privateKeyFile = privateKeyFile;
         return this;
     }
@@ -429,11 +430,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * File containing a list of certificates to read (TLS ONLY, not WSS).
      */
-    public String getCaListFile() {
+    public @Nullable String getCaListFile() {
         return caListFile;
     }
 
-    public TransportDetailEvent setCaListFile(String caListFile) {
+    public TransportDetailEvent setCaListFile(@Nullable String caListFile) {
         this.caListFile = caListFile;
         return this;
     }
@@ -441,11 +442,11 @@ public class TransportDetailEvent extends ManagerEvent {
     /**
      * The name of the endpoint associated with this information.
      */
-    public String getEndpointName() {
+    public @Nullable String getEndpointName() {
         return endpointName;
     }
 
-    public TransportDetailEvent setEndpointName(String endpointName) {
+    public TransportDetailEvent setEndpointName(@Nullable String endpointName) {
         this.endpointName = endpointName;
         return this;
     }

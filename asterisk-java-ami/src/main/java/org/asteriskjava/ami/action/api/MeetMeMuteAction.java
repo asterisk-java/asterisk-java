@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Mute a Meetme user.
@@ -34,9 +35,9 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class MeetMeMuteAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskName("Meetme")
-    private String meetMe;
+    private @Nullable String meetMe;
     @AsteriskName("Usernum")
-    private Integer userNumber;
+    private @Nullable Integer userNumber;
 
     @Override
     public String getAction() {
@@ -44,25 +45,25 @@ public class MeetMeMuteAction extends AbstractManagerAction<DefaultActionRespons
     }
 
     @Override
-    public MeetMeMuteAction setActionId(String actionId) {
+    public MeetMeMuteAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getMeetMe() {
+    public @Nullable String getMeetMe() {
         return meetMe;
     }
 
-    public MeetMeMuteAction setMeetMe(String meetMe) {
+    public MeetMeMuteAction setMeetMe(@Nullable String meetMe) {
         this.meetMe = meetMe;
         return this;
     }
 
-    public Integer getUserNumber() {
+    public @Nullable Integer getUserNumber() {
         return userNumber;
     }
 
-    public MeetMeMuteAction setUserNumber(Integer userNumber) {
+    public MeetMeMuteAction setUserNumber(@Nullable Integer userNumber) {
         this.userNumber = userNumber;
         return this;
     }

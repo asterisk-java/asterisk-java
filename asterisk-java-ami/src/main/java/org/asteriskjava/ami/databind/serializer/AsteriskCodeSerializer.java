@@ -17,6 +17,7 @@ package org.asteriskjava.ami.databind.serializer;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import org.asteriskjava.core.AsteriskCode;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.core.JsonGenerator;
 import tools.jackson.databind.BeanDescription;
 import tools.jackson.databind.JavaType;
@@ -49,7 +50,7 @@ public class AsteriskCodeSerializer extends StdSerializer<AsteriskCode> {
         private static final AsteriskCodeSerializer SERIALIZER = new AsteriskCodeSerializer();
 
         @Override
-        public ValueSerializer<?> findEnumSerializer(SerializationConfig config, JavaType type,
+        public @Nullable ValueSerializer<?> findEnumSerializer(SerializationConfig config, JavaType type,
                                                      BeanDescription.Supplier beanDescRef, JsonFormat.Value formatOverrides) {
             return AsteriskCode.class.isAssignableFrom(type.getRawClass()) ? SERIALIZER : null;
         }

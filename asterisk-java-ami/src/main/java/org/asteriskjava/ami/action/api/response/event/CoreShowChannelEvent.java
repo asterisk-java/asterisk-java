@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.CoreShowChannelsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.event.api.AbstractChannelEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -29,20 +30,20 @@ import java.time.Duration;
  * @since 4.0.0
  */
 public class CoreShowChannelEvent extends AbstractChannelEvent {
-    private String application;
-    private String applicationData;
+    private @Nullable String application;
+    private @Nullable String applicationData;
     @AsteriskDuration
-    private Duration duration;
-    private String bridgeId;
+    private @Nullable Duration duration;
+    private @Nullable String bridgeId;
 
     /**
      * Application currently executing on the channel.
      */
-    public String getApplication() {
+    public @Nullable String getApplication() {
         return application;
     }
 
-    public CoreShowChannelEvent setApplication(String application) {
+    public CoreShowChannelEvent setApplication(@Nullable String application) {
         this.application = application;
         return this;
     }
@@ -50,11 +51,11 @@ public class CoreShowChannelEvent extends AbstractChannelEvent {
     /**
      * Data given to the currently executing application.
      */
-    public String getApplicationData() {
+    public @Nullable String getApplicationData() {
         return applicationData;
     }
 
-    public CoreShowChannelEvent setApplicationData(String applicationData) {
+    public CoreShowChannelEvent setApplicationData(@Nullable String applicationData) {
         this.applicationData = applicationData;
         return this;
     }
@@ -62,11 +63,11 @@ public class CoreShowChannelEvent extends AbstractChannelEvent {
     /**
      * The amount of time the channel has existed.
      */
-    public Duration getDuration() {
+    public @Nullable Duration getDuration() {
         return duration;
     }
 
-    public CoreShowChannelEvent setDuration(Duration duration) {
+    public CoreShowChannelEvent setDuration(@Nullable Duration duration) {
         this.duration = duration;
         return this;
     }
@@ -74,11 +75,11 @@ public class CoreShowChannelEvent extends AbstractChannelEvent {
     /**
      * Identifier of the bridge the channel is in, may be empty if not in one.
      */
-    public String getBridgeId() {
+    public @Nullable String getBridgeId() {
         return bridgeId;
     }
 
-    public CoreShowChannelEvent setBridgeId(String bridgeId) {
+    public CoreShowChannelEvent setBridgeId(@Nullable String bridgeId) {
         this.bridgeId = bridgeId;
         return this;
     }

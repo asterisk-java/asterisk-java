@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.AuthDetailEvent;
 import org.asteriskjava.ami.action.api.response.event.OutboundRegistrationDetailCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.OutboundRegistrationDetailEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Lists PJSIP outbound registrations.
@@ -51,7 +52,7 @@ public class PjsipShowRegistrationsOutboundAction extends AbstractManagerAction<
     }
 
     @Override
-    public PjsipShowRegistrationsOutboundAction setActionId(String actionId) {
+    public PjsipShowRegistrationsOutboundAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

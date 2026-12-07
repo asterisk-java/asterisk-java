@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.DeviceEntryEvent;
 import org.asteriskjava.ami.action.api.response.event.DeviceListCompleteEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List SKINNY devices (text format).
@@ -47,7 +48,7 @@ public class SkinnyDevicesAction extends AbstractManagerAction<EventListActionRe
     }
 
     @Override
-    public SkinnyDevicesAction setActionId(String actionId) {
+    public SkinnyDevicesAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

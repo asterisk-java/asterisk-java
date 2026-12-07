@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Set the file used for PRI debug message output.
@@ -34,7 +35,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class PriDebugFileSetAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String file;
+    private @Nullable String file;
 
     @Override
     public String getAction() {
@@ -42,19 +43,19 @@ public class PriDebugFileSetAction extends AbstractManagerAction<DefaultActionRe
     }
 
     @Override
-    public PriDebugFileSetAction setActionId(String actionId) {
+    public PriDebugFileSetAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getFile() {
+    public @Nullable String getFile() {
         return file;
     }
 
     /**
      * Path of file to write debug output.
      */
-    public PriDebugFileSetAction setFile(String file) {
+    public PriDebugFileSetAction setFile(@Nullable String file) {
         this.file = file;
         return this;
     }

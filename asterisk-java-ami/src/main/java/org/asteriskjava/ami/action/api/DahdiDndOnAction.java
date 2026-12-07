@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Toggle DAHDI channel Do Not Disturb status ON.
@@ -36,7 +37,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class DahdiDndOnAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskName("DAHDIChannel")
-    private Integer dahdiChannel;
+    private @Nullable Integer dahdiChannel;
 
     @Override
     public String getAction() {
@@ -44,19 +45,19 @@ public class DahdiDndOnAction extends AbstractManagerAction<DefaultActionRespons
     }
 
     @Override
-    public DahdiDndOnAction setActionId(String actionId) {
+    public DahdiDndOnAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public Integer getDahdiChannel() {
+    public @Nullable Integer getDahdiChannel() {
         return dahdiChannel;
     }
 
     /**
      * DAHDI channel number to set DND on.
      */
-    public DahdiDndOnAction setDahdiChannel(Integer dahdiChannel) {
+    public DahdiDndOnAction setDahdiChannel(@Nullable Integer dahdiChannel) {
         this.dahdiChannel = dahdiChannel;
         return this;
     }

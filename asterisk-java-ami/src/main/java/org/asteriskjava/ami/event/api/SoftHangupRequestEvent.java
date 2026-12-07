@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.core.HangupCause;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a soft hangup is requested with a specific cause code.
@@ -34,16 +35,16 @@ import org.asteriskjava.core.HangupCause;
  * @since 1.0.0
  */
 public class SoftHangupRequestEvent extends AbstractChannelEvent {
-    private HangupCause cause;
+    private @Nullable HangupCause cause;
 
     /**
      * A numeric cause code for why the channel was hung up.
      */
-    public HangupCause getCause() {
+    public @Nullable HangupCause getCause() {
         return cause;
     }
 
-    public SoftHangupRequestEvent setCause(HangupCause cause) {
+    public SoftHangupRequestEvent setCause(@Nullable HangupCause cause) {
         this.cause = cause;
         return this;
     }

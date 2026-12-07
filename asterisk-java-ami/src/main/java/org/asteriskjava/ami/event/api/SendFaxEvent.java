@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a send fax operation has completed.
@@ -35,22 +36,22 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("SendFAX")
 public class SendFaxEvent extends AbstractChannelEvent {
     @AsteriskName("LocalStationID")
-    private String localStationId;
+    private @Nullable String localStationId;
     @AsteriskName("RemoteStationID")
-    private String remoteStationId;
-    private Integer pagesTransferred;
-    private String resolution;
-    private Integer transferRate;
-    private String fileName;
+    private @Nullable String remoteStationId;
+    private @Nullable Integer pagesTransferred;
+    private @Nullable String resolution;
+    private @Nullable Integer transferRate;
+    private @Nullable String fileName;
 
     /**
      * The value of the LOCALSTATIONID channel variable.
      */
-    public String getLocalStationId() {
+    public @Nullable String getLocalStationId() {
         return localStationId;
     }
 
-    public SendFaxEvent setLocalStationId(String localStationId) {
+    public SendFaxEvent setLocalStationId(@Nullable String localStationId) {
         this.localStationId = localStationId;
         return this;
     }
@@ -58,11 +59,11 @@ public class SendFaxEvent extends AbstractChannelEvent {
     /**
      * The value of the REMOTESTATIONID channel variable.
      */
-    public String getRemoteStationId() {
+    public @Nullable String getRemoteStationId() {
         return remoteStationId;
     }
 
-    public SendFaxEvent setRemoteStationId(String remoteStationId) {
+    public SendFaxEvent setRemoteStationId(@Nullable String remoteStationId) {
         this.remoteStationId = remoteStationId;
         return this;
     }
@@ -70,11 +71,11 @@ public class SendFaxEvent extends AbstractChannelEvent {
     /**
      * The number of pages that have been transferred.
      */
-    public Integer getPagesTransferred() {
+    public @Nullable Integer getPagesTransferred() {
         return pagesTransferred;
     }
 
-    public SendFaxEvent setPagesTransferred(Integer pagesTransferred) {
+    public SendFaxEvent setPagesTransferred(@Nullable Integer pagesTransferred) {
         this.pagesTransferred = pagesTransferred;
         return this;
     }
@@ -82,11 +83,11 @@ public class SendFaxEvent extends AbstractChannelEvent {
     /**
      * The negotiated resolution.
      */
-    public String getResolution() {
+    public @Nullable String getResolution() {
         return resolution;
     }
 
-    public SendFaxEvent setResolution(String resolution) {
+    public SendFaxEvent setResolution(@Nullable String resolution) {
         this.resolution = resolution;
         return this;
     }
@@ -94,11 +95,11 @@ public class SendFaxEvent extends AbstractChannelEvent {
     /**
      * The negotiated transfer rate.
      */
-    public Integer getTransferRate() {
+    public @Nullable Integer getTransferRate() {
         return transferRate;
     }
 
-    public SendFaxEvent setTransferRate(Integer transferRate) {
+    public SendFaxEvent setTransferRate(@Nullable Integer transferRate) {
         this.transferRate = transferRate;
         return this;
     }
@@ -106,11 +107,11 @@ public class SendFaxEvent extends AbstractChannelEvent {
     /**
      * The files being affected by the fax operation.
      */
-    public String getFileName() {
+    public @Nullable String getFileName() {
         return fileName;
     }
 
-    public SendFaxEvent setFileName(String fileName) {
+    public SendFaxEvent setFileName(@Nullable String fileName) {
         this.fileName = fileName;
         return this;
     }

@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.client;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * A change of the {@link AmiConnectionState} of an {@link AmiClient}.
  *
@@ -24,5 +26,6 @@ package org.asteriskjava.ami.client;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public record AmiConnectionStateChange(AmiConnectionState previous, AmiConnectionState current, Throwable cause) {
+public record AmiConnectionStateChange(AmiConnectionState previous, AmiConnectionState current,
+        @Nullable Throwable cause) {
 }

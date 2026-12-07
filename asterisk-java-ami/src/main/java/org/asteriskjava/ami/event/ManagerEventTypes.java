@@ -269,6 +269,7 @@ import org.asteriskjava.ami.event.api.UserEvent;
 import org.asteriskjava.ami.event.api.VarSetEvent;
 import org.asteriskjava.ami.event.api.VoicemailPasswordChangeEvent;
 import org.asteriskjava.ami.event.api.WinkEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -551,7 +552,7 @@ public final class ManagerEventTypes {
     /**
      * The class of the event with the given name, {@link UnknownEvent} for a name without a class.
      */
-    public static Class<? extends ManagerEvent> forName(String eventName) {
+    public static Class<? extends ManagerEvent> forName(@Nullable String eventName) {
         if (eventName == null) {
             return UnknownEvent.class;
         }
@@ -565,7 +566,7 @@ public final class ManagerEventTypes {
     /**
      * The event name of the given class, {@code null} for a class that is not an AMI event of this library.
      */
-    public static String nameOf(Class<? extends ManagerEvent> type) {
+    public static @Nullable String nameOf(Class<? extends ManagerEvent> type) {
         return NAMES.get(type);
     }
 

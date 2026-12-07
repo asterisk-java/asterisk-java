@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a request used an authentication method not allowed by the service.
  * <p>
@@ -31,16 +33,16 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class AuthMethodNotAllowedEvent extends AbstractSecurityEvent {
-    private String authMethod;
+    private @Nullable String authMethod;
 
     /**
      * The authentication method attempted.
      */
-    public String getAuthMethod() {
+    public @Nullable String getAuthMethod() {
         return authMethod;
     }
 
-    public AuthMethodNotAllowedEvent setAuthMethod(String authMethod) {
+    public AuthMethodNotAllowedEvent setAuthMethod(@Nullable String authMethod) {
         this.authMethod = authMethod;
         return this;
     }

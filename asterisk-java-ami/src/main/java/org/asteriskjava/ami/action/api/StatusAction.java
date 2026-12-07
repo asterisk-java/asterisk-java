@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.StatusCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.StatusEvent;
 import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -45,10 +46,10 @@ import java.util.List;
         @GeneratedEvents.Event(value = StatusCompleteEvent.class, complete = true)
 })
 public class StatusAction extends AbstractManagerAction<EventListActionResponse> {
-    private String channel;
+    private @Nullable String channel;
     @AsteriskCommaSeparated
-    private List<String> variables;
-    private Boolean allVariables;
+    private @Nullable List<String> variables;
+    private @Nullable Boolean allVariables;
 
     @Override
     public String getAction() {
@@ -56,43 +57,43 @@ public class StatusAction extends AbstractManagerAction<EventListActionResponse>
     }
 
     @Override
-    public StatusAction setActionId(String actionId) {
+    public StatusAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * The name of the channel to query for status.
      */
-    public StatusAction setChannel(String channel) {
+    public StatusAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public List<String> getVariables() {
+    public @Nullable List<String> getVariables() {
         return variables;
     }
 
     /**
      * Comma , separated list of variable to include.
      */
-    public StatusAction setVariables(List<String> variables) {
+    public StatusAction setVariables(@Nullable List<String> variables) {
         this.variables = variables;
         return this;
     }
 
-    public Boolean getAllVariables() {
+    public @Nullable Boolean getAllVariables() {
         return allVariables;
     }
 
     /**
      * If set to "true", the Status event will include all channel variables for the requested channel(s).
      */
-    public StatusAction setAllVariables(Boolean allVariables) {
+    public StatusAction setAllVariables(@Nullable Boolean allVariables) {
         this.allVariables = allVariables;
         return this;
     }

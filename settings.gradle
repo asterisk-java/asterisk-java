@@ -21,6 +21,8 @@ dependencyResolutionManagement {
             library('netty-transport', 'io.netty:netty-transport:4.2.21.Final')
 
             library('errorprone-core', 'com.google.errorprone:error_prone_core:2.53.0')
+            library('nullaway', 'com.uber.nullaway:nullaway:0.14.4')
+            library('jspecify', 'org.jspecify:jspecify:1.0.1')
 
             library('jackson-databind', 'tools.jackson.core:jackson-databind:3.3.0')
 

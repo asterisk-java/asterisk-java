@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a logging channel is re-enabled after a reload operation.
  * <p>
@@ -31,36 +33,36 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class LogChannelEvent extends ManagerEvent {
-    private String channel;
-    private Boolean enabled;
-    private String reason;
+    private @Nullable String channel;
+    private @Nullable Boolean enabled;
+    private @Nullable String reason;
 
     /**
      * The name of the logging channel.
      */
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
-    public LogChannelEvent setChannel(String channel) {
+    public LogChannelEvent setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public Boolean getEnabled() {
+    public @Nullable Boolean getEnabled() {
         return enabled;
     }
 
-    public LogChannelEvent setEnabled(Boolean enabled) {
+    public LogChannelEvent setEnabled(@Nullable Boolean enabled) {
         this.enabled = enabled;
         return this;
     }
 
-    public String getReason() {
+    public @Nullable String getReason() {
         return reason;
     }
 
-    public LogChannelEvent setReason(String reason) {
+    public LogChannelEvent setReason(@Nullable String reason) {
         this.reason = reason;
         return this;
     }

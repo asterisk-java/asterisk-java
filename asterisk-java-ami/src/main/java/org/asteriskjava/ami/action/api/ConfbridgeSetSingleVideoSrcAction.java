@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Set a conference user as the single video source distributed to all other participants.
@@ -33,8 +34,8 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class ConfbridgeSetSingleVideoSrcAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String conference;
-    private String channel;
+    private @Nullable String conference;
+    private @Nullable String channel;
 
     @Override
     public String getAction() {
@@ -42,28 +43,28 @@ public class ConfbridgeSetSingleVideoSrcAction extends AbstractManagerAction<Def
     }
 
     @Override
-    public ConfbridgeSetSingleVideoSrcAction setActionId(String actionId) {
+    public ConfbridgeSetSingleVideoSrcAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getConference() {
+    public @Nullable String getConference() {
         return conference;
     }
 
-    public ConfbridgeSetSingleVideoSrcAction setConference(String conference) {
+    public ConfbridgeSetSingleVideoSrcAction setConference(@Nullable String conference) {
         this.conference = conference;
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * If this parameter is not a complete channel name, the first channel with this prefix will be used.
      */
-    public ConfbridgeSetSingleVideoSrcAction setChannel(String channel) {
+    public ConfbridgeSetSingleVideoSrcAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }

@@ -1,3 +1,5 @@
+import net.ltgt.gradle.errorprone.CheckSeverity
+
 plugins {
     id 'java-library'
     id 'net.ltgt.errorprone'
@@ -13,6 +15,7 @@ def errorProneEnabled = JavaVersion.current() >= JavaVersion.VERSION_21
 dependencies {
     if (errorProneEnabled) {
         errorprone libs.findLibrary('errorprone-core').get()
+        errorprone libs.findLibrary('nullaway').get()
     }
 }
 
@@ -22,6 +25,23 @@ tasks.withType(JavaCompile).configureEach {
     options.errorprone {
         enabled = errorProneEnabled
         disableWarningsInGeneratedCode = true
+        check('NullAway', CheckSeverity.ERROR)
+        check('RequireExplicitNullMarking', CheckSeverity.ERROR)
+        option('NullAway:OnlyNullMarked', 'true')
+        option('NullAway:JSpecifyMode', 'true')
+        option('NullAway:JSpecifyJDKModels', 'true')
+        option('NullAway:CheckOptionalEmptiness', 'true')
+        option('NullAway:CheckContracts', 'true')
+        option('NullAway:AcknowledgeRestrictiveAnnotations', 'true')
+        option('NullAway:ExhaustiveOverride', 'true')
+        option('NullAway:HandleWildcardGenerics', 'true')
+        option('NullAway:WarnOnGenericInferenceFailure', 'true')
+    }
+}
+
+tasks.named('compileTestJava', JavaCompile) {
+    options.errorprone {
+        disable('NullAway', 'RequireExplicitNullMarking')
     }
 }
 

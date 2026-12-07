@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.GetConfigActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Retrieve configuration.
@@ -40,9 +41,9 @@ import org.asteriskjava.ami.action.api.response.GetConfigActionResponse;
  * @since 1.0.0
  */
 public class GetConfigAction extends AbstractManagerAction<GetConfigActionResponse> {
-    private String filename;
-    private String category;
-    private String filter;
+    private @Nullable String filename;
+    private @Nullable String category;
+    private @Nullable String filter;
 
     @Override
     public String getAction() {
@@ -50,36 +51,36 @@ public class GetConfigAction extends AbstractManagerAction<GetConfigActionRespon
     }
 
     @Override
-    public GetConfigAction setActionId(String actionId) {
+    public GetConfigAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getFilename() {
+    public @Nullable String getFilename() {
         return filename;
     }
 
     /**
      * Configuration filename (e.g.
      */
-    public GetConfigAction setFilename(String filename) {
+    public GetConfigAction setFilename(@Nullable String filename) {
         this.filename = filename;
         return this;
     }
 
-    public String getCategory() {
+    public @Nullable String getCategory() {
         return category;
     }
 
     /**
      * Category in configuration file.
      */
-    public GetConfigAction setCategory(String category) {
+    public GetConfigAction setCategory(@Nullable String category) {
         this.category = category;
         return this;
     }
 
-    public String getFilter() {
+    public @Nullable String getFilter() {
         return filter;
     }
 
@@ -87,7 +88,7 @@ public class GetConfigAction extends AbstractManagerAction<GetConfigActionRespon
      * A comma separated list of name_regex=value_regex expressions which will cause only categories whose variables
      * match all expressions to be considered.
      */
-    public GetConfigAction setFilter(String filter) {
+    public GetConfigAction setFilter(@Nullable String filter) {
         this.filter = filter;
         return this;
     }

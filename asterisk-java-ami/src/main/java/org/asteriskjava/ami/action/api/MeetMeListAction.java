@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.MeetMeListCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.MeetMeListEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List participants in a conference.
@@ -42,7 +43,7 @@ import org.asteriskjava.ami.action.api.response.event.MeetMeListEvent;
         @GeneratedEvents.Event(value = MeetMeListCompleteEvent.class, complete = true)
 })
 public class MeetMeListAction extends AbstractManagerAction<EventListActionResponse> {
-    private String conference;
+    private @Nullable String conference;
 
     @Override
     public String getAction() {
@@ -50,19 +51,19 @@ public class MeetMeListAction extends AbstractManagerAction<EventListActionRespo
     }
 
     @Override
-    public MeetMeListAction setActionId(String actionId) {
+    public MeetMeListAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getConference() {
+    public @Nullable String getConference() {
         return conference;
     }
 
     /**
      * Conference number.
      */
-    public MeetMeListAction setConference(String conference) {
+    public MeetMeListAction setConference(@Nullable String conference) {
         this.conference = conference;
         return this;
     }

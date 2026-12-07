@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Sends a message to a Jabber Client.
@@ -36,10 +37,10 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class JabberSendAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String jabber;
+    private @Nullable String jabber;
     @AsteriskName("JID")
-    private String jid;
-    private String message;
+    private @Nullable String jid;
+    private @Nullable String message;
 
     @Override
     public String getAction() {
@@ -47,43 +48,43 @@ public class JabberSendAction extends AbstractManagerAction<DefaultActionRespons
     }
 
     @Override
-    public JabberSendAction setActionId(String actionId) {
+    public JabberSendAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getJabber() {
+    public @Nullable String getJabber() {
         return jabber;
     }
 
     /**
      * Client or transport Asterisk uses to connect to JABBER.
      */
-    public JabberSendAction setJabber(String jabber) {
+    public JabberSendAction setJabber(@Nullable String jabber) {
         this.jabber = jabber;
         return this;
     }
 
-    public String getJid() {
+    public @Nullable String getJid() {
         return jid;
     }
 
     /**
      * XMPP/Jabber JID (Name) of recipient.
      */
-    public JabberSendAction setJid(String jid) {
+    public JabberSendAction setJid(@Nullable String jid) {
         this.jid = jid;
         return this;
     }
 
-    public String getMessage() {
+    public @Nullable String getMessage() {
         return message;
     }
 
     /**
      * Message to be sent to the buddy.
      */
-    public JabberSendAction setMessage(String message) {
+    public JabberSendAction setMessage(@Nullable String message) {
         this.message = message;
         return this;
     }

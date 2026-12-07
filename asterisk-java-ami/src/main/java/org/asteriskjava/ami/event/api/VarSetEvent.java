@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a variable local to the gosub stack frame is set due to a subroutine call.
  * <p>
@@ -31,17 +33,17 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class VarSetEvent extends AbstractChannelEvent {
-    private String variable;
-    private String value;
+    private @Nullable String variable;
+    private @Nullable String value;
 
     /**
      * The LOCAL variable being set.
      */
-    public String getVariable() {
+    public @Nullable String getVariable() {
         return variable;
     }
 
-    public VarSetEvent setVariable(String variable) {
+    public VarSetEvent setVariable(@Nullable String variable) {
         this.variable = variable;
         return this;
     }
@@ -49,11 +51,11 @@ public class VarSetEvent extends AbstractChannelEvent {
     /**
      * The new value of the variable.
      */
-    public String getValue() {
+    public @Nullable String getValue() {
         return value;
     }
 
-    public VarSetEvent setValue(String value) {
+    public VarSetEvent setValue(@Nullable String value) {
         this.value = value;
         return this;
     }

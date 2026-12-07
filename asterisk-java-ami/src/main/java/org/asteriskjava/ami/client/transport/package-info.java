@@ -17,4 +17,7 @@
  * Netty transport of the AMI client: framing, login, keepalive and matching of responses with actions. Not part of
  * the API: it may change in any release.
  */
+@NullMarked
 package org.asteriskjava.ami.client.transport;
+
+import org.jspecify.annotations.NullMarked;

@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.PriShowSpansCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.PriShowSpansEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show status of PRI spans.
@@ -41,7 +42,7 @@ import org.asteriskjava.ami.action.api.response.event.PriShowSpansEvent;
         @GeneratedEvents.Event(value = PriShowSpansCompleteEvent.class, complete = true)
 })
 public class PriShowSpansAction extends AbstractManagerAction<EventListActionResponse> {
-    private Integer span;
+    private @Nullable Integer span;
 
     @Override
     public String getAction() {
@@ -49,19 +50,19 @@ public class PriShowSpansAction extends AbstractManagerAction<EventListActionRes
     }
 
     @Override
-    public PriShowSpansAction setActionId(String actionId) {
+    public PriShowSpansAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public Integer getSpan() {
+    public @Nullable Integer getSpan() {
         return span;
     }
 
     /**
      * Specify the specific span to show.
      */
-    public PriShowSpansAction setSpan(Integer span) {
+    public PriShowSpansAction setSpan(@Nullable Integer span) {
         this.span = span;
         return this;
     }

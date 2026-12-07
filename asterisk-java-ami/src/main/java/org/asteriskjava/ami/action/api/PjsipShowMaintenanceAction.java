@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.PjsipMaintenanceStatusCompleteEvent;
 import org.asteriskjava.ami.event.api.PjsipMaintenanceStatusEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show maintenance mode status for PJSIP endpoints.
@@ -43,7 +44,7 @@ import org.asteriskjava.core.annotation.Since;
         @GeneratedEvents.Event(value = PjsipMaintenanceStatusCompleteEvent.class, complete = true)
 })
 public class PjsipShowMaintenanceAction extends AbstractManagerAction<EventListActionResponse> {
-    private String endpoint;
+    private @Nullable String endpoint;
 
     @Override
     public String getAction() {
@@ -51,19 +52,19 @@ public class PjsipShowMaintenanceAction extends AbstractManagerAction<EventListA
     }
 
     @Override
-    public PjsipShowMaintenanceAction setActionId(String actionId) {
+    public PjsipShowMaintenanceAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getEndpoint() {
+    public @Nullable String getEndpoint() {
         return endpoint;
     }
 
     /**
      * If specified, show the status for this endpoint only.
      */
-    public PjsipShowMaintenanceAction setEndpoint(String endpoint) {
+    public PjsipShowMaintenanceAction setEndpoint(@Nullable String endpoint) {
         this.endpoint = endpoint;
         return this;
     }

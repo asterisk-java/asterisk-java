@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The {@link ChallengeAction} requests a challenge from the server to use when logging in using challenge/response.
@@ -34,7 +35,7 @@ import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
  * @since 1.0.0
  */
 public class ChallengeAction extends AbstractManagerAction<ChallengeActionResponse> {
-    private AuthType authType;
+    private @Nullable AuthType authType;
 
     @Override
     public String getAction() {
@@ -42,16 +43,16 @@ public class ChallengeAction extends AbstractManagerAction<ChallengeActionRespon
     }
 
     @Override
-    public ChallengeAction setActionId(String actionId) {
+    public ChallengeAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public AuthType getAuthType() {
+    public @Nullable AuthType getAuthType() {
         return authType;
     }
 
-    public ChallengeAction setAuthType(AuthType authType) {
+    public ChallengeAction setAuthType(@Nullable AuthType authType) {
         this.authType = authType;
         return this;
     }

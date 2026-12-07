@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Reload and rotate the Asterisk logger.
@@ -40,7 +41,7 @@ public class LoggerRotateAction extends AbstractManagerAction<DefaultActionRespo
     }
 
     @Override
-    public LoggerRotateAction setActionId(String actionId) {
+    public LoggerRotateAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

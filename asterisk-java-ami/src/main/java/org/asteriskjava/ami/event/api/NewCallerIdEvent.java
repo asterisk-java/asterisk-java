@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a channel receives new Caller ID information.
@@ -35,16 +36,16 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("NewCallerid")
 public class NewCallerIdEvent extends AbstractChannelEvent {
     @AsteriskName("CID-CallingPres")
-    private String callerIdCallingPresentation;
+    private @Nullable String callerIdCallingPresentation;
 
     /**
      * A description of the Caller ID presentation.
      */
-    public String getCallerIdCallingPresentation() {
+    public @Nullable String getCallerIdCallingPresentation() {
         return callerIdCallingPresentation;
     }
 
-    public NewCallerIdEvent setCallerIdCallingPresentation(String callerIdCallingPresentation) {
+    public NewCallerIdEvent setCallerIdCallingPresentation(@Nullable String callerIdCallingPresentation) {
         this.callerIdCallingPresentation = callerIdCallingPresentation;
         return this;
     }

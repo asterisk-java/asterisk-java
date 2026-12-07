@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 
@@ -31,28 +32,28 @@ import java.time.Instant;
  */
 public abstract class AbstractSecurityEvent extends ManagerEvent {
     @AsteriskName("EventTV")
-    private Instant eventTime;
-    private SecurityEventSeverity severity;
-    private String service;
-    private Integer eventVersion;
+    private @Nullable Instant eventTime;
+    private @Nullable SecurityEventSeverity severity;
+    private @Nullable String service;
+    private @Nullable Integer eventVersion;
     @AsteriskName("AccountID")
-    private String accountId;
+    private @Nullable String accountId;
     @AsteriskName("SessionID")
-    private String sessionId;
-    private String localAddress;
-    private String remoteAddress;
-    private String module;
+    private @Nullable String sessionId;
+    private @Nullable String localAddress;
+    private @Nullable String remoteAddress;
+    private @Nullable String module;
     @AsteriskName("SessionTV")
-    private Instant sessionTime;
+    private @Nullable Instant sessionTime;
 
     /**
      * The time the event was detected.
      */
-    public Instant getEventTime() {
+    public @Nullable Instant getEventTime() {
         return eventTime;
     }
 
-    public AbstractSecurityEvent setEventTime(Instant eventTime) {
+    public AbstractSecurityEvent setEventTime(@Nullable Instant eventTime) {
         this.eventTime = eventTime;
         return this;
     }
@@ -60,11 +61,11 @@ public abstract class AbstractSecurityEvent extends ManagerEvent {
     /**
      * A relative severity of the security event.
      */
-    public SecurityEventSeverity getSeverity() {
+    public @Nullable SecurityEventSeverity getSeverity() {
         return severity;
     }
 
-    public AbstractSecurityEvent setSeverity(SecurityEventSeverity severity) {
+    public AbstractSecurityEvent setSeverity(@Nullable SecurityEventSeverity severity) {
         this.severity = severity;
         return this;
     }
@@ -72,11 +73,11 @@ public abstract class AbstractSecurityEvent extends ManagerEvent {
     /**
      * The Asterisk service that raised the security event.
      */
-    public String getService() {
+    public @Nullable String getService() {
         return service;
     }
 
-    public AbstractSecurityEvent setService(String service) {
+    public AbstractSecurityEvent setService(@Nullable String service) {
         this.service = service;
         return this;
     }
@@ -84,11 +85,11 @@ public abstract class AbstractSecurityEvent extends ManagerEvent {
     /**
      * The version of this event.
      */
-    public Integer getEventVersion() {
+    public @Nullable Integer getEventVersion() {
         return eventVersion;
     }
 
-    public AbstractSecurityEvent setEventVersion(Integer eventVersion) {
+    public AbstractSecurityEvent setEventVersion(@Nullable Integer eventVersion) {
         this.eventVersion = eventVersion;
         return this;
     }
@@ -96,11 +97,11 @@ public abstract class AbstractSecurityEvent extends ManagerEvent {
     /**
      * The Service account associated with the security event notification.
      */
-    public String getAccountId() {
+    public @Nullable String getAccountId() {
         return accountId;
     }
 
-    public AbstractSecurityEvent setAccountId(String accountId) {
+    public AbstractSecurityEvent setAccountId(@Nullable String accountId) {
         this.accountId = accountId;
         return this;
     }
@@ -108,11 +109,11 @@ public abstract class AbstractSecurityEvent extends ManagerEvent {
     /**
      * A unique identifier for the session in the service that raised the event.
      */
-    public String getSessionId() {
+    public @Nullable String getSessionId() {
         return sessionId;
     }
 
-    public AbstractSecurityEvent setSessionId(String sessionId) {
+    public AbstractSecurityEvent setSessionId(@Nullable String sessionId) {
         this.sessionId = sessionId;
         return this;
     }
@@ -120,11 +121,11 @@ public abstract class AbstractSecurityEvent extends ManagerEvent {
     /**
      * The address of the Asterisk service that raised the security event.
      */
-    public String getLocalAddress() {
+    public @Nullable String getLocalAddress() {
         return localAddress;
     }
 
-    public AbstractSecurityEvent setLocalAddress(String localAddress) {
+    public AbstractSecurityEvent setLocalAddress(@Nullable String localAddress) {
         this.localAddress = localAddress;
         return this;
     }
@@ -132,11 +133,11 @@ public abstract class AbstractSecurityEvent extends ManagerEvent {
     /**
      * The remote address of the entity that caused the security event to be raised.
      */
-    public String getRemoteAddress() {
+    public @Nullable String getRemoteAddress() {
         return remoteAddress;
     }
 
-    public AbstractSecurityEvent setRemoteAddress(String remoteAddress) {
+    public AbstractSecurityEvent setRemoteAddress(@Nullable String remoteAddress) {
         this.remoteAddress = remoteAddress;
         return this;
     }
@@ -144,11 +145,11 @@ public abstract class AbstractSecurityEvent extends ManagerEvent {
     /**
      * If available, the name of the module that raised the event.
      */
-    public String getModule() {
+    public @Nullable String getModule() {
         return module;
     }
 
-    public AbstractSecurityEvent setModule(String module) {
+    public AbstractSecurityEvent setModule(@Nullable String module) {
         this.module = module;
         return this;
     }
@@ -156,11 +157,11 @@ public abstract class AbstractSecurityEvent extends ManagerEvent {
     /**
      * The timestamp reported by the session.
      */
-    public Instant getSessionTime() {
+    public @Nullable Instant getSessionTime() {
         return sessionTime;
     }
 
-    public AbstractSecurityEvent setSessionTime(Instant sessionTime) {
+    public AbstractSecurityEvent setSessionTime(@Nullable Instant sessionTime) {
         this.sessionTime = sessionTime;
         return this;
     }

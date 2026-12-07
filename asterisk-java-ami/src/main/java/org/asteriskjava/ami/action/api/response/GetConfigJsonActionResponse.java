@@ -15,19 +15,21 @@
  */
 package org.asteriskjava.ami.action.api.response;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Response to {@code GetConfigJSON}: the configuration file as JSON.
  *
  * @author Piotr Olaszewski
  */
 public class GetConfigJsonActionResponse extends ManagerActionResponse {
-    private String json;
+    private @Nullable String json;
 
-    public String getJson() {
+    public @Nullable String getJson() {
         return json;
     }
 
-    public GetConfigJsonActionResponse setJson(String json) {
+    public GetConfigJsonActionResponse setJson(@Nullable String json) {
         this.json = json;
         return this;
     }

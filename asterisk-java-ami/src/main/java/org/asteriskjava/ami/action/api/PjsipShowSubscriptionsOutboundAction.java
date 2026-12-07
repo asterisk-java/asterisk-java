@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.OutboundSubscriptionDetailCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.OutboundSubscriptionDetailEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Lists outbound subscriptions.
@@ -48,7 +49,7 @@ public class PjsipShowSubscriptionsOutboundAction extends AbstractManagerAction<
     }
 
     @Override
-    public PjsipShowSubscriptionsOutboundAction setActionId(String actionId) {
+    public PjsipShowSubscriptionsOutboundAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

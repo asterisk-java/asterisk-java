@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ListDialplanEvent;
 import org.asteriskjava.ami.action.api.response.event.ShowDialPlanCompleteEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show dialplan contexts and extensions.
@@ -39,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.ShowDialPlanCompleteEvent;
         @GeneratedEvents.Event(value = ShowDialPlanCompleteEvent.class, complete = true)
 })
 public class ShowDialPlanAction extends AbstractManagerAction<EventListActionResponse> {
-    private String extension;
-    private String context;
+    private @Nullable String extension;
+    private @Nullable String context;
 
     @Override
     public String getAction() {
@@ -48,31 +49,31 @@ public class ShowDialPlanAction extends AbstractManagerAction<EventListActionRes
     }
 
     @Override
-    public ShowDialPlanAction setActionId(String actionId) {
+    public ShowDialPlanAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
     /**
      * Show a specific extension.
      */
-    public ShowDialPlanAction setExtension(String extension) {
+    public ShowDialPlanAction setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * Show a specific context.
      */
-    public ShowDialPlanAction setContext(String context) {
+    public ShowDialPlanAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }

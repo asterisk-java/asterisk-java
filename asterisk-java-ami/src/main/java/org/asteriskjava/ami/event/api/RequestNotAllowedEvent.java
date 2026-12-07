@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a request is not allowed by the service.
  * <p>
@@ -31,17 +33,17 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class RequestNotAllowedEvent extends AbstractSecurityEvent {
-    private String requestType;
-    private String requestParams;
+    private @Nullable String requestType;
+    private @Nullable String requestParams;
 
     /**
      * The type of request attempted.
      */
-    public String getRequestType() {
+    public @Nullable String getRequestType() {
         return requestType;
     }
 
-    public RequestNotAllowedEvent setRequestType(String requestType) {
+    public RequestNotAllowedEvent setRequestType(@Nullable String requestType) {
         this.requestType = requestType;
         return this;
     }
@@ -49,11 +51,11 @@ public class RequestNotAllowedEvent extends AbstractSecurityEvent {
     /**
      * Parameters provided to the rejected request.
      */
-    public String getRequestParams() {
+    public @Nullable String getRequestParams() {
         return requestParams;
     }
 
-    public RequestNotAllowedEvent setRequestParams(String requestParams) {
+    public RequestNotAllowedEvent setRequestParams(@Nullable String requestParams) {
         this.requestParams = requestParams;
         return this;
     }

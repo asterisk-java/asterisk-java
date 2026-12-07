@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a notification is sent out by a MiniVoiceMail application.
  * <p>
@@ -30,18 +32,18 @@ package org.asteriskjava.ami.event.api;
  * @since 4.0.0
  */
 public class MiniVoiceMailEvent extends AbstractChannelEvent {
-    private String action;
-    private String mailbox;
-    private Integer counter;
+    private @Nullable String action;
+    private @Nullable String mailbox;
+    private @Nullable Integer counter;
 
     /**
      * What action was taken.
      */
-    public String getAction() {
+    public @Nullable String getAction() {
         return action;
     }
 
-    public MiniVoiceMailEvent setAction(String action) {
+    public MiniVoiceMailEvent setAction(@Nullable String action) {
         this.action = action;
         return this;
     }
@@ -49,11 +51,11 @@ public class MiniVoiceMailEvent extends AbstractChannelEvent {
     /**
      * The mailbox that the notification was about, specified as mailbox{@literal @}context.
      */
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
-    public MiniVoiceMailEvent setMailbox(String mailbox) {
+    public MiniVoiceMailEvent setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }
@@ -61,11 +63,11 @@ public class MiniVoiceMailEvent extends AbstractChannelEvent {
     /**
      * A message counter derived from the MVM_COUNTER channel variable.
      */
-    public Integer getCounter() {
+    public @Nullable Integer getCounter() {
         return counter;
     }
 
-    public MiniVoiceMailEvent setCounter(Integer counter) {
+    public MiniVoiceMailEvent setCounter(@Nullable Integer counter) {
         this.counter = counter;
         return this;
     }

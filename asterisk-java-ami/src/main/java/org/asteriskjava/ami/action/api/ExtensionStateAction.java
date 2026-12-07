@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.ExtensionStateActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Check Extension Status.
@@ -38,8 +39,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class ExtensionStateAction extends AbstractManagerAction<ExtensionStateActionResponse> {
     @AsteriskName("Exten")
-    private String extension;
-    private String context;
+    private @Nullable String extension;
+    private @Nullable String context;
 
     @Override
     public String getAction() {
@@ -47,31 +48,31 @@ public class ExtensionStateAction extends AbstractManagerAction<ExtensionStateAc
     }
 
     @Override
-    public ExtensionStateAction setActionId(String actionId) {
+    public ExtensionStateAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
     /**
      * Extension to check state on.
      */
-    public ExtensionStateAction setExtension(String extension) {
+    public ExtensionStateAction setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * Context for extension.
      */
-    public ExtensionStateAction setContext(String context) {
+    public ExtensionStateAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }

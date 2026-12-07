@@ -15,6 +15,7 @@
  */
 package org.asteriskjava.ami.databind.deserializer;
 
+import org.jspecify.annotations.Nullable;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.deser.std.StdDeserializer;
@@ -39,11 +40,11 @@ public class AsteriskDurationDeserializer extends StdDeserializer<Duration> {
     }
 
     @Override
-    public Duration deserialize(JsonParser p, DeserializationContext ctxt) {
+    public @Nullable Duration deserialize(JsonParser p, DeserializationContext ctxt) {
         return parse(p.getValueAsString(), unit);
     }
 
-    static Duration parse(String text, ChronoUnit unit) {
+    static @Nullable Duration parse(@Nullable String text, ChronoUnit unit) {
         if (text == null || text.isBlank()) {
             return null;
         }

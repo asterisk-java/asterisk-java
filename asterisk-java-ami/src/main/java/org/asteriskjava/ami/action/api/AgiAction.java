@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Add an AGI command to execute by Async AGI.
@@ -34,10 +35,10 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class AgiAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private String command;
+    private @Nullable String channel;
+    private @Nullable String command;
     @AsteriskName("CommandID")
-    private String commandId;
+    private @Nullable String commandId;
 
     @Override
     public String getAction() {
@@ -45,43 +46,43 @@ public class AgiAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public AgiAction setActionId(String actionId) {
+    public AgiAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel that is currently in Async AGI.
      */
-    public AgiAction setChannel(String channel) {
+    public AgiAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getCommand() {
+    public @Nullable String getCommand() {
         return command;
     }
 
     /**
      * Application to execute.
      */
-    public AgiAction setCommand(String command) {
+    public AgiAction setCommand(@Nullable String command) {
         this.command = command;
         return this;
     }
 
-    public String getCommandId() {
+    public @Nullable String getCommandId() {
         return commandId;
     }
 
     /**
      * This will be sent back in CommandID header of AsyncAGI exec event notification.
      */
-    public AgiAction setCommandId(String commandId) {
+    public AgiAction setCommandId(@Nullable String commandId) {
         this.commandId = commandId;
         return this;
     }

@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.VoicemailBoxDetailCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.VoicemailBoxDetailEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show the mailbox contents of given voicemail user.
@@ -43,8 +44,8 @@ import org.asteriskjava.core.annotation.Since;
         @GeneratedEvents.Event(value = VoicemailBoxDetailCompleteEvent.class, complete = true)
 })
 public class VoicemailBoxSummaryAction extends AbstractManagerAction<EventListActionResponse> {
-    private String context;
-    private String mailbox;
+    private @Nullable String context;
+    private @Nullable String mailbox;
 
     @Override
     public String getAction() {
@@ -52,31 +53,31 @@ public class VoicemailBoxSummaryAction extends AbstractManagerAction<EventListAc
     }
 
     @Override
-    public VoicemailBoxSummaryAction setActionId(String actionId) {
+    public VoicemailBoxSummaryAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * The context you want to check.
      */
-    public VoicemailBoxSummaryAction setContext(String context) {
+    public VoicemailBoxSummaryAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
     /**
      * The mailbox you want to check.
      */
-    public VoicemailBoxSummaryAction setMailbox(String mailbox) {
+    public VoicemailBoxSummaryAction setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }

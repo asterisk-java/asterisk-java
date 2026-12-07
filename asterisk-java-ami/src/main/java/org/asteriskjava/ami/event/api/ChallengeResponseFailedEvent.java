@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a request's attempt to authenticate has been challenged, and the request failed the authentication
  * challenge.
@@ -32,18 +34,18 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class ChallengeResponseFailedEvent extends AbstractSecurityEvent {
-    private String challenge;
-    private String response;
-    private String expectedResponse;
+    private @Nullable String challenge;
+    private @Nullable String response;
+    private @Nullable String expectedResponse;
 
     /**
      * The challenge that was sent.
      */
-    public String getChallenge() {
+    public @Nullable String getChallenge() {
         return challenge;
     }
 
-    public ChallengeResponseFailedEvent setChallenge(String challenge) {
+    public ChallengeResponseFailedEvent setChallenge(@Nullable String challenge) {
         this.challenge = challenge;
         return this;
     }
@@ -51,11 +53,11 @@ public class ChallengeResponseFailedEvent extends AbstractSecurityEvent {
     /**
      * The response that was received.
      */
-    public String getResponse() {
+    public @Nullable String getResponse() {
         return response;
     }
 
-    public ChallengeResponseFailedEvent setResponse(String response) {
+    public ChallengeResponseFailedEvent setResponse(@Nullable String response) {
         this.response = response;
         return this;
     }
@@ -63,11 +65,11 @@ public class ChallengeResponseFailedEvent extends AbstractSecurityEvent {
     /**
      * The expected response to the challenge.
      */
-    public String getExpectedResponse() {
+    public @Nullable String getExpectedResponse() {
         return expectedResponse;
     }
 
-    public ChallengeResponseFailedEvent setExpectedResponse(String expectedResponse) {
+    public ChallengeResponseFailedEvent setExpectedResponse(@Nullable String expectedResponse) {
         this.expectedResponse = expectedResponse;
         return this;
     }

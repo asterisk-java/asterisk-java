@@ -24,6 +24,7 @@ import org.asteriskjava.ami.action.api.response.event.EndpointDetailCompleteEven
 import org.asteriskjava.ami.action.api.response.event.EndpointDetailEvent;
 import org.asteriskjava.ami.action.api.response.event.IdentifyDetailEvent;
 import org.asteriskjava.ami.action.api.response.event.TransportDetailEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Detail listing of an endpoint and its objects.
@@ -55,7 +56,7 @@ import org.asteriskjava.ami.action.api.response.event.TransportDetailEvent;
         @GeneratedEvents.Event(value = EndpointDetailCompleteEvent.class, complete = true)
 })
 public class PjsipShowEndpointAction extends AbstractManagerAction<EventListActionResponse> {
-    private String endpoint;
+    private @Nullable String endpoint;
 
     @Override
     public String getAction() {
@@ -63,19 +64,19 @@ public class PjsipShowEndpointAction extends AbstractManagerAction<EventListActi
     }
 
     @Override
-    public PjsipShowEndpointAction setActionId(String actionId) {
+    public PjsipShowEndpointAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getEndpoint() {
+    public @Nullable String getEndpoint() {
         return endpoint;
     }
 
     /**
      * The endpoint to list.
      */
-    public PjsipShowEndpointAction setEndpoint(String endpoint) {
+    public PjsipShowEndpointAction setEndpoint(@Nullable String endpoint) {
         this.endpoint = endpoint;
         return this;
     }

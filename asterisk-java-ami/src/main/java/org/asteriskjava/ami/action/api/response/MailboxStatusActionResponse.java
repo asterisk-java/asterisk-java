@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.MailboxStatusAction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Corresponds to a {@link MailboxStatusAction}.
@@ -25,14 +26,14 @@ import org.asteriskjava.ami.action.api.MailboxStatusAction;
  * @since 4.0.0
  */
 public class MailboxStatusActionResponse extends ManagerActionResponse {
-    private String mailbox;
-    private Boolean waiting;
+    private @Nullable String mailbox;
+    private @Nullable Boolean waiting;
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
-    public MailboxStatusActionResponse setMailbox(String mailbox) {
+    public MailboxStatusActionResponse setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }
@@ -40,11 +41,11 @@ public class MailboxStatusActionResponse extends ManagerActionResponse {
     /**
      * Whether the mailbox has new messages.
      */
-    public Boolean getWaiting() {
+    public @Nullable Boolean getWaiting() {
         return waiting;
     }
 
-    public MailboxStatusActionResponse setWaiting(Boolean waiting) {
+    public MailboxStatusActionResponse setWaiting(@Nullable Boolean waiting) {
         this.waiting = waiting;
         return this;
     }

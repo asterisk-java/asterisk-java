@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Fully Restart DAHDI channels (terminates calls).
@@ -40,7 +41,7 @@ public class DahdiRestartAction extends AbstractManagerAction<DefaultActionRespo
     }
 
     @Override
-    public DahdiRestartAction setActionId(String actionId) {
+    public DahdiRestartAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

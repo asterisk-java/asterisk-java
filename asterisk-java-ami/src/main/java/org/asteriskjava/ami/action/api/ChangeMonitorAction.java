@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Change monitoring filename of a channel.
@@ -34,8 +35,8 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.0.0"})
 public class ChangeMonitorAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private String file;
+    private @Nullable String channel;
+    private @Nullable String file;
 
     @Override
     public String getAction() {
@@ -43,31 +44,31 @@ public class ChangeMonitorAction extends AbstractManagerAction<DefaultActionResp
     }
 
     @Override
-    public ChangeMonitorAction setActionId(String actionId) {
+    public ChangeMonitorAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Used to specify the channel to record.
      */
-    public ChangeMonitorAction setChannel(String channel) {
+    public ChangeMonitorAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getFile() {
+    public @Nullable String getFile() {
         return file;
     }
 
     /**
      * Is the new name of the file created in the monitor spool directory.
      */
-    public ChangeMonitorAction setFile(String file) {
+    public ChangeMonitorAction setFile(@Nullable String file) {
         this.file = file;
         return this;
     }

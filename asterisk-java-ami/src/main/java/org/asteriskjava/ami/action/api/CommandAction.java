@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.CommandActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The CommandAction sends a command line interface (CLI) command to the Asterisk server.
@@ -46,7 +47,7 @@ import org.asteriskjava.ami.action.api.response.CommandActionResponse;
  * @since 1.0.0
  */
 public class CommandAction extends AbstractManagerAction<CommandActionResponse> {
-    private String command;
+    private @Nullable String command;
 
     public CommandAction() {
     }
@@ -61,16 +62,16 @@ public class CommandAction extends AbstractManagerAction<CommandActionResponse> 
     }
 
     @Override
-    public CommandAction setActionId(String actionId) {
+    public CommandAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getCommand() {
+    public @Nullable String getCommand() {
         return command;
     }
 
-    public CommandAction setCommand(String command) {
+    public CommandAction setCommand(@Nullable String command) {
         this.command = command;
         return this;
     }

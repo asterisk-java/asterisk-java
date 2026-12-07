@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a channel goes on hold.
  * <p>
@@ -32,16 +34,16 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class HoldEvent extends AbstractChannelEvent {
-    private String musicClass;
+    private @Nullable String musicClass;
 
     /**
      * The suggested MusicClass, if provided.
      */
-    public String getMusicClass() {
+    public @Nullable String getMusicClass() {
         return musicClass;
     }
 
-    public HoldEvent setMusicClass(String musicClass) {
+    public HoldEvent setMusicClass(@Nullable String musicClass) {
         this.musicClass = musicClass;
         return this;
     }

@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a Channel's AccountCode is changed.
  * <p>
@@ -31,16 +33,16 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class NewAccountCodeEvent extends AbstractChannelEvent {
-    private String oldAccountCode;
+    private @Nullable String oldAccountCode;
 
     /**
      * The channel's previous account code.
      */
-    public String getOldAccountCode() {
+    public @Nullable String getOldAccountCode() {
         return oldAccountCode;
     }
 
-    public NewAccountCodeEvent setOldAccountCode(String oldAccountCode) {
+    public NewAccountCodeEvent setOldAccountCode(@Nullable String oldAccountCode) {
         this.oldAccountCode = oldAccountCode;
         return this;
     }

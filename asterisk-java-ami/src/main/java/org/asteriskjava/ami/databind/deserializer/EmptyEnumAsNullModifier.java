@@ -15,6 +15,7 @@
  */
 package org.asteriskjava.ami.databind.deserializer;
 
+import org.jspecify.annotations.Nullable;
 import tools.jackson.core.JsonParser;
 import tools.jackson.core.JsonToken;
 import tools.jackson.databind.DeserializationConfig;
@@ -49,7 +50,7 @@ public class EmptyEnumAsNullModifier extends ValueDeserializerModifier {
         }
 
         @Override
-        public Object deserialize(JsonParser p, DeserializationContext ctxt) {
+        public @Nullable Object deserialize(JsonParser p, DeserializationContext ctxt) {
             if (p.currentToken() == JsonToken.VALUE_STRING && p.getString().isBlank()) {
                 return null;
             }

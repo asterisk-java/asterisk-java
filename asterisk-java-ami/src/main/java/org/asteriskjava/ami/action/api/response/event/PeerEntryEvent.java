@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.IaxPeersAction;
 import org.asteriskjava.ami.action.api.SipPeersAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code PeerEntry}, sent in response to {@link IaxPeerListAction}, {@link IaxPeersAction},
@@ -33,228 +34,228 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  */
 public class PeerEntryEvent extends ManagerEvent {
     @AsteriskName("Channeltype")
-    private String channelType;
-    private String objectName;
+    private @Nullable String channelType;
+    private @Nullable String objectName;
     @AsteriskName("ChanObjectType")
-    private String channelObjectType;
+    private @Nullable String channelObjectType;
     @AsteriskName("IPaddress")
-    private String ipAddress;
-    private String mask;
-    private Integer port;
-    private Boolean dynamic;
-    private Boolean trunk;
-    private String encryption;
-    private String status;
-    private String objectUsername;
+    private @Nullable String ipAddress;
+    private @Nullable String mask;
+    private @Nullable Integer port;
+    private @Nullable Boolean dynamic;
+    private @Nullable Boolean trunk;
+    private @Nullable String encryption;
+    private @Nullable String status;
+    private @Nullable String objectUsername;
     @AsteriskName("IPport")
-    private Integer ipPort;
-    private Boolean autoForcerport;
-    private Boolean forcerport;
-    private Boolean autoComedia;
-    private Boolean comedia;
-    private Boolean videoSupport;
-    private Boolean textSupport;
+    private @Nullable Integer ipPort;
+    private @Nullable Boolean autoForcerport;
+    private @Nullable Boolean forcerport;
+    private @Nullable Boolean autoComedia;
+    private @Nullable Boolean comedia;
+    private @Nullable Boolean videoSupport;
+    private @Nullable Boolean textSupport;
     @AsteriskName("ACL")
-    private Boolean acl;
-    private Boolean realtimeDevice;
-    private String description;
+    private @Nullable Boolean acl;
+    private @Nullable Boolean realtimeDevice;
+    private @Nullable String description;
     @AsteriskName("Accountcode")
-    private String accountCode;
+    private @Nullable String accountCode;
 
-    public String getChannelType() {
+    public @Nullable String getChannelType() {
         return channelType;
     }
 
-    public PeerEntryEvent setChannelType(String channelType) {
+    public PeerEntryEvent setChannelType(@Nullable String channelType) {
         this.channelType = channelType;
         return this;
     }
 
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public PeerEntryEvent setObjectName(String objectName) {
+    public PeerEntryEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
 
-    public String getChannelObjectType() {
+    public @Nullable String getChannelObjectType() {
         return channelObjectType;
     }
 
-    public PeerEntryEvent setChannelObjectType(String channelObjectType) {
+    public PeerEntryEvent setChannelObjectType(@Nullable String channelObjectType) {
         this.channelObjectType = channelObjectType;
         return this;
     }
 
-    public String getIpAddress() {
+    public @Nullable String getIpAddress() {
         return ipAddress;
     }
 
-    public PeerEntryEvent setIpAddress(String ipAddress) {
+    public PeerEntryEvent setIpAddress(@Nullable String ipAddress) {
         this.ipAddress = ipAddress;
         return this;
     }
 
-    public String getMask() {
+    public @Nullable String getMask() {
         return mask;
     }
 
-    public PeerEntryEvent setMask(String mask) {
+    public PeerEntryEvent setMask(@Nullable String mask) {
         this.mask = mask;
         return this;
     }
 
-    public Integer getPort() {
+    public @Nullable Integer getPort() {
         return port;
     }
 
-    public PeerEntryEvent setPort(Integer port) {
+    public PeerEntryEvent setPort(@Nullable Integer port) {
         this.port = port;
         return this;
     }
 
-    public Boolean getDynamic() {
+    public @Nullable Boolean getDynamic() {
         return dynamic;
     }
 
-    public PeerEntryEvent setDynamic(Boolean dynamic) {
+    public PeerEntryEvent setDynamic(@Nullable Boolean dynamic) {
         this.dynamic = dynamic;
         return this;
     }
 
-    public Boolean getTrunk() {
+    public @Nullable Boolean getTrunk() {
         return trunk;
     }
 
-    public PeerEntryEvent setTrunk(Boolean trunk) {
+    public PeerEntryEvent setTrunk(@Nullable Boolean trunk) {
         this.trunk = trunk;
         return this;
     }
 
-    public String getEncryption() {
+    public @Nullable String getEncryption() {
         return encryption;
     }
 
-    public PeerEntryEvent setEncryption(String encryption) {
+    public PeerEntryEvent setEncryption(@Nullable String encryption) {
         this.encryption = encryption;
         return this;
     }
 
-    public String getStatus() {
+    public @Nullable String getStatus() {
         return status;
     }
 
-    public PeerEntryEvent setStatus(String status) {
+    public PeerEntryEvent setStatus(@Nullable String status) {
         this.status = status;
         return this;
     }
 
-    public String getObjectUsername() {
+    public @Nullable String getObjectUsername() {
         return objectUsername;
     }
 
-    public PeerEntryEvent setObjectUsername(String objectUsername) {
+    public PeerEntryEvent setObjectUsername(@Nullable String objectUsername) {
         this.objectUsername = objectUsername;
         return this;
     }
 
-    public Integer getIpPort() {
+    public @Nullable Integer getIpPort() {
         return ipPort;
     }
 
-    public PeerEntryEvent setIpPort(Integer ipPort) {
+    public PeerEntryEvent setIpPort(@Nullable Integer ipPort) {
         this.ipPort = ipPort;
         return this;
     }
 
-    public Boolean getAutoForcerport() {
+    public @Nullable Boolean getAutoForcerport() {
         return autoForcerport;
     }
 
-    public PeerEntryEvent setAutoForcerport(Boolean autoForcerport) {
+    public PeerEntryEvent setAutoForcerport(@Nullable Boolean autoForcerport) {
         this.autoForcerport = autoForcerport;
         return this;
     }
 
-    public Boolean getForcerport() {
+    public @Nullable Boolean getForcerport() {
         return forcerport;
     }
 
-    public PeerEntryEvent setForcerport(Boolean forcerport) {
+    public PeerEntryEvent setForcerport(@Nullable Boolean forcerport) {
         this.forcerport = forcerport;
         return this;
     }
 
-    public Boolean getAutoComedia() {
+    public @Nullable Boolean getAutoComedia() {
         return autoComedia;
     }
 
-    public PeerEntryEvent setAutoComedia(Boolean autoComedia) {
+    public PeerEntryEvent setAutoComedia(@Nullable Boolean autoComedia) {
         this.autoComedia = autoComedia;
         return this;
     }
 
-    public Boolean getComedia() {
+    public @Nullable Boolean getComedia() {
         return comedia;
     }
 
-    public PeerEntryEvent setComedia(Boolean comedia) {
+    public PeerEntryEvent setComedia(@Nullable Boolean comedia) {
         this.comedia = comedia;
         return this;
     }
 
-    public Boolean getVideoSupport() {
+    public @Nullable Boolean getVideoSupport() {
         return videoSupport;
     }
 
-    public PeerEntryEvent setVideoSupport(Boolean videoSupport) {
+    public PeerEntryEvent setVideoSupport(@Nullable Boolean videoSupport) {
         this.videoSupport = videoSupport;
         return this;
     }
 
-    public Boolean getTextSupport() {
+    public @Nullable Boolean getTextSupport() {
         return textSupport;
     }
 
-    public PeerEntryEvent setTextSupport(Boolean textSupport) {
+    public PeerEntryEvent setTextSupport(@Nullable Boolean textSupport) {
         this.textSupport = textSupport;
         return this;
     }
 
-    public Boolean getAcl() {
+    public @Nullable Boolean getAcl() {
         return acl;
     }
 
-    public PeerEntryEvent setAcl(Boolean acl) {
+    public PeerEntryEvent setAcl(@Nullable Boolean acl) {
         this.acl = acl;
         return this;
     }
 
-    public Boolean getRealtimeDevice() {
+    public @Nullable Boolean getRealtimeDevice() {
         return realtimeDevice;
     }
 
-    public PeerEntryEvent setRealtimeDevice(Boolean realtimeDevice) {
+    public PeerEntryEvent setRealtimeDevice(@Nullable Boolean realtimeDevice) {
         this.realtimeDevice = realtimeDevice;
         return this;
     }
 
-    public String getDescription() {
+    public @Nullable String getDescription() {
         return description;
     }
 
-    public PeerEntryEvent setDescription(String description) {
+    public PeerEntryEvent setDescription(@Nullable String description) {
         this.description = description;
         return this;
     }
 
-    public String getAccountCode() {
+    public @Nullable String getAccountCode() {
         return accountCode;
     }
 
-    public PeerEntryEvent setAccountCode(String accountCode) {
+    public PeerEntryEvent setAccountCode(@Nullable String accountCode) {
         this.accountCode = accountCode;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.CoreStatusActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The {@link CoreStatusActionResponse} requests a status summary from the server.
@@ -39,7 +40,7 @@ public class CoreStatusAction extends AbstractManagerAction<CoreStatusActionResp
     }
 
     @Override
-    public CoreStatusAction setActionId(String actionId) {
+    public CoreStatusAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

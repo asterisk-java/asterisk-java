@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.DbGetTreeCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.DbGetTreeResponseEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Get DB entries, optionally at a particular family/key.
@@ -39,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.DbGetTreeResponseEvent;
         @GeneratedEvents.Event(value = DbGetTreeCompleteEvent.class, complete = true)
 })
 public class DbGetTreeAction extends AbstractManagerAction<EventListActionResponse> {
-    private String family;
-    private String key;
+    private @Nullable String family;
+    private @Nullable String key;
 
     @Override
     public String getAction() {
@@ -48,25 +49,25 @@ public class DbGetTreeAction extends AbstractManagerAction<EventListActionRespon
     }
 
     @Override
-    public DbGetTreeAction setActionId(String actionId) {
+    public DbGetTreeAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getFamily() {
+    public @Nullable String getFamily() {
         return family;
     }
 
-    public DbGetTreeAction setFamily(String family) {
+    public DbGetTreeAction setFamily(@Nullable String family) {
         this.family = family;
         return this;
     }
 
-    public String getKey() {
+    public @Nullable String getKey() {
         return key;
     }
 
-    public DbGetTreeAction setKey(String key) {
+    public DbGetTreeAction setKey(@Nullable String key) {
         this.key = key;
         return this;
     }

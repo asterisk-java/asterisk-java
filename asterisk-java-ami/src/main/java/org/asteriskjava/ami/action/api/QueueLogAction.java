@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Adds custom entry in queue_log.
@@ -34,13 +35,13 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class QueueLogAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String queue;
-    private String event;
+    private @Nullable String queue;
+    private @Nullable String event;
     @AsteriskName("Uniqueid")
-    private String uniqueId;
+    private @Nullable String uniqueId;
     @AsteriskName("Interface")
-    private String iface;
-    private String message;
+    private @Nullable String iface;
+    private @Nullable String message;
 
     @Override
     public String getAction() {
@@ -48,52 +49,52 @@ public class QueueLogAction extends AbstractManagerAction<DefaultActionResponse>
     }
 
     @Override
-    public QueueLogAction setActionId(String actionId) {
+    public QueueLogAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
-    public QueueLogAction setQueue(String queue) {
+    public QueueLogAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
 
-    public String getEvent() {
+    public @Nullable String getEvent() {
         return event;
     }
 
-    public QueueLogAction setEvent(String event) {
+    public QueueLogAction setEvent(@Nullable String event) {
         this.event = event;
         return this;
     }
 
-    public String getUniqueId() {
+    public @Nullable String getUniqueId() {
         return uniqueId;
     }
 
-    public QueueLogAction setUniqueId(String uniqueId) {
+    public QueueLogAction setUniqueId(@Nullable String uniqueId) {
         this.uniqueId = uniqueId;
         return this;
     }
 
-    public String getInterface() {
+    public @Nullable String getInterface() {
         return iface;
     }
 
-    public QueueLogAction setInterface(String iface) {
+    public QueueLogAction setInterface(@Nullable String iface) {
         this.iface = iface;
         return this;
     }
 
-    public String getMessage() {
+    public @Nullable String getMessage() {
         return message;
     }
 
-    public QueueLogAction setMessage(String message) {
+    public QueueLogAction setMessage(@Nullable String message) {
         this.message = message;
         return this;
     }

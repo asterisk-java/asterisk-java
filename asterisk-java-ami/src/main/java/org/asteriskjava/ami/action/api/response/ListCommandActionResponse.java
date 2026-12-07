@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.ListCommandsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskAttributes;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -28,13 +29,13 @@ import java.util.Map;
  */
 public class ListCommandActionResponse extends ManagerActionResponse {
     @AsteriskAttributes
-    private Map<String, String> commands;
+    private @Nullable Map<String, String> commands;
 
-    public Map<String, String> getCommands() {
+    public @Nullable Map<String, String> getCommands() {
         return commands;
     }
 
-    public ListCommandActionResponse setCommands(Map<String, String> commands) {
+    public ListCommandActionResponse setCommands(@Nullable Map<String, String> commands) {
         this.commands = commands;
         return this;
     }

@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.action.api.response.event.FaxStatsEvent;
+import org.jspecify.annotations.Nullable;
 
 import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.SUCCESS;
 
@@ -49,7 +50,7 @@ public class FaxStatsAction extends AbstractManagerAction<DefaultActionResponse>
     }
 
     @Override
-    public FaxStatsAction setActionId(String actionId) {
+    public FaxStatsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

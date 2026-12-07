@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.asteriskjava.ami.action.api.ChallengeAction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Corresponds to a {@link ChallengeAction} and contains the challenge needed to log in using challenge/response.
@@ -26,16 +27,16 @@ import org.asteriskjava.ami.action.api.ChallengeAction;
  * @since 1.0.0
  */
 public class ChallengeActionResponse extends ManagerActionResponse {
-    private String challenge;
+    private @Nullable String challenge;
 
     /**
      * Returns the challenge to use when creating the key for log in.
      */
-    public String getChallenge() {
+    public @Nullable String getChallenge() {
         return challenge;
     }
 
-    public ChallengeActionResponse setChallenge(String challenge) {
+    public ChallengeActionResponse setChallenge(@Nullable String challenge) {
         this.challenge = challenge;
         return this;
     }

@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.MeetMeListRoomsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -30,22 +31,22 @@ import java.time.Duration;
  */
 @AsteriskName("MeetmeListRooms")
 public class MeetMeListRoomsEvent extends ManagerEvent {
-    private String conference;
-    private Integer parties;
-    private String marked;
+    private @Nullable String conference;
+    private @Nullable Integer parties;
+    private @Nullable String marked;
     @AsteriskDuration
-    private Duration activity;
-    private String creation;
-    private Boolean locked;
+    private @Nullable Duration activity;
+    private @Nullable String creation;
+    private @Nullable Boolean locked;
 
     /**
      * Conference ID.
      */
-    public String getConference() {
+    public @Nullable String getConference() {
         return conference;
     }
 
-    public MeetMeListRoomsEvent setConference(String conference) {
+    public MeetMeListRoomsEvent setConference(@Nullable String conference) {
         this.conference = conference;
         return this;
     }
@@ -53,11 +54,11 @@ public class MeetMeListRoomsEvent extends ManagerEvent {
     /**
      * Number of parties in the conference.
      */
-    public Integer getParties() {
+    public @Nullable Integer getParties() {
         return parties;
     }
 
-    public MeetMeListRoomsEvent setParties(Integer parties) {
+    public MeetMeListRoomsEvent setParties(@Nullable Integer parties) {
         this.parties = parties;
         return this;
     }
@@ -65,11 +66,11 @@ public class MeetMeListRoomsEvent extends ManagerEvent {
     /**
      * Number of marked users in the conference.
      */
-    public String getMarked() {
+    public @Nullable String getMarked() {
         return marked;
     }
 
-    public MeetMeListRoomsEvent setMarked(String marked) {
+    public MeetMeListRoomsEvent setMarked(@Nullable String marked) {
         this.marked = marked;
         return this;
     }
@@ -77,11 +78,11 @@ public class MeetMeListRoomsEvent extends ManagerEvent {
     /**
      * Total duration of conference in HH:MM:SS format.
      */
-    public Duration getActivity() {
+    public @Nullable Duration getActivity() {
         return activity;
     }
 
-    public MeetMeListRoomsEvent setActivity(Duration activity) {
+    public MeetMeListRoomsEvent setActivity(@Nullable Duration activity) {
         this.activity = activity;
         return this;
     }
@@ -89,11 +90,11 @@ public class MeetMeListRoomsEvent extends ManagerEvent {
     /**
      * How the conference was created: "Dynamic" or "Static".
      */
-    public String getCreation() {
+    public @Nullable String getCreation() {
         return creation;
     }
 
-    public MeetMeListRoomsEvent setCreation(String creation) {
+    public MeetMeListRoomsEvent setCreation(@Nullable String creation) {
         this.creation = creation;
         return this;
     }
@@ -101,11 +102,11 @@ public class MeetMeListRoomsEvent extends ManagerEvent {
     /**
      * Whether or not the conference is locked.
      */
-    public Boolean getLocked() {
+    public @Nullable Boolean getLocked() {
         return locked;
     }
 
-    public MeetMeListRoomsEvent setLocked(Boolean locked) {
+    public MeetMeListRoomsEvent setLocked(@Nullable Boolean locked) {
         this.locked = locked;
         return this;
     }

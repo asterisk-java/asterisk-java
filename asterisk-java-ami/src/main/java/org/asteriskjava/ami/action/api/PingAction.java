@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.PingActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Keepalive command.
@@ -41,7 +42,7 @@ public class PingAction extends AbstractManagerAction<PingActionResponse> {
     }
 
     @Override
-    public PingAction setActionId(String actionId) {
+    public PingAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

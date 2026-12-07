@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.VoicemailUserStatusAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -31,289 +32,289 @@ import java.time.Duration;
  */
 public class VoicemailUserDetailEvent extends ManagerEvent {
     @AsteriskName("VMContext")
-    private String vmContext;
-    private String voiceMailbox;
+    private @Nullable String vmContext;
+    private @Nullable String voiceMailbox;
     @AsteriskName("Fullname")
-    private String fullName;
-    private String email;
-    private String pager;
-    private String serverEmail;
-    private String fromString;
-    private String mailCommand;
-    private String language;
-    private String timeZone;
-    private String callback;
+    private @Nullable String fullName;
+    private @Nullable String email;
+    private @Nullable String pager;
+    private @Nullable String serverEmail;
+    private @Nullable String fromString;
+    private @Nullable String mailCommand;
+    private @Nullable String language;
+    private @Nullable String timeZone;
+    private @Nullable String callback;
     @AsteriskName("Dialout")
-    private String dialOut;
+    private @Nullable String dialOut;
     @AsteriskName("UniqueID")
-    private String uniqueId;
-    private String exitContext;
+    private @Nullable String uniqueId;
+    private @Nullable String exitContext;
     @AsteriskDuration
-    private Duration sayDurationMinimum;
-    private Boolean sayEnvelope;
+    private @Nullable Duration sayDurationMinimum;
+    private @Nullable Boolean sayEnvelope;
     @AsteriskName("SayCID")
-    private Boolean sayCid;
-    private Boolean attachMessage;
-    private String attachmentFormat;
-    private Boolean deleteMessage;
-    private Double volumeGain;
-    private Boolean canReview;
-    private Boolean canMarkUrgent;
-    private Boolean callOperator;
-    private Integer maxMessageCount;
+    private @Nullable Boolean sayCid;
+    private @Nullable Boolean attachMessage;
+    private @Nullable String attachmentFormat;
+    private @Nullable Boolean deleteMessage;
+    private @Nullable Double volumeGain;
+    private @Nullable Boolean canReview;
+    private @Nullable Boolean canMarkUrgent;
+    private @Nullable Boolean callOperator;
+    private @Nullable Integer maxMessageCount;
     @AsteriskDuration
-    private Duration maxMessageLength;
-    private Integer newMessageCount;
-    private Integer oldMessageCount;
+    private @Nullable Duration maxMessageLength;
+    private @Nullable Integer newMessageCount;
+    private @Nullable Integer oldMessageCount;
 
-    public String getVmContext() {
+    public @Nullable String getVmContext() {
         return vmContext;
     }
 
-    public VoicemailUserDetailEvent setVmContext(String vmContext) {
+    public VoicemailUserDetailEvent setVmContext(@Nullable String vmContext) {
         this.vmContext = vmContext;
         return this;
     }
 
-    public String getVoiceMailbox() {
+    public @Nullable String getVoiceMailbox() {
         return voiceMailbox;
     }
 
-    public VoicemailUserDetailEvent setVoiceMailbox(String voiceMailbox) {
+    public VoicemailUserDetailEvent setVoiceMailbox(@Nullable String voiceMailbox) {
         this.voiceMailbox = voiceMailbox;
         return this;
     }
 
-    public String getFullName() {
+    public @Nullable String getFullName() {
         return fullName;
     }
 
-    public VoicemailUserDetailEvent setFullName(String fullName) {
+    public VoicemailUserDetailEvent setFullName(@Nullable String fullName) {
         this.fullName = fullName;
         return this;
     }
 
-    public String getEmail() {
+    public @Nullable String getEmail() {
         return email;
     }
 
-    public VoicemailUserDetailEvent setEmail(String email) {
+    public VoicemailUserDetailEvent setEmail(@Nullable String email) {
         this.email = email;
         return this;
     }
 
-    public String getPager() {
+    public @Nullable String getPager() {
         return pager;
     }
 
-    public VoicemailUserDetailEvent setPager(String pager) {
+    public VoicemailUserDetailEvent setPager(@Nullable String pager) {
         this.pager = pager;
         return this;
     }
 
-    public String getServerEmail() {
+    public @Nullable String getServerEmail() {
         return serverEmail;
     }
 
-    public VoicemailUserDetailEvent setServerEmail(String serverEmail) {
+    public VoicemailUserDetailEvent setServerEmail(@Nullable String serverEmail) {
         this.serverEmail = serverEmail;
         return this;
     }
 
-    public String getFromString() {
+    public @Nullable String getFromString() {
         return fromString;
     }
 
-    public VoicemailUserDetailEvent setFromString(String fromString) {
+    public VoicemailUserDetailEvent setFromString(@Nullable String fromString) {
         this.fromString = fromString;
         return this;
     }
 
-    public String getMailCommand() {
+    public @Nullable String getMailCommand() {
         return mailCommand;
     }
 
-    public VoicemailUserDetailEvent setMailCommand(String mailCommand) {
+    public VoicemailUserDetailEvent setMailCommand(@Nullable String mailCommand) {
         this.mailCommand = mailCommand;
         return this;
     }
 
-    public String getLanguage() {
+    public @Nullable String getLanguage() {
         return language;
     }
 
-    public VoicemailUserDetailEvent setLanguage(String language) {
+    public VoicemailUserDetailEvent setLanguage(@Nullable String language) {
         this.language = language;
         return this;
     }
 
-    public String getTimeZone() {
+    public @Nullable String getTimeZone() {
         return timeZone;
     }
 
-    public VoicemailUserDetailEvent setTimeZone(String timeZone) {
+    public VoicemailUserDetailEvent setTimeZone(@Nullable String timeZone) {
         this.timeZone = timeZone;
         return this;
     }
 
-    public String getCallback() {
+    public @Nullable String getCallback() {
         return callback;
     }
 
-    public VoicemailUserDetailEvent setCallback(String callback) {
+    public VoicemailUserDetailEvent setCallback(@Nullable String callback) {
         this.callback = callback;
         return this;
     }
 
-    public String getDialOut() {
+    public @Nullable String getDialOut() {
         return dialOut;
     }
 
-    public VoicemailUserDetailEvent setDialOut(String dialOut) {
+    public VoicemailUserDetailEvent setDialOut(@Nullable String dialOut) {
         this.dialOut = dialOut;
         return this;
     }
 
-    public String getUniqueId() {
+    public @Nullable String getUniqueId() {
         return uniqueId;
     }
 
-    public VoicemailUserDetailEvent setUniqueId(String uniqueId) {
+    public VoicemailUserDetailEvent setUniqueId(@Nullable String uniqueId) {
         this.uniqueId = uniqueId;
         return this;
     }
 
-    public String getExitContext() {
+    public @Nullable String getExitContext() {
         return exitContext;
     }
 
-    public VoicemailUserDetailEvent setExitContext(String exitContext) {
+    public VoicemailUserDetailEvent setExitContext(@Nullable String exitContext) {
         this.exitContext = exitContext;
         return this;
     }
 
-    public Duration getSayDurationMinimum() {
+    public @Nullable Duration getSayDurationMinimum() {
         return sayDurationMinimum;
     }
 
-    public VoicemailUserDetailEvent setSayDurationMinimum(Duration sayDurationMinimum) {
+    public VoicemailUserDetailEvent setSayDurationMinimum(@Nullable Duration sayDurationMinimum) {
         this.sayDurationMinimum = sayDurationMinimum;
         return this;
     }
 
-    public Boolean getSayEnvelope() {
+    public @Nullable Boolean getSayEnvelope() {
         return sayEnvelope;
     }
 
-    public VoicemailUserDetailEvent setSayEnvelope(Boolean sayEnvelope) {
+    public VoicemailUserDetailEvent setSayEnvelope(@Nullable Boolean sayEnvelope) {
         this.sayEnvelope = sayEnvelope;
         return this;
     }
 
-    public Boolean getSayCid() {
+    public @Nullable Boolean getSayCid() {
         return sayCid;
     }
 
-    public VoicemailUserDetailEvent setSayCid(Boolean sayCid) {
+    public VoicemailUserDetailEvent setSayCid(@Nullable Boolean sayCid) {
         this.sayCid = sayCid;
         return this;
     }
 
-    public Boolean getAttachMessage() {
+    public @Nullable Boolean getAttachMessage() {
         return attachMessage;
     }
 
-    public VoicemailUserDetailEvent setAttachMessage(Boolean attachMessage) {
+    public VoicemailUserDetailEvent setAttachMessage(@Nullable Boolean attachMessage) {
         this.attachMessage = attachMessage;
         return this;
     }
 
-    public String getAttachmentFormat() {
+    public @Nullable String getAttachmentFormat() {
         return attachmentFormat;
     }
 
-    public VoicemailUserDetailEvent setAttachmentFormat(String attachmentFormat) {
+    public VoicemailUserDetailEvent setAttachmentFormat(@Nullable String attachmentFormat) {
         this.attachmentFormat = attachmentFormat;
         return this;
     }
 
-    public Boolean getDeleteMessage() {
+    public @Nullable Boolean getDeleteMessage() {
         return deleteMessage;
     }
 
-    public VoicemailUserDetailEvent setDeleteMessage(Boolean deleteMessage) {
+    public VoicemailUserDetailEvent setDeleteMessage(@Nullable Boolean deleteMessage) {
         this.deleteMessage = deleteMessage;
         return this;
     }
 
-    public Double getVolumeGain() {
+    public @Nullable Double getVolumeGain() {
         return volumeGain;
     }
 
-    public VoicemailUserDetailEvent setVolumeGain(Double volumeGain) {
+    public VoicemailUserDetailEvent setVolumeGain(@Nullable Double volumeGain) {
         this.volumeGain = volumeGain;
         return this;
     }
 
-    public Boolean getCanReview() {
+    public @Nullable Boolean getCanReview() {
         return canReview;
     }
 
-    public VoicemailUserDetailEvent setCanReview(Boolean canReview) {
+    public VoicemailUserDetailEvent setCanReview(@Nullable Boolean canReview) {
         this.canReview = canReview;
         return this;
     }
 
-    public Boolean getCanMarkUrgent() {
+    public @Nullable Boolean getCanMarkUrgent() {
         return canMarkUrgent;
     }
 
-    public VoicemailUserDetailEvent setCanMarkUrgent(Boolean canMarkUrgent) {
+    public VoicemailUserDetailEvent setCanMarkUrgent(@Nullable Boolean canMarkUrgent) {
         this.canMarkUrgent = canMarkUrgent;
         return this;
     }
 
-    public Boolean getCallOperator() {
+    public @Nullable Boolean getCallOperator() {
         return callOperator;
     }
 
-    public VoicemailUserDetailEvent setCallOperator(Boolean callOperator) {
+    public VoicemailUserDetailEvent setCallOperator(@Nullable Boolean callOperator) {
         this.callOperator = callOperator;
         return this;
     }
 
-    public Integer getMaxMessageCount() {
+    public @Nullable Integer getMaxMessageCount() {
         return maxMessageCount;
     }
 
-    public VoicemailUserDetailEvent setMaxMessageCount(Integer maxMessageCount) {
+    public VoicemailUserDetailEvent setMaxMessageCount(@Nullable Integer maxMessageCount) {
         this.maxMessageCount = maxMessageCount;
         return this;
     }
 
-    public Duration getMaxMessageLength() {
+    public @Nullable Duration getMaxMessageLength() {
         return maxMessageLength;
     }
 
-    public VoicemailUserDetailEvent setMaxMessageLength(Duration maxMessageLength) {
+    public VoicemailUserDetailEvent setMaxMessageLength(@Nullable Duration maxMessageLength) {
         this.maxMessageLength = maxMessageLength;
         return this;
     }
 
-    public Integer getNewMessageCount() {
+    public @Nullable Integer getNewMessageCount() {
         return newMessageCount;
     }
 
-    public VoicemailUserDetailEvent setNewMessageCount(Integer newMessageCount) {
+    public VoicemailUserDetailEvent setNewMessageCount(@Nullable Integer newMessageCount) {
         this.newMessageCount = newMessageCount;
         return this;
     }
 
-    public Integer getOldMessageCount() {
+    public @Nullable Integer getOldMessageCount() {
         return oldMessageCount;
     }
 
-    public VoicemailUserDetailEvent setOldMessageCount(Integer oldMessageCount) {
+    public VoicemailUserDetailEvent setOldMessageCount(@Nullable Integer oldMessageCount) {
         this.oldMessageCount = oldMessageCount;
         return this;
     }

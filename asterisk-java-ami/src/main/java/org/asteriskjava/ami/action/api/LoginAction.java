@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EnumSet;
 
@@ -62,12 +63,12 @@ import java.util.EnumSet;
  * @since 1.0.0
  */
 public class LoginAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String username;
-    private String secret;
-    private AuthType authType;
-    private String key;
+    private @Nullable String username;
+    private @Nullable String secret;
+    private @Nullable AuthType authType;
+    private @Nullable String key;
     @AsteriskCommaSeparated
-    private EnumSet<EventMask> events;
+    private @Nullable EnumSet<EventMask> events;
 
     public LoginAction() {
     }
@@ -106,21 +107,21 @@ public class LoginAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public LoginAction setActionId(String actionId) {
+    public LoginAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getUsername() {
+    public @Nullable String getUsername() {
         return username;
     }
 
-    public LoginAction setUsername(String username) {
+    public LoginAction setUsername(@Nullable String username) {
         this.username = username;
         return this;
     }
 
-    public String getSecret() {
+    public @Nullable String getSecret() {
         return secret;
     }
 
@@ -128,34 +129,34 @@ public class LoginAction extends AbstractManagerAction<DefaultActionResponse> {
      * @deprecated The secret is passed to Asterisk in <b>clear text</b>.
      */
     @Deprecated
-    public LoginAction setSecret(String secret) {
+    public LoginAction setSecret(@Nullable String secret) {
         this.secret = secret;
         return this;
     }
 
-    public AuthType getAuthType() {
+    public @Nullable AuthType getAuthType() {
         return authType;
     }
 
-    public LoginAction setAuthType(AuthType authType) {
+    public LoginAction setAuthType(@Nullable AuthType authType) {
         this.authType = authType;
         return this;
     }
 
-    public String getKey() {
+    public @Nullable String getKey() {
         return key;
     }
 
-    public LoginAction setKey(String key) {
+    public LoginAction setKey(@Nullable String key) {
         this.key = key;
         return this;
     }
 
-    public EnumSet<EventMask> getEvents() {
+    public @Nullable EnumSet<EventMask> getEvents() {
         return events;
     }
 
-    public LoginAction setEvents(EnumSet<EventMask> events) {
+    public LoginAction setEvents(@Nullable EnumSet<EventMask> events) {
         this.events = events;
         return this;
     }

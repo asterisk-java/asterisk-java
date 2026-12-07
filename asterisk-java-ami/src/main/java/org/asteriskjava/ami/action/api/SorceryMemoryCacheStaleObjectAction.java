@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Mark an object in a sorcery memory cache as stale.
@@ -32,9 +33,9 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class SorceryMemoryCacheStaleObjectAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String cache;
-    private String object;
-    private Boolean reload;
+    private @Nullable String cache;
+    private @Nullable String object;
+    private @Nullable Boolean reload;
 
     @Override
     public String getAction() {
@@ -42,43 +43,43 @@ public class SorceryMemoryCacheStaleObjectAction extends AbstractManagerAction<D
     }
 
     @Override
-    public SorceryMemoryCacheStaleObjectAction setActionId(String actionId) {
+    public SorceryMemoryCacheStaleObjectAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getCache() {
+    public @Nullable String getCache() {
         return cache;
     }
 
     /**
      * The name of the cache to mark the object as stale in.
      */
-    public SorceryMemoryCacheStaleObjectAction setCache(String cache) {
+    public SorceryMemoryCacheStaleObjectAction setCache(@Nullable String cache) {
         this.cache = cache;
         return this;
     }
 
-    public String getObject() {
+    public @Nullable String getObject() {
         return object;
     }
 
     /**
      * The name of the object to mark as stale.
      */
-    public SorceryMemoryCacheStaleObjectAction setObject(String object) {
+    public SorceryMemoryCacheStaleObjectAction setObject(@Nullable String object) {
         this.object = object;
         return this;
     }
 
-    public Boolean getReload() {
+    public @Nullable Boolean getReload() {
         return reload;
     }
 
     /**
      * If true, then immediately reload the object from the backend cache instead of waiting for the next retrieval.
      */
-    public SorceryMemoryCacheStaleObjectAction setReload(Boolean reload) {
+    public SorceryMemoryCacheStaleObjectAction setReload(@Nullable Boolean reload) {
         this.reload = reload;
         return this;
     }

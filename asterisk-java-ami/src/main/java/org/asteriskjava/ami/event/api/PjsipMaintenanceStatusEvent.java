@@ -18,6 +18,7 @@ package org.asteriskjava.ami.event.api;
 import org.asteriskjava.ami.action.api.PjsipShowMaintenanceAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Reports the maintenance mode state of a PJSIP endpoint.
@@ -40,8 +41,8 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.20.0", "22.10.0", "23.4.0", "24.0.0"})
 @AsteriskName("PJSIPMaintenanceStatus")
 public class PjsipMaintenanceStatusEvent extends ManagerEvent {
-    private String endpoint;
-    private MaintenanceStatus status;
+    private @Nullable String endpoint;
+    private @Nullable MaintenanceStatus status;
 
     public enum MaintenanceStatus {
         @AsteriskName("enabled")
@@ -54,11 +55,11 @@ public class PjsipMaintenanceStatusEvent extends ManagerEvent {
     /**
      * The PJSIP endpoint name.
      */
-    public String getEndpoint() {
+    public @Nullable String getEndpoint() {
         return endpoint;
     }
 
-    public PjsipMaintenanceStatusEvent setEndpoint(String endpoint) {
+    public PjsipMaintenanceStatusEvent setEndpoint(@Nullable String endpoint) {
         this.endpoint = endpoint;
         return this;
     }
@@ -66,11 +67,11 @@ public class PjsipMaintenanceStatusEvent extends ManagerEvent {
     /**
      * Current maintenance state.
      */
-    public MaintenanceStatus getStatus() {
+    public @Nullable MaintenanceStatus getStatus() {
         return status;
     }
 
-    public PjsipMaintenanceStatusEvent setStatus(MaintenanceStatus status) {
+    public PjsipMaintenanceStatusEvent setStatus(@Nullable MaintenanceStatus status) {
         this.status = status;
         return this;
     }

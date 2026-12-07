@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -43,15 +44,15 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  * @since 1.0.0
  */
 public class ParkAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private String timeoutChannel;
-    private String announceChannel;
+    private @Nullable String channel;
+    private @Nullable String timeoutChannel;
+    private @Nullable String announceChannel;
     @AsteriskDuration(MILLIS)
-    private Duration timeout;
+    private @Nullable Duration timeout;
     @AsteriskName("Parkinglot")
-    private String parkingLot;
+    private @Nullable String parkingLot;
     @Since({"20.4.0", "22.0.0", "23.0.0", "24.0.0"})
-    private String parkingSpace;
+    private @Nullable String parkingSpace;
 
     @Override
     public String getAction() {
@@ -59,36 +60,36 @@ public class ParkAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public ParkAction setActionId(String actionId) {
+    public ParkAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel name to park.
      */
-    public ParkAction setChannel(String channel) {
+    public ParkAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getTimeoutChannel() {
+    public @Nullable String getTimeoutChannel() {
         return timeoutChannel;
     }
 
     /**
      * Channel name to use when constructing the dial string that will be dialed if the parked channel times out.
      */
-    public ParkAction setTimeoutChannel(String timeoutChannel) {
+    public ParkAction setTimeoutChannel(@Nullable String timeoutChannel) {
         this.timeoutChannel = timeoutChannel;
         return this;
     }
 
-    public String getAnnounceChannel() {
+    public @Nullable String getAnnounceChannel() {
         return announceChannel;
     }
 
@@ -96,43 +97,43 @@ public class ParkAction extends AbstractManagerAction<DefaultActionResponse> {
      * If specified, then this channel will receive an announcement when Channel is parked if AnnounceChannel is in a
      * state where it can receive announcements (Announc.
      */
-    public ParkAction setAnnounceChannel(String announceChannel) {
+    public ParkAction setAnnounceChannel(@Nullable String announceChannel) {
         this.announceChannel = announceChannel;
         return this;
     }
 
-    public Duration getTimeout() {
+    public @Nullable Duration getTimeout() {
         return timeout;
     }
 
     /**
      * Overrides the timeout of the parking lot for this park action.
      */
-    public ParkAction setTimeout(Duration timeout) {
+    public ParkAction setTimeout(@Nullable Duration timeout) {
         this.timeout = timeout;
         return this;
     }
 
-    public String getParkingLot() {
+    public @Nullable String getParkingLot() {
         return parkingLot;
     }
 
     /**
      * The parking lot to use when parking the channel.
      */
-    public ParkAction setParkingLot(String parkingLot) {
+    public ParkAction setParkingLot(@Nullable String parkingLot) {
         this.parkingLot = parkingLot;
         return this;
     }
 
-    public String getParkingSpace() {
+    public @Nullable String getParkingSpace() {
         return parkingSpace;
     }
 
     /**
      * The parking space extension in the parking lot.
      */
-    public ParkAction setParkingSpace(String parkingSpace) {
+    public ParkAction setParkingSpace(@Nullable String parkingSpace) {
         this.parkingSpace = parkingSpace;
         return this;
     }

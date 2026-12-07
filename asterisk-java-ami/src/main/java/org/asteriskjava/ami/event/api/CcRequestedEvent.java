@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {{@literal @}code CCRequested}.
@@ -34,33 +35,33 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("CCRequested")
 public class CcRequestedEvent extends ManagerEvent {
     @AsteriskName("CoreID")
-    private Integer coreId;
-    private String caller;
-    private String callee;
+    private @Nullable Integer coreId;
+    private @Nullable String caller;
+    private @Nullable String callee;
 
-    public Integer getCoreId() {
+    public @Nullable Integer getCoreId() {
         return coreId;
     }
 
-    public CcRequestedEvent setCoreId(Integer coreId) {
+    public CcRequestedEvent setCoreId(@Nullable Integer coreId) {
         this.coreId = coreId;
         return this;
     }
 
-    public String getCaller() {
+    public @Nullable String getCaller() {
         return caller;
     }
 
-    public CcRequestedEvent setCaller(String caller) {
+    public CcRequestedEvent setCaller(@Nullable String caller) {
         this.caller = caller;
         return this;
     }
 
-    public String getCallee() {
+    public @Nullable String getCallee() {
         return callee;
     }
 
-    public CcRequestedEvent setCallee(String callee) {
+    public CcRequestedEvent setCallee(@Nullable String callee) {
         this.callee = callee;
         return this;
     }

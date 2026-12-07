@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {{@literal @}code TestEvent}.
@@ -33,53 +34,53 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @AsteriskName("TestEvent")
 public class TestEvent extends ManagerEvent {
-    private String type;
-    private String state;
-    private String appFile;
-    private String appFunction;
-    private Integer appLine;
+    private @Nullable String type;
+    private @Nullable String state;
+    private @Nullable String appFile;
+    private @Nullable String appFunction;
+    private @Nullable Integer appLine;
 
-    public String getType() {
+    public @Nullable String getType() {
         return type;
     }
 
-    public TestEvent setType(String type) {
+    public TestEvent setType(@Nullable String type) {
         this.type = type;
         return this;
     }
 
-    public String getState() {
+    public @Nullable String getState() {
         return state;
     }
 
-    public TestEvent setState(String state) {
+    public TestEvent setState(@Nullable String state) {
         this.state = state;
         return this;
     }
 
-    public String getAppFile() {
+    public @Nullable String getAppFile() {
         return appFile;
     }
 
-    public TestEvent setAppFile(String appFile) {
+    public TestEvent setAppFile(@Nullable String appFile) {
         this.appFile = appFile;
         return this;
     }
 
-    public String getAppFunction() {
+    public @Nullable String getAppFunction() {
         return appFunction;
     }
 
-    public TestEvent setAppFunction(String appFunction) {
+    public TestEvent setAppFunction(@Nullable String appFunction) {
         this.appFunction = appFunction;
         return this;
     }
 
-    public Integer getAppLine() {
+    public @Nullable Integer getAppLine() {
         return appLine;
     }
 
-    public TestEvent setAppLine(Integer appLine) {
+    public TestEvent setAppLine(@Nullable Integer appLine) {
         this.appLine = appLine;
         return this;
     }

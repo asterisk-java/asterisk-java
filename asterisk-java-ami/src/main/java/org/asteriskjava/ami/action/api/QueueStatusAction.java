@@ -21,6 +21,7 @@ import org.asteriskjava.ami.action.api.response.event.QueueEntryEvent;
 import org.asteriskjava.ami.action.api.response.event.QueueMemberEvent;
 import org.asteriskjava.ami.action.api.response.event.QueueParamsEvent;
 import org.asteriskjava.ami.action.api.response.event.QueueStatusCompleteEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show queue status.
@@ -46,8 +47,8 @@ import org.asteriskjava.ami.action.api.response.event.QueueStatusCompleteEvent;
         @GeneratedEvents.Event(value = QueueStatusCompleteEvent.class, complete = true)
 })
 public class QueueStatusAction extends AbstractManagerAction<EventListActionResponse> {
-    private String queue;
-    private String member;
+    private @Nullable String queue;
+    private @Nullable String member;
 
     @Override
     public String getAction() {
@@ -55,31 +56,31 @@ public class QueueStatusAction extends AbstractManagerAction<EventListActionResp
     }
 
     @Override
-    public QueueStatusAction setActionId(String actionId) {
+    public QueueStatusAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
     /**
      * Limit the response to the status of the specified queue.
      */
-    public QueueStatusAction setQueue(String queue) {
+    public QueueStatusAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
 
-    public String getMember() {
+    public @Nullable String getMember() {
         return member;
     }
 
     /**
      * Limit the response to the status of the specified member.
      */
-    public QueueStatusAction setMember(String member) {
+    public QueueStatusAction setMember(@Nullable String member) {
         this.member = member;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when an outbound registration completes.
@@ -33,11 +34,11 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class RegistryEvent extends ManagerEvent {
-    private String channelType;
-    private String username;
-    private String domain;
-    private Status status;
-    private String cause;
+    private @Nullable String channelType;
+    private @Nullable String username;
+    private @Nullable String domain;
+    private @Nullable Status status;
+    private @Nullable String cause;
 
     public enum Status {
         @AsteriskName("Registered")
@@ -54,11 +55,11 @@ public class RegistryEvent extends ManagerEvent {
     /**
      * The type of channel that was registered (or not).
      */
-    public String getChannelType() {
+    public @Nullable String getChannelType() {
         return channelType;
     }
 
-    public RegistryEvent setChannelType(String channelType) {
+    public RegistryEvent setChannelType(@Nullable String channelType) {
         this.channelType = channelType;
         return this;
     }
@@ -66,11 +67,11 @@ public class RegistryEvent extends ManagerEvent {
     /**
      * The username portion of the registration.
      */
-    public String getUsername() {
+    public @Nullable String getUsername() {
         return username;
     }
 
-    public RegistryEvent setUsername(String username) {
+    public RegistryEvent setUsername(@Nullable String username) {
         this.username = username;
         return this;
     }
@@ -78,11 +79,11 @@ public class RegistryEvent extends ManagerEvent {
     /**
      * The address portion of the registration.
      */
-    public String getDomain() {
+    public @Nullable String getDomain() {
         return domain;
     }
 
-    public RegistryEvent setDomain(String domain) {
+    public RegistryEvent setDomain(@Nullable String domain) {
         this.domain = domain;
         return this;
     }
@@ -90,11 +91,11 @@ public class RegistryEvent extends ManagerEvent {
     /**
      * The status of the registration request.
      */
-    public Status getStatus() {
+    public @Nullable Status getStatus() {
         return status;
     }
 
-    public RegistryEvent setStatus(Status status) {
+    public RegistryEvent setStatus(@Nullable Status status) {
         this.status = status;
         return this;
     }
@@ -102,11 +103,11 @@ public class RegistryEvent extends ManagerEvent {
     /**
      * What caused the rejection of the request, if available.
      */
-    public String getCause() {
+    public @Nullable String getCause() {
         return cause;
     }
 
-    public RegistryEvent setCause(String cause) {
+    public RegistryEvent setCause(@Nullable String cause) {
         this.cause = cause;
         return this;
     }

@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.client;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * An established connection was lost: Asterisk or the network closed it, it failed, or Asterisk did not answer the
  * keepalive {@code Ping} in time.
@@ -27,7 +29,7 @@ public class AmiConnectionLostException extends AmiException {
         super(message);
     }
 
-    public AmiConnectionLostException(String message, Throwable cause) {
+    public AmiConnectionLostException(@Nullable String message, @Nullable Throwable cause) {
         super(message, cause);
     }
 }

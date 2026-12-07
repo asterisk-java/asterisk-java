@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Remove Voicemail from mailbox folder.
@@ -35,11 +36,11 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.5.0", "22.0.0", "23.0.0", "24.0.0"})
 public class VoicemailRemoveAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String context;
-    private String mailbox;
-    private String folder;
+    private @Nullable String context;
+    private @Nullable String mailbox;
+    private @Nullable String folder;
     @AsteriskName("ID")
-    private String id;
+    private @Nullable String id;
 
     @Override
     public String getAction() {
@@ -47,55 +48,55 @@ public class VoicemailRemoveAction extends AbstractManagerAction<DefaultActionRe
     }
 
     @Override
-    public VoicemailRemoveAction setActionId(String actionId) {
+    public VoicemailRemoveAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * The context of the Voicemail you want to remove.
      */
-    public VoicemailRemoveAction setContext(String context) {
+    public VoicemailRemoveAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
     /**
      * The mailbox of the Voicemail you want to remove.
      */
-    public VoicemailRemoveAction setMailbox(String mailbox) {
+    public VoicemailRemoveAction setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }
 
-    public String getFolder() {
+    public @Nullable String getFolder() {
         return folder;
     }
 
     /**
      * The Folder containing the Voicemail you want to remove.
      */
-    public VoicemailRemoveAction setFolder(String folder) {
+    public VoicemailRemoveAction setFolder(@Nullable String folder) {
         this.folder = folder;
         return this;
     }
 
-    public String getId() {
+    public @Nullable String getId() {
         return id;
     }
 
     /**
      * The ID of the Voicemail you want to remove.
      */
-    public VoicemailRemoveAction setId(String id) {
+    public VoicemailRemoveAction setId(@Nullable String id) {
         this.id = id;
         return this;
     }

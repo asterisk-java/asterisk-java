@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Move Voicemail between mailbox folders of given user.
@@ -37,12 +38,12 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.5.0", "22.0.0", "23.0.0", "24.0.0"})
 public class VoicemailMoveAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String context;
-    private String mailbox;
-    private String folder;
+    private @Nullable String context;
+    private @Nullable String mailbox;
+    private @Nullable String folder;
     @AsteriskName("ID")
-    private String id;
-    private String toFolder;
+    private @Nullable String id;
+    private @Nullable String toFolder;
 
     @Override
     public String getAction() {
@@ -50,67 +51,67 @@ public class VoicemailMoveAction extends AbstractManagerAction<DefaultActionResp
     }
 
     @Override
-    public VoicemailMoveAction setActionId(String actionId) {
+    public VoicemailMoveAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * The context of the Voicemail you want to move.
      */
-    public VoicemailMoveAction setContext(String context) {
+    public VoicemailMoveAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
     /**
      * The mailbox of the Voicemail you want to move.
      */
-    public VoicemailMoveAction setMailbox(String mailbox) {
+    public VoicemailMoveAction setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }
 
-    public String getFolder() {
+    public @Nullable String getFolder() {
         return folder;
     }
 
     /**
      * The Folder containing the Voicemail you want to move.
      */
-    public VoicemailMoveAction setFolder(String folder) {
+    public VoicemailMoveAction setFolder(@Nullable String folder) {
         this.folder = folder;
         return this;
     }
 
-    public String getId() {
+    public @Nullable String getId() {
         return id;
     }
 
     /**
      * The ID of the Voicemail you want to move.
      */
-    public VoicemailMoveAction setId(String id) {
+    public VoicemailMoveAction setId(@Nullable String id) {
         this.id = id;
         return this;
     }
 
-    public String getToFolder() {
+    public @Nullable String getToFolder() {
         return toFolder;
     }
 
     /**
      * The Folder you want to move the Voicemail to.
      */
-    public VoicemailMoveAction setToFolder(String toFolder) {
+    public VoicemailMoveAction setToFolder(@Nullable String toFolder) {
         this.toFolder = toFolder;
         return this;
     }

@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.client.transport;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * The first line Asterisk writes on a new AMI connection, e.g. {@code Asterisk Call Manager/13.0.0}.
  *
@@ -31,7 +33,7 @@ record AmiBanner(String text) {
     /**
      * AMI version, e.g. {@code 13.0.0}; {@code null} when the banner is not the one of Asterisk.
      */
-    String version() {
+    @Nullable String version() {
         return isAsterisk() ? text.substring(PREFIX.length()).trim() : null;
     }
 

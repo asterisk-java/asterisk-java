@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a channel starts AsyncAGI command processing.
@@ -34,16 +35,16 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("AsyncAGIStart")
 public class AsyncAgiStartEvent extends AbstractChannelEvent {
     @AsteriskName("Env")
-    private String environment;
+    private @Nullable String environment;
 
     /**
      * URL encoded string read from the AsyncAGI server.
      */
-    public String getEnvironment() {
+    public @Nullable String getEnvironment() {
         return environment;
     }
 
-    public AsyncAgiStartEvent setEnvironment(String environment) {
+    public AsyncAgiStartEvent setEnvironment(@Nullable String environment) {
         this.environment = environment;
         return this;
     }

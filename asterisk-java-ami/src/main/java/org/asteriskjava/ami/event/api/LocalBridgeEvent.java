@@ -18,6 +18,7 @@ package org.asteriskjava.ami.event.api;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.ChannelState;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -39,69 +40,69 @@ import java.util.Map;
  * @since 1.0.0
  */
 public class LocalBridgeEvent extends ManagerEvent {
-    private String localOneChannel;
-    private ChannelState localOneChannelState;
+    private @Nullable String localOneChannel;
+    private @Nullable ChannelState localOneChannelState;
     @AsteriskName("LocalOneChannelStateDesc")
-    private String localOneChannelStateDescription;
+    private @Nullable String localOneChannelStateDescription;
     @AsteriskName("LocalOneCallerIDNum")
-    private String localOneCallerIdNum;
+    private @Nullable String localOneCallerIdNum;
     @AsteriskName("LocalOneCallerIDName")
-    private String localOneCallerIdName;
-    private String localOneConnectedLineNum;
-    private String localOneConnectedLineName;
-    private String localOneLanguage;
-    private String localOneAccountCode;
-    private String localOneContext;
+    private @Nullable String localOneCallerIdName;
+    private @Nullable String localOneConnectedLineNum;
+    private @Nullable String localOneConnectedLineName;
+    private @Nullable String localOneLanguage;
+    private @Nullable String localOneAccountCode;
+    private @Nullable String localOneContext;
     @AsteriskName("LocalOneExten")
-    private String localOneExtension;
-    private Integer localOnePriority;
+    private @Nullable String localOneExtension;
+    private @Nullable Integer localOnePriority;
     @AsteriskName("LocalOneUniqueid")
-    private String localOneUniqueId;
+    private @Nullable String localOneUniqueId;
     @AsteriskName("LocalOneLinkedid")
-    private String localOneLinkedId;
+    private @Nullable String localOneLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("LocalOneTenantid")
-    private String localOneTenantId;
+    private @Nullable String localOneTenantId;
     @AsteriskName("LocalOneChanVariable")
-    private Map<String, String> localOneChannelVariables;
-    private String localTwoChannel;
-    private ChannelState localTwoChannelState;
+    private @Nullable Map<String, String> localOneChannelVariables;
+    private @Nullable String localTwoChannel;
+    private @Nullable ChannelState localTwoChannelState;
     @AsteriskName("LocalTwoChannelStateDesc")
-    private String localTwoChannelStateDescription;
+    private @Nullable String localTwoChannelStateDescription;
     @AsteriskName("LocalTwoCallerIDNum")
-    private String localTwoCallerIdNum;
+    private @Nullable String localTwoCallerIdNum;
     @AsteriskName("LocalTwoCallerIDName")
-    private String localTwoCallerIdName;
-    private String localTwoConnectedLineNum;
-    private String localTwoConnectedLineName;
-    private String localTwoLanguage;
-    private String localTwoAccountCode;
-    private String localTwoContext;
+    private @Nullable String localTwoCallerIdName;
+    private @Nullable String localTwoConnectedLineNum;
+    private @Nullable String localTwoConnectedLineName;
+    private @Nullable String localTwoLanguage;
+    private @Nullable String localTwoAccountCode;
+    private @Nullable String localTwoContext;
     @AsteriskName("LocalTwoExten")
-    private String localTwoExtension;
-    private Integer localTwoPriority;
+    private @Nullable String localTwoExtension;
+    private @Nullable Integer localTwoPriority;
     @AsteriskName("LocalTwoUniqueid")
-    private String localTwoUniqueId;
+    private @Nullable String localTwoUniqueId;
     @AsteriskName("LocalTwoLinkedid")
-    private String localTwoLinkedId;
+    private @Nullable String localTwoLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("LocalTwoTenantid")
-    private String localTwoTenantId;
+    private @Nullable String localTwoTenantId;
     @AsteriskName("LocalTwoChanVariable")
-    private Map<String, String> localTwoChannelVariables;
-    private String context;
+    private @Nullable Map<String, String> localTwoChannelVariables;
+    private @Nullable String context;
     @AsteriskName("Exten")
-    private String extension;
-    private Boolean localOptimization;
+    private @Nullable String extension;
+    private @Nullable Boolean localOptimization;
 
     /**
      * Name of the first local channel (;1).
      */
-    public String getLocalOneChannel() {
+    public @Nullable String getLocalOneChannel() {
         return localOneChannel;
     }
 
-    public LocalBridgeEvent setLocalOneChannel(String localOneChannel) {
+    public LocalBridgeEvent setLocalOneChannel(@Nullable String localOneChannel) {
         this.localOneChannel = localOneChannel;
         return this;
     }
@@ -109,11 +110,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * State of the first local channel (;1).
      */
-    public ChannelState getLocalOneChannelState() {
+    public @Nullable ChannelState getLocalOneChannelState() {
         return localOneChannelState;
     }
 
-    public LocalBridgeEvent setLocalOneChannelState(ChannelState localOneChannelState) {
+    public LocalBridgeEvent setLocalOneChannelState(@Nullable ChannelState localOneChannelState) {
         this.localOneChannelState = localOneChannelState;
         return this;
     }
@@ -121,11 +122,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * State of the first local channel (;1) as text, e.g. {@code Up}.
      */
-    public String getLocalOneChannelStateDescription() {
+    public @Nullable String getLocalOneChannelStateDescription() {
         return localOneChannelStateDescription;
     }
 
-    public LocalBridgeEvent setLocalOneChannelStateDescription(String localOneChannelStateDescription) {
+    public LocalBridgeEvent setLocalOneChannelStateDescription(@Nullable String localOneChannelStateDescription) {
         this.localOneChannelStateDescription = localOneChannelStateDescription;
         return this;
     }
@@ -133,11 +134,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Caller ID number of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneCallerIdNum() {
+    public @Nullable String getLocalOneCallerIdNum() {
         return localOneCallerIdNum;
     }
 
-    public LocalBridgeEvent setLocalOneCallerIdNum(String localOneCallerIdNum) {
+    public LocalBridgeEvent setLocalOneCallerIdNum(@Nullable String localOneCallerIdNum) {
         this.localOneCallerIdNum = localOneCallerIdNum;
         return this;
     }
@@ -145,11 +146,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Caller ID name of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneCallerIdName() {
+    public @Nullable String getLocalOneCallerIdName() {
         return localOneCallerIdName;
     }
 
-    public LocalBridgeEvent setLocalOneCallerIdName(String localOneCallerIdName) {
+    public LocalBridgeEvent setLocalOneCallerIdName(@Nullable String localOneCallerIdName) {
         this.localOneCallerIdName = localOneCallerIdName;
         return this;
     }
@@ -157,11 +158,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Connected line number of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneConnectedLineNum() {
+    public @Nullable String getLocalOneConnectedLineNum() {
         return localOneConnectedLineNum;
     }
 
-    public LocalBridgeEvent setLocalOneConnectedLineNum(String localOneConnectedLineNum) {
+    public LocalBridgeEvent setLocalOneConnectedLineNum(@Nullable String localOneConnectedLineNum) {
         this.localOneConnectedLineNum = localOneConnectedLineNum;
         return this;
     }
@@ -169,11 +170,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Connected line name of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneConnectedLineName() {
+    public @Nullable String getLocalOneConnectedLineName() {
         return localOneConnectedLineName;
     }
 
-    public LocalBridgeEvent setLocalOneConnectedLineName(String localOneConnectedLineName) {
+    public LocalBridgeEvent setLocalOneConnectedLineName(@Nullable String localOneConnectedLineName) {
         this.localOneConnectedLineName = localOneConnectedLineName;
         return this;
     }
@@ -181,11 +182,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Language of the first local channel (;1).
      */
-    public String getLocalOneLanguage() {
+    public @Nullable String getLocalOneLanguage() {
         return localOneLanguage;
     }
 
-    public LocalBridgeEvent setLocalOneLanguage(String localOneLanguage) {
+    public LocalBridgeEvent setLocalOneLanguage(@Nullable String localOneLanguage) {
         this.localOneLanguage = localOneLanguage;
         return this;
     }
@@ -193,11 +194,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Account code of the first local channel (;1).
      */
-    public String getLocalOneAccountCode() {
+    public @Nullable String getLocalOneAccountCode() {
         return localOneAccountCode;
     }
 
-    public LocalBridgeEvent setLocalOneAccountCode(String localOneAccountCode) {
+    public LocalBridgeEvent setLocalOneAccountCode(@Nullable String localOneAccountCode) {
         this.localOneAccountCode = localOneAccountCode;
         return this;
     }
@@ -205,11 +206,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Dialplan context of the first local channel (;1).
      */
-    public String getLocalOneContext() {
+    public @Nullable String getLocalOneContext() {
         return localOneContext;
     }
 
-    public LocalBridgeEvent setLocalOneContext(String localOneContext) {
+    public LocalBridgeEvent setLocalOneContext(@Nullable String localOneContext) {
         this.localOneContext = localOneContext;
         return this;
     }
@@ -217,11 +218,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Dialplan extension of the first local channel (;1).
      */
-    public String getLocalOneExtension() {
+    public @Nullable String getLocalOneExtension() {
         return localOneExtension;
     }
 
-    public LocalBridgeEvent setLocalOneExtension(String localOneExtension) {
+    public LocalBridgeEvent setLocalOneExtension(@Nullable String localOneExtension) {
         this.localOneExtension = localOneExtension;
         return this;
     }
@@ -229,11 +230,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Dialplan priority of the first local channel (;1).
      */
-    public Integer getLocalOnePriority() {
+    public @Nullable Integer getLocalOnePriority() {
         return localOnePriority;
     }
 
-    public LocalBridgeEvent setLocalOnePriority(Integer localOnePriority) {
+    public LocalBridgeEvent setLocalOnePriority(@Nullable Integer localOnePriority) {
         this.localOnePriority = localOnePriority;
         return this;
     }
@@ -241,11 +242,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Unique id of the first local channel (;1).
      */
-    public String getLocalOneUniqueId() {
+    public @Nullable String getLocalOneUniqueId() {
         return localOneUniqueId;
     }
 
-    public LocalBridgeEvent setLocalOneUniqueId(String localOneUniqueId) {
+    public LocalBridgeEvent setLocalOneUniqueId(@Nullable String localOneUniqueId) {
         this.localOneUniqueId = localOneUniqueId;
         return this;
     }
@@ -253,11 +254,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the first local channel (;1).
      */
-    public String getLocalOneLinkedId() {
+    public @Nullable String getLocalOneLinkedId() {
         return localOneLinkedId;
     }
 
-    public LocalBridgeEvent setLocalOneLinkedId(String localOneLinkedId) {
+    public LocalBridgeEvent setLocalOneLinkedId(@Nullable String localOneLinkedId) {
         this.localOneLinkedId = localOneLinkedId;
         return this;
     }
@@ -265,11 +266,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Tenant id of the first local channel (;1), present when set.
      */
-    public String getLocalOneTenantId() {
+    public @Nullable String getLocalOneTenantId() {
         return localOneTenantId;
     }
 
-    public LocalBridgeEvent setLocalOneTenantId(String localOneTenantId) {
+    public LocalBridgeEvent setLocalOneTenantId(@Nullable String localOneTenantId) {
         this.localOneTenantId = localOneTenantId;
         return this;
     }
@@ -277,11 +278,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Variables of the first local channel (;1) listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getLocalOneChannelVariables() {
+    public @Nullable Map<String, String> getLocalOneChannelVariables() {
         return localOneChannelVariables;
     }
 
-    public LocalBridgeEvent setLocalOneChannelVariables(Map<String, String> localOneChannelVariables) {
+    public LocalBridgeEvent setLocalOneChannelVariables(@Nullable Map<String, String> localOneChannelVariables) {
         this.localOneChannelVariables = localOneChannelVariables;
         return this;
     }
@@ -289,11 +290,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Name of the second local channel (;2).
      */
-    public String getLocalTwoChannel() {
+    public @Nullable String getLocalTwoChannel() {
         return localTwoChannel;
     }
 
-    public LocalBridgeEvent setLocalTwoChannel(String localTwoChannel) {
+    public LocalBridgeEvent setLocalTwoChannel(@Nullable String localTwoChannel) {
         this.localTwoChannel = localTwoChannel;
         return this;
     }
@@ -301,11 +302,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * State of the second local channel (;2).
      */
-    public ChannelState getLocalTwoChannelState() {
+    public @Nullable ChannelState getLocalTwoChannelState() {
         return localTwoChannelState;
     }
 
-    public LocalBridgeEvent setLocalTwoChannelState(ChannelState localTwoChannelState) {
+    public LocalBridgeEvent setLocalTwoChannelState(@Nullable ChannelState localTwoChannelState) {
         this.localTwoChannelState = localTwoChannelState;
         return this;
     }
@@ -313,11 +314,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * State of the second local channel (;2) as text, e.g. {@code Up}.
      */
-    public String getLocalTwoChannelStateDescription() {
+    public @Nullable String getLocalTwoChannelStateDescription() {
         return localTwoChannelStateDescription;
     }
 
-    public LocalBridgeEvent setLocalTwoChannelStateDescription(String localTwoChannelStateDescription) {
+    public LocalBridgeEvent setLocalTwoChannelStateDescription(@Nullable String localTwoChannelStateDescription) {
         this.localTwoChannelStateDescription = localTwoChannelStateDescription;
         return this;
     }
@@ -325,11 +326,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Caller ID number of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoCallerIdNum() {
+    public @Nullable String getLocalTwoCallerIdNum() {
         return localTwoCallerIdNum;
     }
 
-    public LocalBridgeEvent setLocalTwoCallerIdNum(String localTwoCallerIdNum) {
+    public LocalBridgeEvent setLocalTwoCallerIdNum(@Nullable String localTwoCallerIdNum) {
         this.localTwoCallerIdNum = localTwoCallerIdNum;
         return this;
     }
@@ -337,11 +338,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Caller ID name of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoCallerIdName() {
+    public @Nullable String getLocalTwoCallerIdName() {
         return localTwoCallerIdName;
     }
 
-    public LocalBridgeEvent setLocalTwoCallerIdName(String localTwoCallerIdName) {
+    public LocalBridgeEvent setLocalTwoCallerIdName(@Nullable String localTwoCallerIdName) {
         this.localTwoCallerIdName = localTwoCallerIdName;
         return this;
     }
@@ -349,11 +350,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Connected line number of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoConnectedLineNum() {
+    public @Nullable String getLocalTwoConnectedLineNum() {
         return localTwoConnectedLineNum;
     }
 
-    public LocalBridgeEvent setLocalTwoConnectedLineNum(String localTwoConnectedLineNum) {
+    public LocalBridgeEvent setLocalTwoConnectedLineNum(@Nullable String localTwoConnectedLineNum) {
         this.localTwoConnectedLineNum = localTwoConnectedLineNum;
         return this;
     }
@@ -361,11 +362,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Connected line name of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoConnectedLineName() {
+    public @Nullable String getLocalTwoConnectedLineName() {
         return localTwoConnectedLineName;
     }
 
-    public LocalBridgeEvent setLocalTwoConnectedLineName(String localTwoConnectedLineName) {
+    public LocalBridgeEvent setLocalTwoConnectedLineName(@Nullable String localTwoConnectedLineName) {
         this.localTwoConnectedLineName = localTwoConnectedLineName;
         return this;
     }
@@ -373,11 +374,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Language of the second local channel (;2).
      */
-    public String getLocalTwoLanguage() {
+    public @Nullable String getLocalTwoLanguage() {
         return localTwoLanguage;
     }
 
-    public LocalBridgeEvent setLocalTwoLanguage(String localTwoLanguage) {
+    public LocalBridgeEvent setLocalTwoLanguage(@Nullable String localTwoLanguage) {
         this.localTwoLanguage = localTwoLanguage;
         return this;
     }
@@ -385,11 +386,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Account code of the second local channel (;2).
      */
-    public String getLocalTwoAccountCode() {
+    public @Nullable String getLocalTwoAccountCode() {
         return localTwoAccountCode;
     }
 
-    public LocalBridgeEvent setLocalTwoAccountCode(String localTwoAccountCode) {
+    public LocalBridgeEvent setLocalTwoAccountCode(@Nullable String localTwoAccountCode) {
         this.localTwoAccountCode = localTwoAccountCode;
         return this;
     }
@@ -397,11 +398,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Dialplan context of the second local channel (;2).
      */
-    public String getLocalTwoContext() {
+    public @Nullable String getLocalTwoContext() {
         return localTwoContext;
     }
 
-    public LocalBridgeEvent setLocalTwoContext(String localTwoContext) {
+    public LocalBridgeEvent setLocalTwoContext(@Nullable String localTwoContext) {
         this.localTwoContext = localTwoContext;
         return this;
     }
@@ -409,11 +410,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Dialplan extension of the second local channel (;2).
      */
-    public String getLocalTwoExtension() {
+    public @Nullable String getLocalTwoExtension() {
         return localTwoExtension;
     }
 
-    public LocalBridgeEvent setLocalTwoExtension(String localTwoExtension) {
+    public LocalBridgeEvent setLocalTwoExtension(@Nullable String localTwoExtension) {
         this.localTwoExtension = localTwoExtension;
         return this;
     }
@@ -421,11 +422,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Dialplan priority of the second local channel (;2).
      */
-    public Integer getLocalTwoPriority() {
+    public @Nullable Integer getLocalTwoPriority() {
         return localTwoPriority;
     }
 
-    public LocalBridgeEvent setLocalTwoPriority(Integer localTwoPriority) {
+    public LocalBridgeEvent setLocalTwoPriority(@Nullable Integer localTwoPriority) {
         this.localTwoPriority = localTwoPriority;
         return this;
     }
@@ -433,11 +434,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Unique id of the second local channel (;2).
      */
-    public String getLocalTwoUniqueId() {
+    public @Nullable String getLocalTwoUniqueId() {
         return localTwoUniqueId;
     }
 
-    public LocalBridgeEvent setLocalTwoUniqueId(String localTwoUniqueId) {
+    public LocalBridgeEvent setLocalTwoUniqueId(@Nullable String localTwoUniqueId) {
         this.localTwoUniqueId = localTwoUniqueId;
         return this;
     }
@@ -445,11 +446,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the second local channel (;2).
      */
-    public String getLocalTwoLinkedId() {
+    public @Nullable String getLocalTwoLinkedId() {
         return localTwoLinkedId;
     }
 
-    public LocalBridgeEvent setLocalTwoLinkedId(String localTwoLinkedId) {
+    public LocalBridgeEvent setLocalTwoLinkedId(@Nullable String localTwoLinkedId) {
         this.localTwoLinkedId = localTwoLinkedId;
         return this;
     }
@@ -457,11 +458,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Tenant id of the second local channel (;2), present when set.
      */
-    public String getLocalTwoTenantId() {
+    public @Nullable String getLocalTwoTenantId() {
         return localTwoTenantId;
     }
 
-    public LocalBridgeEvent setLocalTwoTenantId(String localTwoTenantId) {
+    public LocalBridgeEvent setLocalTwoTenantId(@Nullable String localTwoTenantId) {
         this.localTwoTenantId = localTwoTenantId;
         return this;
     }
@@ -469,11 +470,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * Variables of the second local channel (;2) listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getLocalTwoChannelVariables() {
+    public @Nullable Map<String, String> getLocalTwoChannelVariables() {
         return localTwoChannelVariables;
     }
 
-    public LocalBridgeEvent setLocalTwoChannelVariables(Map<String, String> localTwoChannelVariables) {
+    public LocalBridgeEvent setLocalTwoChannelVariables(@Nullable Map<String, String> localTwoChannelVariables) {
         this.localTwoChannelVariables = localTwoChannelVariables;
         return this;
     }
@@ -481,11 +482,11 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * The context in the dialplan that Channel2 starts in.
      */
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public LocalBridgeEvent setContext(String context) {
+    public LocalBridgeEvent setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
@@ -493,20 +494,20 @@ public class LocalBridgeEvent extends ManagerEvent {
     /**
      * The extension in the dialplan that Channel2 starts in.
      */
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
-    public LocalBridgeEvent setExtension(String extension) {
+    public LocalBridgeEvent setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
 
-    public Boolean getLocalOptimization() {
+    public @Nullable Boolean getLocalOptimization() {
         return localOptimization;
     }
 
-    public LocalBridgeEvent setLocalOptimization(Boolean localOptimization) {
+    public LocalBridgeEvent setLocalOptimization(@Nullable Boolean localOptimization) {
         this.localOptimization = localOptimization;
         return this;
     }

@@ -17,6 +17,7 @@ package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -37,34 +38,34 @@ import java.time.Duration;
 @AsteriskName("CCOfferTimerStart")
 public class CcOfferTimerStartEvent extends ManagerEvent {
     @AsteriskName("CoreID")
-    private Integer coreId;
-    private String caller;
+    private @Nullable Integer coreId;
+    private @Nullable String caller;
     @AsteriskDuration
-    private Duration expires;
+    private @Nullable Duration expires;
 
-    public Integer getCoreId() {
+    public @Nullable Integer getCoreId() {
         return coreId;
     }
 
-    public CcOfferTimerStartEvent setCoreId(Integer coreId) {
+    public CcOfferTimerStartEvent setCoreId(@Nullable Integer coreId) {
         this.coreId = coreId;
         return this;
     }
 
-    public String getCaller() {
+    public @Nullable String getCaller() {
         return caller;
     }
 
-    public CcOfferTimerStartEvent setCaller(String caller) {
+    public CcOfferTimerStartEvent setCaller(@Nullable String caller) {
         this.caller = caller;
         return this;
     }
 
-    public Duration getExpires() {
+    public @Nullable Duration getExpires() {
         return expires;
     }
 
-    public CcOfferTimerStartEvent setExpires(Duration expires) {
+    public CcOfferTimerStartEvent setExpires(@Nullable Duration expires) {
         this.expires = expires;
         return this;
     }

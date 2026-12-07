@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.ConfbridgeListRoomsAction;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code ConfbridgeListRooms}, sent in response to {@link ConfbridgeListRoomsAction}.
@@ -27,20 +28,20 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * @since 4.0.0
  */
 public class ConfbridgeListRoomsEvent extends ManagerEvent {
-    private String conference;
-    private Integer parties;
-    private Integer marked;
-    private Boolean locked;
-    private Boolean muted;
+    private @Nullable String conference;
+    private @Nullable Integer parties;
+    private @Nullable Integer marked;
+    private @Nullable Boolean locked;
+    private @Nullable Boolean muted;
 
     /**
      * The name of the Confbridge conference.
      */
-    public String getConference() {
+    public @Nullable String getConference() {
         return conference;
     }
 
-    public ConfbridgeListRoomsEvent setConference(String conference) {
+    public ConfbridgeListRoomsEvent setConference(@Nullable String conference) {
         this.conference = conference;
         return this;
     }
@@ -48,11 +49,11 @@ public class ConfbridgeListRoomsEvent extends ManagerEvent {
     /**
      * Number of users in the conference.
      */
-    public Integer getParties() {
+    public @Nullable Integer getParties() {
         return parties;
     }
 
-    public ConfbridgeListRoomsEvent setParties(Integer parties) {
+    public ConfbridgeListRoomsEvent setParties(@Nullable Integer parties) {
         this.parties = parties;
         return this;
     }
@@ -60,11 +61,11 @@ public class ConfbridgeListRoomsEvent extends ManagerEvent {
     /**
      * Number of marked users in the conference.
      */
-    public Integer getMarked() {
+    public @Nullable Integer getMarked() {
         return marked;
     }
 
-    public ConfbridgeListRoomsEvent setMarked(Integer marked) {
+    public ConfbridgeListRoomsEvent setMarked(@Nullable Integer marked) {
         this.marked = marked;
         return this;
     }
@@ -72,11 +73,11 @@ public class ConfbridgeListRoomsEvent extends ManagerEvent {
     /**
      * Is the conference locked?
      */
-    public Boolean getLocked() {
+    public @Nullable Boolean getLocked() {
         return locked;
     }
 
-    public ConfbridgeListRoomsEvent setLocked(Boolean locked) {
+    public ConfbridgeListRoomsEvent setLocked(@Nullable Boolean locked) {
         this.locked = locked;
         return this;
     }
@@ -84,11 +85,11 @@ public class ConfbridgeListRoomsEvent extends ManagerEvent {
     /**
      * Is the conference muted?
      */
-    public Boolean getMuted() {
+    public @Nullable Boolean getMuted() {
         return muted;
     }
 
-    public ConfbridgeListRoomsEvent setMuted(Boolean muted) {
+    public ConfbridgeListRoomsEvent setMuted(@Nullable Boolean muted) {
         this.muted = muted;
         return this;
     }

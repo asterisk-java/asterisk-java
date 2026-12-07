@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.ContactStatus;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -34,38 +35,38 @@ import static java.time.temporal.ChronoUnit.MICROS;
  * @since 4.0.0
  */
 public class ContactListEvent extends ManagerEvent {
-    private String objectType;
-    private String objectName;
+    private @Nullable String objectType;
+    private @Nullable String objectName;
     @AsteriskName("ViaAddr")
-    private String viaAddress;
+    private @Nullable String viaAddress;
     @AsteriskDuration
-    private Duration qualifyTimeout;
-    private Boolean qualify2xxOnly;
-    private String callId;
-    private String regServer;
-    private Boolean pruneOnBoot;
-    private String path;
-    private String endpoint;
-    private Integer viaPort;
-    private Boolean authenticateQualify;
-    private String uri;
+    private @Nullable Duration qualifyTimeout;
+    private @Nullable Boolean qualify2xxOnly;
+    private @Nullable String callId;
+    private @Nullable String regServer;
+    private @Nullable Boolean pruneOnBoot;
+    private @Nullable String path;
+    private @Nullable String endpoint;
+    private @Nullable Integer viaPort;
+    private @Nullable Boolean authenticateQualify;
+    private @Nullable String uri;
     @AsteriskDuration
-    private Duration qualifyFrequency;
-    private String userAgent;
-    private Instant expirationTime;
-    private String outboundProxy;
-    private ContactStatus status;
+    private @Nullable Duration qualifyFrequency;
+    private @Nullable String userAgent;
+    private @Nullable Instant expirationTime;
+    private @Nullable String outboundProxy;
+    private @Nullable ContactStatus status;
     @AsteriskDuration(MICROS)
-    private Duration roundtripUsec;
+    private @Nullable Duration roundtripUsec;
 
     /**
      * The object's type.
      */
-    public String getObjectType() {
+    public @Nullable String getObjectType() {
         return objectType;
     }
 
-    public ContactListEvent setObjectType(String objectType) {
+    public ContactListEvent setObjectType(@Nullable String objectType) {
         this.objectType = objectType;
         return this;
     }
@@ -73,11 +74,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * The name of this object.
      */
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public ContactListEvent setObjectName(String objectName) {
+    public ContactListEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
@@ -85,11 +86,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * IP address of the last Via header in REGISTER request.
      */
-    public String getViaAddress() {
+    public @Nullable String getViaAddress() {
         return viaAddress;
     }
 
-    public ContactListEvent setViaAddress(String viaAddress) {
+    public ContactListEvent setViaAddress(@Nullable String viaAddress) {
         this.viaAddress = viaAddress;
         return this;
     }
@@ -98,11 +99,11 @@ public class ContactListEvent extends ManagerEvent {
      * The elapsed time in decimal seconds after which an OPTIONS message is sent before the contact is considered
      * unavailable.
      */
-    public Duration getQualifyTimeout() {
+    public @Nullable Duration getQualifyTimeout() {
         return qualifyTimeout;
     }
 
-    public ContactListEvent setQualifyTimeout(Duration qualifyTimeout) {
+    public ContactListEvent setQualifyTimeout(@Nullable Duration qualifyTimeout) {
         this.qualifyTimeout = qualifyTimeout;
         return this;
     }
@@ -110,11 +111,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * A boolean indicating whether to only consider a contact available if the OPTIONS response has a 2xx status code.
      */
-    public Boolean getQualify2xxOnly() {
+    public @Nullable Boolean getQualify2xxOnly() {
         return qualify2xxOnly;
     }
 
-    public ContactListEvent setQualify2xxOnly(Boolean qualify2xxOnly) {
+    public ContactListEvent setQualify2xxOnly(@Nullable Boolean qualify2xxOnly) {
         this.qualify2xxOnly = qualify2xxOnly;
         return this;
     }
@@ -122,11 +123,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * Content of the Call-ID header in REGISTER request.
      */
-    public String getCallId() {
+    public @Nullable String getCallId() {
         return callId;
     }
 
-    public ContactListEvent setCallId(String callId) {
+    public ContactListEvent setCallId(@Nullable String callId) {
         this.callId = callId;
         return this;
     }
@@ -134,11 +135,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * Asterisk Server name.
      */
-    public String getRegServer() {
+    public @Nullable String getRegServer() {
         return regServer;
     }
 
-    public ContactListEvent setRegServer(String regServer) {
+    public ContactListEvent setRegServer(@Nullable String regServer) {
         this.regServer = regServer;
         return this;
     }
@@ -146,11 +147,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * If true delete the contact on Asterisk restart/boot.
      */
-    public Boolean getPruneOnBoot() {
+    public @Nullable Boolean getPruneOnBoot() {
         return pruneOnBoot;
     }
 
-    public ContactListEvent setPruneOnBoot(Boolean pruneOnBoot) {
+    public ContactListEvent setPruneOnBoot(@Nullable Boolean pruneOnBoot) {
         this.pruneOnBoot = pruneOnBoot;
         return this;
     }
@@ -158,11 +159,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * The Path header received on the REGISTER.
      */
-    public String getPath() {
+    public @Nullable String getPath() {
         return path;
     }
 
-    public ContactListEvent setPath(String path) {
+    public ContactListEvent setPath(@Nullable String path) {
         this.path = path;
         return this;
     }
@@ -170,11 +171,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * The name of the endpoint associated with this information.
      */
-    public String getEndpoint() {
+    public @Nullable String getEndpoint() {
         return endpoint;
     }
 
-    public ContactListEvent setEndpoint(String endpoint) {
+    public ContactListEvent setEndpoint(@Nullable String endpoint) {
         this.endpoint = endpoint;
         return this;
     }
@@ -182,11 +183,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * Port number of the last Via header in REGISTER request.
      */
-    public Integer getViaPort() {
+    public @Nullable Integer getViaPort() {
         return viaPort;
     }
 
-    public ContactListEvent setViaPort(Integer viaPort) {
+    public ContactListEvent setViaPort(@Nullable Integer viaPort) {
         this.viaPort = viaPort;
         return this;
     }
@@ -194,11 +195,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * A boolean indicating whether a qualify should be authenticated.
      */
-    public Boolean getAuthenticateQualify() {
+    public @Nullable Boolean getAuthenticateQualify() {
         return authenticateQualify;
     }
 
-    public ContactListEvent setAuthenticateQualify(Boolean authenticateQualify) {
+    public ContactListEvent setAuthenticateQualify(@Nullable Boolean authenticateQualify) {
         this.authenticateQualify = authenticateQualify;
         return this;
     }
@@ -206,11 +207,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * This contact's URI.
      */
-    public String getUri() {
+    public @Nullable String getUri() {
         return uri;
     }
 
-    public ContactListEvent setUri(String uri) {
+    public ContactListEvent setUri(@Nullable String uri) {
         this.uri = uri;
         return this;
     }
@@ -218,11 +219,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * The interval in seconds at which the contact will be qualified.
      */
-    public Duration getQualifyFrequency() {
+    public @Nullable Duration getQualifyFrequency() {
         return qualifyFrequency;
     }
 
-    public ContactListEvent setQualifyFrequency(Duration qualifyFrequency) {
+    public ContactListEvent setQualifyFrequency(@Nullable Duration qualifyFrequency) {
         this.qualifyFrequency = qualifyFrequency;
         return this;
     }
@@ -230,11 +231,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * Content of the User-Agent header in REGISTER request.
      */
-    public String getUserAgent() {
+    public @Nullable String getUserAgent() {
         return userAgent;
     }
 
-    public ContactListEvent setUserAgent(String userAgent) {
+    public ContactListEvent setUserAgent(@Nullable String userAgent) {
         this.userAgent = userAgent;
         return this;
     }
@@ -242,11 +243,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * Absolute time that this contact is no longer valid after.
      */
-    public Instant getExpirationTime() {
+    public @Nullable Instant getExpirationTime() {
         return expirationTime;
     }
 
-    public ContactListEvent setExpirationTime(Instant expirationTime) {
+    public ContactListEvent setExpirationTime(@Nullable Instant expirationTime) {
         this.expirationTime = expirationTime;
         return this;
     }
@@ -254,11 +255,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * The contact's outbound proxy.
      */
-    public String getOutboundProxy() {
+    public @Nullable String getOutboundProxy() {
         return outboundProxy;
     }
 
-    public ContactListEvent setOutboundProxy(String outboundProxy) {
+    public ContactListEvent setOutboundProxy(@Nullable String outboundProxy) {
         this.outboundProxy = outboundProxy;
         return this;
     }
@@ -266,11 +267,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * This contact's status.
      */
-    public ContactStatus getStatus() {
+    public @Nullable ContactStatus getStatus() {
         return status;
     }
 
-    public ContactListEvent setStatus(ContactStatus status) {
+    public ContactListEvent setStatus(@Nullable ContactStatus status) {
         this.status = status;
         return this;
     }
@@ -278,11 +279,11 @@ public class ContactListEvent extends ManagerEvent {
     /**
      * The round trip time in microseconds.
      */
-    public Duration getRoundtripUsec() {
+    public @Nullable Duration getRoundtripUsec() {
         return roundtripUsec;
     }
 
-    public ContactListEvent setRoundtripUsec(Duration roundtripUsec) {
+    public ContactListEvent setRoundtripUsec(@Nullable Duration roundtripUsec) {
         this.roundtripUsec = roundtripUsec;
         return this;
     }

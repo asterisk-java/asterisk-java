@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.DahdiShowStatusAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code DAHDIShowStatus}, sent in response to {@link DahdiShowStatusAction}.
@@ -29,107 +30,107 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.8.0", "22.0.0", "23.0.0", "24.0.0"})
 @AsteriskName("DAHDIShowStatus")
 public class DahdiShowStatusEvent extends ManagerEvent {
-    private Integer span;
-    private String description;
-    private String alarms;
+    private @Nullable Integer span;
+    private @Nullable String description;
+    private @Nullable String alarms;
     @AsteriskName("IRQ")
-    private Integer irq;
+    private @Nullable Integer irq;
     @AsteriskName("bpviol")
-    private Integer bipolarViolations;
+    private @Nullable Integer bipolarViolations;
     @AsteriskName("CRC")
-    private Integer crc;
-    private String framing;
-    private String coding;
-    private String options;
+    private @Nullable Integer crc;
+    private @Nullable String framing;
+    private @Nullable String coding;
+    private @Nullable String options;
     @AsteriskName("LBO")
-    private String lbo;
+    private @Nullable String lbo;
 
-    public Integer getSpan() {
+    public @Nullable Integer getSpan() {
         return span;
     }
 
-    public DahdiShowStatusEvent setSpan(Integer span) {
+    public DahdiShowStatusEvent setSpan(@Nullable Integer span) {
         this.span = span;
         return this;
     }
 
-    public String getDescription() {
+    public @Nullable String getDescription() {
         return description;
     }
 
-    public DahdiShowStatusEvent setDescription(String description) {
+    public DahdiShowStatusEvent setDescription(@Nullable String description) {
         this.description = description;
         return this;
     }
 
-    public String getAlarms() {
+    public @Nullable String getAlarms() {
         return alarms;
     }
 
-    public DahdiShowStatusEvent setAlarms(String alarms) {
+    public DahdiShowStatusEvent setAlarms(@Nullable String alarms) {
         this.alarms = alarms;
         return this;
     }
 
-    public Integer getIrq() {
+    public @Nullable Integer getIrq() {
         return irq;
     }
 
-    public DahdiShowStatusEvent setIrq(Integer irq) {
+    public DahdiShowStatusEvent setIrq(@Nullable Integer irq) {
         this.irq = irq;
         return this;
     }
 
-    public Integer getBipolarViolations() {
+    public @Nullable Integer getBipolarViolations() {
         return bipolarViolations;
     }
 
-    public DahdiShowStatusEvent setBipolarViolations(Integer bipolarViolations) {
+    public DahdiShowStatusEvent setBipolarViolations(@Nullable Integer bipolarViolations) {
         this.bipolarViolations = bipolarViolations;
         return this;
     }
 
-    public Integer getCrc() {
+    public @Nullable Integer getCrc() {
         return crc;
     }
 
-    public DahdiShowStatusEvent setCrc(Integer crc) {
+    public DahdiShowStatusEvent setCrc(@Nullable Integer crc) {
         this.crc = crc;
         return this;
     }
 
-    public String getFraming() {
+    public @Nullable String getFraming() {
         return framing;
     }
 
-    public DahdiShowStatusEvent setFraming(String framing) {
+    public DahdiShowStatusEvent setFraming(@Nullable String framing) {
         this.framing = framing;
         return this;
     }
 
-    public String getCoding() {
+    public @Nullable String getCoding() {
         return coding;
     }
 
-    public DahdiShowStatusEvent setCoding(String coding) {
+    public DahdiShowStatusEvent setCoding(@Nullable String coding) {
         this.coding = coding;
         return this;
     }
 
-    public String getOptions() {
+    public @Nullable String getOptions() {
         return options;
     }
 
-    public DahdiShowStatusEvent setOptions(String options) {
+    public DahdiShowStatusEvent setOptions(@Nullable String options) {
         this.options = options;
         return this;
     }
 
-    public String getLbo() {
+    public @Nullable String getLbo() {
         return lbo;
     }
 
-    public DahdiShowStatusEvent setLbo(String lbo) {
+    public DahdiShowStatusEvent setLbo(@Nullable String lbo) {
         this.lbo = lbo;
         return this;
     }

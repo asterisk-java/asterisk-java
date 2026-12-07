@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ParkedCallsCompleteEvent;
 import org.asteriskjava.ami.event.api.ParkedCallEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List parked calls.
@@ -40,7 +41,7 @@ import org.asteriskjava.ami.event.api.ParkedCallEvent;
         @GeneratedEvents.Event(value = ParkedCallsCompleteEvent.class, complete = true)
 })
 public class ParkedCallsAction extends AbstractManagerAction<EventListActionResponse> {
-    private String parkingLot;
+    private @Nullable String parkingLot;
 
     @Override
     public String getAction() {
@@ -48,19 +49,19 @@ public class ParkedCallsAction extends AbstractManagerAction<EventListActionResp
     }
 
     @Override
-    public ParkedCallsAction setActionId(String actionId) {
+    public ParkedCallsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getParkingLot() {
+    public @Nullable String getParkingLot() {
         return parkingLot;
     }
 
     /**
      * If specified, only show parked calls from the parking lot with this name.
      */
-    public ParkedCallsAction setParkingLot(String parkingLot) {
+    public ParkedCallsAction setParkingLot(@Nullable String parkingLot) {
         this.parkingLot = parkingLot;
         return this;
     }

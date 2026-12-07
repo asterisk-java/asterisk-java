@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.StatusAction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code StatusComplete}, completes the event list of {@link StatusAction}.
@@ -25,13 +26,13 @@ import org.asteriskjava.ami.action.api.StatusAction;
  * @since 4.0.0
  */
 public class StatusCompleteEvent extends ListCompleteEvent {
-    private Integer items;
+    private @Nullable Integer items;
 
-    public Integer getItems() {
+    public @Nullable Integer getItems() {
         return items;
     }
 
-    public StatusCompleteEvent setItems(Integer items) {
+    public StatusCompleteEvent setItems(@Nullable Integer items) {
         this.items = items;
         return this;
     }

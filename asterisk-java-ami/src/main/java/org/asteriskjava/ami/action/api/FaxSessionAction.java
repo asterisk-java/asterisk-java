@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.action.api.response.event.FaxSessionEvent;
+import org.jspecify.annotations.Nullable;
 
 import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.SUCCESS;
 
@@ -43,7 +44,7 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.SUC
         @GeneratedEvents.Event(value = FaxSessionEvent.class, complete = true)
 }, trigger = SUCCESS)
 public class FaxSessionAction extends AbstractManagerAction<DefaultActionResponse> {
-    private Integer sessionNumber;
+    private @Nullable Integer sessionNumber;
 
     @Override
     public String getAction() {
@@ -51,19 +52,19 @@ public class FaxSessionAction extends AbstractManagerAction<DefaultActionRespons
     }
 
     @Override
-    public FaxSessionAction setActionId(String actionId) {
+    public FaxSessionAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public Integer getSessionNumber() {
+    public @Nullable Integer getSessionNumber() {
         return sessionNumber;
     }
 
     /**
      * The session ID of the fax the user is interested in.
      */
-    public FaxSessionAction setSessionNumber(Integer sessionNumber) {
+    public FaxSessionAction setSessionNumber(@Nullable Integer sessionNumber) {
         this.sessionNumber = sessionNumber;
         return this;
     }

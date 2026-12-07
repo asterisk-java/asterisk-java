@@ -18,4 +18,7 @@
  * Internal to the codec (they build on Jackson) and not part of the public API: model classes use the annotations of
  * {@code org.asteriskjava.ami.databind.annotation} instead.
  */
+@NullMarked
 package org.asteriskjava.ami.databind.serializer;
+
+import org.jspecify.annotations.NullMarked;

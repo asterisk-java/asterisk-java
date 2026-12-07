@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.client;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * The exchange of an action, its response and the events that belong to it, did not complete within its timeout.
  * The client stops waiting for it; Asterisk may still have executed the action.
@@ -27,7 +29,7 @@ public class AmiTimeoutException extends AmiException {
         super(message);
     }
 
-    public AmiTimeoutException(String message, Throwable cause) {
+    public AmiTimeoutException(@Nullable String message, @Nullable Throwable cause) {
         super(message, cause);
     }
 }

@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.EndpointListCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.EndpointListEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Lists PJSIP endpoints.
@@ -50,7 +51,7 @@ public class PjsipShowEndpointsAction extends AbstractManagerAction<EventListAct
     }
 
     @Override
-    public PjsipShowEndpointsAction setActionId(String actionId) {
+    public PjsipShowEndpointsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

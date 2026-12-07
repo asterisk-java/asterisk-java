@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.core;
 
+import static java.util.Objects.requireNonNull;
+
 /**
  * A value Asterisk reports both as a number and as a text, e.g. a channel state ({@code 6} and {@code Up}).
  * <p>
@@ -38,7 +40,7 @@ public interface AsteriskCode {
      * The constant with the given numeric value, or {@code UNKNOWN}.
      */
     static <E extends Enum<E> & AsteriskCode> E fromCode(Class<E> type, int code) {
-        for (E value : type.getEnumConstants()) {
+        for (E value : requireNonNull(type.getEnumConstants())) {
             if (value.code() == code) {
                 return value;
             }
@@ -50,7 +52,7 @@ public interface AsteriskCode {
      * The constant whose {@link #description()} or name equals the text (case-insensitive), or {@code UNKNOWN}.
      */
     static <E extends Enum<E> & AsteriskCode> E fromText(Class<E> type, String text) {
-        for (E value : type.getEnumConstants()) {
+        for (E value : requireNonNull(type.getEnumConstants())) {
             if (value.description().equalsIgnoreCase(text) || value.name().equalsIgnoreCase(text)) {
                 return value;
             }

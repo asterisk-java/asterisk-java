@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.GetConfigJsonActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Retrieve configuration (JSON format).
@@ -36,9 +37,9 @@ import org.asteriskjava.ami.action.api.response.GetConfigJsonActionResponse;
  * @since 4.0.0
  */
 public class GetConfigJsonAction extends AbstractManagerAction<GetConfigJsonActionResponse> {
-    private String filename;
-    private String category;
-    private String filter;
+    private @Nullable String filename;
+    private @Nullable String category;
+    private @Nullable String filter;
 
     @Override
     public String getAction() {
@@ -46,34 +47,34 @@ public class GetConfigJsonAction extends AbstractManagerAction<GetConfigJsonActi
     }
 
     @Override
-    public GetConfigJsonAction setActionId(String actionId) {
+    public GetConfigJsonAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getFilename() {
+    public @Nullable String getFilename() {
         return filename;
     }
 
-    public GetConfigJsonAction setFilename(String filename) {
+    public GetConfigJsonAction setFilename(@Nullable String filename) {
         this.filename = filename;
         return this;
     }
 
-    public String getCategory() {
+    public @Nullable String getCategory() {
         return category;
     }
 
-    public GetConfigJsonAction setCategory(String category) {
+    public GetConfigJsonAction setCategory(@Nullable String category) {
         this.category = category;
         return this;
     }
 
-    public String getFilter() {
+    public @Nullable String getFilter() {
         return filter;
     }
 
-    public GetConfigJsonAction setFilter(String filter) {
+    public GetConfigJsonAction setFilter(@Nullable String filter) {
         this.filter = filter;
         return this;
     }

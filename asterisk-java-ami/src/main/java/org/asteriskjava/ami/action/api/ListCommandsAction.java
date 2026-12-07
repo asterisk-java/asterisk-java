@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.ListCommandActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List available manager commands.
@@ -41,7 +42,7 @@ public class ListCommandsAction extends AbstractManagerAction<ListCommandActionR
     }
 
     @Override
-    public ListCommandsAction setActionId(String actionId) {
+    public ListCommandsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

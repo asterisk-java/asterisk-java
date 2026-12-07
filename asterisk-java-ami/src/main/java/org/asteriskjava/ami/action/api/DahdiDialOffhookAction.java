@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Dial over DAHDI channel while offhook.
@@ -36,8 +37,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class DahdiDialOffhookAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskName("DAHDIChannel")
-    private Integer dahdiChannel;
-    private String number;
+    private @Nullable Integer dahdiChannel;
+    private @Nullable String number;
 
     @Override
     public String getAction() {
@@ -45,31 +46,31 @@ public class DahdiDialOffhookAction extends AbstractManagerAction<DefaultActionR
     }
 
     @Override
-    public DahdiDialOffhookAction setActionId(String actionId) {
+    public DahdiDialOffhookAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public Integer getDahdiChannel() {
+    public @Nullable Integer getDahdiChannel() {
         return dahdiChannel;
     }
 
     /**
      * DAHDI channel number to dial digits.
      */
-    public DahdiDialOffhookAction setDahdiChannel(Integer dahdiChannel) {
+    public DahdiDialOffhookAction setDahdiChannel(@Nullable Integer dahdiChannel) {
         this.dahdiChannel = dahdiChannel;
         return this;
     }
 
-    public String getNumber() {
+    public @Nullable String getNumber() {
         return number;
     }
 
     /**
      * Digits to dial.
      */
-    public DahdiDialOffhookAction setNumber(String number) {
+    public DahdiDialOffhookAction setNumber(@Nullable String number) {
         this.number = number;
         return this;
     }

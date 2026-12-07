@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.databind;
 
 import org.asteriskjava.ami.action.api.ManagerAction;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.JavaType;
 import tools.jackson.databind.json.JsonMapper;
@@ -75,10 +76,10 @@ public class AsteriskEncoder {
         return stringBuilder.toString();
     }
 
-    public String encode(Map<String, Object> source) {
+    public String encode(Map<String, ? extends @Nullable Object> source) {
         StringBuilder stringBuilder = new StringBuilder();
         if (!source.isEmpty()) {
-            for (Entry<String, Object> entry : source.entrySet()) {
+            for (Entry<String, ? extends @Nullable Object> entry : source.entrySet()) {
                 appendField(entry.getKey(), entry.getValue(), stringBuilder);
             }
             // Trailing delimiter.
@@ -87,11 +88,11 @@ public class AsteriskEncoder {
         return stringBuilder.toString();
     }
 
-    private Map<String, Object> fields(Object source) {
+    private Map<String, @Nullable Object> fields(Object source) {
         return jsonMapper.convertValue(source, fieldsType);
     }
 
-    private void appendField(String name, Object value, StringBuilder stringBuilder) {
+    private void appendField(String name, @Nullable Object value, StringBuilder stringBuilder) {
         if (value instanceof Map<?, ?> valueMap) {
             encodeMap(valueMap, name, stringBuilder);
         } else if (value instanceof List<?> valueList) {
@@ -124,7 +125,7 @@ public class AsteriskEncoder {
         }
     }
 
-    private void appendFieldNameAndValue(String name, Object value, StringBuilder stringBuilder) {
+    private void appendFieldNameAndValue(String name, @Nullable Object value, StringBuilder stringBuilder) {
         String text = String.valueOf(value);
         if (containsLineBreak(name) || containsLineBreak(text)) {
             throw new IllegalArgumentException("Field %s contains a line break: %s".formatted(name, text));

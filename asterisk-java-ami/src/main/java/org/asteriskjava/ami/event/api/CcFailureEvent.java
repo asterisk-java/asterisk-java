@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {{@literal @}code CCFailure}.
@@ -34,33 +35,33 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("CCFailure")
 public class CcFailureEvent extends ManagerEvent {
     @AsteriskName("CoreID")
-    private Integer coreId;
-    private String caller;
-    private String reason;
+    private @Nullable Integer coreId;
+    private @Nullable String caller;
+    private @Nullable String reason;
 
-    public Integer getCoreId() {
+    public @Nullable Integer getCoreId() {
         return coreId;
     }
 
-    public CcFailureEvent setCoreId(Integer coreId) {
+    public CcFailureEvent setCoreId(@Nullable Integer coreId) {
         this.coreId = coreId;
         return this;
     }
 
-    public String getCaller() {
+    public @Nullable String getCaller() {
         return caller;
     }
 
-    public CcFailureEvent setCaller(String caller) {
+    public CcFailureEvent setCaller(@Nullable String caller) {
         this.caller = caller;
         return this;
     }
 
-    public String getReason() {
+    public @Nullable String getReason() {
         return reason;
     }
 
-    public CcFailureEvent setReason(String reason) {
+    public CcFailureEvent setReason(@Nullable String reason) {
         this.reason = reason;
         return this;
     }

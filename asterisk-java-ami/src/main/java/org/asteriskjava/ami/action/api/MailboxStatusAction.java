@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.MailboxStatusActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Check mailbox.
@@ -35,7 +36,7 @@ import org.asteriskjava.ami.action.api.response.MailboxStatusActionResponse;
  * @since 1.0.0
  */
 public class MailboxStatusAction extends AbstractManagerAction<MailboxStatusActionResponse> {
-    private String mailbox;
+    private @Nullable String mailbox;
 
     @Override
     public String getAction() {
@@ -43,19 +44,19 @@ public class MailboxStatusAction extends AbstractManagerAction<MailboxStatusActi
     }
 
     @Override
-    public MailboxStatusAction setActionId(String actionId) {
+    public MailboxStatusAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
     /**
      * Full mailbox ID mailbox{@literal @}vm-context.
      */
-    public MailboxStatusAction setMailbox(String mailbox) {
+    public MailboxStatusAction setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }

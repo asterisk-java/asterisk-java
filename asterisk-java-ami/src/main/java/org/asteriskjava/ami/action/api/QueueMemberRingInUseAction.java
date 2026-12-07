@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Set the ringinuse value for a queue member.
@@ -35,9 +36,9 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class QueueMemberRingInUseAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskName("Interface")
-    private String iface;
-    private Boolean ringInUse;
-    private String queue;
+    private @Nullable String iface;
+    private @Nullable Boolean ringInUse;
+    private @Nullable String queue;
 
     @Override
     public String getAction() {
@@ -45,34 +46,34 @@ public class QueueMemberRingInUseAction extends AbstractManagerAction<DefaultAct
     }
 
     @Override
-    public QueueMemberRingInUseAction setActionId(String actionId) {
+    public QueueMemberRingInUseAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getInterface() {
+    public @Nullable String getInterface() {
         return iface;
     }
 
-    public QueueMemberRingInUseAction setInterface(String iface) {
+    public QueueMemberRingInUseAction setInterface(@Nullable String iface) {
         this.iface = iface;
         return this;
     }
 
-    public Boolean getRingInUse() {
+    public @Nullable Boolean getRingInUse() {
         return ringInUse;
     }
 
-    public QueueMemberRingInUseAction setRingInUse(Boolean ringInUse) {
+    public QueueMemberRingInUseAction setRingInUse(@Nullable Boolean ringInUse) {
         this.ringInUse = ringInUse;
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
-    public QueueMemberRingInUseAction setQueue(String queue) {
+    public QueueMemberRingInUseAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }

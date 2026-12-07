@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Qualify a chan_pjsip endpoint.
@@ -32,7 +33,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class PjsipQualifyAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String endpoint;
+    private @Nullable String endpoint;
 
     @Override
     public String getAction() {
@@ -40,19 +41,19 @@ public class PjsipQualifyAction extends AbstractManagerAction<DefaultActionRespo
     }
 
     @Override
-    public PjsipQualifyAction setActionId(String actionId) {
+    public PjsipQualifyAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getEndpoint() {
+    public @Nullable String getEndpoint() {
         return endpoint;
     }
 
     /**
      * The endpoint you want to qualify.
      */
-    public PjsipQualifyAction setEndpoint(String endpoint) {
+    public PjsipQualifyAction setEndpoint(@Nullable String endpoint) {
         this.endpoint = endpoint;
         return this;
     }

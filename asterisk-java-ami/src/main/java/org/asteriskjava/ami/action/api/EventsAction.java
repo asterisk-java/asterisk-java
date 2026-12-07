@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.EventsActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskCommaSeparated;
+import org.jspecify.annotations.Nullable;
 
 import java.util.EnumSet;
 
@@ -39,7 +40,7 @@ import java.util.EnumSet;
  */
 public class EventsAction extends AbstractManagerAction<EventsActionResponse> {
     @AsteriskCommaSeparated
-    private EnumSet<EventMask> eventMask;
+    private @Nullable EnumSet<EventMask> eventMask;
 
     @Override
     public String getAction() {
@@ -47,16 +48,16 @@ public class EventsAction extends AbstractManagerAction<EventsActionResponse> {
     }
 
     @Override
-    public EventsAction setActionId(String actionId) {
+    public EventsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public EnumSet<EventMask> getEventMask() {
+    public @Nullable EnumSet<EventMask> getEventMask() {
         return eventMask;
     }
 
-    public EventsAction setEventMask(EnumSet<EventMask> eventMask) {
+    public EventsAction setEventMask(@Nullable EnumSet<EventMask> eventMask) {
         this.eventMask = eventMask;
         return this;
     }

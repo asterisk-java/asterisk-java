@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.SipShowPeerActionResponse;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * show SIP peer (text format).
@@ -34,7 +35,7 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.0.0"})
 public class SipShowPeerAction extends AbstractManagerAction<SipShowPeerActionResponse> {
-    private String peer;
+    private @Nullable String peer;
 
     @Override
     public String getAction() {
@@ -42,19 +43,19 @@ public class SipShowPeerAction extends AbstractManagerAction<SipShowPeerActionRe
     }
 
     @Override
-    public SipShowPeerAction setActionId(String actionId) {
+    public SipShowPeerAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getPeer() {
+    public @Nullable String getPeer() {
         return peer;
     }
 
     /**
      * The peer name you want to check.
      */
-    public SipShowPeerAction setPeer(String peer) {
+    public SipShowPeerAction setPeer(@Nullable String peer) {
         this.peer = peer;
         return this;
     }

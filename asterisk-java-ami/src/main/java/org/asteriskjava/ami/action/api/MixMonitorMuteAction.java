@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Mute / unMute a Mixmonitor recording.
@@ -38,12 +39,12 @@ import org.asteriskjava.core.annotation.Since;
  * @since 1.0.0
  */
 public class MixMonitorMuteAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private Direction direction;
-    private Boolean state;
+    private @Nullable String channel;
+    private @Nullable Direction direction;
+    private @Nullable Boolean state;
     @Since({"20.3.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("MixMonitorID")
-    private String mixMonitorId;
+    private @Nullable String mixMonitorId;
 
     public enum Direction {
         @AsteriskName("read")
@@ -60,55 +61,55 @@ public class MixMonitorMuteAction extends AbstractManagerAction<DefaultActionRes
     }
 
     @Override
-    public MixMonitorMuteAction setActionId(String actionId) {
+    public MixMonitorMuteAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Used to specify the channel to mute.
      */
-    public MixMonitorMuteAction setChannel(String channel) {
+    public MixMonitorMuteAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public Direction getDirection() {
+    public @Nullable Direction getDirection() {
         return direction;
     }
 
     /**
      * Which part of the recording to mute: read, write or both (from channel, to channel or both channels).
      */
-    public MixMonitorMuteAction setDirection(Direction direction) {
+    public MixMonitorMuteAction setDirection(@Nullable Direction direction) {
         this.direction = direction;
         return this;
     }
 
-    public Boolean getState() {
+    public @Nullable Boolean getState() {
         return state;
     }
 
     /**
      * Turn mute on or off : 1 to turn on, 0 to turn off.
      */
-    public MixMonitorMuteAction setState(Boolean state) {
+    public MixMonitorMuteAction setState(@Nullable Boolean state) {
         this.state = state;
         return this;
     }
 
-    public String getMixMonitorId() {
+    public @Nullable String getMixMonitorId() {
         return mixMonitorId;
     }
 
     /**
      * If a valid ID is provided, then only that MixMonitor is muted.
      */
-    public MixMonitorMuteAction setMixMonitorId(String mixMonitorId) {
+    public MixMonitorMuteAction setMixMonitorId(@Nullable String mixMonitorId) {
         this.mixMonitorId = mixMonitorId;
         return this;
     }

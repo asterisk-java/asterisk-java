@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Control the playback of a file being played to a channel.
@@ -37,8 +38,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 4.0.0
  */
 public class ControlPlaybackAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private Control control;
+    private @Nullable String channel;
+    private @Nullable Control control;
 
     public enum Control {
         @AsteriskName("stop")
@@ -59,28 +60,28 @@ public class ControlPlaybackAction extends AbstractManagerAction<DefaultActionRe
     }
 
     @Override
-    public ControlPlaybackAction setActionId(String actionId) {
+    public ControlPlaybackAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * The name of the channel that currently has a file being played back to it.
      */
-    public ControlPlaybackAction setChannel(String channel) {
+    public ControlPlaybackAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public Control getControl() {
+    public @Nullable Control getControl() {
         return control;
     }
 
-    public ControlPlaybackAction setControl(Control control) {
+    public ControlPlaybackAction setControl(@Nullable Control control) {
         this.control = control;
         return this;
     }

@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.MeetMeListAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code MeetmeList}, sent in response to {@link MeetMeListAction}.
@@ -27,29 +28,29 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  */
 @AsteriskName("MeetmeList")
 public class MeetMeListEvent extends ManagerEvent {
-    private String conference;
-    private Integer userNumber;
+    private @Nullable String conference;
+    private @Nullable Integer userNumber;
     @AsteriskName("CallerIDNum")
-    private String callerIdNum;
+    private @Nullable String callerIdNum;
     @AsteriskName("CallerIDName")
-    private String callerIdName;
-    private String connectedLineNum;
-    private String connectedLineName;
-    private String channel;
-    private Boolean admin;
-    private String role;
-    private Boolean markedUser;
-    private String muted;
-    private String talking;
+    private @Nullable String callerIdName;
+    private @Nullable String connectedLineNum;
+    private @Nullable String connectedLineName;
+    private @Nullable String channel;
+    private @Nullable Boolean admin;
+    private @Nullable String role;
+    private @Nullable Boolean markedUser;
+    private @Nullable String muted;
+    private @Nullable String talking;
 
     /**
      * Conference ID.
      */
-    public String getConference() {
+    public @Nullable String getConference() {
         return conference;
     }
 
-    public MeetMeListEvent setConference(String conference) {
+    public MeetMeListEvent setConference(@Nullable String conference) {
         this.conference = conference;
         return this;
     }
@@ -57,11 +58,11 @@ public class MeetMeListEvent extends ManagerEvent {
     /**
      * User ID.
      */
-    public Integer getUserNumber() {
+    public @Nullable Integer getUserNumber() {
         return userNumber;
     }
 
-    public MeetMeListEvent setUserNumber(Integer userNumber) {
+    public MeetMeListEvent setUserNumber(@Nullable Integer userNumber) {
         this.userNumber = userNumber;
         return this;
     }
@@ -69,11 +70,11 @@ public class MeetMeListEvent extends ManagerEvent {
     /**
      * Caller ID number.
      */
-    public String getCallerIdNum() {
+    public @Nullable String getCallerIdNum() {
         return callerIdNum;
     }
 
-    public MeetMeListEvent setCallerIdNum(String callerIdNum) {
+    public MeetMeListEvent setCallerIdNum(@Nullable String callerIdNum) {
         this.callerIdNum = callerIdNum;
         return this;
     }
@@ -81,11 +82,11 @@ public class MeetMeListEvent extends ManagerEvent {
     /**
      * Caller ID name.
      */
-    public String getCallerIdName() {
+    public @Nullable String getCallerIdName() {
         return callerIdName;
     }
 
-    public MeetMeListEvent setCallerIdName(String callerIdName) {
+    public MeetMeListEvent setCallerIdName(@Nullable String callerIdName) {
         this.callerIdName = callerIdName;
         return this;
     }
@@ -93,11 +94,11 @@ public class MeetMeListEvent extends ManagerEvent {
     /**
      * Connected Line number.
      */
-    public String getConnectedLineNum() {
+    public @Nullable String getConnectedLineNum() {
         return connectedLineNum;
     }
 
-    public MeetMeListEvent setConnectedLineNum(String connectedLineNum) {
+    public MeetMeListEvent setConnectedLineNum(@Nullable String connectedLineNum) {
         this.connectedLineNum = connectedLineNum;
         return this;
     }
@@ -105,11 +106,11 @@ public class MeetMeListEvent extends ManagerEvent {
     /**
      * Connected Line name.
      */
-    public String getConnectedLineName() {
+    public @Nullable String getConnectedLineName() {
         return connectedLineName;
     }
 
-    public MeetMeListEvent setConnectedLineName(String connectedLineName) {
+    public MeetMeListEvent setConnectedLineName(@Nullable String connectedLineName) {
         this.connectedLineName = connectedLineName;
         return this;
     }
@@ -117,11 +118,11 @@ public class MeetMeListEvent extends ManagerEvent {
     /**
      * Channel name.
      */
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
-    public MeetMeListEvent setChannel(String channel) {
+    public MeetMeListEvent setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
@@ -129,11 +130,11 @@ public class MeetMeListEvent extends ManagerEvent {
     /**
      * Whether or not the user is an admin.
      */
-    public Boolean getAdmin() {
+    public @Nullable Boolean getAdmin() {
         return admin;
     }
 
-    public MeetMeListEvent setAdmin(Boolean admin) {
+    public MeetMeListEvent setAdmin(@Nullable Boolean admin) {
         this.admin = admin;
         return this;
     }
@@ -141,11 +142,11 @@ public class MeetMeListEvent extends ManagerEvent {
     /**
      * User role.
      */
-    public String getRole() {
+    public @Nullable String getRole() {
         return role;
     }
 
-    public MeetMeListEvent setRole(String role) {
+    public MeetMeListEvent setRole(@Nullable String role) {
         this.role = role;
         return this;
     }
@@ -153,11 +154,11 @@ public class MeetMeListEvent extends ManagerEvent {
     /**
      * Whether or not the user is a marked user.
      */
-    public Boolean getMarkedUser() {
+    public @Nullable Boolean getMarkedUser() {
         return markedUser;
     }
 
-    public MeetMeListEvent setMarkedUser(Boolean markedUser) {
+    public MeetMeListEvent setMarkedUser(@Nullable Boolean markedUser) {
         this.markedUser = markedUser;
         return this;
     }
@@ -165,11 +166,11 @@ public class MeetMeListEvent extends ManagerEvent {
     /**
      * Whether or not the user is currently muted.
      */
-    public String getMuted() {
+    public @Nullable String getMuted() {
         return muted;
     }
 
-    public MeetMeListEvent setMuted(String muted) {
+    public MeetMeListEvent setMuted(@Nullable String muted) {
         this.muted = muted;
         return this;
     }
@@ -177,11 +178,11 @@ public class MeetMeListEvent extends ManagerEvent {
     /**
      * Whether or not the user is currently talking.
      */
-    public String getTalking() {
+    public @Nullable String getTalking() {
         return talking;
     }
 
-    public MeetMeListEvent setTalking(String talking) {
+    public MeetMeListEvent setTalking(@Nullable String talking) {
         this.talking = talking;
         return this;
     }

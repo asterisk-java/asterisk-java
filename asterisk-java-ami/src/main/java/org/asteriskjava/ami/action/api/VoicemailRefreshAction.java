@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Tell Asterisk to poll mailboxes for a change.
@@ -38,8 +39,8 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class VoicemailRefreshAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String context;
-    private String mailbox;
+    private @Nullable String context;
+    private @Nullable String mailbox;
 
     @Override
     public String getAction() {
@@ -47,25 +48,25 @@ public class VoicemailRefreshAction extends AbstractManagerAction<DefaultActionR
     }
 
     @Override
-    public VoicemailRefreshAction setActionId(String actionId) {
+    public VoicemailRefreshAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public VoicemailRefreshAction setContext(String context) {
+    public VoicemailRefreshAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
-    public VoicemailRefreshAction setMailbox(String mailbox) {
+    public VoicemailRefreshAction setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a module has been loaded in Asterisk.
@@ -32,8 +33,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 4.0.0
  */
 public class LoadEvent extends ManagerEvent {
-    private String module;
-    private Status status;
+    private @Nullable String module;
+    private @Nullable Status status;
 
     public enum Status {
         @AsteriskName("Success")
@@ -48,11 +49,11 @@ public class LoadEvent extends ManagerEvent {
     /**
      * The name of the module that was loaded.
      */
-    public String getModule() {
+    public @Nullable String getModule() {
         return module;
     }
 
-    public LoadEvent setModule(String module) {
+    public LoadEvent setModule(@Nullable String module) {
         this.module = module;
         return this;
     }
@@ -60,11 +61,11 @@ public class LoadEvent extends ManagerEvent {
     /**
      * The result of the load request.
      */
-    public Status getStatus() {
+    public @Nullable Status getStatus() {
         return status;
     }
 
-    public LoadEvent setStatus(Status status) {
+    public LoadEvent setStatus(@Nullable Status status) {
         this.status = status;
         return this;
     }

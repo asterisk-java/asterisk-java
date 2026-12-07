@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Add an extension to the dialplan.
@@ -32,12 +33,12 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class DialplanExtensionAddAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String context;
-    private String extension;
-    private String priority;
-    private String application;
-    private String applicationData;
-    private Boolean replace;
+    private @Nullable String context;
+    private @Nullable String extension;
+    private @Nullable String priority;
+    private @Nullable String application;
+    private @Nullable String applicationData;
+    private @Nullable Boolean replace;
 
     @Override
     public String getAction() {
@@ -45,72 +46,72 @@ public class DialplanExtensionAddAction extends AbstractManagerAction<DefaultAct
     }
 
     @Override
-    public DialplanExtensionAddAction setActionId(String actionId) {
+    public DialplanExtensionAddAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * Context where the extension will be created.
      */
-    public DialplanExtensionAddAction setContext(String context) {
+    public DialplanExtensionAddAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
     /**
      * Name of the extension that will be created (may include callerid match by separating with '/').
      */
-    public DialplanExtensionAddAction setExtension(String extension) {
+    public DialplanExtensionAddAction setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
 
-    public String getPriority() {
+    public @Nullable String getPriority() {
         return priority;
     }
 
     /**
      * Priority being added to this extension.
      */
-    public DialplanExtensionAddAction setPriority(String priority) {
+    public DialplanExtensionAddAction setPriority(@Nullable String priority) {
         this.priority = priority;
         return this;
     }
 
-    public String getApplication() {
+    public @Nullable String getApplication() {
         return application;
     }
 
     /**
      * The application to use for this extension at the requested priority.
      */
-    public DialplanExtensionAddAction setApplication(String application) {
+    public DialplanExtensionAddAction setApplication(@Nullable String application) {
         this.application = application;
         return this;
     }
 
-    public String getApplicationData() {
+    public @Nullable String getApplicationData() {
         return applicationData;
     }
 
     /**
      * Arguments to the application.
      */
-    public DialplanExtensionAddAction setApplicationData(String applicationData) {
+    public DialplanExtensionAddAction setApplicationData(@Nullable String applicationData) {
         this.applicationData = applicationData;
         return this;
     }
 
-    public Boolean getReplace() {
+    public @Nullable Boolean getReplace() {
         return replace;
     }
 
@@ -118,7 +119,7 @@ public class DialplanExtensionAddAction extends AbstractManagerAction<DefaultAct
      * If set to 'yes', '1', 'true' or any of the other values we evaluate as true, then if an extension already exists
      * at the requested context, extension, and priori.
      */
-    public DialplanExtensionAddAction setReplace(Boolean replace) {
+    public DialplanExtensionAddAction setReplace(@Nullable Boolean replace) {
         this.replace = replace;
         return this;
     }

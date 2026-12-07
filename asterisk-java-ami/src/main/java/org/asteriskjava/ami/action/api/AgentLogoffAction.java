@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Sets an agent as no longer logged in.
@@ -33,8 +34,8 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class AgentLogoffAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String agent;
-    private Boolean soft;
+    private @Nullable String agent;
+    private @Nullable Boolean soft;
 
     @Override
     public String getAction() {
@@ -42,31 +43,31 @@ public class AgentLogoffAction extends AbstractManagerAction<DefaultActionRespon
     }
 
     @Override
-    public AgentLogoffAction setActionId(String actionId) {
+    public AgentLogoffAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getAgent() {
+    public @Nullable String getAgent() {
         return agent;
     }
 
     /**
      * Agent ID of the agent to log off.
      */
-    public AgentLogoffAction setAgent(String agent) {
+    public AgentLogoffAction setAgent(@Nullable String agent) {
         this.agent = agent;
         return this;
     }
 
-    public Boolean getSoft() {
+    public @Nullable Boolean getSoft() {
         return soft;
     }
 
     /**
      * Set to true to not hangup existing calls.
      */
-    public AgentLogoffAction setSoft(Boolean soft) {
+    public AgentLogoffAction setSoft(@Nullable Boolean soft) {
         this.soft = soft;
         return this;
     }

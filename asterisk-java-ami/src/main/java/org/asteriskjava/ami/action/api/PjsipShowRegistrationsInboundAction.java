@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.InboundRegistrationDetailCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.InboundRegistrationDetailEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Lists PJSIP inbound registrations.
@@ -48,7 +49,7 @@ public class PjsipShowRegistrationsInboundAction extends AbstractManagerAction<E
     }
 
     @Override
-    public PjsipShowRegistrationsInboundAction setActionId(String actionId) {
+    public PjsipShowRegistrationsInboundAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

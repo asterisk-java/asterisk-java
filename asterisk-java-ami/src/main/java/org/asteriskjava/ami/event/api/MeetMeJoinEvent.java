@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a user joins a MeetMe conference.
@@ -35,17 +36,17 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("MeetmeJoin")
 public class MeetMeJoinEvent extends AbstractChannelEvent {
     @AsteriskName("Meetme")
-    private String meetMe;
-    private Integer user;
+    private @Nullable String meetMe;
+    private @Nullable Integer user;
 
     /**
      * The identifier for the MeetMe conference.
      */
-    public String getMeetMe() {
+    public @Nullable String getMeetMe() {
         return meetMe;
     }
 
-    public MeetMeJoinEvent setMeetMe(String meetMe) {
+    public MeetMeJoinEvent setMeetMe(@Nullable String meetMe) {
         this.meetMe = meetMe;
         return this;
     }
@@ -53,11 +54,11 @@ public class MeetMeJoinEvent extends AbstractChannelEvent {
     /**
      * The identifier of the MeetMe user who joined.
      */
-    public Integer getUser() {
+    public @Nullable Integer getUser() {
         return user;
     }
 
-    public MeetMeJoinEvent setUser(Integer user) {
+    public MeetMeJoinEvent setUser(@Nullable Integer user) {
         this.user = user;
         return this;
     }

@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.client;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Asterisk rejected the login, e.g. because of a wrong username or secret or an address the user may not connect
  * from.
@@ -27,7 +29,7 @@ public class AmiAuthenticationException extends AmiException {
         super(message);
     }
 
-    public AmiAuthenticationException(String message, Throwable cause) {
+    public AmiAuthenticationException(@Nullable String message, @Nullable Throwable cause) {
         super(message, cause);
     }
 }

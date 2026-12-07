@@ -41,6 +41,7 @@ import org.asteriskjava.ami.client.transport.ActionRequest;
 import org.asteriskjava.ami.client.transport.AmiConnection;
 import org.asteriskjava.ami.databind.AsteriskDecoder;
 import org.asteriskjava.ami.databind.AsteriskEncoder;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -121,29 +122,32 @@ public final class AmiClient implements AmiActions, AutoCloseable {
     private final EventLoop eventLoop;
     private final Bootstrap bootstrap;
     private final CallbackExecutor callbackExecutor;
-    private final Backoff backoff;
+    private final @Nullable Backoff backoff;
     private final ConnectionEvents connectionEvents = new ConnectionEvents();
     private final List<AmiConnectionStateListener> stateListeners = new CopyOnWriteArrayList<>();
     private final AtomicBoolean closeStarted = new AtomicBoolean();
-    private final CompletableFuture<Void> terminated = new CompletableFuture<>();
+    private final CompletableFuture<@Nullable Void> terminated = new CompletableFuture<>();
     private final Lock stateLock = new ReentrantLock();
     private final Condition stateChanged = stateLock.newCondition();
 
     private volatile AmiConnectionState state = DISCONNECTED;
-    private volatile Throwable lastFailure;
+    private volatile @Nullable Throwable lastFailure;
     private volatile boolean started;
     private volatile boolean startPending;
 
     // Used only on the event loop.
-    private AmiConnection connection;
-    private AmiConnection opening;
-    private ScheduledFuture<?> retryTask;
+    private @Nullable AmiConnection connection;
+    private @Nullable AmiConnection opening;
+    private @Nullable ScheduledFuture<?> retryTask;
     private int failedAttempts;
 
     private AmiClient(AmiClientConfig config) {
         this.config = config;
         callbackExecutor = CallbackExecutor.create();
-        backoff = config.reconnect() ? new Backoff(config.reconnectInitialDelay(), config.reconnectMaxDelay()) : null;
+        Duration reconnectInitialDelay = config.reconnectInitialDelay();
+        Duration reconnectMaxDelay = config.reconnectMaxDelay();
+        backoff = reconnectInitialDelay != null && reconnectMaxDelay != null
+                ? new Backoff(reconnectInitialDelay, reconnectMaxDelay) : null;
         group = new MultiThreadIoEventLoopGroup(1, new DefaultThreadFactory("asterisk-java-ami-io"),
                 NioIoHandler.newFactory());
         eventLoop = group.next();
@@ -258,7 +262,8 @@ public final class AmiClient implements AmiActions, AutoCloseable {
             Thread.currentThread().interrupt();
             throw new AmiException("Interrupted while waiting for the answer to %s".formatted(prepared.request()), e);
         } catch (ExecutionException e) {
-            throw onCallingThread(e.getCause());
+            Throwable cause = e.getCause();
+            throw onCallingThread(cause != null ? cause : e);
         }
     }
 
@@ -286,7 +291,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
                 return;
             }
             try {
-                response.complete(toResponse(prepared, result));
+                response.complete(toResponse(prepared, requireNonNull(result, "result")));
             } catch (RuntimeException e) {
                 response.completeExceptionally(e);
             } catch (Error e) {
@@ -310,7 +315,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
     public void close() {
         if (closeStarted.compareAndSet(false, true)) {
             try {
-                CompletableFuture<Void> disconnected = new CompletableFuture<>();
+                CompletableFuture<@Nullable Void> disconnected = new CompletableFuture<>();
                 try {
                     eventLoop.execute(() -> beginClose(disconnected));
                 } catch (RejectedExecutionException e) {
@@ -427,7 +432,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
                 opening = null;
             }
             if (error == null) {
-                opened.complete(connected);
+                opened.complete(requireNonNull(connected, "connected"));
             } else {
                 attempt.close();
                 opened.completeExceptionally(error);
@@ -456,7 +461,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         scheduleAttempt(backoff.delay(failedAttempts++, ThreadLocalRandom.current().nextDouble()));
     }
 
-    private void beginClose(CompletableFuture<Void> disconnected) {
+    private void beginClose(CompletableFuture<@Nullable Void> disconnected) {
         try {
             changeState(CLOSING, null);
             if (retryTask != null) {
@@ -480,7 +485,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         }
     }
 
-    private void changeState(AmiConnectionState newState, Throwable cause) {
+    private void changeState(AmiConnectionState newState, @Nullable Throwable cause) {
         AmiConnectionState previous = state;
         if (previous == newState) {
             return;
@@ -640,17 +645,17 @@ public final class AmiClient implements AmiActions, AutoCloseable {
      * required.
      */
     public static final class Builder {
-        private String host;
+        private @Nullable String host;
         private int port = DEFAULT_PORT;
-        private String username;
-        private String secret;
-        private AuthType authType = AuthType.MD5;
+        private @Nullable String username;
+        private @Nullable String secret;
+        private @Nullable AuthType authType = AuthType.MD5;
         private Duration connectTimeout = DEFAULT_CONNECT_TIMEOUT;
         private Duration actionTimeout = DEFAULT_ACTION_TIMEOUT;
-        private Duration keepAliveInterval = DEFAULT_KEEP_ALIVE_INTERVAL;
-        private Duration keepAliveTimeout = DEFAULT_KEEP_ALIVE_TIMEOUT;
-        private Duration reconnectInitialDelay = DEFAULT_RECONNECT_INITIAL_DELAY;
-        private Duration reconnectMaxDelay = DEFAULT_RECONNECT_MAX_DELAY;
+        private @Nullable Duration keepAliveInterval = DEFAULT_KEEP_ALIVE_INTERVAL;
+        private @Nullable Duration keepAliveTimeout = DEFAULT_KEEP_ALIVE_TIMEOUT;
+        private @Nullable Duration reconnectInitialDelay = DEFAULT_RECONNECT_INITIAL_DELAY;
+        private @Nullable Duration reconnectMaxDelay = DEFAULT_RECONNECT_MAX_DELAY;
 
         private Builder() {
         }
@@ -773,7 +778,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
             if (host == null) {
                 throw new IllegalStateException("host is required");
             }
-            if (username == null) {
+            if (username == null || secret == null) {
                 throw new IllegalStateException("credentials are required");
             }
             AmiClientConfig config = new AmiClientConfig(host, port, username, secret, authType, connectTimeout,

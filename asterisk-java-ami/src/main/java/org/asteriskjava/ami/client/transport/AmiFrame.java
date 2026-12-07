@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.client.transport;
 
 import org.asteriskjava.ami.databind.AsteriskDecoder;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -30,7 +31,7 @@ record AmiFrame(List<String> lines) {
     /**
      * Value of the first field with the given name, compared ignoring case; {@code null} when there is no such field.
      */
-    String get(String name) {
+    @Nullable String get(String name) {
         int nameLength = name.length();
         for (String line : lines) {
             if (line.length() > nameLength && line.charAt(nameLength) == ':'
@@ -59,14 +60,14 @@ record AmiFrame(List<String> lines) {
         return startsWithField("Event");
     }
 
-    String actionId() {
+    @Nullable String actionId() {
         return get("ActionID");
     }
 
     /**
      * The fields in the form {@link AsteriskDecoder#decode(Map, Class)} reads.
      */
-    Map<String, Object> fields() {
+    Map<String, @Nullable Object> fields() {
         return AsteriskDecoder.toMap(lines.toArray(String[]::new));
     }
 

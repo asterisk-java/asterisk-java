@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a received AGI command starts processing.
@@ -33,17 +34,17 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @AsteriskName("AGIExecStart")
 public class AgiExecStartEvent extends AbstractChannelEvent {
-    private String command;
-    private String commandId;
+    private @Nullable String command;
+    private @Nullable String commandId;
 
     /**
      * The AGI command as received from the external source.
      */
-    public String getCommand() {
+    public @Nullable String getCommand() {
         return command;
     }
 
-    public AgiExecStartEvent setCommand(String command) {
+    public AgiExecStartEvent setCommand(@Nullable String command) {
         this.command = command;
         return this;
     }
@@ -51,11 +52,11 @@ public class AgiExecStartEvent extends AbstractChannelEvent {
     /**
      * Random identification number assigned to the execution of this command.
      */
-    public String getCommandId() {
+    public @Nullable String getCommandId() {
         return commandId;
     }
 
-    public AgiExecStartEvent setCommandId(String commandId) {
+    public AgiExecStartEvent setCommandId(@Nullable String commandId) {
         this.commandId = commandId;
         return this;
     }

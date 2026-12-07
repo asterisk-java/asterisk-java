@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Set the penalty for a queue member.
@@ -35,9 +36,9 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class QueuePenaltyAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskName("Interface")
-    private String iface;
-    private Integer penalty;
-    private String queue;
+    private @Nullable String iface;
+    private @Nullable Integer penalty;
+    private @Nullable String queue;
 
     @Override
     public String getAction() {
@@ -45,43 +46,43 @@ public class QueuePenaltyAction extends AbstractManagerAction<DefaultActionRespo
     }
 
     @Override
-    public QueuePenaltyAction setActionId(String actionId) {
+    public QueuePenaltyAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getInterface() {
+    public @Nullable String getInterface() {
         return iface;
     }
 
     /**
      * The interface (tech/name) of the member whose penalty to change.
      */
-    public QueuePenaltyAction setInterface(String iface) {
+    public QueuePenaltyAction setInterface(@Nullable String iface) {
         this.iface = iface;
         return this;
     }
 
-    public Integer getPenalty() {
+    public @Nullable Integer getPenalty() {
         return penalty;
     }
 
     /**
      * The new penalty (number) for the member.
      */
-    public QueuePenaltyAction setPenalty(Integer penalty) {
+    public QueuePenaltyAction setPenalty(@Nullable Integer penalty) {
         this.penalty = penalty;
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
     /**
      * If specified, only set the penalty for the member of this queue.
      */
-    public QueuePenaltyAction setQueue(String queue) {
+    public QueuePenaltyAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }

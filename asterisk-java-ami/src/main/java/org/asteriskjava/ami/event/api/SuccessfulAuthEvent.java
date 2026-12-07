@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a request successfully authenticates with a service.
  * <p>
@@ -31,16 +33,16 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class SuccessfulAuthEvent extends AbstractSecurityEvent {
-    private Boolean usingPassword;
+    private @Nullable Boolean usingPassword;
 
     /**
      * Whether or not the authentication attempt included a password.
      */
-    public Boolean getUsingPassword() {
+    public @Nullable Boolean getUsingPassword() {
         return usingPassword;
     }
 
-    public SuccessfulAuthEvent setUsingPassword(Boolean usingPassword) {
+    public SuccessfulAuthEvent setUsingPassword(@Nullable Boolean usingPassword) {
         this.usingPassword = usingPassword;
         return this;
     }

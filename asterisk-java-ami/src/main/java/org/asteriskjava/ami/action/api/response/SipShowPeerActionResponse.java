@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.SipShowPeerAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -30,646 +31,646 @@ import java.util.Map;
  */
 public class SipShowPeerActionResponse extends ManagerActionResponse {
     @AsteriskName("Channeltype")
-    private String channelType;
-    private String objectName;
+    private @Nullable String channelType;
+    private @Nullable String objectName;
     @AsteriskName("ChanObjectType")
-    private String channelObjectType;
-    private Boolean secretExist;
-    private Boolean remoteSecretExist;
+    private @Nullable String channelObjectType;
+    private @Nullable Boolean secretExist;
+    private @Nullable Boolean remoteSecretExist;
     @AsteriskName("MD5SecretExist")
-    private Boolean md5SecretExist;
-    private String context;
-    private String subscribeContext;
-    private String language;
-    private String toneZone;
+    private @Nullable Boolean md5SecretExist;
+    private @Nullable String context;
+    private @Nullable String subscribeContext;
+    private @Nullable String language;
+    private @Nullable String toneZone;
     @AsteriskName("Accountcode")
-    private String accountCode;
+    private @Nullable String accountCode;
     @AsteriskName("AMAflags")
-    private String amaFlags;
+    private @Nullable String amaFlags;
     @AsteriskName("CID-CallingPres")
-    private String callerIdCallingPresentation;
+    private @Nullable String callerIdCallingPresentation;
     @AsteriskName("SIP-FromUser")
-    private String sipFromUser;
+    private @Nullable String sipFromUser;
     @AsteriskName("SIP-FromDomain")
-    private String sipFromDomain;
+    private @Nullable String sipFromDomain;
     @AsteriskName("Callgroup")
-    private String callGroup;
+    private @Nullable String callGroup;
     @AsteriskName("Pickupgroup")
-    private String pickupGroup;
+    private @Nullable String pickupGroup;
     @AsteriskName("MOHSuggest")
-    private String mohSuggest;
-    private String voiceMailbox;
-    private String transferMode;
+    private @Nullable String mohSuggest;
+    private @Nullable String voiceMailbox;
+    private @Nullable String transferMode;
     @AsteriskName("LastMsgsSent")
-    private Integer lastMessagesSent;
+    private @Nullable Integer lastMessagesSent;
     @AsteriskName("Maxforwards")
-    private Integer maxForwards;
+    private @Nullable Integer maxForwards;
     @AsteriskName("Call-limit")
-    private Integer callLimit;
+    private @Nullable Integer callLimit;
     @AsteriskName("Busy-level")
-    private Integer busyLevel;
+    private @Nullable Integer busyLevel;
     @AsteriskName("MaxCallBR")
-    private String maxCallBitrate;
-    private Boolean dynamic;
+    private @Nullable String maxCallBitrate;
+    private @Nullable Boolean dynamic;
     @AsteriskName("Callerid")
-    private String callerId;
-    private String regExpire;
+    private @Nullable String callerId;
+    private @Nullable String regExpire;
     @AsteriskName("SIP-AuthInsecure")
-    private String sipAuthInsecure;
+    private @Nullable String sipAuthInsecure;
     @AsteriskName("SIP-Forcerport")
-    private String sipForcerport;
+    private @Nullable String sipForcerport;
     @AsteriskName("SIP-Comedia")
-    private String sipComedia;
+    private @Nullable String sipComedia;
     @AsteriskName("ACL")
-    private Boolean acl;
+    private @Nullable Boolean acl;
     @AsteriskName("SIP-CanReinvite")
-    private Boolean sipCanReinvite;
+    private @Nullable Boolean sipCanReinvite;
     @AsteriskName("SIP-DirectMedia")
-    private Boolean sipDirectMedia;
+    private @Nullable Boolean sipDirectMedia;
     @AsteriskName("SIP-PromiscRedir")
-    private Boolean sipPromiscuousRedirect;
+    private @Nullable Boolean sipPromiscuousRedirect;
     @AsteriskName("SIP-UserPhone")
-    private Boolean sipUserPhone;
+    private @Nullable Boolean sipUserPhone;
     @AsteriskName("SIP-VideoSupport")
-    private Boolean sipVideoSupport;
+    private @Nullable Boolean sipVideoSupport;
     @AsteriskName("SIP-TextSupport")
-    private Boolean sipTextSupport;
+    private @Nullable Boolean sipTextSupport;
     @AsteriskName("SIP-Sess-Timers")
-    private String sipSessTimers;
+    private @Nullable String sipSessTimers;
     @AsteriskName("SIP-Sess-Refresh")
-    private String sipSessRefresh;
+    private @Nullable String sipSessRefresh;
     @AsteriskName("SIP-Sess-Expires")
-    private Integer sipSessExpires;
+    private @Nullable Integer sipSessExpires;
     @AsteriskName("SIP-Sess-Min")
-    private Integer sipSessMin;
+    private @Nullable Integer sipSessMin;
     @AsteriskName("SIP-RTP-Engine")
-    private String sipRtpEngine;
+    private @Nullable String sipRtpEngine;
     @AsteriskName("SIP-Encryption")
-    private Boolean sipEncryption;
+    private @Nullable Boolean sipEncryption;
     @AsteriskName("SIP-RTCP-Mux")
-    private Boolean sipRtcpMux;
+    private @Nullable Boolean sipRtcpMux;
     @AsteriskName("SIP-DTMFmode")
-    private String sipDtmfMode;
-    private String toHost;
+    private @Nullable String sipDtmfMode;
+    private @Nullable String toHost;
     @AsteriskName("Address-IP")
-    private String addressIp;
+    private @Nullable String addressIp;
     @AsteriskName("Default-addr-IP")
-    private String defaultAddressIp;
+    private @Nullable String defaultAddressIp;
     @AsteriskName("Default-Username")
-    private String defaultUsername;
-    private String regExtension;
-    private String codecs;
-    private String status;
+    private @Nullable String defaultUsername;
+    private @Nullable String regExtension;
+    private @Nullable String codecs;
+    private @Nullable String status;
     @AsteriskName("SIP-Useragent")
-    private String sipUseragent;
+    private @Nullable String sipUseragent;
     @AsteriskName("Reg-Contact")
-    private String regContact;
+    private @Nullable String regContact;
     @AsteriskName("QualifyFreq")
-    private String qualifyFrequency;
+    private @Nullable String qualifyFrequency;
     @AsteriskName("Parkinglot")
-    private String parkingLot;
+    private @Nullable String parkingLot;
     @AsteriskName("ChanVariable")
-    private Map<String, String> channelVariables;
+    private @Nullable Map<String, String> channelVariables;
     @AsteriskName("SIP-Use-Reason-Header")
-    private Boolean sipUseReasonHeader;
-    private String description;
+    private @Nullable Boolean sipUseReasonHeader;
+    private @Nullable String description;
 
-    public String getChannelType() {
+    public @Nullable String getChannelType() {
         return channelType;
     }
 
-    public SipShowPeerActionResponse setChannelType(String channelType) {
+    public SipShowPeerActionResponse setChannelType(@Nullable String channelType) {
         this.channelType = channelType;
         return this;
     }
 
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public SipShowPeerActionResponse setObjectName(String objectName) {
+    public SipShowPeerActionResponse setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
 
-    public String getChannelObjectType() {
+    public @Nullable String getChannelObjectType() {
         return channelObjectType;
     }
 
-    public SipShowPeerActionResponse setChannelObjectType(String channelObjectType) {
+    public SipShowPeerActionResponse setChannelObjectType(@Nullable String channelObjectType) {
         this.channelObjectType = channelObjectType;
         return this;
     }
 
-    public Boolean getSecretExist() {
+    public @Nullable Boolean getSecretExist() {
         return secretExist;
     }
 
-    public SipShowPeerActionResponse setSecretExist(Boolean secretExist) {
+    public SipShowPeerActionResponse setSecretExist(@Nullable Boolean secretExist) {
         this.secretExist = secretExist;
         return this;
     }
 
-    public Boolean getRemoteSecretExist() {
+    public @Nullable Boolean getRemoteSecretExist() {
         return remoteSecretExist;
     }
 
-    public SipShowPeerActionResponse setRemoteSecretExist(Boolean remoteSecretExist) {
+    public SipShowPeerActionResponse setRemoteSecretExist(@Nullable Boolean remoteSecretExist) {
         this.remoteSecretExist = remoteSecretExist;
         return this;
     }
 
-    public Boolean getMd5SecretExist() {
+    public @Nullable Boolean getMd5SecretExist() {
         return md5SecretExist;
     }
 
-    public SipShowPeerActionResponse setMd5SecretExist(Boolean md5SecretExist) {
+    public SipShowPeerActionResponse setMd5SecretExist(@Nullable Boolean md5SecretExist) {
         this.md5SecretExist = md5SecretExist;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public SipShowPeerActionResponse setContext(String context) {
+    public SipShowPeerActionResponse setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getSubscribeContext() {
+    public @Nullable String getSubscribeContext() {
         return subscribeContext;
     }
 
-    public SipShowPeerActionResponse setSubscribeContext(String subscribeContext) {
+    public SipShowPeerActionResponse setSubscribeContext(@Nullable String subscribeContext) {
         this.subscribeContext = subscribeContext;
         return this;
     }
 
-    public String getLanguage() {
+    public @Nullable String getLanguage() {
         return language;
     }
 
-    public SipShowPeerActionResponse setLanguage(String language) {
+    public SipShowPeerActionResponse setLanguage(@Nullable String language) {
         this.language = language;
         return this;
     }
 
-    public String getToneZone() {
+    public @Nullable String getToneZone() {
         return toneZone;
     }
 
-    public SipShowPeerActionResponse setToneZone(String toneZone) {
+    public SipShowPeerActionResponse setToneZone(@Nullable String toneZone) {
         this.toneZone = toneZone;
         return this;
     }
 
-    public String getAccountCode() {
+    public @Nullable String getAccountCode() {
         return accountCode;
     }
 
-    public SipShowPeerActionResponse setAccountCode(String accountCode) {
+    public SipShowPeerActionResponse setAccountCode(@Nullable String accountCode) {
         this.accountCode = accountCode;
         return this;
     }
 
-    public String getAmaFlags() {
+    public @Nullable String getAmaFlags() {
         return amaFlags;
     }
 
-    public SipShowPeerActionResponse setAmaFlags(String amaFlags) {
+    public SipShowPeerActionResponse setAmaFlags(@Nullable String amaFlags) {
         this.amaFlags = amaFlags;
         return this;
     }
 
-    public String getCallerIdCallingPresentation() {
+    public @Nullable String getCallerIdCallingPresentation() {
         return callerIdCallingPresentation;
     }
 
-    public SipShowPeerActionResponse setCallerIdCallingPresentation(String callerIdCallingPresentation) {
+    public SipShowPeerActionResponse setCallerIdCallingPresentation(@Nullable String callerIdCallingPresentation) {
         this.callerIdCallingPresentation = callerIdCallingPresentation;
         return this;
     }
 
-    public String getSipFromUser() {
+    public @Nullable String getSipFromUser() {
         return sipFromUser;
     }
 
-    public SipShowPeerActionResponse setSipFromUser(String sipFromUser) {
+    public SipShowPeerActionResponse setSipFromUser(@Nullable String sipFromUser) {
         this.sipFromUser = sipFromUser;
         return this;
     }
 
-    public String getSipFromDomain() {
+    public @Nullable String getSipFromDomain() {
         return sipFromDomain;
     }
 
-    public SipShowPeerActionResponse setSipFromDomain(String sipFromDomain) {
+    public SipShowPeerActionResponse setSipFromDomain(@Nullable String sipFromDomain) {
         this.sipFromDomain = sipFromDomain;
         return this;
     }
 
-    public String getCallGroup() {
+    public @Nullable String getCallGroup() {
         return callGroup;
     }
 
-    public SipShowPeerActionResponse setCallGroup(String callGroup) {
+    public SipShowPeerActionResponse setCallGroup(@Nullable String callGroup) {
         this.callGroup = callGroup;
         return this;
     }
 
-    public String getPickupGroup() {
+    public @Nullable String getPickupGroup() {
         return pickupGroup;
     }
 
-    public SipShowPeerActionResponse setPickupGroup(String pickupGroup) {
+    public SipShowPeerActionResponse setPickupGroup(@Nullable String pickupGroup) {
         this.pickupGroup = pickupGroup;
         return this;
     }
 
-    public String getMohSuggest() {
+    public @Nullable String getMohSuggest() {
         return mohSuggest;
     }
 
-    public SipShowPeerActionResponse setMohSuggest(String mohSuggest) {
+    public SipShowPeerActionResponse setMohSuggest(@Nullable String mohSuggest) {
         this.mohSuggest = mohSuggest;
         return this;
     }
 
-    public String getVoiceMailbox() {
+    public @Nullable String getVoiceMailbox() {
         return voiceMailbox;
     }
 
-    public SipShowPeerActionResponse setVoiceMailbox(String voiceMailbox) {
+    public SipShowPeerActionResponse setVoiceMailbox(@Nullable String voiceMailbox) {
         this.voiceMailbox = voiceMailbox;
         return this;
     }
 
-    public String getTransferMode() {
+    public @Nullable String getTransferMode() {
         return transferMode;
     }
 
-    public SipShowPeerActionResponse setTransferMode(String transferMode) {
+    public SipShowPeerActionResponse setTransferMode(@Nullable String transferMode) {
         this.transferMode = transferMode;
         return this;
     }
 
-    public Integer getLastMessagesSent() {
+    public @Nullable Integer getLastMessagesSent() {
         return lastMessagesSent;
     }
 
-    public SipShowPeerActionResponse setLastMessagesSent(Integer lastMessagesSent) {
+    public SipShowPeerActionResponse setLastMessagesSent(@Nullable Integer lastMessagesSent) {
         this.lastMessagesSent = lastMessagesSent;
         return this;
     }
 
-    public Integer getMaxForwards() {
+    public @Nullable Integer getMaxForwards() {
         return maxForwards;
     }
 
-    public SipShowPeerActionResponse setMaxForwards(Integer maxForwards) {
+    public SipShowPeerActionResponse setMaxForwards(@Nullable Integer maxForwards) {
         this.maxForwards = maxForwards;
         return this;
     }
 
-    public Integer getCallLimit() {
+    public @Nullable Integer getCallLimit() {
         return callLimit;
     }
 
-    public SipShowPeerActionResponse setCallLimit(Integer callLimit) {
+    public SipShowPeerActionResponse setCallLimit(@Nullable Integer callLimit) {
         this.callLimit = callLimit;
         return this;
     }
 
-    public Integer getBusyLevel() {
+    public @Nullable Integer getBusyLevel() {
         return busyLevel;
     }
 
-    public SipShowPeerActionResponse setBusyLevel(Integer busyLevel) {
+    public SipShowPeerActionResponse setBusyLevel(@Nullable Integer busyLevel) {
         this.busyLevel = busyLevel;
         return this;
     }
 
-    public String getMaxCallBitrate() {
+    public @Nullable String getMaxCallBitrate() {
         return maxCallBitrate;
     }
 
-    public SipShowPeerActionResponse setMaxCallBitrate(String maxCallBitrate) {
+    public SipShowPeerActionResponse setMaxCallBitrate(@Nullable String maxCallBitrate) {
         this.maxCallBitrate = maxCallBitrate;
         return this;
     }
 
-    public Boolean getDynamic() {
+    public @Nullable Boolean getDynamic() {
         return dynamic;
     }
 
-    public SipShowPeerActionResponse setDynamic(Boolean dynamic) {
+    public SipShowPeerActionResponse setDynamic(@Nullable Boolean dynamic) {
         this.dynamic = dynamic;
         return this;
     }
 
-    public String getCallerId() {
+    public @Nullable String getCallerId() {
         return callerId;
     }
 
-    public SipShowPeerActionResponse setCallerId(String callerId) {
+    public SipShowPeerActionResponse setCallerId(@Nullable String callerId) {
         this.callerId = callerId;
         return this;
     }
 
-    public String getRegExpire() {
+    public @Nullable String getRegExpire() {
         return regExpire;
     }
 
-    public SipShowPeerActionResponse setRegExpire(String regExpire) {
+    public SipShowPeerActionResponse setRegExpire(@Nullable String regExpire) {
         this.regExpire = regExpire;
         return this;
     }
 
-    public String getSipAuthInsecure() {
+    public @Nullable String getSipAuthInsecure() {
         return sipAuthInsecure;
     }
 
-    public SipShowPeerActionResponse setSipAuthInsecure(String sipAuthInsecure) {
+    public SipShowPeerActionResponse setSipAuthInsecure(@Nullable String sipAuthInsecure) {
         this.sipAuthInsecure = sipAuthInsecure;
         return this;
     }
 
-    public String getSipForcerport() {
+    public @Nullable String getSipForcerport() {
         return sipForcerport;
     }
 
-    public SipShowPeerActionResponse setSipForcerport(String sipForcerport) {
+    public SipShowPeerActionResponse setSipForcerport(@Nullable String sipForcerport) {
         this.sipForcerport = sipForcerport;
         return this;
     }
 
-    public String getSipComedia() {
+    public @Nullable String getSipComedia() {
         return sipComedia;
     }
 
-    public SipShowPeerActionResponse setSipComedia(String sipComedia) {
+    public SipShowPeerActionResponse setSipComedia(@Nullable String sipComedia) {
         this.sipComedia = sipComedia;
         return this;
     }
 
-    public Boolean getAcl() {
+    public @Nullable Boolean getAcl() {
         return acl;
     }
 
-    public SipShowPeerActionResponse setAcl(Boolean acl) {
+    public SipShowPeerActionResponse setAcl(@Nullable Boolean acl) {
         this.acl = acl;
         return this;
     }
 
-    public Boolean getSipCanReinvite() {
+    public @Nullable Boolean getSipCanReinvite() {
         return sipCanReinvite;
     }
 
-    public SipShowPeerActionResponse setSipCanReinvite(Boolean sipCanReinvite) {
+    public SipShowPeerActionResponse setSipCanReinvite(@Nullable Boolean sipCanReinvite) {
         this.sipCanReinvite = sipCanReinvite;
         return this;
     }
 
-    public Boolean getSipDirectMedia() {
+    public @Nullable Boolean getSipDirectMedia() {
         return sipDirectMedia;
     }
 
-    public SipShowPeerActionResponse setSipDirectMedia(Boolean sipDirectMedia) {
+    public SipShowPeerActionResponse setSipDirectMedia(@Nullable Boolean sipDirectMedia) {
         this.sipDirectMedia = sipDirectMedia;
         return this;
     }
 
-    public Boolean getSipPromiscuousRedirect() {
+    public @Nullable Boolean getSipPromiscuousRedirect() {
         return sipPromiscuousRedirect;
     }
 
-    public SipShowPeerActionResponse setSipPromiscuousRedirect(Boolean sipPromiscuousRedirect) {
+    public SipShowPeerActionResponse setSipPromiscuousRedirect(@Nullable Boolean sipPromiscuousRedirect) {
         this.sipPromiscuousRedirect = sipPromiscuousRedirect;
         return this;
     }
 
-    public Boolean getSipUserPhone() {
+    public @Nullable Boolean getSipUserPhone() {
         return sipUserPhone;
     }
 
-    public SipShowPeerActionResponse setSipUserPhone(Boolean sipUserPhone) {
+    public SipShowPeerActionResponse setSipUserPhone(@Nullable Boolean sipUserPhone) {
         this.sipUserPhone = sipUserPhone;
         return this;
     }
 
-    public Boolean getSipVideoSupport() {
+    public @Nullable Boolean getSipVideoSupport() {
         return sipVideoSupport;
     }
 
-    public SipShowPeerActionResponse setSipVideoSupport(Boolean sipVideoSupport) {
+    public SipShowPeerActionResponse setSipVideoSupport(@Nullable Boolean sipVideoSupport) {
         this.sipVideoSupport = sipVideoSupport;
         return this;
     }
 
-    public Boolean getSipTextSupport() {
+    public @Nullable Boolean getSipTextSupport() {
         return sipTextSupport;
     }
 
-    public SipShowPeerActionResponse setSipTextSupport(Boolean sipTextSupport) {
+    public SipShowPeerActionResponse setSipTextSupport(@Nullable Boolean sipTextSupport) {
         this.sipTextSupport = sipTextSupport;
         return this;
     }
 
-    public String getSipSessTimers() {
+    public @Nullable String getSipSessTimers() {
         return sipSessTimers;
     }
 
-    public SipShowPeerActionResponse setSipSessTimers(String sipSessTimers) {
+    public SipShowPeerActionResponse setSipSessTimers(@Nullable String sipSessTimers) {
         this.sipSessTimers = sipSessTimers;
         return this;
     }
 
-    public String getSipSessRefresh() {
+    public @Nullable String getSipSessRefresh() {
         return sipSessRefresh;
     }
 
-    public SipShowPeerActionResponse setSipSessRefresh(String sipSessRefresh) {
+    public SipShowPeerActionResponse setSipSessRefresh(@Nullable String sipSessRefresh) {
         this.sipSessRefresh = sipSessRefresh;
         return this;
     }
 
-    public Integer getSipSessExpires() {
+    public @Nullable Integer getSipSessExpires() {
         return sipSessExpires;
     }
 
-    public SipShowPeerActionResponse setSipSessExpires(Integer sipSessExpires) {
+    public SipShowPeerActionResponse setSipSessExpires(@Nullable Integer sipSessExpires) {
         this.sipSessExpires = sipSessExpires;
         return this;
     }
 
-    public Integer getSipSessMin() {
+    public @Nullable Integer getSipSessMin() {
         return sipSessMin;
     }
 
-    public SipShowPeerActionResponse setSipSessMin(Integer sipSessMin) {
+    public SipShowPeerActionResponse setSipSessMin(@Nullable Integer sipSessMin) {
         this.sipSessMin = sipSessMin;
         return this;
     }
 
-    public String getSipRtpEngine() {
+    public @Nullable String getSipRtpEngine() {
         return sipRtpEngine;
     }
 
-    public SipShowPeerActionResponse setSipRtpEngine(String sipRtpEngine) {
+    public SipShowPeerActionResponse setSipRtpEngine(@Nullable String sipRtpEngine) {
         this.sipRtpEngine = sipRtpEngine;
         return this;
     }
 
-    public Boolean getSipEncryption() {
+    public @Nullable Boolean getSipEncryption() {
         return sipEncryption;
     }
 
-    public SipShowPeerActionResponse setSipEncryption(Boolean sipEncryption) {
+    public SipShowPeerActionResponse setSipEncryption(@Nullable Boolean sipEncryption) {
         this.sipEncryption = sipEncryption;
         return this;
     }
 
-    public Boolean getSipRtcpMux() {
+    public @Nullable Boolean getSipRtcpMux() {
         return sipRtcpMux;
     }
 
-    public SipShowPeerActionResponse setSipRtcpMux(Boolean sipRtcpMux) {
+    public SipShowPeerActionResponse setSipRtcpMux(@Nullable Boolean sipRtcpMux) {
         this.sipRtcpMux = sipRtcpMux;
         return this;
     }
 
-    public String getSipDtmfMode() {
+    public @Nullable String getSipDtmfMode() {
         return sipDtmfMode;
     }
 
-    public SipShowPeerActionResponse setSipDtmfMode(String sipDtmfMode) {
+    public SipShowPeerActionResponse setSipDtmfMode(@Nullable String sipDtmfMode) {
         this.sipDtmfMode = sipDtmfMode;
         return this;
     }
 
-    public String getToHost() {
+    public @Nullable String getToHost() {
         return toHost;
     }
 
-    public SipShowPeerActionResponse setToHost(String toHost) {
+    public SipShowPeerActionResponse setToHost(@Nullable String toHost) {
         this.toHost = toHost;
         return this;
     }
 
-    public String getAddressIp() {
+    public @Nullable String getAddressIp() {
         return addressIp;
     }
 
-    public SipShowPeerActionResponse setAddressIp(String addressIp) {
+    public SipShowPeerActionResponse setAddressIp(@Nullable String addressIp) {
         this.addressIp = addressIp;
         return this;
     }
 
-    public String getDefaultAddressIp() {
+    public @Nullable String getDefaultAddressIp() {
         return defaultAddressIp;
     }
 
-    public SipShowPeerActionResponse setDefaultAddressIp(String defaultAddressIp) {
+    public SipShowPeerActionResponse setDefaultAddressIp(@Nullable String defaultAddressIp) {
         this.defaultAddressIp = defaultAddressIp;
         return this;
     }
 
-    public String getDefaultUsername() {
+    public @Nullable String getDefaultUsername() {
         return defaultUsername;
     }
 
-    public SipShowPeerActionResponse setDefaultUsername(String defaultUsername) {
+    public SipShowPeerActionResponse setDefaultUsername(@Nullable String defaultUsername) {
         this.defaultUsername = defaultUsername;
         return this;
     }
 
-    public String getRegExtension() {
+    public @Nullable String getRegExtension() {
         return regExtension;
     }
 
-    public SipShowPeerActionResponse setRegExtension(String regExtension) {
+    public SipShowPeerActionResponse setRegExtension(@Nullable String regExtension) {
         this.regExtension = regExtension;
         return this;
     }
 
-    public String getCodecs() {
+    public @Nullable String getCodecs() {
         return codecs;
     }
 
-    public SipShowPeerActionResponse setCodecs(String codecs) {
+    public SipShowPeerActionResponse setCodecs(@Nullable String codecs) {
         this.codecs = codecs;
         return this;
     }
 
-    public String getStatus() {
+    public @Nullable String getStatus() {
         return status;
     }
 
-    public SipShowPeerActionResponse setStatus(String status) {
+    public SipShowPeerActionResponse setStatus(@Nullable String status) {
         this.status = status;
         return this;
     }
 
-    public String getSipUseragent() {
+    public @Nullable String getSipUseragent() {
         return sipUseragent;
     }
 
-    public SipShowPeerActionResponse setSipUseragent(String sipUseragent) {
+    public SipShowPeerActionResponse setSipUseragent(@Nullable String sipUseragent) {
         this.sipUseragent = sipUseragent;
         return this;
     }
 
-    public String getRegContact() {
+    public @Nullable String getRegContact() {
         return regContact;
     }
 
-    public SipShowPeerActionResponse setRegContact(String regContact) {
+    public SipShowPeerActionResponse setRegContact(@Nullable String regContact) {
         this.regContact = regContact;
         return this;
     }
 
-    public String getQualifyFrequency() {
+    public @Nullable String getQualifyFrequency() {
         return qualifyFrequency;
     }
 
-    public SipShowPeerActionResponse setQualifyFrequency(String qualifyFrequency) {
+    public SipShowPeerActionResponse setQualifyFrequency(@Nullable String qualifyFrequency) {
         this.qualifyFrequency = qualifyFrequency;
         return this;
     }
 
-    public String getParkingLot() {
+    public @Nullable String getParkingLot() {
         return parkingLot;
     }
 
-    public SipShowPeerActionResponse setParkingLot(String parkingLot) {
+    public SipShowPeerActionResponse setParkingLot(@Nullable String parkingLot) {
         this.parkingLot = parkingLot;
         return this;
     }
 
-    public Map<String, String> getChannelVariables() {
+    public @Nullable Map<String, String> getChannelVariables() {
         return channelVariables;
     }
 
-    public SipShowPeerActionResponse setChannelVariables(Map<String, String> channelVariables) {
+    public SipShowPeerActionResponse setChannelVariables(@Nullable Map<String, String> channelVariables) {
         this.channelVariables = channelVariables;
         return this;
     }
 
-    public Boolean getSipUseReasonHeader() {
+    public @Nullable Boolean getSipUseReasonHeader() {
         return sipUseReasonHeader;
     }
 
-    public SipShowPeerActionResponse setSipUseReasonHeader(Boolean sipUseReasonHeader) {
+    public SipShowPeerActionResponse setSipUseReasonHeader(@Nullable Boolean sipUseReasonHeader) {
         this.sipUseReasonHeader = sipUseReasonHeader;
         return this;
     }
 
-    public String getDescription() {
+    public @Nullable String getDescription() {
         return description;
     }
 
-    public SipShowPeerActionResponse setDescription(String description) {
+    public SipShowPeerActionResponse setDescription(@Nullable String description) {
         this.description = description;
         return this;
     }

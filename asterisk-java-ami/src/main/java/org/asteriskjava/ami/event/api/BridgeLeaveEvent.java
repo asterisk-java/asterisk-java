@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a channel leaves a bridge.
@@ -33,23 +34,23 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class BridgeLeaveEvent extends AbstractChannelEvent {
     @AsteriskName("BridgeUniqueid")
-    private String bridgeUniqueId;
-    private String bridgeType;
-    private String bridgeTechnology;
-    private String bridgeCreator;
-    private String bridgeName;
-    private Integer bridgeNumChannels;
-    private String bridgeVideoSourceMode;
-    private String bridgeVideoSource;
+    private @Nullable String bridgeUniqueId;
+    private @Nullable String bridgeType;
+    private @Nullable String bridgeTechnology;
+    private @Nullable String bridgeCreator;
+    private @Nullable String bridgeName;
+    private @Nullable Integer bridgeNumChannels;
+    private @Nullable String bridgeVideoSourceMode;
+    private @Nullable String bridgeVideoSource;
 
     /**
      * Unique id of the bridge.
      */
-    public String getBridgeUniqueId() {
+    public @Nullable String getBridgeUniqueId() {
         return bridgeUniqueId;
     }
 
-    public BridgeLeaveEvent setBridgeUniqueId(String bridgeUniqueId) {
+    public BridgeLeaveEvent setBridgeUniqueId(@Nullable String bridgeUniqueId) {
         this.bridgeUniqueId = bridgeUniqueId;
         return this;
     }
@@ -57,11 +58,11 @@ public class BridgeLeaveEvent extends AbstractChannelEvent {
     /**
      * Type of the bridge, e.g. {@code basic}.
      */
-    public String getBridgeType() {
+    public @Nullable String getBridgeType() {
         return bridgeType;
     }
 
-    public BridgeLeaveEvent setBridgeType(String bridgeType) {
+    public BridgeLeaveEvent setBridgeType(@Nullable String bridgeType) {
         this.bridgeType = bridgeType;
         return this;
     }
@@ -69,11 +70,11 @@ public class BridgeLeaveEvent extends AbstractChannelEvent {
     /**
      * Technology of the bridge, e.g. {@code simple_bridge}.
      */
-    public String getBridgeTechnology() {
+    public @Nullable String getBridgeTechnology() {
         return bridgeTechnology;
     }
 
-    public BridgeLeaveEvent setBridgeTechnology(String bridgeTechnology) {
+    public BridgeLeaveEvent setBridgeTechnology(@Nullable String bridgeTechnology) {
         this.bridgeTechnology = bridgeTechnology;
         return this;
     }
@@ -81,11 +82,11 @@ public class BridgeLeaveEvent extends AbstractChannelEvent {
     /**
      * Creator of the bridge, {@code <unknown>} when not set.
      */
-    public String getBridgeCreator() {
+    public @Nullable String getBridgeCreator() {
         return bridgeCreator;
     }
 
-    public BridgeLeaveEvent setBridgeCreator(String bridgeCreator) {
+    public BridgeLeaveEvent setBridgeCreator(@Nullable String bridgeCreator) {
         this.bridgeCreator = bridgeCreator;
         return this;
     }
@@ -93,11 +94,11 @@ public class BridgeLeaveEvent extends AbstractChannelEvent {
     /**
      * Name of the bridge, {@code <unknown>} when not set.
      */
-    public String getBridgeName() {
+    public @Nullable String getBridgeName() {
         return bridgeName;
     }
 
-    public BridgeLeaveEvent setBridgeName(String bridgeName) {
+    public BridgeLeaveEvent setBridgeName(@Nullable String bridgeName) {
         this.bridgeName = bridgeName;
         return this;
     }
@@ -105,11 +106,11 @@ public class BridgeLeaveEvent extends AbstractChannelEvent {
     /**
      * Number of channels in the bridge.
      */
-    public Integer getBridgeNumChannels() {
+    public @Nullable Integer getBridgeNumChannels() {
         return bridgeNumChannels;
     }
 
-    public BridgeLeaveEvent setBridgeNumChannels(Integer bridgeNumChannels) {
+    public BridgeLeaveEvent setBridgeNumChannels(@Nullable Integer bridgeNumChannels) {
         this.bridgeNumChannels = bridgeNumChannels;
         return this;
     }
@@ -117,11 +118,11 @@ public class BridgeLeaveEvent extends AbstractChannelEvent {
     /**
      * Video source mode of the bridge: {@code none}, {@code talker}, {@code single} or {@code sfu}.
      */
-    public String getBridgeVideoSourceMode() {
+    public @Nullable String getBridgeVideoSourceMode() {
         return bridgeVideoSourceMode;
     }
 
-    public BridgeLeaveEvent setBridgeVideoSourceMode(String bridgeVideoSourceMode) {
+    public BridgeLeaveEvent setBridgeVideoSourceMode(@Nullable String bridgeVideoSourceMode) {
         this.bridgeVideoSourceMode = bridgeVideoSourceMode;
         return this;
     }
@@ -129,11 +130,11 @@ public class BridgeLeaveEvent extends AbstractChannelEvent {
     /**
      * Unique id of the channel that is the video source of the bridge, present in a video mode with a source.
      */
-    public String getBridgeVideoSource() {
+    public @Nullable String getBridgeVideoSource() {
         return bridgeVideoSource;
     }
 
-    public BridgeLeaveEvent setBridgeVideoSource(String bridgeVideoSource) {
+    public BridgeLeaveEvent setBridgeVideoSource(@Nullable String bridgeVideoSource) {
         this.bridgeVideoSource = bridgeVideoSource;
         return this;
     }

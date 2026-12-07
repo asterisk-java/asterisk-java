@@ -19,6 +19,7 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -39,45 +40,45 @@ import java.util.List;
  * @since 1.0.0
  */
 public class ManagerActionResponse {
-    private ResponseType response;
-    private Instant dateReceived;
+    private @Nullable ResponseType response;
+    private @Nullable Instant dateReceived;
     @AsteriskName("ActionID")
-    private String actionId;
-    private String message;
+    private @Nullable String actionId;
+    private @Nullable String message;
     private List<ManagerEvent> actionEvents = List.of();
 
-    public ResponseType getResponse() {
+    public @Nullable ResponseType getResponse() {
         return response;
     }
 
-    public ManagerActionResponse setResponse(ResponseType response) {
+    public ManagerActionResponse setResponse(@Nullable ResponseType response) {
         this.response = response;
         return this;
     }
 
-    public Instant getDateReceived() {
+    public @Nullable Instant getDateReceived() {
         return dateReceived;
     }
 
-    public ManagerActionResponse setDateReceived(Instant dateReceived) {
+    public ManagerActionResponse setDateReceived(@Nullable Instant dateReceived) {
         this.dateReceived = dateReceived;
         return this;
     }
 
-    public String getActionId() {
+    public @Nullable String getActionId() {
         return actionId;
     }
 
-    public ManagerActionResponse setActionId(String actionId) {
+    public ManagerActionResponse setActionId(@Nullable String actionId) {
         this.actionId = actionId;
         return this;
     }
 
-    public String getMessage() {
+    public @Nullable String getMessage() {
         return message;
     }
 
-    public ManagerActionResponse setMessage(String message) {
+    public ManagerActionResponse setMessage(@Nullable String message) {
         this.message = message;
         return this;
     }

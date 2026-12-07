@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.MailboxCountActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Check Mailbox Message Count.
@@ -35,7 +36,7 @@ import org.asteriskjava.ami.action.api.response.MailboxCountActionResponse;
  * @since 1.0.0
  */
 public class MailboxCountAction extends AbstractManagerAction<MailboxCountActionResponse> {
-    private String mailbox;
+    private @Nullable String mailbox;
 
     @Override
     public String getAction() {
@@ -43,19 +44,19 @@ public class MailboxCountAction extends AbstractManagerAction<MailboxCountAction
     }
 
     @Override
-    public MailboxCountAction setActionId(String actionId) {
+    public MailboxCountAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
     /**
      * Full mailbox ID mailbox{@literal @}vm-context.
      */
-    public MailboxCountAction setMailbox(String mailbox) {
+    public MailboxCountAction setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }

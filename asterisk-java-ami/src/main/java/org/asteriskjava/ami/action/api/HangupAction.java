@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ChannelHungupEvent;
 import org.asteriskjava.ami.action.api.response.event.ChannelsHungupListCompleteEvent;
 import org.asteriskjava.core.HangupCause;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Hangup channel.
@@ -44,8 +45,8 @@ import org.asteriskjava.core.HangupCause;
         @GeneratedEvents.Event(value = ChannelsHungupListCompleteEvent.class, complete = true)
 })
 public class HangupAction extends AbstractManagerAction<EventListActionResponse> {
-    private String channel;
-    private HangupCause cause;
+    private @Nullable String channel;
+    private @Nullable HangupCause cause;
 
     @Override
     public String getAction() {
@@ -53,31 +54,31 @@ public class HangupAction extends AbstractManagerAction<EventListActionResponse>
     }
 
     @Override
-    public HangupAction setActionId(String actionId) {
+    public HangupAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * The exact channel name to be hungup, or to use a regular expression, set this parameter to: /regex/.
      */
-    public HangupAction setChannel(String channel) {
+    public HangupAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public HangupCause getCause() {
+    public @Nullable HangupCause getCause() {
         return cause;
     }
 
     /**
      * Numeric hangup cause.
      */
-    public HangupAction setCause(HangupCause cause) {
+    public HangupAction setCause(@Nullable HangupCause cause) {
         this.cause = cause;
         return this;
     }

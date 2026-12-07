@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.QueueRuleAction;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -26,17 +27,17 @@ import java.util.List;
  * @since 4.0.0
  */
 public class QueueRuleActionResponse extends ManagerActionResponse {
-    private List<String> ruleList;
-    private List<String> rule;
+    private @Nullable List<String> ruleList;
+    private @Nullable List<String> rule;
 
     /**
      * Names of the rule lists, in order.
      */
-    public List<String> getRuleList() {
+    public @Nullable List<String> getRuleList() {
         return ruleList;
     }
 
-    public QueueRuleActionResponse setRuleList(List<String> ruleList) {
+    public QueueRuleActionResponse setRuleList(@Nullable List<String> ruleList) {
         this.ruleList = ruleList;
         return this;
     }
@@ -44,11 +45,11 @@ public class QueueRuleActionResponse extends ManagerActionResponse {
     /**
      * Rules of all listed rule lists, in order, e.g. {@code 30,+3,+0}.
      */
-    public List<String> getRule() {
+    public @Nullable List<String> getRule() {
         return rule;
     }
 
-    public QueueRuleActionResponse setRule(List<String> rule) {
+    public QueueRuleActionResponse setRule(@Nullable List<String> rule) {
         this.rule = rule;
         return this;
     }

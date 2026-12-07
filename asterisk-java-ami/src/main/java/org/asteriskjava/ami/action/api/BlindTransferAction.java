@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Blind transfer channel(s) to the given destination.
@@ -35,10 +36,10 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 4.0.0
  */
 public class BlindTransferAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private String context;
+    private @Nullable String channel;
+    private @Nullable String context;
     @AsteriskName("Exten")
-    private String extension;
+    private @Nullable String extension;
 
     @Override
     public String getAction() {
@@ -46,34 +47,34 @@ public class BlindTransferAction extends AbstractManagerAction<DefaultActionResp
     }
 
     @Override
-    public BlindTransferAction setActionId(String actionId) {
+    public BlindTransferAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
-    public BlindTransferAction setChannel(String channel) {
+    public BlindTransferAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public BlindTransferAction setContext(String context) {
+    public BlindTransferAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
-    public BlindTransferAction setExtension(String extension) {
+    public BlindTransferAction setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }

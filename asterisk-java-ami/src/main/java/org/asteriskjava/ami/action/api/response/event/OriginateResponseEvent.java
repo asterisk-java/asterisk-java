@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.OriginateAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code OriginateResponse}, sent in response to {@link OriginateAction}.
@@ -28,20 +29,20 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * @since 4.0.0
  */
 public class OriginateResponseEvent extends ManagerEvent {
-    private OriginateResult response;
-    private String channel;
-    private String application;
-    private String data;
-    private Integer reason;
+    private @Nullable OriginateResult response;
+    private @Nullable String channel;
+    private @Nullable String application;
+    private @Nullable String data;
+    private @Nullable Integer reason;
     @AsteriskName("Uniqueid")
-    private String uniqueId;
+    private @Nullable String uniqueId;
     @AsteriskName("CallerIDNum")
-    private String callerIdNum;
+    private @Nullable String callerIdNum;
     @AsteriskName("CallerIDName")
-    private String callerIdName;
-    private String context;
+    private @Nullable String callerIdName;
+    private @Nullable String context;
     @AsteriskName("Exten")
-    private String extension;
+    private @Nullable String extension;
 
     public enum OriginateResult {
         @AsteriskName("Success")
@@ -51,92 +52,92 @@ public class OriginateResponseEvent extends ManagerEvent {
         UNKNOWN,
     }
 
-    public OriginateResult getResponse() {
+    public @Nullable OriginateResult getResponse() {
         return response;
     }
 
-    public OriginateResponseEvent setResponse(OriginateResult response) {
+    public OriginateResponseEvent setResponse(@Nullable OriginateResult response) {
         this.response = response;
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
-    public OriginateResponseEvent setChannel(String channel) {
+    public OriginateResponseEvent setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getApplication() {
+    public @Nullable String getApplication() {
         return application;
     }
 
-    public OriginateResponseEvent setApplication(String application) {
+    public OriginateResponseEvent setApplication(@Nullable String application) {
         this.application = application;
         return this;
     }
 
-    public String getData() {
+    public @Nullable String getData() {
         return data;
     }
 
-    public OriginateResponseEvent setData(String data) {
+    public OriginateResponseEvent setData(@Nullable String data) {
         this.data = data;
         return this;
     }
 
-    public Integer getReason() {
+    public @Nullable Integer getReason() {
         return reason;
     }
 
-    public OriginateResponseEvent setReason(Integer reason) {
+    public OriginateResponseEvent setReason(@Nullable Integer reason) {
         this.reason = reason;
         return this;
     }
 
-    public String getUniqueId() {
+    public @Nullable String getUniqueId() {
         return uniqueId;
     }
 
-    public OriginateResponseEvent setUniqueId(String uniqueId) {
+    public OriginateResponseEvent setUniqueId(@Nullable String uniqueId) {
         this.uniqueId = uniqueId;
         return this;
     }
 
-    public String getCallerIdNum() {
+    public @Nullable String getCallerIdNum() {
         return callerIdNum;
     }
 
-    public OriginateResponseEvent setCallerIdNum(String callerIdNum) {
+    public OriginateResponseEvent setCallerIdNum(@Nullable String callerIdNum) {
         this.callerIdNum = callerIdNum;
         return this;
     }
 
-    public String getCallerIdName() {
+    public @Nullable String getCallerIdName() {
         return callerIdName;
     }
 
-    public OriginateResponseEvent setCallerIdName(String callerIdName) {
+    public OriginateResponseEvent setCallerIdName(@Nullable String callerIdName) {
         this.callerIdName = callerIdName;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public OriginateResponseEvent setContext(String context) {
+    public OriginateResponseEvent setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
-    public OriginateResponseEvent setExtension(String extension) {
+    public OriginateResponseEvent setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }

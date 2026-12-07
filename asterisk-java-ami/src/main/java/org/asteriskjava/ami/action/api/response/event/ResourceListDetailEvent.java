@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.PjsipShowResourceListsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -30,22 +31,22 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  * @since 4.0.0
  */
 public class ResourceListDetailEvent extends ManagerEvent {
-    private String objectType;
-    private String objectName;
-    private Boolean fullState;
-    private String listItem;
+    private @Nullable String objectType;
+    private @Nullable String objectName;
+    private @Nullable Boolean fullState;
+    private @Nullable String listItem;
     @AsteriskDuration(MILLIS)
-    private Duration notificationBatchInterval;
-    private Boolean resourceDisplayName;
+    private @Nullable Duration notificationBatchInterval;
+    private @Nullable Boolean resourceDisplayName;
 
     /**
      * The object's type.
      */
-    public String getObjectType() {
+    public @Nullable String getObjectType() {
         return objectType;
     }
 
-    public ResourceListDetailEvent setObjectType(String objectType) {
+    public ResourceListDetailEvent setObjectType(@Nullable String objectType) {
         this.objectType = objectType;
         return this;
     }
@@ -53,11 +54,11 @@ public class ResourceListDetailEvent extends ManagerEvent {
     /**
      * The name of this object.
      */
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public ResourceListDetailEvent setObjectName(String objectName) {
+    public ResourceListDetailEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
@@ -65,11 +66,11 @@ public class ResourceListDetailEvent extends ManagerEvent {
     /**
      * Indicates if the entire list's state should be sent out.
      */
-    public Boolean getFullState() {
+    public @Nullable Boolean getFullState() {
         return fullState;
     }
 
-    public ResourceListDetailEvent setFullState(Boolean fullState) {
+    public ResourceListDetailEvent setFullState(@Nullable Boolean fullState) {
         this.fullState = fullState;
         return this;
     }
@@ -77,11 +78,11 @@ public class ResourceListDetailEvent extends ManagerEvent {
     /**
      * A comma-separated list of resources that belong to this resource list.
      */
-    public String getListItem() {
+    public @Nullable String getListItem() {
         return listItem;
     }
 
-    public ResourceListDetailEvent setListItem(String listItem) {
+    public ResourceListDetailEvent setListItem(@Nullable String listItem) {
         this.listItem = listItem;
         return this;
     }
@@ -89,11 +90,11 @@ public class ResourceListDetailEvent extends ManagerEvent {
     /**
      * Time Asterisk should wait, in milliseconds, before sending notifications.
      */
-    public Duration getNotificationBatchInterval() {
+    public @Nullable Duration getNotificationBatchInterval() {
         return notificationBatchInterval;
     }
 
-    public ResourceListDetailEvent setNotificationBatchInterval(Duration notificationBatchInterval) {
+    public ResourceListDetailEvent setNotificationBatchInterval(@Nullable Duration notificationBatchInterval) {
         this.notificationBatchInterval = notificationBatchInterval;
         return this;
     }
@@ -101,11 +102,11 @@ public class ResourceListDetailEvent extends ManagerEvent {
     /**
      * Indicates whether display name of resource or the resource name being reported.
      */
-    public Boolean getResourceDisplayName() {
+    public @Nullable Boolean getResourceDisplayName() {
         return resourceDisplayName;
     }
 
-    public ResourceListDetailEvent setResourceDisplayName(Boolean resourceDisplayName) {
+    public ResourceListDetailEvent setResourceDisplayName(@Nullable Boolean resourceDisplayName) {
         this.resourceDisplayName = resourceDisplayName;
         return this;
     }

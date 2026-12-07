@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Transfer DAHDI Channel.
@@ -36,7 +37,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class DahdiTransferAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskName("DAHDIChannel")
-    private Integer dahdiChannel;
+    private @Nullable Integer dahdiChannel;
 
     @Override
     public String getAction() {
@@ -44,19 +45,19 @@ public class DahdiTransferAction extends AbstractManagerAction<DefaultActionResp
     }
 
     @Override
-    public DahdiTransferAction setActionId(String actionId) {
+    public DahdiTransferAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public Integer getDahdiChannel() {
+    public @Nullable Integer getDahdiChannel() {
         return dahdiChannel;
     }
 
     /**
      * DAHDI channel number to transfer.
      */
-    public DahdiTransferAction setDahdiChannel(Integer dahdiChannel) {
+    public DahdiTransferAction setDahdiChannel(@Nullable Integer dahdiChannel) {
         this.dahdiChannel = dahdiChannel;
         return this;
     }
