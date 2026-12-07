@@ -295,6 +295,9 @@ public final class AmiClient implements AmiActions, AutoCloseable {
                 response.complete(toResponse(prepared, result));
             } catch (RuntimeException e) {
                 response.completeExceptionally(e);
+            } catch (Error e) {
+                response.completeExceptionally(e);
+                throw e;
             }
         }));
         response.whenComplete((result, error) -> {

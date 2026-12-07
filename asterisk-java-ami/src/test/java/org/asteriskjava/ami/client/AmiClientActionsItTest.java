@@ -15,6 +15,7 @@
  */
 package org.asteriskjava.ami.client;
 
+import org.asteriskjava.ami.action.api.AbstractManagerAction;
 import org.asteriskjava.ami.action.api.CommandAction;
 import org.asteriskjava.ami.action.api.DbGetAction;
 import org.asteriskjava.ami.action.api.PingAction;
@@ -22,6 +23,7 @@ import org.asteriskjava.ami.action.api.PjsipShowEndpointsAction;
 import org.asteriskjava.ami.action.api.WaitEventAction;
 import org.asteriskjava.ami.action.api.response.CommandActionResponse;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
+import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
 import org.asteriskjava.ami.action.api.response.PingActionResponse;
 import org.asteriskjava.ami.action.api.response.event.EndpointListCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.EndpointListEvent;
@@ -223,6 +225,19 @@ class AmiClientActionsItTest {
     }
 
     @Test
+    void shouldFailAsyncResponseWhenDecodingThrowsError() {
+        //when
+        CompletableFuture<FailingPingResponse> response = client.sendAsync(new FailingPingAction());
+
+        //then
+        assertThat(response).failsWithin(Duration.ofSeconds(10))
+                .withThrowableOfType(ExecutionException.class)
+                .havingCause()
+                .isInstanceOf(AssertionError.class)
+                .withMessage("decoding failed");
+    }
+
+    @Test
     void shouldNotSendAfterClose() {
         //given
         client.close();
@@ -231,5 +246,18 @@ class AmiClientActionsItTest {
         assertThatThrownBy(() -> client.send(new PingAction()))
                 .isInstanceOf(AmiNotConnectedException.class)
                 .hasMessageEndingWith(", CLOSED]");
+    }
+
+    static class FailingPingAction extends AbstractManagerAction<FailingPingResponse> {
+        @Override
+        public String getAction() {
+            return "Ping";
+        }
+    }
+
+    public static class FailingPingResponse extends ManagerActionResponse {
+        public FailingPingResponse setPing(String ping) {
+            throw new AssertionError("decoding failed");
+        }
     }
 }
