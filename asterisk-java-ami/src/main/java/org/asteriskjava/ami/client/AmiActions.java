@@ -77,9 +77,15 @@ public interface AmiActions {
 
     /**
      * Sends the action without waiting. The returned future completes when the exchange is complete, or fails with the
-     * exceptions {@link #send(ManagerAction, Duration)} throws; it is never completed on the I/O thread of the client,
-     * but on its callback thread, the one of the state listeners. Cancelling it makes the client stop waiting for the
+     * exceptions {@link #send(ManagerAction, Duration)} throws. The client completes it on its callback thread, the one
+     * of the state listeners, never on its I/O thread; the future of an action that cannot be sent at all, e.g. when
+     * the client is not connected, is returned already failed. Cancelling it makes the client stop waiting for the
      * exchange. Every call returns a new future.
+     * <p>
+     * As with any {@link CompletableFuture}, a stage added to the future before it is completed runs on the thread that
+     * completes it, the callback thread, and a stage added after that runs at once on the thread that adds it. The
+     * {@code *Async} methods without an executor, e.g. {@code thenAcceptAsync(Consumer)}, run the stage on the callback
+     * thread in both cases.
      * <p>
      * Waiting for the future with {@code get} or {@code join} on the callback thread, e.g. in a state listener or in a
      * stage of another response, throws {@link IllegalStateException}: the future could be completed only after the

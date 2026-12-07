@@ -105,6 +105,18 @@ class AmiClientTest {
     }
 
     @Test
+    void shouldRunAsyncStagesOnCallbackThreadWhenNotConnected() throws Exception {
+        try (AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build()) {
+            //when
+            CompletableFuture<String> thread = client.sendAsync(new PingAction())
+                    .handleAsync((response, error) -> Thread.currentThread().getName());
+
+            //then
+            assertThat(thread.get(10, SECONDS)).startsWith("asterisk-java-ami-callback-");
+        }
+    }
+
+    @Test
     @SuppressWarnings("deprecation")
     void shouldRejectActionsOfSession() {
         try (AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build()) {

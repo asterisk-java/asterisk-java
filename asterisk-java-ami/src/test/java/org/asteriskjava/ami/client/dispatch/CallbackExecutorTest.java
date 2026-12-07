@@ -151,6 +151,21 @@ class CallbackExecutorTest {
         executor.shutdown();
     }
 
+    @Test
+    void shouldRunAsyncStagesWithoutExecutorOnCallbackThread() throws Exception {
+        //given
+        CallbackExecutor executor = CallbackExecutor.create();
+        CompletableFuture<String> future = executor.newFuture();
+        future.complete("done");
+
+        //when
+        CompletableFuture<String> thread = future.thenApplyAsync(value -> Thread.currentThread().getName());
+
+        //then
+        assertThat(thread.get(10, SECONDS)).startsWith("asterisk-java-ami-callback-");
+        executor.shutdown();
+    }
+
     private static boolean isVirtual(Thread thread) throws ReflectiveOperationException {
         return JAVA_21 && (boolean) Thread.class.getMethod("isVirtual").invoke(thread);
     }

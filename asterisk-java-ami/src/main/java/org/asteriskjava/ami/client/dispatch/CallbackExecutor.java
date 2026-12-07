@@ -96,7 +96,7 @@ public final class CallbackExecutor implements Executor {
      * A new future for a result that a callback of this executor completes. Waiting for it with {@code get} or
      * {@code join} on the thread that runs the callbacks, also through a stage made from it, throws
      * {@link IllegalStateException} while it is not done: the callback that completes it could not run before the wait
-     * ends.
+     * ends. Its stages added with an {@code *Async} method without an executor run on this executor.
      */
     public <T> CompletableFuture<T> newFuture() {
         return new CallbackFuture<>(this);
@@ -176,6 +176,11 @@ public final class CallbackExecutor implements Executor {
         @Override
         public <U> CompletableFuture<U> newIncompleteFuture() {
             return new CallbackFuture<>(executor);
+        }
+
+        @Override
+        public Executor defaultExecutor() {
+            return executor;
         }
 
         @Override
