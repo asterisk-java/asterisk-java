@@ -19,6 +19,7 @@ import io.netty.buffer.ByteBufUtil;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
+import io.netty.handler.flush.FlushConsolidationHandler;
 import io.netty.handler.timeout.IdleStateEvent;
 import io.netty.handler.timeout.IdleStateHandler;
 import org.asteriskjava.ami.action.api.AuthType;
@@ -47,6 +48,7 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ScheduledFuture;
 
+import static io.netty.handler.flush.FlushConsolidationHandler.DEFAULT_EXPLICIT_FLUSH_AFTER_FLUSHES;
 import static java.util.concurrent.TimeUnit.NANOSECONDS;
 import static org.apache.commons.codec.digest.DigestUtils.md5Hex;
 
@@ -134,7 +136,8 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
      * Adds the handlers of an AMI session to a new channel.
      */
     public void initChannel(Channel channel) {
-        channel.pipeline().addLast(new AmiFrameDecoder(), this);
+        channel.pipeline().addLast(new FlushConsolidationHandler(DEFAULT_EXPLICIT_FLUSH_AFTER_FLUSHES, true),
+                new AmiFrameDecoder(), this);
     }
 
     /**
