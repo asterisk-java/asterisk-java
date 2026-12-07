@@ -260,7 +260,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
             Thread.currentThread().interrupt();
             throw new AmiException("Interrupted while waiting for the answer to %s".formatted(prepared.request()), e);
         } catch (ExecutionException e) {
-            throw asRuntimeException(e.getCause());
+            throw onCallingThread(e.getCause());
         }
     }
 
@@ -586,14 +586,24 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         return error;
     }
 
-    private static RuntimeException asRuntimeException(Throwable cause) {
-        if (cause instanceof RuntimeException runtimeException) {
-            return runtimeException;
+    private static RuntimeException onCallingThread(Throwable failure) {
+        String message = failure.getMessage();
+        if (failure instanceof AmiTimeoutException) {
+            return new AmiTimeoutException(message, failure);
         }
-        if (cause instanceof Error error) {
+        if (failure instanceof AmiConnectionLostException) {
+            return new AmiConnectionLostException(message, failure);
+        }
+        if (failure instanceof AmiNotConnectedException) {
+            return new AmiNotConnectedException(message, failure);
+        }
+        if (failure instanceof IllegalArgumentException) {
+            return new IllegalArgumentException(message, failure);
+        }
+        if (failure instanceof Error error) {
             throw error;
         }
-        return new AmiException(cause.getMessage(), cause);
+        return new AmiException(message, failure);
     }
 
     private static Duration positive(Duration duration, String name) {

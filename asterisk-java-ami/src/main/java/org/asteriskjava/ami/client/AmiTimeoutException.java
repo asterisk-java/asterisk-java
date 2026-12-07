@@ -26,4 +26,8 @@ public class AmiTimeoutException extends AmiException {
     public AmiTimeoutException(String message) {
         super(message);
     }
+
+    public AmiTimeoutException(String message, Throwable cause) {
+        super(message, cause);
+    }
 }

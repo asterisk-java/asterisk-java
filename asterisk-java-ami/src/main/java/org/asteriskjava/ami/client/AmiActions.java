@@ -51,7 +51,8 @@ public interface AmiActions {
     <R extends ManagerActionResponse> R send(ManagerAction<R> action);
 
     /**
-     * Sends the action and waits until its exchange is complete.
+     * Sends the action and waits until its exchange is complete. A failure that happens on the I/O thread of the
+     * client is thrown as a new exception of the same type, with the same message and the failure as the cause.
      *
      * @param timeout how long the whole exchange may take
      * @return the response, with the events of the action in {@link ManagerActionResponse#events()}
@@ -60,7 +61,7 @@ public interface AmiActions {
      * @throws AmiNotConnectedException    when the client is not connected
      * @throws AmiConnectionLostException  when the connection is lost before the exchange is complete
      * @throws AmiException                when the thread is interrupted while waiting (with the interrupt flag set
-     *                                     again), or the response cannot be decoded
+     *                                     again), the response cannot be decoded, or sending fails in another way
      * @throws IllegalArgumentException    when the action is {@code Login}, {@code Challenge} or {@code Logoff}
      *                                     (the client sends them itself), its {@code ActionID} is used by a pending
      *                                     action, or a field contains a line break

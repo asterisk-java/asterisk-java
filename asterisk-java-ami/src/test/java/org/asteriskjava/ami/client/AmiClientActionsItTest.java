@@ -139,7 +139,10 @@ class AmiClientActionsItTest {
         assertThatThrownBy(() -> client.send(waitEvent, Duration.ofMillis(300)))
                 .isInstanceOf(AmiTimeoutException.class)
                 .hasMessageStartingWith("No complete answer to WaitEvent (ActionID asterisk-java-ami-")
-                .hasMessageEndingWith("within PT0.3S");
+                .hasMessageEndingWith("within PT0.3S")
+                .hasCauseInstanceOf(AmiTimeoutException.class)
+                .satisfies(e -> assertThat(e.getStackTrace())
+                        .anyMatch(frame -> frame.getClassName().equals(AmiClientActionsItTest.class.getName())));
     }
 
     @Test

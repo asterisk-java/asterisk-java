@@ -26,4 +26,8 @@ public class AmiNotConnectedException extends AmiException {
     public AmiNotConnectedException(String message) {
         super(message);
     }
+
+    public AmiNotConnectedException(String message, Throwable cause) {
+        super(message, cause);
+    }
 }

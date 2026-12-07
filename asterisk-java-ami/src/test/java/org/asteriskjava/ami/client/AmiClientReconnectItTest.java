@@ -18,6 +18,7 @@ package org.asteriskjava.ami.client;
 import eu.rekawek.toxiproxy.Proxy;
 import eu.rekawek.toxiproxy.ToxiproxyClient;
 import eu.rekawek.toxiproxy.model.ToxicDirection;
+import org.asteriskjava.ami.action.api.PingAction;
 import org.asteriskjava.ami.test.AsteriskContainer;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -29,7 +30,11 @@ import org.testcontainers.toxiproxy.ToxiproxyContainer;
 
 import java.io.IOException;
 import java.time.Duration;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
+import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.asteriskjava.ami.client.AmiConnectionState.CLOSED;
 import static org.asteriskjava.ami.client.AmiConnectionState.CONNECTED;
 import static org.asteriskjava.ami.client.AmiConnectionState.DISCONNECTED;
@@ -38,6 +43,7 @@ import static org.asteriskjava.ami.test.AmiTestClient.SECRET;
 import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.catchThrowable;
 
 /**
  * Breaks the connection between the client and Asterisk with Toxiproxy (a TCP proxy that can cut, freeze or delay
@@ -135,6 +141,34 @@ class AmiClientReconnectItTest {
                     .hasMessageContaining("did not answer Ping within PT0.5S");
             stateRecorder.await(CONNECTED);
             assertThat(client.state()).isEqualTo(CONNECTED);
+        }
+    }
+
+    @Test
+    void shouldThrowOwnExceptionInEveryThreadWaitingWhenConnectionIsLost() throws Exception {
+        //given
+        ExecutorService senders = Executors.newFixedThreadPool(2);
+        try (AmiClient client = clientBuilder().build()) {
+            client.start();
+            client.awaitConnected(CONNECT_WAIT);
+            proxy.toxics().timeout("freeze", ToxicDirection.DOWNSTREAM, 0);
+
+            //when
+            Future<Throwable> first = senders.submit(() -> catchThrowable(() -> client.send(new PingAction())));
+            Future<Throwable> second = senders.submit(() -> catchThrowable(() -> client.send(new PingAction())));
+
+            //then
+            Throwable firstFailure = first.get(10, SECONDS);
+            Throwable secondFailure = second.get(10, SECONDS);
+            assertThat(firstFailure).isInstanceOf(AmiConnectionLostException.class).isNotSameAs(secondFailure);
+            assertThat(secondFailure).isInstanceOf(AmiConnectionLostException.class);
+            assertThat(firstFailure.getCause())
+                    .isSameAs(secondFailure.getCause())
+                    .hasMessageContaining("did not answer Ping within PT0.5S");
+            assertThat(firstFailure.getStackTrace())
+                    .anyMatch(frame -> frame.getClassName().equals(AmiClientReconnectItTest.class.getName()));
+        } finally {
+            senders.shutdownNow();
         }
     }
 
