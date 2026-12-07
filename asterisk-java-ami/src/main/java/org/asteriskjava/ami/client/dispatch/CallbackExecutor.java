@@ -21,11 +21,15 @@ import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.MethodType;
 import java.util.Queue;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -51,6 +55,8 @@ public final class CallbackExecutor implements Executor {
     private final AtomicBoolean scheduled = new AtomicBoolean();
     private final Executor delegate;
     private final ExecutorService owned;
+
+    private volatile Thread drainingThread;
 
     private CallbackExecutor(Executor delegate, ExecutorService owned) {
         this.delegate = delegate;
@@ -87,6 +93,16 @@ public final class CallbackExecutor implements Executor {
     }
 
     /**
+     * A new future for a result that a callback of this executor completes. Waiting for it with {@code get} or
+     * {@code join} on the thread that runs the callbacks, also through a stage made from it, throws
+     * {@link IllegalStateException} while it is not done: the callback that completes it could not run before the wait
+     * ends.
+     */
+    public <T> CompletableFuture<T> newFuture() {
+        return new CallbackFuture<>(this);
+    }
+
+    /**
      * Stops the thread of the client, if it has one, after the tasks submitted so far.
      */
     public void shutdown() {
@@ -107,6 +123,7 @@ public final class CallbackExecutor implements Executor {
     }
 
     private void drain() {
+        drainingThread = Thread.currentThread();
         try {
             Runnable task;
             while ((task = tasks.poll()) != null) {
@@ -117,6 +134,7 @@ public final class CallbackExecutor implements Executor {
                 }
             }
         } finally {
+            drainingThread = null;
             scheduled.set(false);
             if (!tasks.isEmpty()) {
                 try {
@@ -145,6 +163,44 @@ public final class CallbackExecutor implements Executor {
         } catch (Throwable e) {
             logger.warn("Could not create virtual threads, using a platform thread", e);
             return null;
+        }
+    }
+
+    private static final class CallbackFuture<T> extends CompletableFuture<T> {
+        private final CallbackExecutor executor;
+
+        private CallbackFuture(CallbackExecutor executor) {
+            this.executor = executor;
+        }
+
+        @Override
+        public <U> CompletableFuture<U> newIncompleteFuture() {
+            return new CallbackFuture<>(executor);
+        }
+
+        @Override
+        public T get() throws InterruptedException, ExecutionException {
+            checkNotOnCallbackThread();
+            return super.get();
+        }
+
+        @Override
+        public T get(long timeout, TimeUnit unit) throws InterruptedException, ExecutionException, TimeoutException {
+            checkNotOnCallbackThread();
+            return super.get(timeout, unit);
+        }
+
+        @Override
+        public T join() {
+            checkNotOnCallbackThread();
+            return super.join();
+        }
+
+        private void checkNotOnCallbackThread() {
+            if (!isDone() && executor.drainingThread == Thread.currentThread()) {
+                throw new IllegalStateException("Cannot wait on the callback thread for a future that a later callback "
+                        + "completes; chain it with thenCompose instead");
+            }
         }
     }
 }

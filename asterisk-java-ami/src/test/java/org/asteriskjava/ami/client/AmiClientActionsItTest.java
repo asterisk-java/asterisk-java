@@ -34,6 +34,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.asteriskjava.ami.action.api.response.ResponseType.ERROR;
@@ -166,6 +167,28 @@ class AmiClientActionsItTest {
 
         //then
         assertThat(thread.get(10, SECONDS)).startsWith("asterisk-java-ami-callback-");
+    }
+
+    @Test
+    void shouldRejectWaitingForAsyncResponseOnCallbackThread() {
+        //when
+        CompletableFuture<PingActionResponse> nested = client.sendAsync(new PingAction())
+                .thenApply(response -> client.sendAsync(new PingAction()).join());
+
+        //then
+        assertThatThrownBy(() -> nested.get(10, SECONDS))
+                .isInstanceOf(ExecutionException.class)
+                .hasCauseInstanceOf(IllegalStateException.class);
+    }
+
+    @Test
+    void shouldSendBlockingOnCallbackThread() throws Exception {
+        //when
+        CompletableFuture<PingActionResponse> nested = client.sendAsync(new PingAction())
+                .thenApply(response -> client.send(new PingAction()));
+
+        //then
+        assertThat(nested.get(10, SECONDS).getPing()).isEqualTo("Pong");
     }
 
     @Test

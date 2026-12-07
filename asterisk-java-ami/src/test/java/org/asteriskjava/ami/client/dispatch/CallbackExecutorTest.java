@@ -18,6 +18,7 @@ package org.asteriskjava.ami.client.dispatch;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -29,6 +30,7 @@ import java.util.stream.IntStream;
 
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.catchThrowable;
 
 class CallbackExecutorTest {
     private static final boolean JAVA_21 = Runtime.version().feature() >= 21;
@@ -95,6 +97,57 @@ class CallbackExecutorTest {
         assertThat(CallbackExecutor.usesVirtualThreads()).isEqualTo(JAVA_21);
         assertThat(isVirtual(actual)).isEqualTo(JAVA_21);
         assertThat(actual.getName()).startsWith("asterisk-java-ami-callback-");
+        executor.shutdown();
+    }
+
+    @Test
+    void shouldRejectWaitingOnCallbackThreadForFutureThatCallbackCompletes() throws Exception {
+        //given
+        CallbackExecutor executor = CallbackExecutor.create();
+        CompletableFuture<String> future = executor.newFuture();
+        CompletableFuture<List<Throwable>> failures = new CompletableFuture<>();
+
+        //when
+        executor.execute(() -> failures.complete(Arrays.asList(
+                catchThrowable(future::join),
+                catchThrowable(future::get),
+                catchThrowable(() -> future.get(1, SECONDS)),
+                catchThrowable(() -> future.thenApply(String::length).join()))));
+
+        //then
+        assertThat(failures.get(10, SECONDS)).hasSize(4).allSatisfy(failure -> assertThat(failure)
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageStartingWith("Cannot wait on the callback thread"));
+        executor.shutdown();
+    }
+
+    @Test
+    void shouldReturnFutureThatIsDoneOnCallbackThread() throws Exception {
+        //given
+        CallbackExecutor executor = CallbackExecutor.create();
+        CompletableFuture<String> future = executor.newFuture();
+        future.complete("done");
+        CompletableFuture<String> joined = new CompletableFuture<>();
+
+        //when
+        executor.execute(() -> joined.complete(future.join()));
+
+        //then
+        assertThat(joined.get(10, SECONDS)).isEqualTo("done");
+        executor.shutdown();
+    }
+
+    @Test
+    void shouldWaitOnOtherThreadForFutureThatCallbackCompletes() throws Exception {
+        //given
+        CallbackExecutor executor = CallbackExecutor.create();
+        CompletableFuture<String> future = executor.newFuture();
+
+        //when
+        executor.execute(() -> future.complete("done"));
+
+        //then
+        assertThat(future.thenApply(String::toUpperCase).get(10, SECONDS)).isEqualTo("DONE");
         executor.shutdown();
     }
 

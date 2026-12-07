@@ -79,6 +79,10 @@ public interface AmiActions {
      * exceptions {@link #send(ManagerAction, Duration)} throws; it is never completed on the I/O thread of the client,
      * but on its callback thread, the one of the state listeners. Cancelling it makes the client stop waiting for the
      * exchange. Every call returns a new future.
+     * <p>
+     * Waiting for the future with {@code get} or {@code join} on the callback thread, e.g. in a state listener or in a
+     * stage of another response, throws {@link IllegalStateException}: the future could be completed only after the
+     * wait. Chain it with {@code thenCompose} there, or use {@link #send(ManagerAction, Duration)}.
      *
      * @param timeout how long the whole exchange may take
      */

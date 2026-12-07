@@ -273,7 +273,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
     public <R extends ManagerActionResponse> CompletableFuture<R> sendAsync(ManagerAction<R> action, Duration timeout) {
         requireNonNull(action, "action");
         requireNonNull(timeout, "timeout");
-        CompletableFuture<R> response = new CompletableFuture<>();
+        CompletableFuture<R> response = callbackExecutor.newFuture();
         PreparedAction<R> prepared;
         try {
             prepared = prepare(action, timeout);
