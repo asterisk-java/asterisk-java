@@ -31,6 +31,9 @@ import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AmiClientItTest {
     private static final AsteriskContainer asteriskDocker = AsteriskContainer.shared();
     private static final Duration CONNECT_WAIT = Duration.ofSeconds(10);

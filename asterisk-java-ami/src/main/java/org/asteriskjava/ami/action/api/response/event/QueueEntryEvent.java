@@ -26,6 +26,7 @@ import java.time.Duration;
  * Event {@code QueueEntry}, sent in response to {@link QueueStatusAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class QueueEntryEvent extends ManagerEvent {

@@ -29,6 +29,9 @@ import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class QueueMemberPenaltyEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveQueueMemberPenalty() throws Exception {

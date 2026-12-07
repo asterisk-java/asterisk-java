@@ -33,6 +33,8 @@ import java.util.Map;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author kantv
+ * @author Adrian Videanu
  * @since 1.0.0
  */
 public class BlindTransferEvent extends ManagerEvent {

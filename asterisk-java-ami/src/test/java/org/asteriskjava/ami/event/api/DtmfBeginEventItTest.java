@@ -27,6 +27,9 @@ import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class DtmfBeginEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveDtmfBegin() throws Exception {

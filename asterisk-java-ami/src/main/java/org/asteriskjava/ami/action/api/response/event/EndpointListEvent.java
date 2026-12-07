@@ -23,6 +23,7 @@ import org.asteriskjava.core.DeviceState;
  * Event {@code EndpointList}, sent in response to {@link PjsipShowEndpointsAction}.
  *
  * @author Piotr Olaszewski
+ * @author Robert Sutton
  * @since 4.0.0
  */
 public class EndpointListEvent extends ManagerEvent {

@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class MeetMeTalkingEventItTest extends BaseActionItTest {
     @Disabled("app_meetme is not built in the andrius images (it needs DAHDI timing)")
     @Test

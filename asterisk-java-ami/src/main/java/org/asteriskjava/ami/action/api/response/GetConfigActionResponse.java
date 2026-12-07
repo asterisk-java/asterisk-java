@@ -31,6 +31,7 @@ import static java.util.Collections.emptyList;
  * line of the first category).
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class GetConfigActionResponse extends ManagerActionResponse {

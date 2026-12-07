@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ParkedCallSwapEventItTest extends BaseActionItTest {
     @Disabled("needs a parked call that a transfer to the parking lot swaps; not prepared yet")
     @Test

@@ -24,6 +24,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AgentLoginEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveAgentLogin() throws Exception {

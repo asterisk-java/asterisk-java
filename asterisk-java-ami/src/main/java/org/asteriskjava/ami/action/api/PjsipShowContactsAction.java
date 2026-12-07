@@ -36,6 +36,7 @@ import org.asteriskjava.ami.action.api.response.event.ContactListEvent;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author Robert Sutton
  * @since 1.0.0
  */
 @GeneratedEvents({

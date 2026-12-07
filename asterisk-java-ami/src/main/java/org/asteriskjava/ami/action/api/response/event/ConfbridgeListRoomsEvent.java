@@ -22,6 +22,8 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * Event {@code ConfbridgeListRooms}, sent in response to {@link ConfbridgeListRoomsAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
+ * @author Robert Sutton
  * @since 4.0.0
  */
 public class ConfbridgeListRoomsEvent extends ManagerEvent {

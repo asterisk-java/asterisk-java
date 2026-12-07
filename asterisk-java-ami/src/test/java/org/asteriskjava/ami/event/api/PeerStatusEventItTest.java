@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class PeerStatusEventItTest extends BaseActionItTest {
     @Disabled("Asterisk sends it when a PJSIP endpoint goes online or offline; the test endpoint has a static contact and a second endpoint would change the PJSIP list tests")
     @Test

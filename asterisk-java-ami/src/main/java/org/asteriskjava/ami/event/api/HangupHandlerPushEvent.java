@@ -28,6 +28,7 @@ package org.asteriskjava.ami.event.api;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author Sebastian Gutierrez
  * @since 1.0.0
  */
 public class HangupHandlerPushEvent extends AbstractChannelEvent {

@@ -25,6 +25,7 @@ import java.time.Duration;
  * Event {@code AorDetail}, sent in response to {@link PjsipShowEndpointAction}.
  *
  * @author Piotr Olaszewski
+ * @author Steve Sether
  * @since 4.0.0
  */
 public class AorDetailEvent extends ManagerEvent {

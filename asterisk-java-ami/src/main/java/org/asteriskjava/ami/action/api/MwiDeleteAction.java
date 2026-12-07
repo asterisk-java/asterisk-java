@@ -29,6 +29,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Robert Sutton
  * @since 1.0.0
  */
 public class MwiDeleteAction extends AbstractManagerAction<DefaultActionResponse> {

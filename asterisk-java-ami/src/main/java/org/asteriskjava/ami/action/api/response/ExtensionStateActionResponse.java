@@ -23,6 +23,8 @@ import org.asteriskjava.core.ExtensionState;
  * Corresponds to a {@link ExtensionStateAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
+ * @author terwarf
  * @since 4.0.0
  */
 public class ExtensionStateActionResponse extends ManagerActionResponse {

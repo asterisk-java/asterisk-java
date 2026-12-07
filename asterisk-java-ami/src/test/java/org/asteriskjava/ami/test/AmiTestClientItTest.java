@@ -24,6 +24,9 @@ import java.time.Duration;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AmiTestClientItTest {
     private static final AsteriskContainer asteriskDocker = AsteriskContainer.shared();
 

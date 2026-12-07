@@ -24,6 +24,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class IaxNetStatsActionItTest extends BaseActionItTest {
     @Disabled("Asterisk answers IAXnetstats without Response and ActionID headers, so the answer cannot be matched with the action")
     @Test

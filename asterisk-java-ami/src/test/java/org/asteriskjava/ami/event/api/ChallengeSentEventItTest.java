@@ -24,6 +24,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ChallengeSentEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveChallengeSent() throws Exception {

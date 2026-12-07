@@ -28,6 +28,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.EventMask.*;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class EventsActionItTest extends BaseActionItTest {
     @Test
     void shouldHandleOffEvent() throws InterruptedException {

@@ -28,6 +28,7 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  * Event {@code TransportDetail}, sent in response to {@link PjsipShowEndpointAction}.
  *
  * @author Piotr Olaszewski
+ * @author Steve Sether
  * @since 4.0.0
  */
 public class TransportDetailEvent extends ManagerEvent {

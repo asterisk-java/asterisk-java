@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class RtcpReceivedEventItTest extends BaseActionItTest {
     @Disabled("needs an RTP call between two PJSIP endpoints; a second endpoint would change the PJSIP list tests")
     @Test

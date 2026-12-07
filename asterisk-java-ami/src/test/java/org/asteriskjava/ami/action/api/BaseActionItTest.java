@@ -34,6 +34,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Base class for AMI integration tests: one Asterisk ({@link AsteriskContainer#shared()}) for all tests, and the
  * traffic of every {@link #actionRunner()} written to
  * {@code build/ami-traffic/asterisk-<series>/<test class>/<test method>.txt}.
+ *
+ * @author Piotr Olaszewski
  */
 public abstract class BaseActionItTest {
     protected static final AsteriskContainer asteriskDocker = AsteriskContainer.shared();

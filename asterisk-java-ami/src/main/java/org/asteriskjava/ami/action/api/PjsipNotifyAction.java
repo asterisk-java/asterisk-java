@@ -36,6 +36,7 @@ import java.util.Map;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Nathan Bruning
  * @since 1.0.0
  */
 public class PjsipNotifyAction extends AbstractManagerAction<DefaultActionResponse> {

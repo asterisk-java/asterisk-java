@@ -27,6 +27,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ConfbridgeUnmuteEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveConfbridgeUnmute() throws Exception {

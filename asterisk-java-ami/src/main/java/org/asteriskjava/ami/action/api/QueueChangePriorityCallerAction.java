@@ -30,6 +30,7 @@ import org.asteriskjava.core.annotation.Since;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author patryk
  * @since 1.0.0
  */
 public class QueueChangePriorityCallerAction extends AbstractManagerAction<DefaultActionResponse> {

@@ -29,6 +29,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Sean Bright
+ * @author Hector Espert
  * @since 1.0.0
  */
 public class BridgeVideoSourceUpdateEvent extends ManagerEvent {

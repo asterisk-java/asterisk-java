@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class CcFailureEventItTest extends BaseActionItTest {
     @Disabled("needs a channel driver with call completion (chan_dahdi with ISDN, chan_sip of Asterisk 20), which the andrius images do not have")
     @Test

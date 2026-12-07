@@ -37,6 +37,9 @@ import java.util.Map;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Alexander Polakov
+ * @author Peter Katzmann
+ * @author Adrian Videanu
  * @since 1.0.0
  */
 public class AttendedTransferEvent extends ManagerEvent {

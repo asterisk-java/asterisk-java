@@ -31,6 +31,9 @@ import static java.time.temporal.ChronoUnit.MILLIS;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.entry;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AsteriskDecoderTypesTest {
     private final AsteriskDecoder asteriskDecoder = new AsteriskDecoder();
 

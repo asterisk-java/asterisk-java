@@ -29,6 +29,9 @@ import static org.assertj.core.groups.Tuple.tuple;
 import static org.asteriskjava.ami.action.api.response.EventList.COMPLETE;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class QueueStatusActionItTest extends BaseActionItTest {
     @Test
     void shouldReturnStatusOfQueue() throws Exception {

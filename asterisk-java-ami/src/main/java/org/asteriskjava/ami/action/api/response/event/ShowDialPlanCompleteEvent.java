@@ -21,6 +21,7 @@ import org.asteriskjava.ami.action.api.ShowDialPlanAction;
  * Event {@code ShowDialPlanComplete}, completes the event list of {@link ShowDialPlanAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class ShowDialPlanCompleteEvent extends ListCompleteEvent {

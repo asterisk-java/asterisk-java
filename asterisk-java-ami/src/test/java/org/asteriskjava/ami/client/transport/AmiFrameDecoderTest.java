@@ -24,6 +24,9 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AmiFrameDecoderTest {
     private static final String BANNER = "Asterisk Call Manager/13.0.0\r\n";
 

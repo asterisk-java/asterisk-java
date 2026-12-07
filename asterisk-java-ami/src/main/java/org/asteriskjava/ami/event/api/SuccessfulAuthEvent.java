@@ -27,6 +27,7 @@ package org.asteriskjava.ami.event.api;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author kantv
  * @since 1.0.0
  */
 public class SuccessfulAuthEvent extends AbstractSecurityEvent {

@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ConfbridgeStartEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveConfbridgeStart() throws Exception {

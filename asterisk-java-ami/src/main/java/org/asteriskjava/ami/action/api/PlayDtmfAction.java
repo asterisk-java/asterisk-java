@@ -35,6 +35,8 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author Nathan Bruning
+ * @author Robert Sutton
  * @since 1.0.0
  */
 public class PlayDtmfAction extends AbstractManagerAction<DefaultActionResponse> {

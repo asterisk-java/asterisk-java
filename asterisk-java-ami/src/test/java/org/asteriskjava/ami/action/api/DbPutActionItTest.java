@@ -24,6 +24,9 @@ import org.testcontainers.containers.Container;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class DbPutActionItTest extends BaseActionItTest {
     @Test
     void shouldPutValueInAsteriskDatabase() throws Exception {

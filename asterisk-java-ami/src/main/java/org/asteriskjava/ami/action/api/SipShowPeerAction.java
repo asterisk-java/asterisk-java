@@ -29,6 +29,7 @@ import org.asteriskjava.core.annotation.Since;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 @Since({"20.0.0"})

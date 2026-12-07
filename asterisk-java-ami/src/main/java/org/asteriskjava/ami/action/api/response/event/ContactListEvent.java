@@ -30,6 +30,7 @@ import static java.time.temporal.ChronoUnit.MICROS;
  * Event {@code ContactList}, sent in response to {@link PjsipShowContactsAction}.
  *
  * @author Piotr Olaszewski
+ * @author Robert Sutton
  * @since 4.0.0
  */
 public class ContactListEvent extends ManagerEvent {

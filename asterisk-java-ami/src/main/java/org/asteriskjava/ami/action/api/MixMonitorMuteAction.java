@@ -34,6 +34,7 @@ import org.asteriskjava.core.annotation.Since;
  *
  * @author Adrian Videanu
  * @author Piotr Olaszewski
+ * @author Bob Wienholt
  * @since 1.0.0
  */
 public class MixMonitorMuteAction extends AbstractManagerAction<DefaultActionResponse> {

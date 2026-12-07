@@ -25,6 +25,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.databind.utils.AsteriskBoolean.toBoolean;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AsteriskBooleanTest {
     @ParameterizedTest
     @MethodSource("values")

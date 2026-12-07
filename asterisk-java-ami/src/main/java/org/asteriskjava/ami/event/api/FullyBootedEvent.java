@@ -31,6 +31,8 @@ import java.time.Duration;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
+ * @author Sebastian Gutierrez
  * @since 1.0.0
  */
 public class FullyBootedEvent extends ManagerEvent {

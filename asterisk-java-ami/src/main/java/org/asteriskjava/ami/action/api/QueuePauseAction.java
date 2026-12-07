@@ -33,6 +33,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author Jun Yamashiro
  * @since 1.0.0
  */
 public class QueuePauseAction extends AbstractManagerAction<DefaultActionResponse> {

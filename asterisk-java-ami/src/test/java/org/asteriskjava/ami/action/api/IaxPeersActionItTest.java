@@ -27,6 +27,9 @@ import static org.asteriskjava.ami.action.api.response.EventList.COMPLETE;
 import static org.asteriskjava.ami.action.api.response.EventList.START;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class IaxPeersActionItTest extends BaseActionItTest {
     @Test
     void shouldCompleteListOfPeers() throws Exception {

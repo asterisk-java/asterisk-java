@@ -33,6 +33,7 @@ import java.util.Map;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Adrian Videanu
  * @since 1.0.0
  */
 public class ChanSpyStopEvent extends ManagerEvent {

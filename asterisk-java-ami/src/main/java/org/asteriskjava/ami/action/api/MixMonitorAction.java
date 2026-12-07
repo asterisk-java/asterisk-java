@@ -32,6 +32,7 @@ import org.asteriskjava.ami.action.api.response.MixMonitorActionResponse;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Sean Bright
  * @since 1.0.0
  */
 public class MixMonitorAction extends AbstractManagerAction<MixMonitorActionResponse> {

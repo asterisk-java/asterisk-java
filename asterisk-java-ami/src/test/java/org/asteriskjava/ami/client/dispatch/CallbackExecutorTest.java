@@ -35,6 +35,9 @@ import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class CallbackExecutorTest {
     private static final boolean JAVA_21 = Runtime.version().feature() >= 21;
 

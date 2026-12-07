@@ -28,6 +28,7 @@ package org.asteriskjava.ami.event.api;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Sean Bright
  * @since 1.0.0
  */
 public class ChallengeResponseFailedEvent extends AbstractSecurityEvent {

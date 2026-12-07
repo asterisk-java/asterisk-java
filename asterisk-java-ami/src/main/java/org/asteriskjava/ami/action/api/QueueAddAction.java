@@ -35,6 +35,7 @@ import java.time.Duration;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author Giovani Grifante
  * @since 1.0.0
  */
 public class QueueAddAction extends AbstractManagerAction<DefaultActionResponse> {

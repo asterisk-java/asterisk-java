@@ -31,6 +31,7 @@ import org.asteriskjava.ami.action.api.response.PingActionResponse;
  * </ul>
  *
  * @author Stefan Reuter
+ * @author Piotr Olaszewski
  * @since 1.0.0
  */
 public class PingAction extends AbstractManagerAction<PingActionResponse> {

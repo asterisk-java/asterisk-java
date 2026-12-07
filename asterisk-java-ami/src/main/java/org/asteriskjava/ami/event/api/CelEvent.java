@@ -36,6 +36,7 @@ import java.time.Instant;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Alexander Polakov
  * @since 1.0.0
  */
 @AsteriskName("CEL")

@@ -48,6 +48,8 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.ACT
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author Robert Sutton
+ * @author Sebastian Gutierrez
  * @since 1.0.0
  */
 @GeneratedEvents(value = {

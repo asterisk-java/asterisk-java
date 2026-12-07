@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class MiniVoiceMailEventItTest extends BaseActionItTest {
     @Disabled("MinivmNotify reports SUCCESS, but the event does not arrive in the test image; needs investigation")
     @Test

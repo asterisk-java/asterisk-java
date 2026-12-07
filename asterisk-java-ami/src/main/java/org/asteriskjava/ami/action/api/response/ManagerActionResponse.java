@@ -35,6 +35,7 @@ import java.util.List;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author Robert Sutton
  * @since 1.0.0
  */
 public class ManagerActionResponse {

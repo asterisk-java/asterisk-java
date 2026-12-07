@@ -29,6 +29,8 @@ import org.asteriskjava.core.HangupCause;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Michael Legart
+ * @author Stefan Reuter
  * @since 1.0.0
  */
 public class SoftHangupRequestEvent extends AbstractChannelEvent {

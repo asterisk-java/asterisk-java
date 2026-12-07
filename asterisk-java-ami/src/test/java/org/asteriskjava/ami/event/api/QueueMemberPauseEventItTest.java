@@ -29,6 +29,9 @@ import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class QueueMemberPauseEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveQueueMemberPause() throws Exception {

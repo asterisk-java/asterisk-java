@@ -29,6 +29,7 @@ import org.asteriskjava.ami.action.api.response.GetVarActionResponse;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class GetVarAction extends AbstractManagerAction<GetVarActionResponse> {

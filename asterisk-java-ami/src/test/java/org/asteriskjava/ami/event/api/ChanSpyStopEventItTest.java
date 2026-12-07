@@ -25,6 +25,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ChanSpyStopEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveChanSpyStop() throws Exception {

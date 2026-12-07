@@ -28,6 +28,8 @@ import java.util.Map;
  * Event {@code Status}, sent in response to {@link StatusAction}.
  *
  * @author Piotr Olaszewski
+ * @author Robert Sutton
+ * @author Alexander Polakov
  * @since 4.0.0
  */
 public class StatusEvent extends AbstractChannelEvent {

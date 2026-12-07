@@ -24,6 +24,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ConfbridgeKickActionItTest extends BaseActionItTest {
     @Test
     void shouldKickParticipant() throws Exception {

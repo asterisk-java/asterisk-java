@@ -38,6 +38,8 @@ import java.util.Map;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author Adrian Videanu
+ * @author Robert Sutton
  * @since 1.0.0
  */
 public class AgentCompleteEvent extends AbstractChannelEvent {

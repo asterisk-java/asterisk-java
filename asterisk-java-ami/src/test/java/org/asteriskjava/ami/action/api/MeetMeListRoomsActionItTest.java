@@ -27,6 +27,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.EventList.COMPLETE;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class MeetMeListRoomsActionItTest extends BaseActionItTest {
     @Disabled("app_meetme is not in the andrius/asterisk images (needs DAHDI timing)")
     @Test

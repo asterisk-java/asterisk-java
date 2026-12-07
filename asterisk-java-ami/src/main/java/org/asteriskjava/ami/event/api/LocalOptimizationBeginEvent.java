@@ -33,6 +33,8 @@ import java.util.Map;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Sean Bright
+ * @author Robert Sutton
  * @since 1.0.0
  */
 public class LocalOptimizationBeginEvent extends ManagerEvent {

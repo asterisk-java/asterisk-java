@@ -36,6 +36,8 @@ import java.util.Map;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author enro
+ * @author Sebastian Gutierrez
  * @since 1.0.0
  */
 public class ParkedCallTimeOutEvent extends ManagerEvent {

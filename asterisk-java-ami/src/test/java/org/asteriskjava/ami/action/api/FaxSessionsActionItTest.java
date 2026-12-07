@@ -27,6 +27,9 @@ import static org.assertj.core.groups.Tuple.tuple;
 import static org.asteriskjava.ami.action.api.response.EventList.START;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class FaxSessionsActionItTest extends BaseActionItTest {
     @Test
     void shouldListNoSessions() throws Exception {

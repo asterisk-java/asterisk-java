@@ -28,7 +28,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/ConfbridgeSetSingleVideoSrc/">ConfbridgeSetSingleVideoSrc</a></li>
  * </ul>
  *
- * @author jmb
+ * @author Jan Boon
  * @author Piotr Olaszewski
  * @since 1.0.0
  */

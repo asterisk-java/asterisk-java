@@ -28,6 +28,7 @@ package org.asteriskjava.ami.event.api;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author enro
  * @since 1.0.0
  */
 public class HoldEvent extends AbstractChannelEvent {

@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class RequestNotSupportedEventItTest extends BaseActionItTest {
     @Disabled("PJSIP sends it for a REGISTER to an AOR that the endpoint does not have; the test PJSIP configuration has a single endpoint and the PJSIP list tests depend on it")
     @Test

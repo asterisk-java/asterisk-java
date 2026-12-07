@@ -23,6 +23,7 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * Event {@code ListDialplan}, sent in response to {@link ShowDialPlanAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class ListDialplanEvent extends ManagerEvent {

@@ -24,6 +24,9 @@ import org.testcontainers.containers.Container.ExecResult;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class CreateConfigActionItTest extends BaseActionItTest {
     @Test
     void shouldCreateFilename() throws Exception {

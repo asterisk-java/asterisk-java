@@ -24,6 +24,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class MwiUpdateActionItTest extends BaseActionItTest {
     @Disabled("res_mwi_external_ami is not loaded in the andrius/asterisk images (needs res_mwi_external and res_mwi_external_ami loaded)")
     @Test

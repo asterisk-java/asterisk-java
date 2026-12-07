@@ -39,6 +39,8 @@ import java.util.Map;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author enro
+ * @author Sebastian Gutierrez
  * @since 4.0.0
  */
 public class ParkedCallSwapEvent extends ManagerEvent {

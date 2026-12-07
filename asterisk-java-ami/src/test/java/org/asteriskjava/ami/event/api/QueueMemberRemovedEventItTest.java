@@ -28,6 +28,9 @@ import java.time.Instant;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class QueueMemberRemovedEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveQueueMemberRemoved() throws Exception {

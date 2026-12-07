@@ -26,6 +26,8 @@ import java.util.Map;
  * {@code ChannelState}, ..., {@code Linkedid}).
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
+ * @author Robert Sutton
  * @since 4.0.0
  */
 public abstract class AbstractChannelEvent extends ManagerEvent {

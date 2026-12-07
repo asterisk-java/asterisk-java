@@ -38,6 +38,8 @@ import java.util.Set;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author enro
+ * @author Robert Sutton
  * @since 1.0.0
  */
 public abstract class ManagerEvent {

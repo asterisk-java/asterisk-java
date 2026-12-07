@@ -30,6 +30,9 @@ import static org.asteriskjava.ami.action.api.response.EventList.COMPLETE;
 import static org.asteriskjava.ami.action.api.response.EventList.START;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class DbGetActionItTest extends BaseActionItTest {
     @Test
     void shouldReturnEventsWithResponse() throws Exception {

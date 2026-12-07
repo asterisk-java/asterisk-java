@@ -22,6 +22,7 @@ package org.asteriskjava.core;
  * {@code ChannelStateDesc}, ARI {@code state}).
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public enum ChannelState implements AsteriskCode {

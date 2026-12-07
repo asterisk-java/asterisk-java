@@ -28,6 +28,7 @@ import java.time.Duration;
  * {@link PjsipShowRegistrationsOutboundAction}.
  *
  * @author Piotr Olaszewski
+ * @author Steve Sether
  * @since 4.0.0
  */
 public class AuthDetailEvent extends ManagerEvent {

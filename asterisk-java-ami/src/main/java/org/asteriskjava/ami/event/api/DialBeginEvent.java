@@ -33,6 +33,9 @@ import java.util.Map;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Adrian Videanu
+ * @author enro
+ * @author Robert Sutton
  * @since 1.0.0
  */
 public class DialBeginEvent extends AbstractChannelEvent {

@@ -28,8 +28,9 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/ConfbridgeKick/">ConfbridgeKick</a></li>
  * </ul>
  *
- * @author jmb
+ * @author Jan Boon
  * @author Piotr Olaszewski
+ * @author Robert Sutton
  * @since 1.0.0
  */
 public class ConfbridgeKickAction extends AbstractManagerAction<DefaultActionResponse> {

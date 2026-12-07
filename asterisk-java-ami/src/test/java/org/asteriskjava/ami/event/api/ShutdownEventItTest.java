@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ShutdownEventItTest extends BaseActionItTest {
     @Disabled("stops Asterisk, so it needs its own container; not prepared yet")
     @Test

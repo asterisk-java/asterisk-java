@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AuthMethodNotAllowedEventItTest extends BaseActionItTest {
     @Disabled("only the test modules of an Asterisk built with TEST_FRAMEWORK send it")
     @Test

@@ -29,6 +29,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskFieldOrder;
  * @param <R> the response to the action; every action class gives it a class, see
  *            {@link org.asteriskjava.ami.action.ManagerActionTypes}
  * @author Stefan Reuter
+ * @author Piotr Olaszewski
  * @since 1.0.0
  */
 @AsteriskFieldOrder({"Action", "ActionID"})

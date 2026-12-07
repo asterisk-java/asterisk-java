@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class RenameEventItTest extends BaseActionItTest {
     @Disabled("Asterisk renames a channel on a masquerade, which no test triggers yet")
     @Test

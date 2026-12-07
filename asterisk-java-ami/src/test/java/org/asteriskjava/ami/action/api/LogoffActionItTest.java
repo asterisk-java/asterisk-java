@@ -26,6 +26,9 @@ import static java.time.Instant.now;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.GOODBYE;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class LogoffActionItTest extends BaseActionItTest {
     @Test
     void shouldLogoffSuccessfully() throws InterruptedException {

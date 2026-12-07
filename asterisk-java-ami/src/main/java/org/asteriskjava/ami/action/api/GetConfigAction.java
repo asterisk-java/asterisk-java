@@ -34,8 +34,9 @@ import org.asteriskjava.ami.action.api.response.GetConfigActionResponse;
  *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/GetConfig/">GetConfig</a></li>
  * </ul>
  *
- * @author martins
+ * @author Martin Smith
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 1.0.0
  */
 public class GetConfigAction extends AbstractManagerAction<GetConfigActionResponse> {

@@ -35,6 +35,7 @@ import static java.time.temporal.ChronoUnit.MICROS;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Sean Bright
  * @since 1.0.0
  */
 public class ContactStatusEvent extends ManagerEvent {

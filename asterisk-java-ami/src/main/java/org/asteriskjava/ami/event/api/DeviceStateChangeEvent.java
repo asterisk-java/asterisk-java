@@ -35,6 +35,7 @@ import org.asteriskjava.core.DeviceState;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author kantv
  * @since 1.0.0
  */
 public class DeviceStateChangeEvent extends ManagerEvent {

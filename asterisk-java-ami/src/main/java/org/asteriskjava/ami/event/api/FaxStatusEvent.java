@@ -29,6 +29,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Peter Katzmann
  * @since 1.0.0
  */
 @AsteriskName("FAXStatus")
