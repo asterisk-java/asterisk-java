@@ -44,6 +44,9 @@ public interface ManagerAction<R extends ManagerActionResponse> {
      * action with this {@code ActionID}, which must not be used by another action that is still pending, or with one
      * of its own ({@code asterisk-java-ami-1}, ...) when it is not set; it does not change the action. Either way, the
      * response carries the {@code ActionID} the action was sent with.
+     * <p>
+     * Do not reuse the {@code ActionID} of an action the client stopped waiting for, because it timed out or was
+     * cancelled: Asterisk may still answer it, and that late answer would be taken as the answer of the new action.
      */
     ManagerAction<R> setActionId(String actionId);
 }
