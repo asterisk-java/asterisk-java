@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.PjsipMaintenanceStatusCompleteEvent;
@@ -39,12 +38,11 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.20.0", "22.10.0", "23.4.0", "24.0.0"})
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(PjsipMaintenanceStatusEvent.class),
         @GeneratedEvents.Event(value = PjsipMaintenanceStatusCompleteEvent.class, complete = true)
 })
-public class PjsipShowMaintenanceAction extends AbstractManagerAction {
+public class PjsipShowMaintenanceAction extends AbstractManagerAction<EventListActionResponse> {
     private String endpoint;
 
     @Override

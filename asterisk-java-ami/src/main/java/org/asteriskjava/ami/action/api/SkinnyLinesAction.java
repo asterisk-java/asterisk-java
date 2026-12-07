@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.LineEntryEvent;
@@ -37,12 +36,11 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.0.0"})
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(LineEntryEvent.class),
         @GeneratedEvents.Event(value = LineListCompleteEvent.class, complete = true)
 })
-public class SkinnyLinesAction extends AbstractManagerAction {
+public class SkinnyLinesAction extends AbstractManagerAction<EventListActionResponse> {
     @Override
     public String getAction() {
         return "SKINNYlines";

@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ResourceListDetailCompleteEvent;
@@ -38,12 +37,11 @@ import org.asteriskjava.ami.action.api.response.event.ResourceListDetailEvent;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(ResourceListDetailEvent.class),
         @GeneratedEvents.Event(value = ResourceListDetailCompleteEvent.class, complete = true)
 })
-public class PjsipShowResourceListsAction extends AbstractManagerAction {
+public class PjsipShowResourceListsAction extends AbstractManagerAction<EventListActionResponse> {
     @Override
     public String getAction() {
         return "PJSIPShowResourceLists";

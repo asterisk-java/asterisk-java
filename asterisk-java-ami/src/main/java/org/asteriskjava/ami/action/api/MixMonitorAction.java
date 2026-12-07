@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.MixMonitorActionResponse;
 
 /**
@@ -35,8 +34,7 @@ import org.asteriskjava.ami.action.api.response.MixMonitorActionResponse;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(MixMonitorActionResponse.class)
-public class MixMonitorAction extends AbstractManagerAction {
+public class MixMonitorAction extends AbstractManagerAction<MixMonitorActionResponse> {
     private String channel;
     private String file;
     private String options;

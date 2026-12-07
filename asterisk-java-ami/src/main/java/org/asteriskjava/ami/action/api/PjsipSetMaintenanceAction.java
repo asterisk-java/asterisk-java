@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskBoolean;
 import org.asteriskjava.core.annotation.Since;
@@ -42,8 +41,7 @@ import static org.asteriskjava.ami.databind.utils.BooleanFormat.ON_OFF;
  * @since 4.0.0
  */
 @Since({"20.20.0", "22.10.0", "23.4.0", "24.0.0"})
-@ExpectedResponse(DefaultActionResponse.class)
-public class PjsipSetMaintenanceAction extends AbstractManagerAction {
+public class PjsipSetMaintenanceAction extends AbstractManagerAction<DefaultActionResponse> {
     private String endpoint;
     @AsteriskBoolean(ON_OFF)
     private Boolean state;

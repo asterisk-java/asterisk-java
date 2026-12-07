@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.MailboxStatusActionResponse;
 
 /**
@@ -35,8 +34,7 @@ import org.asteriskjava.ami.action.api.response.MailboxStatusActionResponse;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(MailboxStatusActionResponse.class)
-public class MailboxStatusAction extends AbstractManagerAction {
+public class MailboxStatusAction extends AbstractManagerAction<MailboxStatusActionResponse> {
     private String mailbox;
 
     @Override

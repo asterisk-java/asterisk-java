@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.PeerEntryEvent;
@@ -36,12 +35,11 @@ import org.asteriskjava.ami.action.api.response.event.PeerListCompleteEvent;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(PeerEntryEvent.class),
         @GeneratedEvents.Event(value = PeerListCompleteEvent.class, complete = true)
 })
-public class IaxPeerListAction extends AbstractManagerAction {
+public class IaxPeerListAction extends AbstractManagerAction<EventListActionResponse> {
     @Override
     public String getAction() {
         return "IAXpeerlist";

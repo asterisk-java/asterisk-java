@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ContactStatusDetailCompleteEvent;
@@ -38,12 +37,11 @@ import org.asteriskjava.ami.action.api.response.event.ContactStatusDetailEvent;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(ContactStatusDetailEvent.class),
         @GeneratedEvents.Event(value = ContactStatusDetailCompleteEvent.class, complete = true)
 })
-public class PjsipShowRegistrationInboundContactStatusesAction extends AbstractManagerAction {
+public class PjsipShowRegistrationInboundContactStatusesAction extends AbstractManagerAction<EventListActionResponse> {
     @Override
     public String getAction() {
         return "PJSIPShowRegistrationInboundContactStatuses";

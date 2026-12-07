@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ChannelHungupEvent;
@@ -40,12 +39,11 @@ import org.asteriskjava.core.HangupCause;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(ChannelHungupEvent.class),
         @GeneratedEvents.Event(value = ChannelsHungupListCompleteEvent.class, complete = true)
 })
-public class HangupAction extends AbstractManagerAction {
+public class HangupAction extends AbstractManagerAction<EventListActionResponse> {
     private String channel;
     private HangupCause cause;
 

@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.ExtensionStateActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
@@ -37,8 +36,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(ExtensionStateActionResponse.class)
-public class ExtensionStateAction extends AbstractManagerAction {
+public class ExtensionStateAction extends AbstractManagerAction<ExtensionStateActionResponse> {
     @AsteriskName("Exten")
     private String extension;
     private String context;

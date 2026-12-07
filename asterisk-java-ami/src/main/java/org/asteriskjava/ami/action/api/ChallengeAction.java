@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
 
 /**
@@ -34,8 +33,7 @@ import org.asteriskjava.ami.action.api.response.ChallengeActionResponse;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(ChallengeActionResponse.class)
-public class ChallengeAction extends AbstractManagerAction {
+public class ChallengeAction extends AbstractManagerAction<ChallengeActionResponse> {
     private AuthType authType;
 
     @Override

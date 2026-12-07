@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
@@ -37,8 +36,7 @@ import java.util.Map;
  * @since 4.0.0
  */
 @Since({"20.0.0"})
-@ExpectedResponse(DefaultActionResponse.class)
-public class SipNotifyAction extends AbstractManagerAction {
+public class SipNotifyAction extends AbstractManagerAction<DefaultActionResponse> {
     private String channel;
     @AsteriskName("Variable")
     private Map<String, String> variables;

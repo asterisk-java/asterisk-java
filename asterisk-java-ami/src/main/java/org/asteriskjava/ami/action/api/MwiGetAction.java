@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.MwiGetCompleteEvent;
@@ -35,12 +34,11 @@ import org.asteriskjava.ami.action.api.response.event.MwiGetEvent;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(MwiGetEvent.class),
         @GeneratedEvents.Event(value = MwiGetCompleteEvent.class, complete = true)
 })
-public class MwiGetAction extends AbstractManagerAction {
+public class MwiGetAction extends AbstractManagerAction<EventListActionResponse> {
     private String mailbox;
 
     @Override

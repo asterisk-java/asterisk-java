@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.PresenceStateListCompleteEvent;
@@ -38,12 +37,11 @@ import org.asteriskjava.ami.event.api.PresenceStateChangeEvent;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(PresenceStateChangeEvent.class),
         @GeneratedEvents.Event(value = PresenceStateListCompleteEvent.class, complete = true)
 })
-public class PresenceStateListAction extends AbstractManagerAction {
+public class PresenceStateListAction extends AbstractManagerAction<EventListActionResponse> {
     @Override
     public String getAction() {
         return "PresenceStateList";

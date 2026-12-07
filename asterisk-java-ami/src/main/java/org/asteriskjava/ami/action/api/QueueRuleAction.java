@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.QueueRuleActionResponse;
 
 /**
@@ -35,8 +34,7 @@ import org.asteriskjava.ami.action.api.response.QueueRuleActionResponse;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(QueueRuleActionResponse.class)
-public class QueueRuleAction extends AbstractManagerAction {
+public class QueueRuleAction extends AbstractManagerAction<QueueRuleActionResponse> {
     private String rule;
 
     @Override

@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.core.annotation.Since;
 
@@ -31,8 +30,7 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.0.0"})
-@ExpectedResponse(DefaultActionResponse.class)
-public class SipQualifyPeerAction extends AbstractManagerAction {
+public class SipQualifyPeerAction extends AbstractManagerAction<DefaultActionResponse> {
     private String peer;
 
     @Override

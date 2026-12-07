@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.StatusCompleteEvent;
@@ -41,12 +40,11 @@ import java.util.List;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(StatusEvent.class),
         @GeneratedEvents.Event(value = StatusCompleteEvent.class, complete = true)
 })
-public class StatusAction extends AbstractManagerAction {
+public class StatusAction extends AbstractManagerAction<EventListActionResponse> {
     private String channel;
     @AsteriskCommaSeparated
     private List<String> variables;

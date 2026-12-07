@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.VoicemailBoxDetailCompleteEvent;
@@ -39,12 +38,11 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 @Since({"20.5.0", "22.0.0", "23.0.0", "24.0.0"})
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(VoicemailBoxDetailEvent.class),
         @GeneratedEvents.Event(value = VoicemailBoxDetailCompleteEvent.class, complete = true)
 })
-public class VoicemailBoxSummaryAction extends AbstractManagerAction {
+public class VoicemailBoxSummaryAction extends AbstractManagerAction<EventListActionResponse> {
     private String context;
     private String mailbox;
 

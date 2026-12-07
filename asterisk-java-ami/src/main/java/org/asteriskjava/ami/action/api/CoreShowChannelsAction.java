@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.CoreShowChannelEvent;
@@ -38,12 +37,11 @@ import org.asteriskjava.ami.action.api.response.event.CoreShowChannelsCompleteEv
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(CoreShowChannelEvent.class),
         @GeneratedEvents.Event(value = CoreShowChannelsCompleteEvent.class, complete = true)
 })
-public class CoreShowChannelsAction extends AbstractManagerAction {
+public class CoreShowChannelsAction extends AbstractManagerAction<EventListActionResponse> {
     @Override
     public String getAction() {
         return "CoreShowChannels";

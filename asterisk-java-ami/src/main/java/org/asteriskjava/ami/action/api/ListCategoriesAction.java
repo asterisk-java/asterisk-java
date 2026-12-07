@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.ListCategoriesActionResponse;
 
 /**
@@ -34,8 +33,7 @@ import org.asteriskjava.ami.action.api.response.ListCategoriesActionResponse;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(ListCategoriesActionResponse.class)
-public class ListCategoriesAction extends AbstractManagerAction {
+public class ListCategoriesAction extends AbstractManagerAction<ListCategoriesActionResponse> {
     private String filename;
 
     @Override

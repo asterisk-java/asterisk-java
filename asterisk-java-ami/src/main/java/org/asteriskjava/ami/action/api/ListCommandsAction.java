@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.ListCommandActionResponse;
 
 /**
@@ -34,8 +33,7 @@ import org.asteriskjava.ami.action.api.response.ListCommandActionResponse;
  * @author Martin Smith
  * @since 1.0.0
  */
-@ExpectedResponse(ListCommandActionResponse.class)
-public class ListCommandsAction extends AbstractManagerAction {
+public class ListCommandsAction extends AbstractManagerAction<ListCommandActionResponse> {
     @Override
     public String getAction() {
         return "ListCommands";

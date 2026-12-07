@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.CoreSettingsActionResponse;
 
 /**
@@ -33,8 +32,7 @@ import org.asteriskjava.ami.action.api.response.CoreSettingsActionResponse;
  * @author Stefan Reuter
  * @since 1.0.0
  */
-@ExpectedResponse(CoreSettingsActionResponse.class)
-public class CoreSettingsAction extends AbstractManagerAction {
+public class CoreSettingsAction extends AbstractManagerAction<CoreSettingsActionResponse> {
     @Override
     public String getAction() {
         return "CoreSettings";

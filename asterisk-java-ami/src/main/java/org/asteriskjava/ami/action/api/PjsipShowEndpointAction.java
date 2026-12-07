@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.AorDetailEvent;
@@ -46,7 +45,6 @@ import org.asteriskjava.ami.action.api.response.event.TransportDetailEvent;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(EndpointDetailEvent.class),
         @GeneratedEvents.Event(AorDetailEvent.class),
@@ -56,7 +54,7 @@ import org.asteriskjava.ami.action.api.response.event.TransportDetailEvent;
         @GeneratedEvents.Event(ContactStatusDetailEvent.class),
         @GeneratedEvents.Event(value = EndpointDetailCompleteEvent.class, complete = true)
 })
-public class PjsipShowEndpointAction extends AbstractManagerAction {
+public class PjsipShowEndpointAction extends AbstractManagerAction<EventListActionResponse> {
     private String endpoint;
 
     @Override

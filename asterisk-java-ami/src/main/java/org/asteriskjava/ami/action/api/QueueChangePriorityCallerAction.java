@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.core.annotation.Since;
 
@@ -33,8 +32,7 @@ import org.asteriskjava.core.annotation.Since;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
-public class QueueChangePriorityCallerAction extends AbstractManagerAction {
+public class QueueChangePriorityCallerAction extends AbstractManagerAction<DefaultActionResponse> {
     private String queue;
     private String caller;
     private Integer priority;

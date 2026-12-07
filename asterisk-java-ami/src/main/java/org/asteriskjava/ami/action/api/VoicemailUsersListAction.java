@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.VoicemailUserEntryCompleteEvent;
@@ -36,12 +35,11 @@ import org.asteriskjava.ami.action.api.response.event.VoicemailUserEntryEvent;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(VoicemailUserEntryEvent.class),
         @GeneratedEvents.Event(value = VoicemailUserEntryCompleteEvent.class, complete = true)
 })
-public class VoicemailUsersListAction extends AbstractManagerAction {
+public class VoicemailUsersListAction extends AbstractManagerAction<EventListActionResponse> {
     @Override
     public String getAction() {
         return "VoicemailUsersList";

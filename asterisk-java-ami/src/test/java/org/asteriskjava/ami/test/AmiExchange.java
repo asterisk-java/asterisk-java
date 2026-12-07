@@ -27,7 +27,7 @@ import java.util.List;
  * @since 4.0.0
  */
 public final class AmiExchange {
-    private final ManagerAction action;
+    private final ManagerAction<?> action;
     private final AmiFrame request;
     private final AmiFrame responseFrame;
     private final ManagerActionResponse response;
@@ -35,7 +35,7 @@ public final class AmiExchange {
     private final List<Object> events;
 
     AmiExchange(
-            ManagerAction action,
+            ManagerAction<?> action,
             AmiFrame request,
             AmiFrame responseFrame,
             ManagerActionResponse response,
@@ -50,7 +50,7 @@ public final class AmiExchange {
         this.events = List.copyOf(events);
     }
 
-    public ManagerAction action() {
+    public ManagerAction<?> action() {
         return action;
     }
 

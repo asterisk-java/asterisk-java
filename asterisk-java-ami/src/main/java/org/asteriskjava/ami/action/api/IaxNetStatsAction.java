@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 
 /**
@@ -37,8 +36,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
-public class IaxNetStatsAction extends AbstractManagerAction {
+public class IaxNetStatsAction extends AbstractManagerAction<DefaultActionResponse> {
     @Override
     public String getAction() {
         return "IAXnetstats";

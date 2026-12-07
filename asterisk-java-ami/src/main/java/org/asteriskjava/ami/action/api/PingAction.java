@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.PingActionResponse;
 
 /**
@@ -34,8 +33,7 @@ import org.asteriskjava.ami.action.api.response.PingActionResponse;
  * @author Stefan Reuter
  * @since 1.0.0
  */
-@ExpectedResponse(PingActionResponse.class)
-public class PingAction extends AbstractManagerAction {
+public class PingAction extends AbstractManagerAction<PingActionResponse> {
     @Override
     public String getAction() {
         return "Ping";

@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskAttributes;
 
@@ -38,8 +37,7 @@ import java.util.Map;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
-public class UserEventAction extends AbstractManagerAction {
+public class UserEventAction extends AbstractManagerAction<DefaultActionResponse> {
     private String userEvent;
     @AsteriskAttributes
     private Map<String, String> headers;

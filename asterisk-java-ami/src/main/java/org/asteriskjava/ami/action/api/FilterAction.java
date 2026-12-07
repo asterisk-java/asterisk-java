@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
@@ -38,8 +37,7 @@ import org.asteriskjava.core.annotation.Since;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
-public class FilterAction extends AbstractManagerAction {
+public class FilterAction extends AbstractManagerAction<DefaultActionResponse> {
     private Operation operation;
     @Since({"20.11.0", "22.1.0", "23.0.0", "24.0.0"})
     private String matchCriteria;

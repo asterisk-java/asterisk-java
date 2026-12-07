@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.RegistrationsCompleteEvent;
@@ -35,12 +34,11 @@ import org.asteriskjava.ami.action.api.response.event.RegistryEntryEvent;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(RegistryEntryEvent.class),
         @GeneratedEvents.Event(value = RegistrationsCompleteEvent.class, complete = true)
 })
-public class IaxRegistryAction extends AbstractManagerAction {
+public class IaxRegistryAction extends AbstractManagerAction<EventListActionResponse> {
     @Override
     public String getAction() {
         return "IAXregistry";

@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.DahdiShowChannelsCompleteEvent;
@@ -38,12 +37,11 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-@ExpectedResponse(EventListActionResponse.class)
 @GeneratedEvents({
         @GeneratedEvents.Event(DahdiShowChannelsEvent.class),
         @GeneratedEvents.Event(value = DahdiShowChannelsCompleteEvent.class, complete = true)
 })
-public class DahdiShowChannelsAction extends AbstractManagerAction {
+public class DahdiShowChannelsAction extends AbstractManagerAction<EventListActionResponse> {
     @AsteriskName("DAHDIChannel")
     private Integer dahdiChannel;
 

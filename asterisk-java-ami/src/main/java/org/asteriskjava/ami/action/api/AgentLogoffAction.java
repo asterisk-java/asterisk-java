@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 
 /**
@@ -33,8 +32,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(DefaultActionResponse.class)
-public class AgentLogoffAction extends AbstractManagerAction {
+public class AgentLogoffAction extends AbstractManagerAction<DefaultActionResponse> {
     private String agent;
     private Boolean soft;
 

@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.action.api;
 
-import org.asteriskjava.ami.action.annotation.ExpectedResponse;
 import org.asteriskjava.ami.action.api.response.ModuleCheckActionResponse;
 
 /**
@@ -36,8 +35,7 @@ import org.asteriskjava.ami.action.api.response.ModuleCheckActionResponse;
  * @author Piotr Olaszewski
  * @since 1.0.0
  */
-@ExpectedResponse(ModuleCheckActionResponse.class)
-public class ModuleCheckAction extends AbstractManagerAction {
+public class ModuleCheckAction extends AbstractManagerAction<ModuleCheckActionResponse> {
     private String module;
 
     @Override
