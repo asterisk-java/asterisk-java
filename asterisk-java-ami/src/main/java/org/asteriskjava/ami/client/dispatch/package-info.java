@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 /**
  * Delivery of callbacks of the AMI client to user code, off the I/O thread. Not part of the API: it may change in any
  * release.

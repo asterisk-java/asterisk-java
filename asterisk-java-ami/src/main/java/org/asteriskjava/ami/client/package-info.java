@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 /**
  * Client of the Asterisk Manager Interface (AMI). Start with {@link org.asteriskjava.ami.client.AmiClient#builder()}.
  */
