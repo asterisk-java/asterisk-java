@@ -133,20 +133,17 @@ public class ActionsRunner {
      * {@link ResponseRecorder#getEvent(Class)}.
      */
     public ActionsRunner awaitEvent(Class<? extends ManagerEvent> eventClass, String... headers) {
-        String eventName = eventName(eventClass);
-        return awaitDecodedEvent(eventClass, eventPredicate(eventName, headers),
-                "event %s %s".formatted(eventName, String.join(" ", headers)));
-    }
-
-    /**
-     * Like {@link #awaitEvent(Class, String...)}, for an event of the given class that matches the predicate, e.g.
-     * when no single header that identifies it is always present.
-     */
-    public ActionsRunner awaitEvent(Class<? extends ManagerEvent> eventClass, Predicate<AmiFrame> predicate,
-            String description) {
-        String eventName = eventName(eventClass);
-        return awaitDecodedEvent(eventClass, eventPredicate(eventName).and(predicate),
-                "event %s %s".formatted(eventName, description));
+        String eventName = ManagerEventTypes.nameOf(eventClass);
+        if (eventName == null) {
+            throw new IllegalArgumentException("%s is not in ManagerEventTypes".formatted(eventClass.getName()));
+        }
+        Predicate<AmiFrame> predicate = eventPredicate(eventName, headers);
+        String description = "event %s %s".formatted(eventName, String.join(" ", headers));
+        actions.add(new RegisteredAction(null, null, (client, recorder) -> {
+            AmiFrame frame = client.awaitEvent(predicate, description);
+            recorder.recordEvent(decodeStrictly(frame, eventClass));
+        }));
+        return this;
     }
 
     /**
@@ -163,23 +160,6 @@ public class ActionsRunner {
             }
         }));
         return this;
-    }
-
-    private ActionsRunner awaitDecodedEvent(Class<? extends ManagerEvent> eventClass, Predicate<AmiFrame> predicate,
-            String description) {
-        actions.add(new RegisteredAction(null, null, (client, recorder) -> {
-            AmiFrame frame = client.awaitEvent(predicate, description);
-            recorder.recordEvent(decodeStrictly(frame, eventClass));
-        }));
-        return this;
-    }
-
-    private static String eventName(Class<? extends ManagerEvent> eventClass) {
-        String eventName = ManagerEventTypes.nameOf(eventClass);
-        if (eventName == null) {
-            throw new IllegalArgumentException("%s is not in ManagerEventTypes".formatted(eventClass.getName()));
-        }
-        return eventName;
     }
 
     private static Predicate<AmiFrame> eventPredicate(String eventName, String... headers) {

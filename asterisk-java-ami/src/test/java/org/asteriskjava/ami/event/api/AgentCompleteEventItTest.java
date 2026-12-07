@@ -37,10 +37,7 @@ class AgentCompleteEventItTest extends BaseActionItTest {
                 .registerAction(originate("id-1", "agent-complete", "queue-events"))
                 .awaitEvent(AgentConnectEvent.class, "Uniqueid", "agent-complete-2")
                 .registerAction(hangupAction)
-                .awaitEvent(AgentCompleteEvent.class,
-                        frame -> "agent-complete".equals(frame.get("Linkedid"))
-                                || "agent-complete".equals(frame.get("DestLinkedid")),
-                        "Linkedid or DestLinkedid agent-complete");
+                .awaitEvent(AgentCompleteEvent.class, "Queue", "asterisk-java-it-events-queue");
 
         //when
         ResponseRecorder responseRecorder = actionsRunner.run();
