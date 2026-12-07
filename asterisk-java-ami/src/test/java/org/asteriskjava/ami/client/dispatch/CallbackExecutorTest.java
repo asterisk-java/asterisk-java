@@ -22,9 +22,12 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 
@@ -164,6 +167,28 @@ class CallbackExecutorTest {
         //then
         assertThat(thread.get(10, SECONDS)).startsWith("asterisk-java-ami-callback-");
         executor.shutdown();
+    }
+
+    @Test
+    void shouldNotKeepTaskThatExecutorRejected() {
+        //given
+        AtomicInteger offers = new AtomicInteger();
+        Executor rejectingFirst = task -> {
+            if (offers.getAndIncrement() == 0) {
+                throw new RejectedExecutionException("rejected");
+            }
+            task.run();
+        };
+        CallbackExecutor executor = CallbackExecutor.create(rejectingFirst);
+        List<String> ran = new CopyOnWriteArrayList<>();
+
+        //when
+        Throwable rejected = catchThrowable(() -> executor.execute(() -> ran.add("first")));
+        executor.execute(() -> ran.add("second"));
+
+        //then
+        assertThat(rejected).isInstanceOf(RejectedExecutionException.class);
+        assertThat(ran).containsExactly("second");
     }
 
     private static boolean isVirtual(Thread thread) throws ReflectiveOperationException {

@@ -132,7 +132,9 @@ public final class AmiClient implements AmiActions, AutoCloseable {
     private volatile AmiConnectionState state = DISCONNECTED;
     private volatile Throwable lastFailure;
     private volatile boolean started;
+    private volatile boolean startPending;
 
+    // Used only on the event loop.
     private AmiConnection connection;
     private AmiConnection opening;
     private ScheduledFuture<?> retryTask;
@@ -169,13 +171,12 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         if (closeStarted.get()) {
             throw new IllegalStateException("%s is closed".formatted(this));
         }
-        if (state == DISCONNECTED) {
-            lastFailure = null;
-        }
+        startPending = true;
         started = true;
         try {
             eventLoop.execute(this::startConnecting);
         } catch (RejectedExecutionException e) {
+            startPending = false;
             throw new IllegalStateException("%s is closed".formatted(this), e);
         }
     }
@@ -194,7 +195,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         try {
             while (true) {
                 AmiConnectionState current = state;
-                Throwable failure = lastFailure;
+                Throwable failure = startPending ? null : lastFailure;
                 if (current == CONNECTED) {
                     return;
                 }
@@ -332,12 +333,18 @@ public final class AmiClient implements AmiActions, AutoCloseable {
     }
 
     private void startConnecting() {
-        if (state != DISCONNECTED) {
-            return;
+        try {
+            if (state != DISCONNECTED) {
+                return;
+            }
+            lastFailure = null;
+            failedAttempts = 0;
+            changeState(CONNECTING, null);
+            connectAttempt();
+        } finally {
+            startPending = false;
+            signalStateChanged();
         }
-        failedAttempts = 0;
-        changeState(CONNECTING, null);
-        connectAttempt();
     }
 
     private void connectAttempt() {

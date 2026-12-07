@@ -86,10 +86,20 @@ public final class CallbackExecutor implements Executor {
         return virtualThreadFactory != null;
     }
 
+    /**
+     * Queues the task. When the executor underneath rejects running the callbacks, the task is not kept: the rejection
+     * is thrown and the task never runs.
+     */
     @Override
     public void execute(Runnable task) {
         tasks.add(requireNonNull(task, "task"));
-        schedule();
+        try {
+            schedule();
+        } catch (RuntimeException e) {
+            if (tasks.remove(task)) {
+                throw e;
+            }
+        }
     }
 
     /**
