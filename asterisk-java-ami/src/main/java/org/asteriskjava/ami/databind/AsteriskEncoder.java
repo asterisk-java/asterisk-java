@@ -17,9 +17,9 @@ package org.asteriskjava.ami.databind;
 
 import org.asteriskjava.ami.action.api.ManagerAction;
 import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JavaType;
 import tools.jackson.databind.json.JsonMapper;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -36,15 +36,16 @@ public class AsteriskEncoder {
     private static final String ACTION_ID = "ActionID";
 
     private final JsonMapper jsonMapper;
+    private final JavaType fieldsType;
 
     public AsteriskEncoder() {
         jsonMapper = AsteriskJacksonFactory.create();
+        fieldsType = jsonMapper.getTypeFactory().constructType(new TypeReference<Map<String, Object>>() {
+        });
     }
 
     public String encode(Object source) {
-        Map<String, Object> map = jsonMapper.convertValue(source, new TypeReference<>() {
-        });
-        return encode(map);
+        return encode(fields(source));
     }
 
     /**
@@ -52,44 +53,50 @@ public class AsteriskEncoder {
      * is not changed.
      */
     public String encode(ManagerAction<?> action, String actionId) {
-        Map<String, Object> fields = jsonMapper.convertValue(action, new TypeReference<>() {
-        });
-        Map<String, Object> withActionId = new LinkedHashMap<>();
-        for (Entry<String, Object> field : fields.entrySet()) {
-            if (!ACTION_ID.equals(field.getKey())) {
-                withActionId.put(field.getKey(), field.getValue());
-                if (ACTION.equals(field.getKey())) {
-                    withActionId.put(ACTION_ID, actionId);
+        StringBuilder stringBuilder = new StringBuilder();
+        boolean actionIdAppended = false;
+        for (Entry<String, Object> field : fields(action).entrySet()) {
+            String name = field.getKey();
+            if (!ACTION_ID.equals(name)) {
+                appendField(name, field.getValue(), stringBuilder);
+                if (ACTION.equals(name)) {
+                    appendFieldNameAndValue(ACTION_ID, actionId, stringBuilder);
+                    actionIdAppended = true;
                 }
             }
         }
-        withActionId.putIfAbsent(ACTION_ID, actionId);
-        return encode(withActionId);
+        if (!actionIdAppended) {
+            appendFieldNameAndValue(ACTION_ID, actionId, stringBuilder);
+        }
+        // Trailing delimiter.
+        stringBuilder.append(CRLF.value());
+        return stringBuilder.toString();
     }
 
     public String encode(Map<String, Object> source) {
         StringBuilder stringBuilder = new StringBuilder();
         if (!source.isEmpty()) {
             for (Entry<String, Object> entry : source.entrySet()) {
-                String name = entry.getKey();
-                Object value = entry.getValue();
-
-                if (value == null) {
-                    continue;
-                }
-
-                if (value instanceof Map<?, ?> valueMap) {
-                    encodeMap(valueMap, name, stringBuilder);
-                } else if (value instanceof List<?> valueList) {
-                    encodeList(valueList, name, stringBuilder);
-                } else {
-                    appendFieldNameAndValue(name, value, stringBuilder);
-                }
+                appendField(entry.getKey(), entry.getValue(), stringBuilder);
             }
             // Trailing delimiter.
             stringBuilder.append(CRLF.value());
         }
         return stringBuilder.toString();
+    }
+
+    private Map<String, Object> fields(Object source) {
+        return jsonMapper.convertValue(source, fieldsType);
+    }
+
+    private void appendField(String name, Object value, StringBuilder stringBuilder) {
+        if (value instanceof Map<?, ?> valueMap) {
+            encodeMap(valueMap, name, stringBuilder);
+        } else if (value instanceof List<?> valueList) {
+            encodeList(valueList, name, stringBuilder);
+        } else if (value != null) {
+            appendFieldNameAndValue(name, value, stringBuilder);
+        }
     }
 
     private void encodeMap(Map<?, ?> valueMap, String name, StringBuilder stringBuilder) {

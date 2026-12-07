@@ -20,6 +20,8 @@ import org.asteriskjava.ami.databind.AsteriskEncoder;
 
 import java.time.Duration;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
+
 /**
  * An action ready to be sent: encoded with its {@code ActionID}, with the rules of its exchange and its timeout.
  * Immutable; made on the thread that sends the action.
@@ -28,13 +30,15 @@ import java.time.Duration;
  * @since 4.0.0
  */
 public final class ActionRequest {
+    private static final String SECRET_LINE = "\r\nSecret: ";
+
     private final String name;
     private final String actionId;
-    private final String encoded;
+    private final byte[] encoded;
     private final ExchangeRules rules;
     private final Duration timeout;
 
-    private ActionRequest(String name, String actionId, String encoded, ExchangeRules rules, Duration timeout) {
+    private ActionRequest(String name, String actionId, byte[] encoded, ExchangeRules rules, Duration timeout) {
         this.name = name;
         this.actionId = actionId;
         this.encoded = encoded;
@@ -49,8 +53,15 @@ public final class ActionRequest {
      */
     public static ActionRequest of(ManagerAction<?> action, String actionId, AsteriskEncoder encoder,
             Duration timeout) {
-        return new ActionRequest(action.getAction(), actionId, encoder.encode(action, actionId),
+        return new ActionRequest(action.getAction(), actionId, encoder.encode(action, actionId).getBytes(UTF_8),
                 ExchangeRules.of(action.getClass()), timeout);
+    }
+
+    /**
+     * How an action is named in messages, e.g. {@code Ping (ActionID asterisk-java-ami-1)}.
+     */
+    public static String describe(String name, String actionId) {
+        return "%s (ActionID %s)".formatted(name, actionId);
     }
 
     /**
@@ -64,8 +75,22 @@ public final class ActionRequest {
         return actionId;
     }
 
-    String encoded() {
+    byte[] encoded() {
         return encoded;
+    }
+
+    /**
+     * The encoded action as text for the wire log, with the value of {@code Secret} replaced by {@code ***}.
+     */
+    String loggableText() {
+        String text = new String(encoded, UTF_8);
+        int secretLine = text.indexOf(SECRET_LINE);
+        if (secretLine < 0) {
+            return text;
+        }
+        int valueStart = secretLine + SECRET_LINE.length();
+        int valueEnd = text.indexOf('\r', valueStart);
+        return text.substring(0, valueStart) + "***" + (valueEnd < 0 ? "" : text.substring(valueEnd));
     }
 
     ExchangeRules rules() {
@@ -78,6 +103,6 @@ public final class ActionRequest {
 
     @Override
     public String toString() {
-        return "%s (ActionID %s)".formatted(name, actionId);
+        return describe(name, actionId);
     }
 }

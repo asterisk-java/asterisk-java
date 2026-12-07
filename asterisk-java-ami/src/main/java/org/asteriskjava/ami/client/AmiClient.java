@@ -249,9 +249,6 @@ public final class AmiClient implements AmiActions, AutoCloseable {
     @Override
     public <R extends ManagerActionResponse> R send(ManagerAction<R> action, Duration timeout) {
         PreparedAction<R> prepared = prepare(action, timeout);
-        if (state != CONNECTED) {
-            throw notConnected(prepared.request());
-        }
         CompletableFuture<ActionExchange> exchange = dispatch(prepared.request());
         try {
             return toResponse(prepared, exchange.get());
@@ -279,10 +276,6 @@ public final class AmiClient implements AmiActions, AutoCloseable {
             prepared = prepare(action, timeout);
         } catch (RuntimeException e) {
             response.completeExceptionally(e);
-            return response;
-        }
-        if (state != CONNECTED) {
-            response.completeExceptionally(notConnected(prepared.request()));
             return response;
         }
         CompletableFuture<ActionExchange> exchange = dispatch(prepared.request());
@@ -530,6 +523,9 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         @SuppressWarnings("unchecked")
         Class<R> responseType = (Class<R>) ManagerActionTypes.responseType(action.getClass());
         String actionId = action.getActionId() != null ? action.getActionId() : actionIds.next();
+        if (state != CONNECTED) {
+            throw notConnected(ActionRequest.describe(action.getAction(), actionId));
+        }
         return new PreparedAction<>(ActionRequest.of(action, actionId, encoder, timeout), responseType);
     }
 
@@ -540,7 +536,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
                 try {
                     AmiConnection current = connection;
                     if (current == null || state != CONNECTED) {
-                        exchange.completeExceptionally(notConnected(request));
+                        exchange.completeExceptionally(notConnected(request.toString()));
                     } else {
                         current.send(request, exchange);
                     }
@@ -550,7 +546,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
                 }
             });
         } catch (RejectedExecutionException e) {
-            exchange.completeExceptionally(notConnected(request));
+            exchange.completeExceptionally(notConnected(request.toString()));
         }
         return exchange;
     }
@@ -570,8 +566,8 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         return response;
     }
 
-    private AmiNotConnectedException notConnected(ActionRequest request) {
-        return new AmiNotConnectedException("%s was not sent, %s".formatted(request, this));
+    private AmiNotConnectedException notConnected(String action) {
+        return new AmiNotConnectedException("%s was not sent, %s".formatted(action, this));
     }
 
     private void runLaterOrNow(Runnable task) {

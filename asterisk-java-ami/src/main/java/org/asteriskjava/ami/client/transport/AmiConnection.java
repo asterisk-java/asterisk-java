@@ -15,7 +15,6 @@
  */
 package org.asteriskjava.ami.client.transport;
 
-import io.netty.buffer.ByteBufUtil;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
@@ -68,7 +67,6 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
     private static final Logger logger = LoggerFactory.getLogger(AmiConnection.class);
     private static final Logger wireLogger = LoggerFactory.getLogger("org.asteriskjava.ami.wire");
     private static final String KEEP_ALIVE_HANDLER = "keepAlive";
-    private static final String SECRET_LINE = "\r\nSecret: ";
 
     public interface Listener {
         /**
@@ -184,10 +182,11 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
             }
         });
 
+        byte[] encoded = request.encoded();
         if (wireLogger.isTraceEnabled()) {
-            wireLogger.trace(">>> {}\n{}", settings.address(), masked(request.encoded()));
+            wireLogger.trace(">>> {}\n{}", settings.address(), request.loggableText());
         }
-        ctx.writeAndFlush(ByteBufUtil.writeUtf8(ctx.alloc(), request.encoded())).addListener(write -> {
+        ctx.writeAndFlush(ctx.alloc().buffer(encoded.length).writeBytes(encoded)).addListener(write -> {
             if (!write.isSuccess()) {
                 fail(sent, new AmiConnectionLostException("Could not send %s to %s"
                         .formatted(request, settings.address()), write.cause()));
@@ -462,15 +461,5 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
 
     private static boolean isNotSuccess(AmiFrame frame) {
         return !"Success".equalsIgnoreCase(frame.get("Response"));
-    }
-
-    private static String masked(String encoded) {
-        int secretLine = encoded.indexOf(SECRET_LINE);
-        if (secretLine < 0) {
-            return encoded;
-        }
-        int valueStart = secretLine + SECRET_LINE.length();
-        int valueEnd = encoded.indexOf('\r', valueStart);
-        return encoded.substring(0, valueStart) + "***" + (valueEnd < 0 ? "" : encoded.substring(valueEnd));
     }
 }
