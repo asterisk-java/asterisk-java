@@ -1,0 +1,185 @@
+/*
+ * Copyright 2004-2026 Asterisk Java contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.asteriskjava.ami.client;
+
+import org.asteriskjava.ami.action.api.AuthType;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.time.Duration;
+import java.util.concurrent.CompletableFuture;
+
+import static java.util.concurrent.TimeUnit.SECONDS;
+import static org.asteriskjava.ami.client.AmiConnectionState.CLOSED;
+import static org.asteriskjava.ami.client.AmiConnectionState.CLOSING;
+import static org.asteriskjava.ami.client.AmiConnectionState.CONNECTING;
+import static org.asteriskjava.ami.client.AmiConnectionState.DISCONNECTED;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class AmiClientTest {
+    @Test
+    void shouldRequireHostAndCredentials() {
+        //when/then
+        assertThatThrownBy(() -> AmiClient.builder().credentials("admin", "secret").build())
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessage("host is required");
+        assertThatThrownBy(() -> AmiClient.builder().host("pbx").build())
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessage("credentials are required");
+    }
+
+    @Test
+    void shouldRejectInvalidSettings() {
+        //given
+        AmiClient.Builder builder = AmiClient.builder();
+
+        //when/then
+        assertThatThrownBy(() -> builder.port(0)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> builder.connectTimeout(Duration.ZERO)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> builder.keepAlive(Duration.ofSeconds(1), Duration.ofSeconds(-1)))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> builder.reconnect(Duration.ofSeconds(10), Duration.ofSeconds(1)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("maxDelay PT1S is shorter than initialDelay PT10S");
+    }
+
+    @Test
+    void shouldNotShowSecret() {
+        //given
+        AmiClientConfig config = new AmiClientConfig("pbx", 5038, "admin", "top-secret", AuthType.MD5,
+                Duration.ofSeconds(10), null, null, null, null);
+
+        //when/then
+        assertThat(config.toString()).contains("username=admin").doesNotContain("top-secret");
+    }
+
+    @Test
+    void shouldRequireStartBeforeAwaitingConnection() {
+        try (AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build()) {
+            //when/then
+            assertThatThrownBy(() -> client.awaitConnected(Duration.ofSeconds(1)))
+                    .isInstanceOf(IllegalStateException.class)
+                    .hasMessageEndingWith("is not started");
+        }
+    }
+
+    @Test
+    void shouldCloseWithoutStarting() throws InterruptedException {
+        //given
+        StateRecorder stateRecorder = new StateRecorder();
+        AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build();
+        client.addStateListener(stateRecorder);
+
+        //when
+        client.close();
+        client.close();
+
+        //then
+        stateRecorder.await(CLOSED);
+        assertThat(stateRecorder.states()).containsExactly(CLOSING, CLOSED);
+        assertThat(client.state()).isEqualTo(CLOSED);
+        assertThatThrownBy(client::start)
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageEndingWith("is closed");
+    }
+
+    @Test
+    void shouldKeepTryingWhenNothingListens() throws IOException, InterruptedException {
+        //given
+        int port = freePort();
+        StateRecorder stateRecorder = new StateRecorder();
+        try (AmiClient client = AmiClient.builder().host("localhost").port(port).credentials("admin", "secret")
+                .reconnect(Duration.ofMillis(20), Duration.ofMillis(50)).build()) {
+            client.addStateListener(stateRecorder);
+
+            //when
+            client.start();
+
+            //then
+            assertThatThrownBy(() -> client.awaitConnected(Duration.ofMillis(500)))
+                    .isInstanceOf(AmiConnectException.class)
+                    .hasMessage("Not connected to localhost:%d within PT0.5S".formatted(port))
+                    .cause()
+                    .hasMessage("Could not connect to localhost:%d".formatted(port));
+            assertThat(client.state()).isEqualTo(CONNECTING);
+            assertThat(stateRecorder.states()).containsExactly(CONNECTING);
+        }
+    }
+
+    @Test
+    void shouldMakeOneAttemptWhenReconnectIsOff() throws IOException, InterruptedException {
+        //given
+        int port = freePort();
+        StateRecorder stateRecorder = new StateRecorder();
+        try (AmiClient client = AmiClient.builder().host("localhost").port(port).credentials("admin", "secret")
+                .noReconnect().build()) {
+            client.addStateListener(stateRecorder);
+
+            //when
+            client.start();
+
+            //then
+            assertThat(stateRecorder.await(DISCONNECTED).cause()).isInstanceOf(AmiConnectException.class);
+            assertThat(stateRecorder.states()).containsExactly(CONNECTING, DISCONNECTED);
+            assertThatThrownBy(() -> client.awaitConnected(Duration.ofSeconds(5)))
+                    .isInstanceOf(AmiConnectException.class)
+                    .hasMessage("Not connected to localhost:%d".formatted(port))
+                    .cause()
+                    .hasMessage("Could not connect to localhost:%d".formatted(port));
+        }
+    }
+
+    @Test
+    void shouldGiveUpAttemptWhenPeerSendsNothing() throws Exception {
+        //given
+        CompletableFuture<Socket> accepted = new CompletableFuture<>();
+        try (ServerSocket server = new ServerSocket(0);
+             AmiClient client = AmiClient.builder().host("localhost").port(server.getLocalPort())
+                     .credentials("admin", "secret").connectTimeout(Duration.ofMillis(300)).noReconnect().build()) {
+            CompletableFuture.runAsync(() -> accept(server, accepted));
+
+            //when
+            client.start();
+
+            //then
+            assertThatThrownBy(() -> client.awaitConnected(Duration.ofSeconds(5)))
+                    .isInstanceOf(AmiConnectException.class)
+                    .cause()
+                    .hasMessage("Could not connect to localhost:%d and log in within PT0.3S"
+                            .formatted(server.getLocalPort()));
+            assertThat(client.state()).isEqualTo(DISCONNECTED);
+        } finally {
+            accepted.get(5, SECONDS).close();
+        }
+    }
+
+    private static int freePort() throws IOException {
+        try (ServerSocket socket = new ServerSocket(0)) {
+            return socket.getLocalPort();
+        }
+    }
+
+    private static void accept(ServerSocket server, CompletableFuture<Socket> accepted) {
+        try {
+            accepted.complete(server.accept());
+        } catch (IOException e) {
+            accepted.completeExceptionally(e);
+        }
+    }
+}

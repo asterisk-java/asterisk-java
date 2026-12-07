@@ -16,7 +16,7 @@ dependencyResolutionManagement {
             library('apache-commons-codec', 'commons-codec:commons-codec:1.23.0')
             library('apache-commons-lang3', 'org.apache.commons:commons-lang3:3.22.0')
 
-            library('netty-codec', 'io.netty:netty-codec:4.2.21.Final')
+            library('netty-codec-base', 'io.netty:netty-codec-base:4.2.21.Final')
             library('netty-handler', 'io.netty:netty-handler:4.2.21.Final')
             library('netty-transport', 'io.netty:netty-transport:4.2.21.Final')
 

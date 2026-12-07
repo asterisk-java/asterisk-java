@@ -1,0 +1,53 @@
+/*
+ * Copyright 2004-2026 Asterisk Java contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.asteriskjava.ami.client.transport;
+
+import org.asteriskjava.ami.action.api.AuthType;
+
+import java.time.Duration;
+
+/**
+ * What one AMI session needs to log in and keep the connection alive.
+ *
+ * @param address           {@code host:port} of Asterisk, for messages
+ * @param username          user of {@code manager.conf}
+ * @param secret            secret of the user
+ * @param authType          digest of the challenge login; {@code null} logs in with the secret in clear text
+ * @param keepAliveInterval silence after which {@code Ping} is sent; {@code null} turns keepalive off
+ * @param keepAliveTimeout  how long to wait for the answer to {@code Ping}
+ * @author Piotr Olaszewski
+ * @since 4.0.0
+ */
+public record AmiSessionSettings(
+        String address,
+        String username,
+        String secret,
+        AuthType authType,
+        Duration keepAliveInterval,
+        Duration keepAliveTimeout
+) {
+    boolean keepAlive() {
+        return keepAliveInterval != null;
+    }
+
+    @Override
+    public String toString() {
+        return ("AmiSessionSettings[address=%s, username=%s, secret=***, authType=%s, keepAliveInterval=%s, "
+                + "keepAliveTimeout=%s]")
+                .formatted(address, username, authType == null ? "plain" : authType, keepAliveInterval,
+                        keepAliveTimeout);
+    }
+}

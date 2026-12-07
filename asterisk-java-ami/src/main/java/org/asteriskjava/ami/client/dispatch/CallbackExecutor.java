@@ -1,0 +1,150 @@
+/*
+ * Copyright 2004-2026 Asterisk Java contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package org.asteriskjava.ami.client.dispatch;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+
+import static java.util.Objects.requireNonNull;
+
+/**
+ * Runs the callbacks of one client (listeners, completion of returned futures) one at a time and in the order they
+ * were submitted, on top of another executor.
+ * <p>
+ * By default it runs them on virtual threads on Java 21 and later, and on one platform thread of the client on older
+ * Java.
+ *
+ * @author Piotr Olaszewski
+ * @since 4.0.0
+ */
+public final class CallbackExecutor implements Executor {
+    private static final Logger logger = LoggerFactory.getLogger(CallbackExecutor.class);
+    private static final String THREAD_NAME_PREFIX = "asterisk-java-ami-callback-";
+    private static final AtomicInteger platformThreadSequence = new AtomicInteger();
+    private static final ThreadFactory virtualThreadFactory = virtualThreadFactory();
+
+    private final Queue<Runnable> tasks = new ConcurrentLinkedQueue<>();
+    private final AtomicBoolean scheduled = new AtomicBoolean();
+    private final Executor delegate;
+    private final ExecutorService owned;
+
+    private CallbackExecutor(Executor delegate, ExecutorService owned) {
+        this.delegate = delegate;
+        this.owned = owned;
+    }
+
+    /**
+     * Runs the callbacks on the given executor.
+     */
+    public static CallbackExecutor create(Executor executor) {
+        return new CallbackExecutor(requireNonNull(executor, "executor"), null);
+    }
+
+    /**
+     * Runs the callbacks on a virtual thread on Java 21 and later, and on one platform thread of its own on older Java.
+     */
+    public static CallbackExecutor create() {
+        if (virtualThreadFactory != null) {
+            return new CallbackExecutor(task -> virtualThreadFactory.newThread(task).start(), null);
+        }
+        ExecutorService platformThread = Executors.newSingleThreadExecutor(
+                task -> new Thread(task, THREAD_NAME_PREFIX + platformThreadSequence.incrementAndGet()));
+        return new CallbackExecutor(platformThread, platformThread);
+    }
+
+    public static boolean usesVirtualThreads() {
+        return virtualThreadFactory != null;
+    }
+
+    @Override
+    public void execute(Runnable task) {
+        tasks.add(requireNonNull(task, "task"));
+        schedule();
+    }
+
+    /**
+     * Stops the thread of the client, if it has one, after the tasks submitted so far.
+     */
+    public void shutdown() {
+        if (owned != null) {
+            owned.shutdown();
+        }
+    }
+
+    private void schedule() {
+        if (scheduled.compareAndSet(false, true)) {
+            try {
+                delegate.execute(this::drain);
+            } catch (RuntimeException e) {
+                scheduled.set(false);
+                throw e;
+            }
+        }
+    }
+
+    private void drain() {
+        try {
+            Runnable task;
+            while ((task = tasks.poll()) != null) {
+                try {
+                    task.run();
+                } catch (RuntimeException e) {
+                    logger.error("Callback {} failed", task, e);
+                }
+            }
+        } finally {
+            scheduled.set(false);
+            if (!tasks.isEmpty()) {
+                try {
+                    schedule();
+                } catch (RuntimeException e) {
+                    logger.error("Could not run {} pending callbacks", tasks.size(), e);
+                }
+            }
+        }
+    }
+
+    private static ThreadFactory virtualThreadFactory() {
+        if (Runtime.version().feature() < 21) {
+            return null;
+        }
+        try {
+            Class<?> builderType = Class.forName("java.lang.Thread$Builder");
+            Class<?> virtualBuilderType = Class.forName("java.lang.Thread$Builder$OfVirtual");
+            MethodHandles.Lookup lookup = MethodHandles.publicLookup();
+            MethodType ofVirtualType = MethodType.methodType(virtualBuilderType);
+            MethodType nameType = MethodType.methodType(builderType, String.class, long.class);
+            MethodType factoryType = MethodType.methodType(ThreadFactory.class);
+            Object builder = lookup.findStatic(Thread.class, "ofVirtual", ofVirtualType).invoke();
+            builder = lookup.findVirtual(builderType, "name", nameType).invoke(builder, THREAD_NAME_PREFIX, 1L);
+            return (ThreadFactory) lookup.findVirtual(builderType, "factory", factoryType).invoke(builder);
+        } catch (Throwable e) {
+            logger.warn("Could not create virtual threads, using a platform thread", e);
+            return null;
+        }
+    }
+}
