@@ -38,6 +38,8 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6.4.1
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/4.x' }}
 
       - name: Build
         run: ./gradlew build -Pasterisk.series=${{ matrix.asterisk }}
