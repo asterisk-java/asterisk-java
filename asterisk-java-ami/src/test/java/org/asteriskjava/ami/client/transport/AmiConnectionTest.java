@@ -17,7 +17,11 @@ package org.asteriskjava.ami.client.transport;
 
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
+import io.netty.channel.EventLoopGroup;
+import io.netty.channel.MultiThreadIoEventLoopGroup;
 import io.netty.channel.embedded.EmbeddedChannel;
+import io.netty.channel.local.LocalChannel;
+import io.netty.channel.local.LocalIoHandler;
 import org.asteriskjava.ami.action.api.AuthType;
 import org.asteriskjava.ami.action.api.CoreShowChannelsAction;
 import org.asteriskjava.ami.action.api.FaxStatsAction;
@@ -45,9 +49,11 @@ import java.util.concurrent.CompletableFuture;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.concurrent.TimeUnit.NANOSECONDS;
+import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.apache.commons.codec.digest.DigestUtils.md5Hex;
 import static org.asteriskjava.ami.action.api.response.ResponseType.ERROR;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class AmiConnectionTest {
     private static final String BANNER = "Asterisk Call Manager/13.0.0\r\n";
@@ -511,6 +517,34 @@ class AmiConnectionTest {
                 .withThrowableOfType(Exception.class)
                 .havingCause()
                 .isInstanceOf(AmiConnectionLostException.class);
+    }
+
+    @Test
+    void shouldRejectUseOutsideOfEventLoop() throws Exception {
+        EventLoopGroup group = new MultiThreadIoEventLoopGroup(1, LocalIoHandler.newFactory());
+        try {
+            //given
+            LocalChannel localChannel = new LocalChannel();
+            group.register(localChannel).sync();
+            connection = new AmiConnection(new AmiSessionSettings("pbx:5038", "admin", "secret", AuthType.MD5,
+                    KEEP_ALIVE_INTERVAL, KEEP_ALIVE_TIMEOUT), encoder, new ActionIds(), listener);
+            localChannel.pipeline().addLast(connection);
+            localChannel.eventLoop().submit(() -> { }).sync();
+            ActionRequest request = ActionRequest.of(new PingAction(), "a-1", encoder, ACTION_TIMEOUT);
+            CompletableFuture<ActionExchange> exchange = new CompletableFuture<>();
+
+            //when/then
+            assertThatThrownBy(() -> connection.send(request, exchange))
+                    .isInstanceOf(IllegalStateException.class)
+                    .hasMessage("AmiConnection to pbx:5038 used outside of the event loop of its channel");
+            assertThatThrownBy(() -> connection.logoff(ACTION_TIMEOUT)).isInstanceOf(IllegalStateException.class);
+            assertThatThrownBy(connection::close).isInstanceOf(IllegalStateException.class);
+            assertThat(exchange).isNotDone();
+            localChannel.eventLoop().submit(() -> connection.send(request, exchange)).sync();
+            assertThat(exchange).isCompletedExceptionally();
+        } finally {
+            group.shutdownGracefully(0, 0, SECONDS).sync();
+        }
     }
 
     private void open(Duration keepAliveInterval) {

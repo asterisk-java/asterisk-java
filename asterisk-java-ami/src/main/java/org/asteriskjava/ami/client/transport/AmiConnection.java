@@ -58,7 +58,8 @@ import static org.apache.commons.codec.digest.DigestUtils.md5Hex;
  * has been silent and logs off.
  * <p>
  * Confined to the event loop of its channel: every method runs on it, and so do the completions of the futures it
- * returns or is given.
+ * returns or is given. {@link #send(ActionRequest, CompletableFuture)}, {@link #logoff(Duration)} and {@link #close()}
+ * throw {@link IllegalStateException} on another thread.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
@@ -156,6 +157,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
      * {@code result} forgets the action; a {@code result} that is already done is not sent.
      */
     public void send(ActionRequest request, CompletableFuture<ActionExchange> result) {
+        checkInEventLoop();
         if (result.isDone()) {
             return;
         }
@@ -198,6 +200,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
      * @return completes when the channel is closed
      */
     public CompletableFuture<Void> logoff(Duration timeout) {
+        checkInEventLoop();
         if (ctx == null || !ctx.channel().isActive()) {
             close();
             return CompletableFuture.completedFuture(null);
@@ -211,6 +214,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
     }
 
     public void close() {
+        checkInEventLoop();
         if (closeCause == null) {
             closeCause = closedByClient();
         }
@@ -407,6 +411,13 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
     private void forget(Pending cancelled) {
         if (pending.remove(cancelled.request.actionId(), cancelled)) {
             cancelled.cancelTimeout();
+        }
+    }
+
+    private void checkInEventLoop() {
+        if (ctx != null && !ctx.executor().inEventLoop()) {
+            throw new IllegalStateException("AmiConnection to %s used outside of the event loop of its channel"
+                    .formatted(settings.address()));
         }
     }
 
