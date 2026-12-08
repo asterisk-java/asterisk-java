@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class SendFaxEventItTest extends BaseActionItTest {
     @Disabled("res_fax_spandsp is loaded, but sending a fax needs a TIFF document, which the tests do not have yet")
     @Test

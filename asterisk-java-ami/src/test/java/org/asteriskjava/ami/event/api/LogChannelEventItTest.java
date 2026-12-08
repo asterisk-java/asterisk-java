@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class LogChannelEventItTest extends BaseActionItTest {
     @Disabled("Asterisk sends it only when writing to a log file fails or such a log channel is enabled again")
     @Test

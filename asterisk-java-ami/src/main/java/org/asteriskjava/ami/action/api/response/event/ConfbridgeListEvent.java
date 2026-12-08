@@ -25,6 +25,8 @@ import java.time.Duration;
  * Event {@code ConfbridgeList}, sent in response to {@link ConfbridgeListAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
+ * @author Robert Sutton
  * @since 4.0.0
  */
 public class ConfbridgeListEvent extends AbstractChannelEvent {

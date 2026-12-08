@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AocDEventItTest extends BaseActionItTest {
     @Disabled("needs chan_dahdi with an ISDN (PRI) span, which the andrius images do not have")
     @Test

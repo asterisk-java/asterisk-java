@@ -22,6 +22,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * Corresponds to a {@link MailboxCountAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class MailboxCountActionResponse extends ManagerActionResponse {

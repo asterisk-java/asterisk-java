@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class JabberStatusEventItTest extends BaseActionItTest {
     @Disabled("needs res_xmpp and an XMPP server")
     @Test

@@ -33,6 +33,7 @@ import java.util.Map;
  *
  * @author Michael Will
  * @author Piotr Olaszewski
+ * @author Peter Katzmann
  * @since 1.0.0
  */
 public class MessageSendAction extends AbstractManagerAction<DefaultActionResponse> {

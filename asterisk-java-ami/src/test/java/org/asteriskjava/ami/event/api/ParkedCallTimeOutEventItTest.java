@@ -25,6 +25,9 @@ import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ParkedCallTimeOutEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveParkedCallTimeOut() throws Exception {

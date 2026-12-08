@@ -28,6 +28,7 @@ import java.time.Instant;
  * Event {@code RegistryEntry}, sent in response to {@link IaxRegistryAction}, {@link SipShowRegistryAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class RegistryEntryEvent extends ManagerEvent {

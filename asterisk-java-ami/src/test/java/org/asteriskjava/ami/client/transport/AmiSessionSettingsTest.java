@@ -22,6 +22,9 @@ import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AmiSessionSettingsTest {
     @Test
     void shouldNotShowSecret() {

@@ -31,6 +31,9 @@ import static org.assertj.core.api.Assertions.entry;
 import static org.asteriskjava.ami.databind.AsteriskDecoderTest.BaseBean.ResponseType.Goodbye;
 import static org.asteriskjava.ami.databind.AsteriskDecoderTest.BaseBean.ResponseType.Success;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AsteriskDecoderTest {
     @Test
     void shouldDecodeForSimpleBeanWhichExtendsFormBaseBean() {

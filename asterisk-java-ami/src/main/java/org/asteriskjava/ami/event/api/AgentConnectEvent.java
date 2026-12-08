@@ -39,6 +39,8 @@ import java.util.Map;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author Robert Sutton
+ * @author Adrian Videanu
  * @since 1.0.0
  */
 public class AgentConnectEvent extends AbstractChannelEvent {

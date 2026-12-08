@@ -24,6 +24,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class JabberSendActionItTest extends BaseActionItTest {
     @Disabled("res_xmpp is not loaded in the andrius/asterisk images (needs xmpp.conf with a client connected to an XMPP server)")
     @Test

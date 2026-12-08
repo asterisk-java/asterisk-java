@@ -21,6 +21,8 @@ import org.asteriskjava.ami.action.api.ModuleCheckAction;
  * Corresponds to a {@link ModuleCheckAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
+ * @author Peter Katzmann
  * @since 4.0.0
  */
 public class ModuleCheckActionResponse extends ManagerActionResponse {

@@ -32,6 +32,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  *
  * @author Sebastian
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 1.0.0
  */
 public class QueueResetAction extends AbstractManagerAction<DefaultActionResponse> {

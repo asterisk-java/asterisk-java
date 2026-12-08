@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class LocalOptimizationEndEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveLocalOptimizationEnd() throws Exception {

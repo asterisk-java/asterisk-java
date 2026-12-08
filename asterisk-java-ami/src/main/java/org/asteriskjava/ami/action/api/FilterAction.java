@@ -35,6 +35,7 @@ import org.asteriskjava.core.annotation.Since;
  *
  * @author aavaz
  * @author Piotr Olaszewski
+ * @author Richie Chauhan
  * @since 1.0.0
  */
 public class FilterAction extends AbstractManagerAction<DefaultActionResponse> {

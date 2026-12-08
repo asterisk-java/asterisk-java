@@ -35,6 +35,9 @@ import static org.asteriskjava.ami.action.api.response.EventList.COMPLETE;
 import static org.asteriskjava.ami.action.api.response.EventList.START;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class PjsipShowEndpointActionItTest extends BaseActionItTest {
     @Test
     void shouldReturnObjectsOfEndpoint() throws Exception {

@@ -35,6 +35,7 @@ import org.asteriskjava.ami.action.api.response.event.ConfbridgeListRoomsEvent;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Jan Boon
  * @since 1.0.0
  */
 @GeneratedEvents({

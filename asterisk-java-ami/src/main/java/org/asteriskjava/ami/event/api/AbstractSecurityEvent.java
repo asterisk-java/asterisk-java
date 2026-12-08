@@ -24,6 +24,9 @@ import java.time.Instant;
  * ast_security_event_common}).
  *
  * @author Piotr Olaszewski
+ * @author Jefferson Alves Reis
+ * @author Sean Bright
+ * @author kantv
  * @since 4.0.0
  */
 public abstract class AbstractSecurityEvent extends ManagerEvent {

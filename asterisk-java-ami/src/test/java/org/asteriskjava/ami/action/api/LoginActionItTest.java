@@ -32,6 +32,9 @@ import static org.asteriskjava.ami.action.api.AuthType.MD5;
 import static org.asteriskjava.ami.action.api.response.ResponseType.ERROR;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class LoginActionItTest extends BaseActionItTest {
     @Test
     void shouldReturnFailedWhenLoginIsNotSuccessful() throws InterruptedException {

@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class SessionLimitEventItTest extends BaseActionItTest {
     @Disabled("needs more unauthenticated AMI connections than authlimit (50 by default); not prepared yet")
     @Test

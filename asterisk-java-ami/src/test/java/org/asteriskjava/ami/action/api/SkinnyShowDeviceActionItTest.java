@@ -24,6 +24,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class SkinnyShowDeviceActionItTest extends BaseActionItTest {
     @Disabled("the andrius/asterisk:20 image is built without chan_skinny (needs it and skinny.conf with device and line asterisk-java-it)")
     @Test

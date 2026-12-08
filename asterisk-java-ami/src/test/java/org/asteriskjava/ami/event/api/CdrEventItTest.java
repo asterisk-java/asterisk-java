@@ -26,6 +26,9 @@ import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class CdrEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveCdr() throws Exception {

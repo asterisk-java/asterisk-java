@@ -32,6 +32,9 @@ import java.util.Map;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ManagerEventTypesTest {
     private static final List<String> EVENT_PACKAGES = List.of("org.asteriskjava.ami.event.api",
             "org.asteriskjava.ami.action.api.response.event");

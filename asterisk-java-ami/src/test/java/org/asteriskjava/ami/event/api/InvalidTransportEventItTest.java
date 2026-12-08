@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class InvalidTransportEventItTest extends BaseActionItTest {
     @Disabled("chan_sip (Asterisk 20 only) is not built in the andrius images")
     @Test

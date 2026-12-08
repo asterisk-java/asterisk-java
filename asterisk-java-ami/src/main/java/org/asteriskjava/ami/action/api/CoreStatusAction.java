@@ -29,6 +29,7 @@ import org.asteriskjava.ami.action.api.response.CoreStatusActionResponse;
  * </ul>
  *
  * @author Stefan Reuter
+ * @author Piotr Olaszewski
  * @since 1.0.0
  */
 public class CoreStatusAction extends AbstractManagerAction<CoreStatusActionResponse> {

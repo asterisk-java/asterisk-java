@@ -32,6 +32,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Sean Bright
  * @since 1.0.0
  */
 public class StopMixMonitorAction extends AbstractManagerAction<DefaultActionResponse> {

@@ -23,6 +23,8 @@ import java.time.Instant;
  * Corresponds to a {@link PingAction} and contains an additional (yet useless) ping property.
  *
  * @author Stefan Reuter
+ * @author Piotr Olaszewski
+ * @author Michael Legart
  * @since 1.0.0
  */
 public class PingActionResponse extends ManagerActionResponse {

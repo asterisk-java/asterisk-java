@@ -38,6 +38,9 @@ import static org.asteriskjava.ami.client.AmiConnectionState.DISCONNECTED;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AmiClientTest {
     @Test
     void shouldRequireHostAndCredentials() {

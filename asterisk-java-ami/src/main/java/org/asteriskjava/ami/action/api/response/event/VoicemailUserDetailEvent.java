@@ -26,6 +26,7 @@ import java.time.Duration;
  * Event {@code VoicemailUserDetail}, sent in response to {@link VoicemailUserStatusAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class VoicemailUserDetailEvent extends ManagerEvent {

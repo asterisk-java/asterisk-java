@@ -55,6 +55,9 @@ import static org.asteriskjava.ami.action.api.response.ResponseType.ERROR;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AmiConnectionTest {
     private static final String BANNER = "Asterisk Call Manager/13.0.0\r\n";
     private static final Duration KEEP_ALIVE_INTERVAL = Duration.ofSeconds(20);

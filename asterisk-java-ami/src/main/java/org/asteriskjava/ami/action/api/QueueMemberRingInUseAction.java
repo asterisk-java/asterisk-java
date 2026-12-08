@@ -30,6 +30,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author patryk
  * @since 1.0.0
  */
 public class QueueMemberRingInUseAction extends AbstractManagerAction<DefaultActionResponse> {

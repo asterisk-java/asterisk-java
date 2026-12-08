@@ -24,6 +24,8 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * Records the state changes of a client and lets a test wait for one.
+ *
+ * @author Piotr Olaszewski
  */
 final class StateRecorder implements AmiConnectionStateListener {
     private static final Duration TIMEOUT = Duration.ofSeconds(15);

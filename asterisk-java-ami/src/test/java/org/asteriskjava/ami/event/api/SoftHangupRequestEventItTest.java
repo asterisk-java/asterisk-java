@@ -26,6 +26,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class SoftHangupRequestEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveSoftHangupRequest() throws Exception {

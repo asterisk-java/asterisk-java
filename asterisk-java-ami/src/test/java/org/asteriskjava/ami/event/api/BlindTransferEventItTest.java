@@ -25,6 +25,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class BlindTransferEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveBlindTransfer() throws Exception {

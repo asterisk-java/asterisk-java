@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.ERROR;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class SorceryMemoryCacheExpireObjectActionItTest extends BaseActionItTest {
     @Test
     void shouldRejectExpiringObjectOfFullBackendCache() throws Exception {

@@ -31,8 +31,9 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/MuteAudio/">MuteAudio</a></li>
  * </ul>
  *
- * @author sbs
+ * @author Brett Sutton
  * @author Piotr Olaszewski
+ * @author Cyril Godi
  * @since 1.0.0
  */
 public class MuteAudioAction extends AbstractManagerAction<DefaultActionResponse> {

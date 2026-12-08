@@ -21,6 +21,7 @@ import org.asteriskjava.ami.action.api.MailboxStatusAction;
  * Corresponds to a {@link MailboxStatusAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class MailboxStatusActionResponse extends ManagerActionResponse {

@@ -19,6 +19,7 @@ package org.asteriskjava.ami.event.api;
  * Automatic message accounting flags of a CDR or CEL record.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public enum AmaFlags {

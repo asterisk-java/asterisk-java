@@ -24,6 +24,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class VarSetEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveVarSet() throws Exception {

@@ -26,6 +26,8 @@ import java.time.Instant;
  * Base class for events that describe a queue member (the fields Asterisk writes for every queue member event).
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
+ * @author Peter Katzmann
  * @since 4.0.0
  */
 public abstract class AbstractQueueMemberEvent extends ManagerEvent {

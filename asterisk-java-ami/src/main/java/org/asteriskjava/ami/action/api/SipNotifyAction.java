@@ -33,6 +33,7 @@ import java.util.Map;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 @Since({"20.0.0"})

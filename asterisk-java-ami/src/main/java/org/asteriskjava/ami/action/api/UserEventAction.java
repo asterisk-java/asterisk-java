@@ -33,7 +33,7 @@ import java.util.Map;
  *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/UserEvent/">UserEvent</a></li>
  * </ul>
  *
- * @author Martin
+ * @author Martin Smith
  * @author Piotr Olaszewski
  * @since 1.0.0
  */

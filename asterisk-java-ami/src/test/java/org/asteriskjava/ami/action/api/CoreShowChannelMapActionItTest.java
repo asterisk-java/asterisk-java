@@ -27,6 +27,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.EventList.COMPLETE;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class CoreShowChannelMapActionItTest extends BaseActionItTest {
     @Test
     void shouldListConnectedChannels() throws Exception {

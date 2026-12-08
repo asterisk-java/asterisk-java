@@ -25,6 +25,7 @@ import java.time.Duration;
  * Event {@code QueueSummary}, sent in response to {@link QueueSummaryAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class QueueSummaryEvent extends ManagerEvent {

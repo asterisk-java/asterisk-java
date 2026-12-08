@@ -34,6 +34,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  *
  * @author Laureano
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 1.0.0
  */
 public class SendTextAction extends AbstractManagerAction<DefaultActionResponse> {

@@ -21,6 +21,7 @@ import org.asteriskjava.ami.action.api.GetVarAction;
  * Corresponds to a {@link GetVarAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class GetVarActionResponse extends ManagerActionResponse {

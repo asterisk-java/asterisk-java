@@ -28,6 +28,9 @@ import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ContactStatusEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveContactStatus() throws Exception {

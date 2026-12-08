@@ -62,6 +62,8 @@ import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
  * Events that do not belong to an action are awaited with {@link #awaitEvent(Class, String...)}: the awaited event is
  * decoded into its class and recorded, see {@link ResponseRecorder#getEvent(Class)}. Decoding is strict: a header that
  * the class does not know (it would end up in {@link ManagerEvent#getAttributes()}) fails the run.
+ *
+ * @author Piotr Olaszewski
  */
 public class ActionsRunner {
     private static final AsteriskDecoder asteriskDecoder = new AsteriskDecoder();

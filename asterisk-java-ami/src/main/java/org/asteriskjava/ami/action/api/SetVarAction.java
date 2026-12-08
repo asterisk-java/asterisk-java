@@ -31,6 +31,8 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
+ * @author Faisal Hameed
  * @since 4.0.0
  */
 public class SetVarAction extends AbstractManagerAction<DefaultActionResponse> {

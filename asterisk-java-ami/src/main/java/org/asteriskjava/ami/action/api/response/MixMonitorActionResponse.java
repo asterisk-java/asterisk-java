@@ -22,6 +22,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * Corresponds to a {@link MixMonitorAction}.
  *
  * @author Piotr Olaszewski
+ * @author Sean Bright
  * @since 4.0.0
  */
 public class MixMonitorActionResponse extends ManagerActionResponse {

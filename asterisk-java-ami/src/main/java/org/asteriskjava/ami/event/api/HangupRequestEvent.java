@@ -29,6 +29,7 @@ import org.asteriskjava.core.HangupCause;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Peter Katzmann
  * @since 1.0.0
  */
 public class HangupRequestEvent extends AbstractChannelEvent {

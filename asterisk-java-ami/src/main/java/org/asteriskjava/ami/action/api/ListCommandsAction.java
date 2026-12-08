@@ -31,6 +31,7 @@ import org.asteriskjava.ami.action.api.response.ListCommandActionResponse;
  * </ul>
  *
  * @author Martin Smith
+ * @author Piotr Olaszewski
  * @since 1.0.0
  */
 public class ListCommandsAction extends AbstractManagerAction<ListCommandActionResponse> {

@@ -25,6 +25,7 @@ import java.time.Duration;
  * Event {@code CoreShowChannel}, sent in response to {@link CoreShowChannelsAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class CoreShowChannelEvent extends AbstractChannelEvent {

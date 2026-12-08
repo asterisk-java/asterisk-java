@@ -23,6 +23,8 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * Event {@code ChannelHungup}, sent in response to {@link HangupAction}, {@link PjsipHangupAction}.
  *
  * @author Piotr Olaszewski
+ * @author Sean Bright
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class ChannelHungupEvent extends ManagerEvent {

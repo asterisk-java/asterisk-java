@@ -23,6 +23,7 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * Event {@code DAHDIShowChannels}, sent in response to {@link DahdiShowChannelsAction}.
  *
  * @author Piotr Olaszewski
+ * @author Sebastian Gutierrez
  * @since 4.0.0
  */
 @AsteriskName("DAHDIShowChannels")

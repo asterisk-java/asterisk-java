@@ -28,6 +28,7 @@ import java.time.Instant;
  * Event {@code QueueMember}, sent in response to {@link QueueStatusAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class QueueMemberEvent extends ManagerEvent {

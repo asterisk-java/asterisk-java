@@ -22,6 +22,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * Event {@code DAHDIShowChannelsComplete}, completes the event list of {@link DahdiShowChannelsAction}.
  *
  * @author Piotr Olaszewski
+ * @author Sebastian Gutierrez
  * @since 4.0.0
  */
 @AsteriskName("DAHDIShowChannelsComplete")

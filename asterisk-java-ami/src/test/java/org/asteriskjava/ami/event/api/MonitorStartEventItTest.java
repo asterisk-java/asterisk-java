@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class MonitorStartEventItTest extends BaseActionItTest {
     @Disabled("app_monitor (Asterisk 20 only) is not built in the andrius 20 image")
     @Test

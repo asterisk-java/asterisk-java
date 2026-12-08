@@ -27,6 +27,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.EventList.COMPLETE;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class PriShowSpansActionItTest extends BaseActionItTest {
     @Disabled("chan_dahdi with libpri is not in the andrius/asterisk images (needs a DAHDI span configured for PRI)")
     @Test

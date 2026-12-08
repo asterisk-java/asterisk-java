@@ -29,6 +29,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * </ul>
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 1.0.0
  */
 public class ConfbridgeStartEvent extends ManagerEvent {

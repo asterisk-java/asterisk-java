@@ -33,8 +33,9 @@ import org.asteriskjava.ami.action.api.response.event.CoreShowChannelsCompleteEv
  *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Actions/CoreShowChannels/">CoreShowChannels</a></li>
  * </ul>
  *
- * @author sebastian gutierrez
+ * @author Sebastian Gutierrez
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 1.0.0
  */
 @GeneratedEvents({

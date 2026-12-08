@@ -29,6 +29,9 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class GetConfigJsonActionItTest extends BaseActionItTest {
     @Test
     void shouldReturnWholeConfig() throws InterruptedException, JSONException {

@@ -23,6 +23,8 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * Event {@code OriginateResponse}, sent in response to {@link OriginateAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
+ * @author Sebastian Gutierrez
  * @since 4.0.0
  */
 public class OriginateResponseEvent extends ManagerEvent {

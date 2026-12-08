@@ -24,6 +24,8 @@ import java.util.Map;
  * Corresponds to a {@link SipShowPeerAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
+ * @author Adrian Videanu
  * @since 4.0.0
  */
 public class SipShowPeerActionResponse extends ManagerActionResponse {

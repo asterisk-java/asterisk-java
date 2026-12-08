@@ -23,6 +23,7 @@ import java.util.List;
  * Corresponds to a {@link CommandAction} and contains list of the output lines.
  *
  * @author Stefan Reuter
+ * @author Piotr Olaszewski
  * @since 1.0.0
  */
 public class CommandActionResponse extends ManagerActionResponse {

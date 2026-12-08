@@ -48,6 +48,8 @@ import static org.assertj.core.api.Assertions.catchThrowable;
 /**
  * Breaks the connection between the client and Asterisk with Toxiproxy (a TCP proxy that can cut, freeze or delay
  * connections) to check keepalive and reconnect.
+ *
+ * @author Piotr Olaszewski
  */
 class AmiClientReconnectItTest {
     private static final AsteriskContainer asteriskDocker = AsteriskContainer.shared();

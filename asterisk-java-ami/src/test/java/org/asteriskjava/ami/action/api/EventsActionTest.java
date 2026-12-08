@@ -24,6 +24,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.EventMask.COMMAND;
 import static org.asteriskjava.ami.action.api.EventMask.SECURITY;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class EventsActionTest {
     private static final AsteriskEncoder asteriskEncoder = new AsteriskEncoder();
 

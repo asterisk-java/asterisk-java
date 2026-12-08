@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class VoicemailPasswordChangeEventItTest extends BaseActionItTest {
     @Disabled("VoiceMailMain needs the sound prompts of Asterisk, which the andrius images do not ship")
     @Test

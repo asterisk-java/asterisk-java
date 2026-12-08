@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AttendedTransferEventItTest extends BaseActionItTest {
     @Disabled("the attended transfer started by Atxfer is aborted in the test image (the transfer the sound prompts of Asterisk, which the andrius images do not ship); needs our own image")
     @Test

@@ -33,6 +33,7 @@ import java.time.Duration;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author Guillaume Millet
  * @since 1.0.0
  */
 @AsteriskName("MeetmeMute")

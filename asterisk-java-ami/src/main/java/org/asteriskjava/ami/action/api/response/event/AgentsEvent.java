@@ -25,6 +25,7 @@ import java.time.Instant;
  * Event {@code Agents}, sent in response to {@link AgentsAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class AgentsEvent extends AbstractChannelEvent {

@@ -19,6 +19,7 @@ package org.asteriskjava.core;
  * Hangup cause of a channel (Q.850 cause codes used by Asterisk, {@code include/asterisk/causes.h}).
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public enum HangupCause implements AsteriskCode {

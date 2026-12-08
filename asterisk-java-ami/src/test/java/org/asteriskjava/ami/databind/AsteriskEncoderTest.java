@@ -38,6 +38,9 @@ import static org.asteriskjava.ami.databind.utils.BooleanFormat.YES_NO;
 import static org.asteriskjava.ami.databind.AsteriskEncoderTest.SimpleBean.AuthType.MD5;
 import static org.asteriskjava.ami.databind.AsteriskEncoderTest.SimpleBean.AuthType.SHA1;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AsteriskEncoderTest {
     @Test
     void shouldEncodeActionWithGivenActionIdAfterAction() {

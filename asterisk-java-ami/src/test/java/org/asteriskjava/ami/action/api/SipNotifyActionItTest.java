@@ -26,6 +26,9 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class SipNotifyActionItTest extends BaseActionItTest {
     @Disabled("the andrius/asterisk:20 image is built without chan_sip (needs it and sip.conf with peer asterisk-java-it)")
     @Test

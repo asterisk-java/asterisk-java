@@ -15,6 +15,9 @@
  */
 package org.asteriskjava.ami.action.api.response;
 
+/**
+ * @author Piotr Olaszewski
+ */
 public class GetConfigJsonActionResponse extends ManagerActionResponse {
     private String json;
 

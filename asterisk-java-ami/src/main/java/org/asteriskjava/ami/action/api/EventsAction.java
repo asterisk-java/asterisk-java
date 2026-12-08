@@ -34,6 +34,7 @@ import java.util.EnumSet;
  * </ul>
  *
  * @author Stefan Reuter
+ * @author Piotr Olaszewski
  * @since 1.0.0
  */
 public class EventsAction extends AbstractManagerAction<EventsActionResponse> {

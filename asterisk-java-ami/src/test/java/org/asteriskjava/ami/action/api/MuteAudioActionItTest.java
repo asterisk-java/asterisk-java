@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class MuteAudioActionItTest extends BaseActionItTest {
     @Test
     void shouldMuteAudio() throws Exception {

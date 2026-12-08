@@ -47,6 +47,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class AmiClientActionsItTest {
     private static final AsteriskContainer asteriskDocker = AsteriskContainer.shared();
     private static final Duration CONNECT_WAIT = Duration.ofSeconds(10);

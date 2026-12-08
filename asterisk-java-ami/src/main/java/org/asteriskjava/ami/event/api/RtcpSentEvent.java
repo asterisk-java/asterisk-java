@@ -30,6 +30,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
+ * @author Adrian Videanu
  * @since 1.0.0
  */
 @AsteriskName("RTCPSent")

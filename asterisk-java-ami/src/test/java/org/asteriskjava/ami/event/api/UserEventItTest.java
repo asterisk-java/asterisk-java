@@ -28,6 +28,9 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.entry;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class UserEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveUserEventOfDialplan() throws Exception {

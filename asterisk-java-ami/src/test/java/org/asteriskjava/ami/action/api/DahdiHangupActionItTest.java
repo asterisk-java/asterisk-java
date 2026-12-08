@@ -24,6 +24,9 @@ import org.junit.jupiter.api.Test;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class DahdiHangupActionItTest extends BaseActionItTest {
     @Disabled("chan_dahdi is not in the andrius/asterisk images (needs DAHDI with a span, e.g. dahdi_dummy, and chan_dahdi.conf)")
     @Test

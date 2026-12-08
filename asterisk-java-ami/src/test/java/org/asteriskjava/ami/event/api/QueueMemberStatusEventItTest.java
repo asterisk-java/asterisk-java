@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class QueueMemberStatusEventItTest extends BaseActionItTest {
     @Test
     void shouldReceiveQueueMemberStatus() throws Exception {

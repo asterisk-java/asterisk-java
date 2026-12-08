@@ -32,6 +32,8 @@ import static java.time.temporal.ChronoUnit.MICROS;
  * {@link PjsipShowRegistrationInboundContactStatusesAction}.
  *
  * @author Piotr Olaszewski
+ * @author Steve Sether
+ * @author Guillaume Millet
  * @since 4.0.0
  */
 public class ContactStatusDetailEvent extends ManagerEvent {

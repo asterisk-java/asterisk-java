@@ -36,6 +36,9 @@ import static org.asteriskjava.ami.action.api.EventMask.UNKNOWN;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.entry;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ManagerEventDecoderTest {
     private final AsteriskDecoder asteriskDecoder = new AsteriskDecoder();
 

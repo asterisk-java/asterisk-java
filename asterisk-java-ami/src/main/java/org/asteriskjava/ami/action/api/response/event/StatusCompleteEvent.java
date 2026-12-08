@@ -21,6 +21,7 @@ import org.asteriskjava.ami.action.api.StatusAction;
  * Event {@code StatusComplete}, completes the event list of {@link StatusAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
  * @since 4.0.0
  */
 public class StatusCompleteEvent extends ListCompleteEvent {

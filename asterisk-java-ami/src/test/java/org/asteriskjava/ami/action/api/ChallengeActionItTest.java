@@ -27,6 +27,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.asteriskjava.ami.action.api.AuthType.MD5;
 import static org.asteriskjava.ami.action.api.response.ResponseType.SUCCESS;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class ChallengeActionItTest extends BaseActionItTest {
     @Test
     void shouldSendChallengeActionAndReceiveChallengeResponse() throws InterruptedException {

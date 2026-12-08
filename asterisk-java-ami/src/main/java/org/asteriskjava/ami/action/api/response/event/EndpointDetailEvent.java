@@ -27,6 +27,7 @@ import java.time.Duration;
  * Event {@code EndpointDetail}, sent in response to {@link PjsipShowEndpointAction}.
  *
  * @author Piotr Olaszewski
+ * @author Steve Sether
  * @since 4.0.0
  */
 public class EndpointDetailEvent extends ManagerEvent {

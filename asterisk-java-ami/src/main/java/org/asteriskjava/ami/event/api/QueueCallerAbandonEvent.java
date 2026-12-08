@@ -32,7 +32,7 @@ import java.time.Duration;
  *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Events/QueueCallerAbandon/">QueueCallerAbandon</a></li>
  * </ul>
  *
- * @author martins
+ * @author Martin Smith
  * @author Piotr Olaszewski
  * @since 1.0.0
  */

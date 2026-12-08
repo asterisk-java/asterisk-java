@@ -26,6 +26,9 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * {@link SipPeersAction}.
  *
  * @author Piotr Olaszewski
+ * @author Stefan Reuter
+ * @author Robert Sutton
+ * @author Sebastian Gutierrez
  * @since 4.0.0
  */
 public class PeerEntryEvent extends ManagerEvent {

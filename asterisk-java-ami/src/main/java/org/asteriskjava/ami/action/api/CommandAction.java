@@ -42,6 +42,7 @@ import org.asteriskjava.ami.action.api.response.CommandActionResponse;
  * </pre>
  *
  * @author Stefan Reuter
+ * @author Piotr Olaszewski
  * @since 1.0.0
  */
 public class CommandAction extends AbstractManagerAction<CommandActionResponse> {

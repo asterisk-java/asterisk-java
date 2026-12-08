@@ -32,8 +32,10 @@ import java.util.Map;
  *     <li>24 - <a href="https://docs.asterisk.org/Asterisk_24_Documentation/API_Documentation/AMI_Events/LocalBridge/">LocalBridge</a></li>
  * </ul>
  *
- * @author jylebleu
+ * @author Jean-Yves Lebleu
  * @author Piotr Olaszewski
+ * @author Alexander Polakov
+ * @author Adrian Videanu
  * @since 1.0.0
  */
 public class LocalBridgeEvent extends ManagerEvent {

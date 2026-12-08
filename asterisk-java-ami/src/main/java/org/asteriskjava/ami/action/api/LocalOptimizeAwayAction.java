@@ -33,6 +33,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  *
  * @author SYON Communications Inc.
  * @author Piotr Olaszewski
+ * @author Jun Yamashiro
  * @since 1.0.0
  */
 public class LocalOptimizeAwayAction extends AbstractManagerAction<DefaultActionResponse> {

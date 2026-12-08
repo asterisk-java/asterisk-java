@@ -23,6 +23,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Piotr Olaszewski
+ */
 class BridgeMergeEventItTest extends BaseActionItTest {
     @Disabled("Asterisk merges bridges when it completes an attended transfer, which is aborted in the test image; needs our own image")
     @Test
