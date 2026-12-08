@@ -16,6 +16,8 @@
 package org.asteriskjava.ami.databind;
 
 /**
+ * Separators of the AMI wire format.
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */

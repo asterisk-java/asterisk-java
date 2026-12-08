@@ -35,7 +35,6 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -68,7 +67,7 @@ import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
 public class ActionsRunner {
     private static final AsteriskDecoder asteriskDecoder = new AsteriskDecoder();
 
-    private final List<RegisteredAction> actions = new LinkedList<>();
+    private final List<RegisteredAction> actions = new ArrayList<>();
     private final AsteriskContainer asteriskDocker;
 
     private Clock clock = Clock.systemUTC();

@@ -28,6 +28,8 @@ import static org.asteriskjava.ami.databind.CodersConsts.NAME_VALUE_SEPARATOR;
 import static org.asteriskjava.ami.databind.LineDelimiter.CRLF;
 
 /**
+ * Encodes actions into AMI frames, one {@code Name: Value} line per field.
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */

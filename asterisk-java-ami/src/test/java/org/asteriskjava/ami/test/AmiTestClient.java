@@ -127,7 +127,7 @@ public final class AmiTestClient implements AutoCloseable {
                 throw new AssertionError("Expected the AMI banner, got:%n%s".formatted(banner.raw()));
             }
         } catch (RuntimeException | Error e) {
-            group.shutdownGracefully(0, 1, TimeUnit.SECONDS);
+            var unused = group.shutdownGracefully(0, 1, TimeUnit.SECONDS);
             throw e;
         }
     }

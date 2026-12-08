@@ -31,10 +31,12 @@ public abstract class AbstractManagerAction<R extends ManagerActionResponse> imp
     @AsteriskName("ActionID")
     private String actionId;
 
+    @Override
     public String getActionId() {
         return actionId;
     }
 
+    @Override
     public AbstractManagerAction<R> setActionId(String actionId) {
         this.actionId = actionId;
         return this;

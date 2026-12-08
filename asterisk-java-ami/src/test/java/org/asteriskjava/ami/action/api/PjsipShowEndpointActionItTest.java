@@ -65,7 +65,7 @@ class PjsipShowEndpointActionItTest extends BaseActionItTest {
                 .extracting(EndpointDetailEvent::getObjectName, EndpointDetailEvent::getContext, EndpointDetailEvent::getTransport,
                         EndpointDetailEvent::getAors, EndpointDetailEvent::getAuth, EndpointDetailEvent::getDirectMedia,
                         EndpointDetailEvent::getTimersSessExpires)
-                .containsExactly(tuple("asterisk-java-it", CONTEXT, "transport-udp", "asterisk-java-it", "asterisk-java-it-auth", true, Duration.ofSeconds(1800)));
+                .containsExactly(tuple("asterisk-java-it", CONTEXT, "transport-udp", "asterisk-java-it", "asterisk-java-it-auth", true, Duration.ofMinutes(30)));
         assertThat(response.getResponseEvents(AuthDetailEvent.class))
                 .extracting(AuthDetailEvent::getObjectName, AuthDetailEvent::getUsername, AuthDetailEvent::getAuthType,
                         AuthDetailEvent::getEndpointName)

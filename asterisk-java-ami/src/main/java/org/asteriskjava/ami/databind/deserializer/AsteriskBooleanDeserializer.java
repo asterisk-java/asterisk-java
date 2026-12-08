@@ -22,6 +22,8 @@ import tools.jackson.databind.deser.std.StdDeserializer;
 import static org.asteriskjava.ami.databind.utils.AsteriskBoolean.toBoolean;
 
 /**
+ * Reads a boolean the way Asterisk does (like {@code ast_true} in Asterisk); a blank value is {@code null}.
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */

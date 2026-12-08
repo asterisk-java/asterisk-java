@@ -57,7 +57,7 @@ class PjsipShowAorsActionItTest extends BaseActionItTest {
         assertThat(response.getResponseEvents(AorListEvent.class))
                 .extracting(AorListEvent::getObjectType, AorListEvent::getObjectName, AorListEvent::getMaxContacts,
                         AorListEvent::getQualifyFrequency, AorListEvent::getDefaultExpiration, AorListEvent::getRemoveExisting)
-                .containsExactly(tuple("aor", "asterisk-java-it", 5, Duration.ZERO, Duration.ofSeconds(3600), false));
+                .containsExactly(tuple("aor", "asterisk-java-it", 5, Duration.ZERO, Duration.ofHours(1), false));
         assertThat(response.getResponseEvents(AorListCompleteEvent.class))
                 .extracting(AorListCompleteEvent::getListItems)
                 .containsExactly(1);

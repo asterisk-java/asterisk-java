@@ -19,6 +19,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 
 
 /**
+ * Ends the events that answer a {@code DBGet} action.
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */

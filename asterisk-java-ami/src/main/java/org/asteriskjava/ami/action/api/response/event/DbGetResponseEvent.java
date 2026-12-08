@@ -18,6 +18,8 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
 /**
+ * The value of a database key, sent in answer to a {@code DBGet} action.
+ *
  * @author Piotr Olaszewski
  * @author Stefan Reuter
  * @since 4.0.0

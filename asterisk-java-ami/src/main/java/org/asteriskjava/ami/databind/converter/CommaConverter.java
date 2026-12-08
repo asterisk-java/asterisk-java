@@ -24,6 +24,9 @@ import static java.util.stream.Collectors.joining;
 import static org.asteriskjava.ami.databind.CodersConsts.LIST_SEPARATOR;
 
 /**
+ * Writes a collection as one comma-separated field value; an enum constant is written as its
+ * {@link AsteriskName}, if it has one.
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */

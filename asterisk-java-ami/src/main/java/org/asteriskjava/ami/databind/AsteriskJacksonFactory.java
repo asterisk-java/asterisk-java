@@ -53,6 +53,8 @@ import static tools.jackson.databind.PropertyNamingStrategies.UPPER_CAMEL_CASE;
 import static tools.jackson.databind.cfg.EnumFeature.READ_UNKNOWN_ENUM_VALUES_USING_DEFAULT_VALUE;
 
 /**
+ * Creates the Jackson mapper that reads and writes AMI fields.
+ *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */

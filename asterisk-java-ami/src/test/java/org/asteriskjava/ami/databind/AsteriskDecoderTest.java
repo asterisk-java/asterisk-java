@@ -383,11 +383,9 @@ class AsteriskDecoderTest {
                 return true;
             }
 
-            if (object == null || getClass() != object.getClass()) {
+            if (!(object instanceof BaseBean base)) {
                 return false;
             }
-
-            BaseBean base = (BaseBean) object;
 
             return new EqualsBuilder()
                     .append(response, base.response)
@@ -445,11 +443,9 @@ class AsteriskDecoderTest {
                 return true;
             }
 
-            if (object == null || getClass() != object.getClass()) {
+            if (!(object instanceof SimpleBean someClass)) {
                 return false;
             }
-
-            SimpleBean someClass = (SimpleBean) object;
 
             return new EqualsBuilder()
                     .appendSuper(super.equals(object))
@@ -492,11 +488,9 @@ class AsteriskDecoderTest {
                 return true;
             }
 
-            if (object == null || getClass() != object.getClass()) {
+            if (!(object instanceof ListBean someClass)) {
                 return false;
             }
-
-            ListBean someClass = (ListBean) object;
 
             return new EqualsBuilder()
                     .append(numbers, someClass.numbers)
@@ -536,11 +530,9 @@ class AsteriskDecoderTest {
                 return true;
             }
 
-            if (object == null || getClass() != object.getClass()) {
+            if (!(object instanceof MapBean someClass)) {
                 return false;
             }
-
-            MapBean someClass = (MapBean) object;
 
             return new EqualsBuilder()
                     .append(headers, someClass.headers)

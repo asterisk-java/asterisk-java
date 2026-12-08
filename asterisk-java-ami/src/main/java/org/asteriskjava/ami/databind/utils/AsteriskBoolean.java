@@ -21,6 +21,8 @@ import java.util.Set;
 import static java.util.Locale.ENGLISH;
 
 /**
+ * Converts between Java booleans and the boolean values of Asterisk.
+ *
  * @author Stefan Reuter
  * @author Piotr Olaszewski
  * @since 4.0.0

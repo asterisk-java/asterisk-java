@@ -63,10 +63,20 @@ class AmiConnectionTest {
     private static final Duration KEEP_ALIVE_INTERVAL = Duration.ofSeconds(20);
     private static final Duration KEEP_ALIVE_TIMEOUT = Duration.ofSeconds(10);
     private static final Duration ACTION_TIMEOUT = Duration.ofSeconds(5);
-    private static final String CORE_SHOW_CHANNELS_STARTED = "Response: Success\r\nActionID: a-1\r\n"
-            + "EventList: start\r\nMessage: Channels will follow\r\n\r\n";
-    private static final String CORE_SHOW_CHANNELS_COMPLETE = "Event: CoreShowChannelsComplete\r\nActionID: a-1\r\n"
-            + "EventList: Complete\r\nListItems: 1\r\n\r\n";
+    private static final String CORE_SHOW_CHANNELS_STARTED = """
+            Response: Success\r
+            ActionID: a-1\r
+            EventList: start\r
+            Message: Channels will follow\r
+            \r
+            """;
+    private static final String CORE_SHOW_CHANNELS_COMPLETE = """
+            Event: CoreShowChannelsComplete\r
+            ActionID: a-1\r
+            EventList: Complete\r
+            ListItems: 1\r
+            \r
+            """;
 
     private final RecordingListener listener = new RecordingListener();
     private final AsteriskEncoder encoder = new AsteriskEncoder();
@@ -107,9 +117,14 @@ class AmiConnectionTest {
         receive("Response: Success\r\nActionID: asterisk-java-ami-1\r\nMessage: Authentication accepted\r\n\r\n");
 
         //then
-        assertThat(login).isEqualTo("Action: Login\r\nActionID: asterisk-java-ami-1\r\nUsername: admin\r\n"
-                + "Secret: secret\r\n"
-                + "Events: off\r\n\r\n");
+        assertThat(login).isEqualTo("""
+                Action: Login\r
+                ActionID: asterisk-java-ami-1\r
+                Username: admin\r
+                Secret: secret\r
+                Events: off\r
+                \r
+                """);
         assertThat(connection.loggedIn()).isCompleted();
     }
 
@@ -171,7 +186,7 @@ class AmiConnectionTest {
         receive(BANNER);
 
         //when
-        channel.close();
+        var unused = channel.close();
 
         //then
         assertThat(connection.loggedIn()).failsWithin(Duration.ZERO)
@@ -191,8 +206,13 @@ class AmiConnectionTest {
         //when
         elapse(KEEP_ALIVE_INTERVAL);
         String ping = sent();
-        receive("Response: Success\r\nActionID: asterisk-java-ami-3\r\nPing: Pong\r\n"
-                + "Timestamp: 1796557850.542174\r\n\r\n");
+        receive("""
+                Response: Success\r
+                ActionID: asterisk-java-ami-3\r
+                Ping: Pong\r
+                Timestamp: 1796557850.542174\r
+                \r
+                """);
         elapse(KEEP_ALIVE_TIMEOUT);
 
         //then
@@ -508,7 +528,7 @@ class AmiConnectionTest {
         //given
         open(KEEP_ALIVE_INTERVAL);
         logIn();
-        send(new PingAction(), "a-1");
+        var unused = send(new PingAction(), "a-1");
         sent();
 
         //when
@@ -531,7 +551,7 @@ class AmiConnectionTest {
         CompletableFuture<ActionExchange> exchange = send(new PingAction(), "a-1");
 
         //when
-        channel.close();
+        var unused = channel.close();
 
         //then
         assertThat(exchange).failsWithin(Duration.ZERO)
