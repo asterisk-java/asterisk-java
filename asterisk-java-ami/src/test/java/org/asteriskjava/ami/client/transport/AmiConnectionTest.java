@@ -24,6 +24,7 @@ import io.netty.channel.local.LocalChannel;
 import io.netty.channel.local.LocalIoHandler;
 import org.asteriskjava.ami.action.api.AuthType;
 import org.asteriskjava.ami.action.api.CoreShowChannelsAction;
+import org.asteriskjava.ami.action.api.EventMask;
 import org.asteriskjava.ami.action.api.FaxStatsAction;
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.action.api.OriginateAction;
@@ -35,25 +36,36 @@ import org.asteriskjava.ami.action.api.response.PingActionResponse;
 import org.asteriskjava.ami.action.api.response.event.CoreShowChannelEvent;
 import org.asteriskjava.ami.action.api.response.event.CoreShowChannelsCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.FaxStatsEvent;
+import org.asteriskjava.ami.action.api.response.event.OriginateResponseEvent;
 import org.asteriskjava.ami.client.AmiAuthenticationException;
 import org.asteriskjava.ami.client.AmiConnectException;
 import org.asteriskjava.ami.client.AmiConnectionLostException;
 import org.asteriskjava.ami.client.AmiTimeoutException;
 import org.asteriskjava.ami.databind.AsteriskDecoder;
 import org.asteriskjava.ami.databind.AsteriskEncoder;
+import org.asteriskjava.ami.event.api.HangupEvent;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.asteriskjava.ami.event.api.NewChannelEvent;
+import org.asteriskjava.ami.event.api.UnknownEvent;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.concurrent.TimeUnit.NANOSECONDS;
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.apache.commons.codec.digest.DigestUtils.md5Hex;
+import static org.asteriskjava.ami.action.api.EventMask.AGENT;
+import static org.asteriskjava.ami.action.api.EventMask.CALL;
+import static org.asteriskjava.ami.action.api.EventMask.ON;
 import static org.asteriskjava.ami.action.api.response.ResponseType.ERROR;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatCode;
 
 /**
  * @author Piotr Olaszewski
@@ -101,7 +113,7 @@ class AmiConnectionTest {
         assertThat(challenge).isEqualTo("Action: Challenge\r\nActionID: asterisk-java-ami-1\r\nAuthType: MD5\r\n\r\n");
         assertThat(login).isEqualTo("Action: Login\r\nActionID: asterisk-java-ami-2\r\nUsername: admin\r\n"
                 + "AuthType: MD5\r\n"
-                + "Key: %s\r\nEvents: off\r\n\r\n".formatted(md5Hex("840212355" + "secret")));
+                + "Key: %s\r\nEvents: on\r\n\r\n".formatted(md5Hex("840212355" + "secret")));
         assertThat(connection.loggedIn()).isCompleted();
         assertThat(channel.isOpen()).isTrue();
     }
@@ -122,10 +134,25 @@ class AmiConnectionTest {
                 ActionID: asterisk-java-ami-1\r
                 Username: admin\r
                 Secret: secret\r
-                Events: off\r
+                Events: on\r
                 \r
                 """);
         assertThat(connection.loggedIn()).isCompleted();
+    }
+
+    @Test
+    void shouldLogInWithEventMask() {
+        //given
+        openWithEvents(EnumSet.of(AGENT, CALL));
+
+        //when
+        receive(BANNER);
+        receive("Response: Success\r\nActionID: asterisk-java-ami-1\r\nChallenge: 840212355\r\n\r\n");
+        sent();
+        String login = sent();
+
+        //then
+        assertThat(login).contains("\r\nEvents: call,agent\r\n");
     }
 
     @Test
@@ -186,7 +213,7 @@ class AmiConnectionTest {
         receive(BANNER);
 
         //when
-        var unused = channel.close();
+        channel.close();
 
         //then
         assertThat(connection.loggedIn()).failsWithin(Duration.ZERO)
@@ -440,9 +467,29 @@ class AmiConnectionTest {
     }
 
     @Test
-    void shouldNotWaitForOriginateResponse() {
+    void shouldWaitForOriginateResponseOfAsyncOriginate() {
         //given
         open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        OriginateAction originate = new OriginateAction().setChannel("PJSIP/100").setAsync(true);
+
+        //when
+        CompletableFuture<ActionExchange> exchange = send(originate, "a-1");
+        receive("Response: Success\r\nActionID: a-1\r\nMessage: Originate successfully queued\r\n\r\n");
+        boolean doneAfterResponse = exchange.isDone();
+        receive("Event: OriginateResponse\r\nActionID: a-1\r\nResponse: Success\r\nReason: 4\r\n\r\n");
+
+        //then
+        assertThat(doneAfterResponse).isFalse();
+        assertThat(decode(exchange, DefaultActionResponse.class).events()).singleElement()
+                .isInstanceOf(OriginateResponseEvent.class);
+        assertThat(listener.events).isEmpty();
+    }
+
+    @Test
+    void shouldNotWaitForOriginateResponseWithoutCallEvents() {
+        //given
+        openWithEvents(EnumSet.of(AGENT));
         logIn();
         OriginateAction originate = new OriginateAction().setChannel("PJSIP/100").setAsync(true);
 
@@ -452,6 +499,58 @@ class AmiConnectionTest {
 
         //then
         assertThat(decode(exchange, DefaultActionResponse.class).events()).isEmpty();
+    }
+
+    @Test
+    void shouldNotWaitForOriginateResponseOfSyncOriginate() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        OriginateAction originate = new OriginateAction().setChannel("PJSIP/100").setAsync(false);
+
+        //when
+        CompletableFuture<ActionExchange> exchange = send(originate, "a-1");
+        receive("Response: Success\r\nActionID: a-1\r\nMessage: Originate successfully queued\r\n\r\n");
+
+        //then
+        assertThat(decode(exchange, DefaultActionResponse.class).events()).isEmpty();
+    }
+
+    @Test
+    void shouldNotWaitForOriginateResponseAfterFailedOriginate() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        OriginateAction originate = new OriginateAction().setChannel("PJSIP/100").setAsync(true);
+
+        //when
+        CompletableFuture<ActionExchange> exchange = send(originate, "a-1");
+        receive("Response: Error\r\nActionID: a-1\r\nMessage: Permission denied\r\n\r\n");
+
+        //then
+        assertThat(decode(exchange, DefaultActionResponse.class).getResponse()).isEqualTo(ERROR);
+    }
+
+    @Test
+    void shouldPassEventsOfNoPendingActionToListener() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        send(new CoreShowChannelsAction(), "a-1");
+        receive(CORE_SHOW_CHANNELS_STARTED);
+
+        //when
+        receive("Event: CoreShowChannel\r\nActionID: a-1\r\nChannel: PJSIP/100-00000001\r\n\r\n");
+        receive("Event: Newchannel\r\nChannel: PJSIP/200-00000002\r\n\r\n");
+        receive("Event: Hangup\r\nActionID: other\r\nChannel: PJSIP/300-00000003\r\n\r\n");
+        receive("Event: AsteriskJavaUnknown\r\nHeader: value\r\n\r\n");
+
+        //then
+        assertThat(listener.events).extracting(ReceivedEvent::type)
+                .containsExactly(NewChannelEvent.class, HangupEvent.class, UnknownEvent.class);
+        ManagerEvent newChannel = listener.events.get(0).decode(new AsteriskDecoder());
+        assertThat(newChannel).isInstanceOfSatisfying(NewChannelEvent.class,
+                event -> assertThat(event.getChannel()).isEqualTo("PJSIP/200-00000002"));
     }
 
     @Test
@@ -528,7 +627,7 @@ class AmiConnectionTest {
         //given
         open(KEEP_ALIVE_INTERVAL);
         logIn();
-        var unused = send(new PingAction(), "a-1");
+        send(new PingAction(), "a-1");
         sent();
 
         //when
@@ -551,7 +650,7 @@ class AmiConnectionTest {
         CompletableFuture<ActionExchange> exchange = send(new PingAction(), "a-1");
 
         //when
-        var unused = channel.close();
+        channel.close();
 
         //then
         assertThat(exchange).failsWithin(Duration.ZERO)
@@ -568,18 +667,19 @@ class AmiConnectionTest {
             LocalChannel localChannel = new LocalChannel();
             group.register(localChannel).sync();
             connection = new AmiConnection(new AmiSessionSettings("pbx:5038", "admin", "secret", AuthType.MD5,
-                    KEEP_ALIVE_INTERVAL, KEEP_ALIVE_TIMEOUT), encoder, new ActionIds(), listener);
+                    EnumSet.of(ON), KEEP_ALIVE_INTERVAL, KEEP_ALIVE_TIMEOUT), encoder, actionIds(),
+                    listener::eventReceived, listener::closed);
             localChannel.pipeline().addLast(connection);
             localChannel.eventLoop().submit(() -> { }).sync();
             ActionRequest request = ActionRequest.of(new PingAction(), "a-1", encoder, ACTION_TIMEOUT);
             CompletableFuture<ActionExchange> exchange = new CompletableFuture<>();
 
             //when/then
-            assertThatThrownBy(() -> connection.send(request, exchange))
+            assertThatCode(() -> connection.send(request, exchange))
                     .isInstanceOf(IllegalStateException.class)
                     .hasMessage("AmiConnection to pbx:5038 used outside of the event loop of its channel");
-            assertThatThrownBy(() -> connection.logoff(ACTION_TIMEOUT)).isInstanceOf(IllegalStateException.class);
-            assertThatThrownBy(connection::close).isInstanceOf(IllegalStateException.class);
+            assertThatCode(() -> connection.logoff(ACTION_TIMEOUT)).isInstanceOf(IllegalStateException.class);
+            assertThatCode(connection::close).isInstanceOf(IllegalStateException.class);
             assertThat(exchange).isNotDone();
             localChannel.eventLoop().submit(() -> connection.send(request, exchange)).sync();
             assertThat(exchange).isCompletedExceptionally();
@@ -596,11 +696,24 @@ class AmiConnectionTest {
         open(AuthType.MD5, keepAliveInterval, keepAliveTimeout);
     }
 
+    private void openWithEvents(Set<EventMask> events) {
+        open(AuthType.MD5, events, KEEP_ALIVE_INTERVAL, KEEP_ALIVE_TIMEOUT);
+    }
+
     private void open(AuthType authType, Duration keepAliveInterval, Duration keepAliveTimeout) {
-        AmiSessionSettings settings = new AmiSessionSettings("pbx:5038", "admin", "secret", authType,
+        open(authType, EnumSet.of(ON), keepAliveInterval, keepAliveTimeout);
+    }
+
+    private void open(AuthType authType, Set<EventMask> events, Duration keepAliveInterval,
+            Duration keepAliveTimeout) {
+        AmiSessionSettings settings = new AmiSessionSettings("pbx:5038", "admin", "secret", authType, events,
                 keepAliveInterval, keepAliveTimeout);
-        connection = new AmiConnection(settings, encoder, new ActionIds(), listener);
+        connection = new AmiConnection(settings, encoder, actionIds(), listener::eventReceived, listener::closed);
         channel = new EmbeddedChannel(new AmiFrameDecoder(), connection);
+    }
+
+    private static ActionIds actionIds() {
+        return new ActionIds(ActionIds.LIBRARY_PREFIX);
     }
 
     private void logIn() {
@@ -647,11 +760,15 @@ class AmiConnectionTest {
         return new AmiFrame(frame.lines().toList()).actionId();
     }
 
-    private static final class RecordingListener implements AmiConnection.Listener {
+    private static final class RecordingListener {
+        private final List<ReceivedEvent> events = new ArrayList<>();
         private Throwable closedCause;
 
-        @Override
-        public void closed(AmiConnection connection, Throwable cause) {
+        void eventReceived(AmiConnection connection, ReceivedEvent event) {
+            events.add(event);
+        }
+
+        void closed(AmiConnection connection, Throwable cause) {
             closedCause = cause;
         }
     }

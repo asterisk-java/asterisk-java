@@ -27,13 +27,15 @@ import java.util.concurrent.CompletableFuture;
  * <p>
  * An action is complete when its whole exchange has come: the response and, for actions that Asterisk answers with
  * events (a list such as {@code CoreShowChannels}), all events with its {@code ActionID} up to the one that ends them.
- * These events are in {@link ManagerActionResponse#events()} and are not given to event subscribers. Asynchronous
- * events that an action causes later are not part of its exchange; the client does not wait for
- * {@code OriginateResponse} after {@code Originate} with {@code Async: true}.
+ * {@code Originate} with {@code Async: true} is complete with its {@code OriginateResponse}, when the event mask of the
+ * client lets call events through (it does by default); the user also needs {@code read} permission for
+ * {@code call} in {@code manager.conf}, or the exchange ends with a timeout. These events are in
+ * {@link ManagerActionResponse#events()} and are not given to event subscribers (see {@link AmiEvents}). Other
+ * events that an action causes later, e.g. {@code Hangup} of an originated call, are not part of its exchange.
  * <p>
- * An action without {@code ActionID} is sent with one given by the client ({@code asterisk-java-ami-1}, ...); an
- * action with one is sent with it. The action object is never changed, so it can be sent again, also from several
- * threads at once.
+ * An action without {@code ActionID} is sent with one given by the client ({@code asterisk-java-ami-3f9a1c0b-1},
+ * ..., with a random part of the client); an action with one is sent with it. The action object is never changed, so
+ * it can be sent again, also from several threads at once.
  * <p>
  * Actions are not queued: when the client is not {@link AmiConnectionState#CONNECTED} they fail at once with
  * {@link AmiNotConnectedException}, and an action that is pending when the connection is lost fails with
@@ -44,7 +46,9 @@ import java.util.concurrent.CompletableFuture;
  */
 public interface AmiActions {
     /**
-     * Sends the action and waits until its exchange is complete, at most the action timeout of the client.
+     * Sends the action and waits until its exchange is complete, at most the action timeout of the client. An
+     * {@code Originate} with {@code Async: true} that waits for its {@code OriginateResponse} may take its
+     * {@code Timeout} (30 seconds when not set, as in Asterisk) plus the action timeout.
      *
      * @see #send(ManagerAction, Duration)
      */
@@ -69,7 +73,7 @@ public interface AmiActions {
     <R extends ManagerActionResponse> R send(ManagerAction<R> action, Duration timeout);
 
     /**
-     * Sends the action without waiting, with the action timeout of the client.
+     * Sends the action without waiting, with the timeout of {@link #send(ManagerAction)}.
      *
      * @see #sendAsync(ManagerAction, Duration)
      */

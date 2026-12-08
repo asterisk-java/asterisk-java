@@ -17,6 +17,7 @@ package org.asteriskjava.ami.client.transport;
 
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.databind.AsteriskEncoder;
+import org.asteriskjava.ami.databind.utils.AsteriskBoolean;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
@@ -37,14 +38,16 @@ public final class ActionRequest {
     private final String actionId;
     private final byte[] encoded;
     private final ExchangeRules rules;
+    private final boolean eventFieldSet;
     private final @Nullable Duration timeout;
 
-    private ActionRequest(String name, String actionId, byte[] encoded, ExchangeRules rules,
+    private ActionRequest(String name, String actionId, byte[] encoded, ExchangeRules rules, boolean eventFieldSet,
             @Nullable Duration timeout) {
         this.name = name;
         this.actionId = actionId;
         this.encoded = encoded;
         this.rules = rules;
+        this.eventFieldSet = eventFieldSet;
         this.timeout = timeout;
     }
 
@@ -55,8 +58,11 @@ public final class ActionRequest {
      */
     public static ActionRequest of(ManagerAction<?> action, String actionId, AsteriskEncoder encoder,
             @Nullable Duration timeout) {
-        return new ActionRequest(action.getAction(), actionId, encoder.encode(action, actionId).getBytes(UTF_8),
-                ExchangeRules.of(action.getClass()), timeout);
+        String text = encoder.encode(action, actionId);
+        ExchangeRules rules = ExchangeRules.of(action.getClass());
+        String field = rules.field();
+        boolean eventFieldSet = field != null && AsteriskBoolean.toBoolean(fieldValue(text, field));
+        return new ActionRequest(action.getAction(), actionId, text.getBytes(UTF_8), rules, eventFieldSet, timeout);
     }
 
     /**
@@ -99,6 +105,15 @@ public final class ActionRequest {
         return rules;
     }
 
+    /**
+     * Whether events follow the response, see {@link ExchangeRules#followedByEvents(AmiFrame, boolean)}. The events
+     * that a field of the action turns on ({@code OriginateResponse} of {@code Originate} with {@code Async: true}) are
+     * broadcast as call events, so they are awaited only when the session receives call events.
+     */
+    boolean followedByEvents(AmiFrame response, boolean receivesCallEvents) {
+        return rules.followedByEvents(response, eventFieldSet && receivesCallEvents);
+    }
+
     @Nullable Duration timeout() {
         return timeout;
     }
@@ -106,5 +121,16 @@ public final class ActionRequest {
     @Override
     public String toString() {
         return describe(name, actionId);
+    }
+
+    private static @Nullable String fieldValue(String text, String field) {
+        String fieldLine = "\r\n" + field + ": ";
+        int lineStart = text.indexOf(fieldLine);
+        if (lineStart < 0) {
+            return null;
+        }
+        int valueStart = lineStart + fieldLine.length();
+        int valueEnd = text.indexOf('\r', valueStart);
+        return valueEnd < 0 ? text.substring(valueStart) : text.substring(valueStart, valueEnd);
     }
 }

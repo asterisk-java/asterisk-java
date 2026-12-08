@@ -32,7 +32,7 @@ import java.util.Map;
 
 import static java.time.temporal.ChronoUnit.MILLIS;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.asteriskjava.ami.databind.utils.BooleanFormat.ON_OFF;
 import static org.asteriskjava.ami.databind.utils.BooleanFormat.YES_NO;
 import static org.asteriskjava.ami.databind.AsteriskEncoderTest.SimpleBean.AuthType.MD5;
@@ -65,7 +65,7 @@ class AsteriskEncoderTest {
         bean.setActionId("id-1\r\nAction: Logoff");
 
         //when/then
-        assertThatThrownBy(() -> asteriskEncoder.encode(bean))
+        assertThatCode(() -> asteriskEncoder.encode(bean))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining("ActionID");
     }

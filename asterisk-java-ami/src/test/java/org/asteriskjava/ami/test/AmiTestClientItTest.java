@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatCode;
 
 /**
  * @author Piotr Olaszewski
@@ -51,7 +51,7 @@ class AmiTestClientItTest {
             client.login();
 
             //when/then
-            assertThatThrownBy(() -> client.awaitEvent("AsteriskJavaNoSuchEvent"))
+            assertThatCode(() -> client.awaitEvent("AsteriskJavaNoSuchEvent"))
                     .isInstanceOf(AssertionError.class)
                     .hasMessageContaining("Timed out after PT0.5S waiting for event AsteriskJavaNoSuchEvent")
                     .hasMessageContaining("Action: Login");
@@ -66,7 +66,7 @@ class AmiTestClientItTest {
             client.send(new LogoffAction());
 
             //when/then
-            assertThatThrownBy(() -> client.send(new PingAction()))
+            assertThatCode(() -> client.send(new PingAction()))
                     .isInstanceOf(AssertionError.class)
                     .hasMessageContaining("PingAction")
                     .hasMessageContaining("Response: Goodbye");

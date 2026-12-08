@@ -26,17 +26,22 @@ import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.time.Duration;
+import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
+import java.util.EnumSet;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 
 import static java.util.concurrent.TimeUnit.SECONDS;
+import static org.asteriskjava.ami.action.api.EventMask.CALL;
+import static org.asteriskjava.ami.action.api.EventMask.OFF;
+import static org.asteriskjava.ami.action.api.EventMask.ON;
 import static org.asteriskjava.ami.client.AmiConnectionState.CLOSED;
 import static org.asteriskjava.ami.client.AmiConnectionState.CLOSING;
 import static org.asteriskjava.ami.client.AmiConnectionState.CONNECTING;
 import static org.asteriskjava.ami.client.AmiConnectionState.DISCONNECTED;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatCode;
 
 /**
  * @author Piotr Olaszewski
@@ -45,10 +50,10 @@ class AmiClientTest {
     @Test
     void shouldRequireHostAndCredentials() {
         //when/then
-        assertThatThrownBy(() -> AmiClient.builder().credentials("admin", "secret").build())
+        assertThatCode(() -> AmiClient.builder().credentials("admin", "secret").build())
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessage("host is required");
-        assertThatThrownBy(() -> AmiClient.builder().host("pbx").build())
+        assertThatCode(() -> AmiClient.builder().host("pbx").build())
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessage("credentials are required");
     }
@@ -59,22 +64,41 @@ class AmiClientTest {
         AmiClient.Builder builder = AmiClient.builder();
 
         //when/then
-        assertThatThrownBy(() -> builder.port(0)).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> builder.connectTimeout(Duration.ZERO)).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> builder.actionTimeout(Duration.ofSeconds(-1)))
+        assertThatCode(() -> builder.port(0)).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> builder.connectTimeout(Duration.ZERO)).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> builder.actionTimeout(Duration.ofSeconds(-1)))
                 .isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> builder.keepAlive(Duration.ofSeconds(1), Duration.ofSeconds(-1)))
+        assertThatCode(() -> builder.keepAlive(Duration.ofSeconds(1), Duration.ofSeconds(-1)))
                 .isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> builder.reconnect(Duration.ofSeconds(10), Duration.ofSeconds(1)))
+        assertThatCode(() -> builder.reconnect(Duration.ofSeconds(10), Duration.ofSeconds(1)))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("maxDelay PT1S is shorter than initialDelay PT10S");
+        assertThatCode(builder::events)
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("events must not be empty");
+        assertThatCode(() -> builder.events(ON, CALL))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("ON and OFF cannot be combined with other masks, was [CALL, ON]");
+        assertThatCode(() -> builder.events(OFF, CALL)).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void shouldRequireHandlerInEventHandlers() {
+        //given
+        AmiEventHandlers.Builder builder = AmiEventHandlers.builder();
+
+        //when/then
+        assertThatCode(builder::build)
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessage("at least one handler is required");
     }
 
     @Test
     void shouldNotShowSecret() {
         //given
         AmiClientConfig config = new AmiClientConfig("pbx", 5038, "admin", "top-secret", AuthType.MD5,
-                Duration.ofSeconds(10), Duration.ofSeconds(10), null, null, null, null);
+                EnumSet.of(ON), ZoneOffset.UTC, Duration.ofSeconds(10), Duration.ofSeconds(10), null, null, null,
+                null);
 
         //when/then
         assertThat(config.toString()).contains("username=admin").doesNotContain("top-secret");
@@ -84,7 +108,7 @@ class AmiClientTest {
     void shouldRequireStartBeforeAwaitingConnection() {
         try (AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build()) {
             //when/then
-            assertThatThrownBy(() -> client.awaitConnected(Duration.ofSeconds(1)))
+            assertThatCode(() -> client.awaitConnected(Duration.ofSeconds(1)))
                     .isInstanceOf(IllegalStateException.class)
                     .hasMessageEndingWith("is not started");
         }
@@ -97,7 +121,7 @@ class AmiClientTest {
             CompletableFuture<PingActionResponse> async = client.sendAsync(new PingAction().setActionId("a-2"));
 
             //then
-            assertThatThrownBy(() -> client.send(new PingAction().setActionId("a-1")))
+            assertThatCode(() -> client.send(new PingAction().setActionId("a-1")))
                     .isInstanceOf(AmiNotConnectedException.class)
                     .hasMessage("Ping (ActionID a-1) was not sent, AmiClient[admin@localhost:5038, DISCONNECTED]");
             assertThat(async).failsWithin(Duration.ZERO)
@@ -127,7 +151,7 @@ class AmiClientTest {
             CompletableFuture<?> login = client.sendAsync(new LoginAction("admin", "secret"));
 
             //then
-            assertThatThrownBy(() -> client.send(new LogoffAction()))
+            assertThatCode(() -> client.send(new LogoffAction()))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessage("Logoff is sent by the client itself");
             assertThat(login).failsWithin(Duration.ZERO)
@@ -153,7 +177,7 @@ class AmiClientTest {
         stateRecorder.await(CLOSED);
         assertThat(stateRecorder.states()).containsExactly(CLOSING, CLOSED);
         assertThat(client.state()).isEqualTo(CLOSED);
-        assertThatThrownBy(client::start)
+        assertThatCode(client::start)
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageEndingWith("is closed");
     }
@@ -171,7 +195,7 @@ class AmiClientTest {
             client.start();
 
             //then
-            assertThatThrownBy(() -> client.awaitConnected(Duration.ofMillis(500)))
+            assertThatCode(() -> client.awaitConnected(Duration.ofMillis(500)))
                     .isInstanceOf(AmiConnectException.class)
                     .hasMessage("Not connected to localhost:%d within PT0.5S".formatted(port))
                     .cause()
@@ -196,7 +220,7 @@ class AmiClientTest {
             //then
             assertThat(stateRecorder.await(DISCONNECTED).cause()).isInstanceOf(AmiConnectException.class);
             assertThat(stateRecorder.states()).containsExactly(CONNECTING, DISCONNECTED);
-            assertThatThrownBy(() -> client.awaitConnected(Duration.ofSeconds(5)))
+            assertThatCode(() -> client.awaitConnected(Duration.ofSeconds(5)))
                     .isInstanceOf(AmiConnectException.class)
                     .hasMessage("Not connected to localhost:%d".formatted(port))
                     .cause()
@@ -211,13 +235,13 @@ class AmiClientTest {
         try (ServerSocket server = new ServerSocket(0);
              AmiClient client = AmiClient.builder().host("localhost").port(server.getLocalPort())
                      .credentials("admin", "secret").connectTimeout(Duration.ofMillis(300)).noReconnect().build()) {
-            var unused = CompletableFuture.runAsync(() -> accept(server, accepted));
+            CompletableFuture.runAsync(() -> accept(server, accepted));
 
             //when
             client.start();
 
             //then
-            assertThatThrownBy(() -> client.awaitConnected(Duration.ofSeconds(5)))
+            assertThatCode(() -> client.awaitConnected(Duration.ofSeconds(5)))
                     .isInstanceOf(AmiConnectException.class)
                     .cause()
                     .hasMessage("Could not connect to localhost:%d and log in within PT0.3S"
@@ -237,7 +261,7 @@ class AmiClientTest {
              AmiClient client = AmiClient.builder().host("localhost").port(server.getLocalPort())
                      .credentials("admin", "secret").connectTimeout(forever)
                      .reconnect(Duration.ofMillis(20), forever).build()) {
-            var unused = CompletableFuture.runAsync(() -> closeEach(server, attempts));
+            CompletableFuture.runAsync(() -> closeEach(server, attempts));
 
             //when
             client.start();

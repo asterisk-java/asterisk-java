@@ -44,7 +44,7 @@ import static org.asteriskjava.ami.action.api.response.ResponseType.ERROR;
 import static org.asteriskjava.ami.test.AmiTestClient.SECRET;
 import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 
 /**
@@ -126,7 +126,7 @@ class AmiClientActionsItTest {
         DbGetAction dbGet = new DbGetAction().setFamily("asterisk-java-it").setKey("no-such-key");
 
         //when/then
-        assertThatThrownBy(() -> client.send(dbGet))
+        assertThatCode(() -> client.send(dbGet))
                 .isInstanceOfSatisfying(AmiActionException.class, e -> {
                     assertThat(e.response().getResponse()).isEqualTo(ERROR);
                     assertThat(e.response().getMessage()).isEqualTo("Database entry not found");
@@ -141,7 +141,7 @@ class AmiClientActionsItTest {
         WaitEventAction waitEvent = new WaitEventAction().setTimeout(Duration.ofSeconds(2));
 
         //when/then
-        assertThatThrownBy(() -> client.send(waitEvent, Duration.ofMillis(300)))
+        assertThatCode(() -> client.send(waitEvent, Duration.ofMillis(300)))
                 .isInstanceOf(AmiTimeoutException.class)
                 .hasMessageStartingWith("No complete answer to WaitEvent (ActionID asterisk-java-ami-")
                 .hasMessageEndingWith("within PT0.3S")
@@ -186,7 +186,7 @@ class AmiClientActionsItTest {
                 .thenApply(response -> client.sendAsync(new PingAction()).join());
 
         //then
-        assertThatThrownBy(() -> nested.get(10, SECONDS))
+        assertThatCode(() -> nested.get(10, SECONDS))
                 .isInstanceOf(ExecutionException.class)
                 .hasCauseInstanceOf(IllegalStateException.class);
     }
@@ -246,7 +246,7 @@ class AmiClientActionsItTest {
         client.close();
 
         //when/then
-        assertThatThrownBy(() -> client.send(new PingAction()))
+        assertThatCode(() -> client.send(new PingAction()))
                 .isInstanceOf(AmiNotConnectedException.class)
                 .hasMessageEndingWith(", CLOSED]");
     }
