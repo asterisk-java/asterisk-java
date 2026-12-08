@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.databind.deserializer;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.BeanDescription;
 import tools.jackson.databind.DeserializationConfig;
@@ -31,6 +32,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
+import static java.util.Objects.requireNonNull;
+
 /**
  * Reads a comma-separated list of enum values, e.g. {@code Privilege: call,all}, into an {@link EnumSet}. Values are
  * matched with the {@link AsteriskName} of a constant (or its name), ignoring case. A value without a constant is read
@@ -45,13 +48,13 @@ public class AsteriskEnumSetDeserializer extends ValueDeserializer<Set<? extends
 
     private final Class<? extends Enum<?>> enumType;
     private final Map<String, Enum<?>> constants;
-    private final Enum<?> unknown;
+    private final @Nullable Enum<?> unknown;
 
     private AsteriskEnumSetDeserializer(Class<? extends Enum<?>> enumType) {
         this.enumType = enumType;
         this.constants = new HashMap<>();
         Enum<?> unknownConstant = null;
-        for (Enum<?> constant : enumType.getEnumConstants()) {
+        for (Enum<?> constant : requireNonNull(enumType.getEnumConstants())) {
             constants.put(wireName(constant).toLowerCase(Locale.ROOT), constant);
             if (constant.name().equals("UNKNOWN")) {
                 unknownConstant = constant;
@@ -62,7 +65,7 @@ public class AsteriskEnumSetDeserializer extends ValueDeserializer<Set<? extends
 
     @Override
     @SuppressWarnings({"unchecked", "rawtypes"})
-    public Set<? extends Enum<?>> deserialize(JsonParser p, DeserializationContext ctxt) {
+    public @Nullable Set<? extends Enum<?>> deserialize(JsonParser p, DeserializationContext ctxt) {
         String text = p.getValueAsString();
         if (text == null || text.isEmpty()) {
             return null;
@@ -105,7 +108,7 @@ public class AsteriskEnumSetDeserializer extends ValueDeserializer<Set<? extends
     public static class Lookup extends Deserializers.Base {
         @Override
         @SuppressWarnings("unchecked")
-        public ValueDeserializer<?> findCollectionDeserializer(CollectionType type, DeserializationConfig config,
+        public @Nullable ValueDeserializer<?> findCollectionDeserializer(CollectionType type, DeserializationConfig config,
                                                                BeanDescription.Supplier beanDescRef,
                                                                TypeDeserializer elementTypeDeserializer,
                                                                ValueDeserializer<?> elementDeserializer) {

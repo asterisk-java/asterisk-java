@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.PjsipShowRegistrationsOutboundAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -29,37 +30,37 @@ import java.time.Duration;
  * @since 4.0.0
  */
 public class OutboundRegistrationDetailEvent extends ManagerEvent {
-    private String objectType;
-    private String objectName;
-    private Integer maxRetries;
-    private String clientUri;
-    private String securityNegotiation;
-    private Boolean authRejectionPermanent;
-    private String serverUri;
+    private @Nullable String objectType;
+    private @Nullable String objectName;
+    private @Nullable Integer maxRetries;
+    private @Nullable String clientUri;
+    private @Nullable String securityNegotiation;
+    private @Nullable Boolean authRejectionPermanent;
+    private @Nullable String serverUri;
     @AsteriskDuration
-    private Duration maxRandomInitialDelay;
-    private Boolean supportPath;
+    private @Nullable Duration maxRandomInitialDelay;
+    private @Nullable Boolean supportPath;
     @AsteriskDuration
-    private Duration retryInterval;
-    private String contactHeaderParams;
+    private @Nullable Duration retryInterval;
+    private @Nullable String contactHeaderParams;
     @AsteriskDuration
-    private Duration expiration;
-    private String transport;
+    private @Nullable Duration expiration;
+    private @Nullable String transport;
     @AsteriskName("Line")
-    private Boolean lineParameter;
-    private String contactUser;
-    private String endpoint;
+    private @Nullable Boolean lineParameter;
+    private @Nullable String contactUser;
+    private @Nullable String endpoint;
     @AsteriskDuration
-    private Duration forbiddenRetryInterval;
-    private String outboundAuth;
-    private String outboundProxy;
+    private @Nullable Duration forbiddenRetryInterval;
+    private @Nullable String outboundAuth;
+    private @Nullable String outboundProxy;
     @AsteriskDuration
-    private Duration fatalRetryInterval;
-    private Boolean supportOutbound;
-    private RegistrationStatus status;
+    private @Nullable Duration fatalRetryInterval;
+    private @Nullable Boolean supportOutbound;
+    private @Nullable RegistrationStatus status;
     @AsteriskDuration
-    private Duration nextReg;
-    private String userAgent;
+    private @Nullable Duration nextReg;
+    private @Nullable String userAgent;
 
     public enum RegistrationStatus {
         @AsteriskName("Unregistered")
@@ -74,11 +75,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * The object's type.
      */
-    public String getObjectType() {
+    public @Nullable String getObjectType() {
         return objectType;
     }
 
-    public OutboundRegistrationDetailEvent setObjectType(String objectType) {
+    public OutboundRegistrationDetailEvent setObjectType(@Nullable String objectType) {
         this.objectType = objectType;
         return this;
     }
@@ -86,11 +87,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * The name of this object.
      */
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public OutboundRegistrationDetailEvent setObjectName(String objectName) {
+    public OutboundRegistrationDetailEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
@@ -98,11 +99,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Maximum number of registration attempts.
      */
-    public Integer getMaxRetries() {
+    public @Nullable Integer getMaxRetries() {
         return maxRetries;
     }
 
-    public OutboundRegistrationDetailEvent setMaxRetries(Integer maxRetries) {
+    public OutboundRegistrationDetailEvent setMaxRetries(@Nullable Integer maxRetries) {
         this.maxRetries = maxRetries;
         return this;
     }
@@ -110,11 +111,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Client SIP URI used when attemping outbound registration.
      */
-    public String getClientUri() {
+    public @Nullable String getClientUri() {
         return clientUri;
     }
 
-    public OutboundRegistrationDetailEvent setClientUri(String clientUri) {
+    public OutboundRegistrationDetailEvent setClientUri(@Nullable String clientUri) {
         this.clientUri = clientUri;
         return this;
     }
@@ -122,11 +123,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * The kind of security agreement negotiation to use.
      */
-    public String getSecurityNegotiation() {
+    public @Nullable String getSecurityNegotiation() {
         return securityNegotiation;
     }
 
-    public OutboundRegistrationDetailEvent setSecurityNegotiation(String securityNegotiation) {
+    public OutboundRegistrationDetailEvent setSecurityNegotiation(@Nullable String securityNegotiation) {
         this.securityNegotiation = securityNegotiation;
         return this;
     }
@@ -134,11 +135,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Determines whether failed authentication challenges are treated as permanent failures.
      */
-    public Boolean getAuthRejectionPermanent() {
+    public @Nullable Boolean getAuthRejectionPermanent() {
         return authRejectionPermanent;
     }
 
-    public OutboundRegistrationDetailEvent setAuthRejectionPermanent(Boolean authRejectionPermanent) {
+    public OutboundRegistrationDetailEvent setAuthRejectionPermanent(@Nullable Boolean authRejectionPermanent) {
         this.authRejectionPermanent = authRejectionPermanent;
         return this;
     }
@@ -146,11 +147,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * SIP URI of the server to register against.
      */
-    public String getServerUri() {
+    public @Nullable String getServerUri() {
         return serverUri;
     }
 
-    public OutboundRegistrationDetailEvent setServerUri(String serverUri) {
+    public OutboundRegistrationDetailEvent setServerUri(@Nullable String serverUri) {
         this.serverUri = serverUri;
         return this;
     }
@@ -158,11 +159,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Maximum interval in seconds for which an initial registration may be randomly delayed.
      */
-    public Duration getMaxRandomInitialDelay() {
+    public @Nullable Duration getMaxRandomInitialDelay() {
         return maxRandomInitialDelay;
     }
 
-    public OutboundRegistrationDetailEvent setMaxRandomInitialDelay(Duration maxRandomInitialDelay) {
+    public OutboundRegistrationDetailEvent setMaxRandomInitialDelay(@Nullable Duration maxRandomInitialDelay) {
         this.maxRandomInitialDelay = maxRandomInitialDelay;
         return this;
     }
@@ -170,11 +171,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Enables advertising SIP Path support for outbound REGISTER requests.
      */
-    public Boolean getSupportPath() {
+    public @Nullable Boolean getSupportPath() {
         return supportPath;
     }
 
-    public OutboundRegistrationDetailEvent setSupportPath(Boolean supportPath) {
+    public OutboundRegistrationDetailEvent setSupportPath(@Nullable Boolean supportPath) {
         this.supportPath = supportPath;
         return this;
     }
@@ -182,11 +183,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Interval in seconds between retries if outbound registration is unsuccessful.
      */
-    public Duration getRetryInterval() {
+    public @Nullable Duration getRetryInterval() {
         return retryInterval;
     }
 
-    public OutboundRegistrationDetailEvent setRetryInterval(Duration retryInterval) {
+    public OutboundRegistrationDetailEvent setRetryInterval(@Nullable Duration retryInterval) {
         this.retryInterval = retryInterval;
         return this;
     }
@@ -194,11 +195,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Header parameters to place in the Contact header.
      */
-    public String getContactHeaderParams() {
+    public @Nullable String getContactHeaderParams() {
         return contactHeaderParams;
     }
 
-    public OutboundRegistrationDetailEvent setContactHeaderParams(String contactHeaderParams) {
+    public OutboundRegistrationDetailEvent setContactHeaderParams(@Nullable String contactHeaderParams) {
         this.contactHeaderParams = contactHeaderParams;
         return this;
     }
@@ -206,11 +207,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Expiration time for registrations in seconds.
      */
-    public Duration getExpiration() {
+    public @Nullable Duration getExpiration() {
         return expiration;
     }
 
-    public OutboundRegistrationDetailEvent setExpiration(Duration expiration) {
+    public OutboundRegistrationDetailEvent setExpiration(@Nullable Duration expiration) {
         this.expiration = expiration;
         return this;
     }
@@ -218,11 +219,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Transport used for outbound authentication.
      */
-    public String getTransport() {
+    public @Nullable String getTransport() {
         return transport;
     }
 
-    public OutboundRegistrationDetailEvent setTransport(String transport) {
+    public OutboundRegistrationDetailEvent setTransport(@Nullable String transport) {
         this.transport = transport;
         return this;
     }
@@ -230,11 +231,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Whether to add a 'line' parameter to the Contact for inbound call matching.
      */
-    public Boolean getLineParameter() {
+    public @Nullable Boolean getLineParameter() {
         return lineParameter;
     }
 
-    public OutboundRegistrationDetailEvent setLineParameter(Boolean lineParameter) {
+    public OutboundRegistrationDetailEvent setLineParameter(@Nullable Boolean lineParameter) {
         this.lineParameter = lineParameter;
         return this;
     }
@@ -242,11 +243,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Contact User to use in request.
      */
-    public String getContactUser() {
+    public @Nullable String getContactUser() {
         return contactUser;
     }
 
-    public OutboundRegistrationDetailEvent setContactUser(String contactUser) {
+    public OutboundRegistrationDetailEvent setContactUser(@Nullable String contactUser) {
         this.contactUser = contactUser;
         return this;
     }
@@ -254,11 +255,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Endpoint to use for incoming related calls.
      */
-    public String getEndpoint() {
+    public @Nullable String getEndpoint() {
         return endpoint;
     }
 
-    public OutboundRegistrationDetailEvent setEndpoint(String endpoint) {
+    public OutboundRegistrationDetailEvent setEndpoint(@Nullable String endpoint) {
         this.endpoint = endpoint;
         return this;
     }
@@ -266,11 +267,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Interval used when receiving a 403 Forbidden response.
      */
-    public Duration getForbiddenRetryInterval() {
+    public @Nullable Duration getForbiddenRetryInterval() {
         return forbiddenRetryInterval;
     }
 
-    public OutboundRegistrationDetailEvent setForbiddenRetryInterval(Duration forbiddenRetryInterval) {
+    public OutboundRegistrationDetailEvent setForbiddenRetryInterval(@Nullable Duration forbiddenRetryInterval) {
         this.forbiddenRetryInterval = forbiddenRetryInterval;
         return this;
     }
@@ -278,11 +279,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Authentication object(s) to be used for outbound registrations.
      */
-    public String getOutboundAuth() {
+    public @Nullable String getOutboundAuth() {
         return outboundAuth;
     }
 
-    public OutboundRegistrationDetailEvent setOutboundAuth(String outboundAuth) {
+    public OutboundRegistrationDetailEvent setOutboundAuth(@Nullable String outboundAuth) {
         this.outboundAuth = outboundAuth;
         return this;
     }
@@ -290,11 +291,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Full SIP URI of the outbound proxy used to send registrations.
      */
-    public String getOutboundProxy() {
+    public @Nullable String getOutboundProxy() {
         return outboundProxy;
     }
 
-    public OutboundRegistrationDetailEvent setOutboundProxy(String outboundProxy) {
+    public OutboundRegistrationDetailEvent setOutboundProxy(@Nullable String outboundProxy) {
         this.outboundProxy = outboundProxy;
         return this;
     }
@@ -302,11 +303,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Interval used when receiving a Fatal response.
      */
-    public Duration getFatalRetryInterval() {
+    public @Nullable Duration getFatalRetryInterval() {
         return fatalRetryInterval;
     }
 
-    public OutboundRegistrationDetailEvent setFatalRetryInterval(Duration fatalRetryInterval) {
+    public OutboundRegistrationDetailEvent setFatalRetryInterval(@Nullable Duration fatalRetryInterval) {
         this.fatalRetryInterval = fatalRetryInterval;
         return this;
     }
@@ -314,11 +315,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Enables advertising SIP Outbound support (RFC5626) for outbound REGISTER requests.
      */
-    public Boolean getSupportOutbound() {
+    public @Nullable Boolean getSupportOutbound() {
         return supportOutbound;
     }
 
-    public OutboundRegistrationDetailEvent setSupportOutbound(Boolean supportOutbound) {
+    public OutboundRegistrationDetailEvent setSupportOutbound(@Nullable Boolean supportOutbound) {
         this.supportOutbound = supportOutbound;
         return this;
     }
@@ -326,11 +327,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * The current status of this registration.
      */
-    public RegistrationStatus getStatus() {
+    public @Nullable RegistrationStatus getStatus() {
         return status;
     }
 
-    public OutboundRegistrationDetailEvent setStatus(RegistrationStatus status) {
+    public OutboundRegistrationDetailEvent setStatus(@Nullable RegistrationStatus status) {
         this.status = status;
         return this;
     }
@@ -338,11 +339,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * The number of seconds until the next registration.
      */
-    public Duration getNextReg() {
+    public @Nullable Duration getNextReg() {
         return nextReg;
     }
 
-    public OutboundRegistrationDetailEvent setNextReg(Duration nextReg) {
+    public OutboundRegistrationDetailEvent setNextReg(@Nullable Duration nextReg) {
         this.nextReg = nextReg;
         return this;
     }
@@ -350,11 +351,11 @@ public class OutboundRegistrationDetailEvent extends ManagerEvent {
     /**
      * Overrides the User-Agent header that should be used for outbound REGISTER requests.
      */
-    public String getUserAgent() {
+    public @Nullable String getUserAgent() {
         return userAgent;
     }
 
-    public OutboundRegistrationDetailEvent setUserAgent(String userAgent) {
+    public OutboundRegistrationDetailEvent setUserAgent(@Nullable String userAgent) {
         this.userAgent = userAgent;
         return this;
     }

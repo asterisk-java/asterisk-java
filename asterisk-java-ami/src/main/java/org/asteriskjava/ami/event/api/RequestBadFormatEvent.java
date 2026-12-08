@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a request is received with bad formatting.
  * <p>
@@ -30,17 +32,17 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class RequestBadFormatEvent extends AbstractSecurityEvent {
-    private String requestType;
-    private String requestParams;
+    private @Nullable String requestType;
+    private @Nullable String requestParams;
 
     /**
      * The type of request attempted.
      */
-    public String getRequestType() {
+    public @Nullable String getRequestType() {
         return requestType;
     }
 
-    public RequestBadFormatEvent setRequestType(String requestType) {
+    public RequestBadFormatEvent setRequestType(@Nullable String requestType) {
         this.requestType = requestType;
         return this;
     }
@@ -48,11 +50,11 @@ public class RequestBadFormatEvent extends AbstractSecurityEvent {
     /**
      * Parameters provided to the rejected request.
      */
-    public String getRequestParams() {
+    public @Nullable String getRequestParams() {
         return requestParams;
     }
 
-    public RequestBadFormatEvent setRequestParams(String requestParams) {
+    public RequestBadFormatEvent setRequestParams(@Nullable String requestParams) {
         this.requestParams = requestParams;
         return this;
     }

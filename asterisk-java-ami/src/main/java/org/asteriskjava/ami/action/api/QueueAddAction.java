@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -39,18 +40,18 @@ import java.time.Duration;
  * @since 1.0.0
  */
 public class QueueAddAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String queue;
+    private @Nullable String queue;
     @AsteriskName("Interface")
-    private String iface;
-    private Integer penalty;
-    private Boolean paused;
+    private @Nullable String iface;
+    private @Nullable Integer penalty;
+    private @Nullable Boolean paused;
     @Since({"20.12.0", "22.2.0", "23.0.0", "24.0.0"})
-    private String reason;
-    private String memberName;
-    private String stateInterface;
+    private @Nullable String reason;
+    private @Nullable String memberName;
+    private @Nullable String stateInterface;
     @AsteriskName("Wrapuptime")
     @AsteriskDuration
-    private Duration wrapupTime;
+    private @Nullable Duration wrapupTime;
 
     @Override
     public String getAction() {
@@ -58,100 +59,100 @@ public class QueueAddAction extends AbstractManagerAction<DefaultActionResponse>
     }
 
     @Override
-    public QueueAddAction setActionId(String actionId) {
+    public QueueAddAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
     /**
      * Queue's name.
      */
-    public QueueAddAction setQueue(String queue) {
+    public QueueAddAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
 
-    public String getInterface() {
+    public @Nullable String getInterface() {
         return iface;
     }
 
     /**
      * The name of the interface (tech/name) to add to the queue.
      */
-    public QueueAddAction setInterface(String iface) {
+    public QueueAddAction setInterface(@Nullable String iface) {
         this.iface = iface;
         return this;
     }
 
-    public Integer getPenalty() {
+    public @Nullable Integer getPenalty() {
         return penalty;
     }
 
     /**
      * A penalty (number) to apply to this member.
      */
-    public QueueAddAction setPenalty(Integer penalty) {
+    public QueueAddAction setPenalty(@Nullable Integer penalty) {
         this.penalty = penalty;
         return this;
     }
 
-    public Boolean getPaused() {
+    public @Nullable Boolean getPaused() {
         return paused;
     }
 
     /**
      * To pause or not the member initially (true/false or 1/0).
      */
-    public QueueAddAction setPaused(Boolean paused) {
+    public QueueAddAction setPaused(@Nullable Boolean paused) {
         this.paused = paused;
         return this;
     }
 
-    public String getReason() {
+    public @Nullable String getReason() {
         return reason;
     }
 
     /**
      * Text description why the member is paused.
      */
-    public QueueAddAction setReason(String reason) {
+    public QueueAddAction setReason(@Nullable String reason) {
         this.reason = reason;
         return this;
     }
 
-    public String getMemberName() {
+    public @Nullable String getMemberName() {
         return memberName;
     }
 
     /**
      * Text alias for the interface.
      */
-    public QueueAddAction setMemberName(String memberName) {
+    public QueueAddAction setMemberName(@Nullable String memberName) {
         this.memberName = memberName;
         return this;
     }
 
-    public String getStateInterface() {
+    public @Nullable String getStateInterface() {
         return stateInterface;
     }
 
-    public QueueAddAction setStateInterface(String stateInterface) {
+    public QueueAddAction setStateInterface(@Nullable String stateInterface) {
         this.stateInterface = stateInterface;
         return this;
     }
 
-    public Duration getWrapupTime() {
+    public @Nullable Duration getWrapupTime() {
         return wrapupTime;
     }
 
     /**
      * Time a member waits after a call before it gets another one.
      */
-    public QueueAddAction setWrapupTime(Duration wrapupTime) {
+    public QueueAddAction setWrapupTime(@Nullable Duration wrapupTime) {
         this.wrapupTime = wrapupTime;
         return this;
     }

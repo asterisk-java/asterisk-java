@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -37,16 +38,16 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  */
 public class ChannelTalkingStopEvent extends AbstractChannelEvent {
     @AsteriskDuration(MILLIS)
-    private Duration duration;
+    private @Nullable Duration duration;
 
     /**
      * The length in time, in milliseconds, that talking was detected on the channel.
      */
-    public Duration getDuration() {
+    public @Nullable Duration getDuration() {
         return duration;
     }
 
-    public ChannelTalkingStopEvent setDuration(Duration duration) {
+    public ChannelTalkingStopEvent setDuration(@Nullable Duration duration) {
         this.duration = duration;
         return this;
     }

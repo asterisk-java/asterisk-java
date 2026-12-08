@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Bridge two channels already in the PBX.
@@ -34,9 +35,9 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class BridgeAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel1;
-    private String channel2;
-    private Tone tone;
+    private @Nullable String channel1;
+    private @Nullable String channel2;
+    private @Nullable Tone tone;
 
     public enum Tone {
         @AsteriskName("no")
@@ -55,43 +56,43 @@ public class BridgeAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public BridgeAction setActionId(String actionId) {
+    public BridgeAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel1() {
+    public @Nullable String getChannel1() {
         return channel1;
     }
 
     /**
      * Channel to Bridge to Channel2.
      */
-    public BridgeAction setChannel1(String channel1) {
+    public BridgeAction setChannel1(@Nullable String channel1) {
         this.channel1 = channel1;
         return this;
     }
 
-    public String getChannel2() {
+    public @Nullable String getChannel2() {
         return channel2;
     }
 
     /**
      * Channel to Bridge to Channel1.
      */
-    public BridgeAction setChannel2(String channel2) {
+    public BridgeAction setChannel2(@Nullable String channel2) {
         this.channel2 = channel2;
         return this;
     }
 
-    public Tone getTone() {
+    public @Nullable Tone getTone() {
         return tone;
     }
 
     /**
      * Play courtesy tone to Channel 2.
      */
-    public BridgeAction setTone(Tone tone) {
+    public BridgeAction setTone(@Nullable Tone tone) {
         this.tone = tone;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.action.api.SipPeerStatusAction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when the state of a peer changes.
@@ -35,22 +36,22 @@ import org.asteriskjava.ami.action.api.SipPeerStatusAction;
  * @since 1.0.0
  */
 public class PeerStatusEvent extends ManagerEvent {
-    private String channelType;
-    private String peer;
-    private String peerStatus;
-    private String cause;
-    private String address;
-    private Integer port;
-    private Integer time;
+    private @Nullable String channelType;
+    private @Nullable String peer;
+    private @Nullable String peerStatus;
+    private @Nullable String cause;
+    private @Nullable String address;
+    private @Nullable Integer port;
+    private @Nullable Integer time;
 
     /**
      * The channel technology of the peer.
      */
-    public String getChannelType() {
+    public @Nullable String getChannelType() {
         return channelType;
     }
 
-    public PeerStatusEvent setChannelType(String channelType) {
+    public PeerStatusEvent setChannelType(@Nullable String channelType) {
         this.channelType = channelType;
         return this;
     }
@@ -58,11 +59,11 @@ public class PeerStatusEvent extends ManagerEvent {
     /**
      * The name of the peer (including channel technology).
      */
-    public String getPeer() {
+    public @Nullable String getPeer() {
         return peer;
     }
 
-    public PeerStatusEvent setPeer(String peer) {
+    public PeerStatusEvent setPeer(@Nullable String peer) {
         this.peer = peer;
         return this;
     }
@@ -70,11 +71,11 @@ public class PeerStatusEvent extends ManagerEvent {
     /**
      * New status of the peer.
      */
-    public String getPeerStatus() {
+    public @Nullable String getPeerStatus() {
         return peerStatus;
     }
 
-    public PeerStatusEvent setPeerStatus(String peerStatus) {
+    public PeerStatusEvent setPeerStatus(@Nullable String peerStatus) {
         this.peerStatus = peerStatus;
         return this;
     }
@@ -82,11 +83,11 @@ public class PeerStatusEvent extends ManagerEvent {
     /**
      * The reason the status has changed.
      */
-    public String getCause() {
+    public @Nullable String getCause() {
         return cause;
     }
 
-    public PeerStatusEvent setCause(String cause) {
+    public PeerStatusEvent setCause(@Nullable String cause) {
         this.cause = cause;
         return this;
     }
@@ -94,11 +95,11 @@ public class PeerStatusEvent extends ManagerEvent {
     /**
      * New address of the peer.
      */
-    public String getAddress() {
+    public @Nullable String getAddress() {
         return address;
     }
 
-    public PeerStatusEvent setAddress(String address) {
+    public PeerStatusEvent setAddress(@Nullable String address) {
         this.address = address;
         return this;
     }
@@ -106,11 +107,11 @@ public class PeerStatusEvent extends ManagerEvent {
     /**
      * New port for the peer.
      */
-    public Integer getPort() {
+    public @Nullable Integer getPort() {
         return port;
     }
 
-    public PeerStatusEvent setPort(Integer port) {
+    public PeerStatusEvent setPort(@Nullable Integer port) {
         this.port = port;
         return this;
     }
@@ -118,11 +119,11 @@ public class PeerStatusEvent extends ManagerEvent {
     /**
      * Time it takes to reach the peer and receive a response.
      */
-    public Integer getTime() {
+    public @Nullable Integer getTime() {
         return time;
     }
 
-    public PeerStatusEvent setTime(Integer time) {
+    public PeerStatusEvent setTime(@Nullable Integer time) {
         this.time = time;
         return this;
     }

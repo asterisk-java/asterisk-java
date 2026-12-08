@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Expire (remove) an object from a sorcery memory cache.
@@ -36,8 +37,8 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class SorceryMemoryCacheExpireObjectAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String cache;
-    private String object;
+    private @Nullable String cache;
+    private @Nullable String object;
 
     @Override
     public String getAction() {
@@ -45,31 +46,31 @@ public class SorceryMemoryCacheExpireObjectAction extends AbstractManagerAction<
     }
 
     @Override
-    public SorceryMemoryCacheExpireObjectAction setActionId(String actionId) {
+    public SorceryMemoryCacheExpireObjectAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getCache() {
+    public @Nullable String getCache() {
         return cache;
     }
 
     /**
      * The name of the cache to expire the object from.
      */
-    public SorceryMemoryCacheExpireObjectAction setCache(String cache) {
+    public SorceryMemoryCacheExpireObjectAction setCache(@Nullable String cache) {
         this.cache = cache;
         return this;
     }
 
-    public String getObject() {
+    public @Nullable String getObject() {
         return object;
     }
 
     /**
      * The name of the object to expire.
      */
-    public SorceryMemoryCacheExpireObjectAction setObject(String object) {
+    public SorceryMemoryCacheExpireObjectAction setObject(@Nullable String object) {
         this.object = object;
         return this;
     }

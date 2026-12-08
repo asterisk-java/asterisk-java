@@ -18,6 +18,7 @@ package org.asteriskjava.ami.databind;
 import org.asteriskjava.ami.event.ManagerEventTypes;
 import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.ami.event.api.UnknownEvent;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.json.JsonMapper;
 
 import java.time.ZoneId;
@@ -80,7 +81,7 @@ public class AsteriskDecoder {
         return decode(toMap(source), target);
     }
 
-    public <T> T decode(Map<String, Object> source, Class<T> target) {
+    public <T> T decode(Map<String, ? extends @Nullable Object> source, Class<T> target) {
         return jsonMapper.convertValue(source, target);
     }
 
@@ -96,14 +97,14 @@ public class AsteriskDecoder {
         return decodeEvent(toMap(source));
     }
 
-    public ManagerEvent decodeEvent(Map<String, Object> source) {
+    public ManagerEvent decodeEvent(Map<String, ? extends @Nullable Object> source) {
         return decode(source, ManagerEventTypes.forName(eventName(source)));
     }
 
-    private static String eventName(Map<String, Object> source) {
+    private static @Nullable String eventName(Map<String, ? extends @Nullable Object> source) {
         Object value = source.get(EVENT);
         if (value == null) {
-            for (Map.Entry<String, Object> entry : source.entrySet()) {
+            for (Map.Entry<String, ? extends @Nullable Object> entry : source.entrySet()) {
                 if (entry.getKey().equalsIgnoreCase(EVENT)) {
                     value = entry.getValue();
                     break;
@@ -116,8 +117,8 @@ public class AsteriskDecoder {
         return value == null ? null : value.toString();
     }
 
-    public static Map<String, Object> toMap(String[] source) {
-        Map<String, Object> map = new LinkedHashMap<>();
+    public static Map<String, @Nullable Object> toMap(String[] source) {
+        Map<String, @Nullable Object> map = new LinkedHashMap<>();
         for (String rawLine : source) {
             String line = stripLineTerminators(rawLine);
             if (line.isBlank()) {
@@ -148,7 +149,7 @@ public class AsteriskDecoder {
                     //noinspection unchecked
                     list.add(value);
                 } else {
-                    List<Object> list = new ArrayList<>();
+                    List<@Nullable Object> list = new ArrayList<>();
                     list.add(currenValue);
                     list.add(value);
                     map.put(name, list);

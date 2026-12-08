@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Mute an audio stream.
@@ -37,9 +38,9 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class MuteAudioAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private Direction direction;
-    private Boolean state;
+    private @Nullable String channel;
+    private @Nullable Direction direction;
+    private @Nullable Boolean state;
 
     public enum Direction {
         @AsteriskName("in")
@@ -56,37 +57,37 @@ public class MuteAudioAction extends AbstractManagerAction<DefaultActionResponse
     }
 
     @Override
-    public MuteAudioAction setActionId(String actionId) {
+    public MuteAudioAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * The channel you want to mute.
      */
-    public MuteAudioAction setChannel(String channel) {
+    public MuteAudioAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public Direction getDirection() {
+    public @Nullable Direction getDirection() {
         return direction;
     }
 
-    public MuteAudioAction setDirection(Direction direction) {
+    public MuteAudioAction setDirection(@Nullable Direction direction) {
         this.direction = direction;
         return this;
     }
 
-    public Boolean getState() {
+    public @Nullable Boolean getState() {
         return state;
     }
 
-    public MuteAudioAction setState(Boolean state) {
+    public MuteAudioAction setState(@Nullable Boolean state) {
         this.state = state;
         return this;
     }

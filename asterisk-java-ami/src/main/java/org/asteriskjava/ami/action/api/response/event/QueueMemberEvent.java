@@ -20,6 +20,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.DeviceState;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -32,155 +33,155 @@ import java.time.Instant;
  * @since 4.0.0
  */
 public class QueueMemberEvent extends ManagerEvent {
-    private String queue;
-    private String name;
-    private String location;
-    private String stateInterface;
-    private String membership;
-    private Integer penalty;
-    private Integer callsTaken;
-    private Instant lastCall;
-    private Instant lastPause;
-    private Instant loginTime;
-    private Boolean inCall;
-    private DeviceState status;
-    private Boolean paused;
-    private String pausedReason;
+    private @Nullable String queue;
+    private @Nullable String name;
+    private @Nullable String location;
+    private @Nullable String stateInterface;
+    private @Nullable String membership;
+    private @Nullable Integer penalty;
+    private @Nullable Integer callsTaken;
+    private @Nullable Instant lastCall;
+    private @Nullable Instant lastPause;
+    private @Nullable Instant loginTime;
+    private @Nullable Boolean inCall;
+    private @Nullable DeviceState status;
+    private @Nullable Boolean paused;
+    private @Nullable String pausedReason;
     @AsteriskName("Wrapuptime")
     @AsteriskDuration
-    private Duration wrapupTime;
+    private @Nullable Duration wrapupTime;
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
-    public QueueMemberEvent setQueue(String queue) {
+    public QueueMemberEvent setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
 
-    public String getName() {
+    public @Nullable String getName() {
         return name;
     }
 
-    public QueueMemberEvent setName(String name) {
+    public QueueMemberEvent setName(@Nullable String name) {
         this.name = name;
         return this;
     }
 
-    public String getLocation() {
+    public @Nullable String getLocation() {
         return location;
     }
 
-    public QueueMemberEvent setLocation(String location) {
+    public QueueMemberEvent setLocation(@Nullable String location) {
         this.location = location;
         return this;
     }
 
-    public String getStateInterface() {
+    public @Nullable String getStateInterface() {
         return stateInterface;
     }
 
-    public QueueMemberEvent setStateInterface(String stateInterface) {
+    public QueueMemberEvent setStateInterface(@Nullable String stateInterface) {
         this.stateInterface = stateInterface;
         return this;
     }
 
-    public String getMembership() {
+    public @Nullable String getMembership() {
         return membership;
     }
 
-    public QueueMemberEvent setMembership(String membership) {
+    public QueueMemberEvent setMembership(@Nullable String membership) {
         this.membership = membership;
         return this;
     }
 
-    public Integer getPenalty() {
+    public @Nullable Integer getPenalty() {
         return penalty;
     }
 
-    public QueueMemberEvent setPenalty(Integer penalty) {
+    public QueueMemberEvent setPenalty(@Nullable Integer penalty) {
         this.penalty = penalty;
         return this;
     }
 
-    public Integer getCallsTaken() {
+    public @Nullable Integer getCallsTaken() {
         return callsTaken;
     }
 
-    public QueueMemberEvent setCallsTaken(Integer callsTaken) {
+    public QueueMemberEvent setCallsTaken(@Nullable Integer callsTaken) {
         this.callsTaken = callsTaken;
         return this;
     }
 
-    public Instant getLastCall() {
+    public @Nullable Instant getLastCall() {
         return lastCall;
     }
 
-    public QueueMemberEvent setLastCall(Instant lastCall) {
+    public QueueMemberEvent setLastCall(@Nullable Instant lastCall) {
         this.lastCall = lastCall;
         return this;
     }
 
-    public Instant getLastPause() {
+    public @Nullable Instant getLastPause() {
         return lastPause;
     }
 
-    public QueueMemberEvent setLastPause(Instant lastPause) {
+    public QueueMemberEvent setLastPause(@Nullable Instant lastPause) {
         this.lastPause = lastPause;
         return this;
     }
 
-    public Instant getLoginTime() {
+    public @Nullable Instant getLoginTime() {
         return loginTime;
     }
 
-    public QueueMemberEvent setLoginTime(Instant loginTime) {
+    public QueueMemberEvent setLoginTime(@Nullable Instant loginTime) {
         this.loginTime = loginTime;
         return this;
     }
 
-    public Boolean getInCall() {
+    public @Nullable Boolean getInCall() {
         return inCall;
     }
 
-    public QueueMemberEvent setInCall(Boolean inCall) {
+    public QueueMemberEvent setInCall(@Nullable Boolean inCall) {
         this.inCall = inCall;
         return this;
     }
 
-    public DeviceState getStatus() {
+    public @Nullable DeviceState getStatus() {
         return status;
     }
 
-    public QueueMemberEvent setStatus(DeviceState status) {
+    public QueueMemberEvent setStatus(@Nullable DeviceState status) {
         this.status = status;
         return this;
     }
 
-    public Boolean getPaused() {
+    public @Nullable Boolean getPaused() {
         return paused;
     }
 
-    public QueueMemberEvent setPaused(Boolean paused) {
+    public QueueMemberEvent setPaused(@Nullable Boolean paused) {
         this.paused = paused;
         return this;
     }
 
-    public String getPausedReason() {
+    public @Nullable String getPausedReason() {
         return pausedReason;
     }
 
-    public QueueMemberEvent setPausedReason(String pausedReason) {
+    public QueueMemberEvent setPausedReason(@Nullable String pausedReason) {
         this.pausedReason = pausedReason;
         return this;
     }
 
-    public Duration getWrapupTime() {
+    public @Nullable Duration getWrapupTime() {
         return wrapupTime;
     }
 
-    public QueueMemberEvent setWrapupTime(Duration wrapupTime) {
+    public QueueMemberEvent setWrapupTime(@Nullable Duration wrapupTime) {
         this.wrapupTime = wrapupTime;
         return this;
     }

@@ -17,6 +17,7 @@ package org.asteriskjava.ami.client;
 
 import org.asteriskjava.ami.action.api.AuthType;
 import org.asteriskjava.ami.client.transport.AmiSessionSettings;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -33,22 +34,14 @@ record AmiClientConfig(
         int port,
         String username,
         String secret,
-        AuthType authType,
+        @Nullable AuthType authType,
         Duration connectTimeout,
         Duration actionTimeout,
-        Duration keepAliveInterval,
-        Duration keepAliveTimeout,
-        Duration reconnectInitialDelay,
-        Duration reconnectMaxDelay
+        @Nullable Duration keepAliveInterval,
+        @Nullable Duration keepAliveTimeout,
+        @Nullable Duration reconnectInitialDelay,
+        @Nullable Duration reconnectMaxDelay
 ) {
-    boolean keepAlive() {
-        return keepAliveInterval != null;
-    }
-
-    boolean reconnect() {
-        return reconnectInitialDelay != null;
-    }
-
     String address() {
         return "%s:%d".formatted(host, port);
     }

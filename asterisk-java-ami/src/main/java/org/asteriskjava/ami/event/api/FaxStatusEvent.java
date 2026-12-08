@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised periodically during a fax transmission.
@@ -34,11 +35,11 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @AsteriskName("FAXStatus")
 public class FaxStatusEvent extends AbstractChannelEvent {
-    private Operation operation;
-    private String status;
+    private @Nullable Operation operation;
+    private @Nullable String status;
     @AsteriskName("LocalStationID")
-    private String localStationId;
-    private String fileName;
+    private @Nullable String localStationId;
+    private @Nullable String fileName;
 
     public enum Operation {
         @AsteriskName("gateway")
@@ -50,11 +51,11 @@ public class FaxStatusEvent extends AbstractChannelEvent {
         UNKNOWN,
     }
 
-    public Operation getOperation() {
+    public @Nullable Operation getOperation() {
         return operation;
     }
 
-    public FaxStatusEvent setOperation(Operation operation) {
+    public FaxStatusEvent setOperation(@Nullable Operation operation) {
         this.operation = operation;
         return this;
     }
@@ -62,11 +63,11 @@ public class FaxStatusEvent extends AbstractChannelEvent {
     /**
      * A text message describing the current status of the fax.
      */
-    public String getStatus() {
+    public @Nullable String getStatus() {
         return status;
     }
 
-    public FaxStatusEvent setStatus(String status) {
+    public FaxStatusEvent setStatus(@Nullable String status) {
         this.status = status;
         return this;
     }
@@ -74,11 +75,11 @@ public class FaxStatusEvent extends AbstractChannelEvent {
     /**
      * The value of the LOCALSTATIONID channel variable.
      */
-    public String getLocalStationId() {
+    public @Nullable String getLocalStationId() {
         return localStationId;
     }
 
-    public FaxStatusEvent setLocalStationId(String localStationId) {
+    public FaxStatusEvent setLocalStationId(@Nullable String localStationId) {
         this.localStationId = localStationId;
         return this;
     }
@@ -86,11 +87,11 @@ public class FaxStatusEvent extends AbstractChannelEvent {
     /**
      * The files being affected by the fax operation.
      */
-    public String getFileName() {
+    public @Nullable String getFileName() {
         return fileName;
     }
 
-    public FaxStatusEvent setFileName(String fileName) {
+    public FaxStatusEvent setFileName(@Nullable String fileName) {
         this.fileName = fileName;
         return this;
     }

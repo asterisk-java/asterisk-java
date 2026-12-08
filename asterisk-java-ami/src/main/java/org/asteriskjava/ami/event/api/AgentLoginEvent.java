@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when an Agent has logged in.
  * <p>
@@ -31,16 +33,16 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class AgentLoginEvent extends AbstractChannelEvent {
-    private String agent;
+    private @Nullable String agent;
 
     /**
      * Agent ID of the agent.
      */
-    public String getAgent() {
+    public @Nullable String getAgent() {
         return agent;
     }
 
-    public AgentLoginEvent setAgent(String agent) {
+    public AgentLoginEvent setAgent(@Nullable String agent) {
         this.agent = agent;
         return this;
     }

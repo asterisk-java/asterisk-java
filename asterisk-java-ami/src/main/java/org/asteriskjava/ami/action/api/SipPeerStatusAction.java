@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.SipPeerStatusCompleteEvent;
 import org.asteriskjava.ami.event.api.PeerStatusEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show the status of one or all of the sip peers.
@@ -41,7 +42,7 @@ import org.asteriskjava.core.annotation.Since;
         @GeneratedEvents.Event(value = SipPeerStatusCompleteEvent.class, complete = true)
 })
 public class SipPeerStatusAction extends AbstractManagerAction<EventListActionResponse> {
-    private String peer;
+    private @Nullable String peer;
 
     @Override
     public String getAction() {
@@ -49,19 +50,19 @@ public class SipPeerStatusAction extends AbstractManagerAction<EventListActionRe
     }
 
     @Override
-    public SipPeerStatusAction setActionId(String actionId) {
+    public SipPeerStatusAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getPeer() {
+    public @Nullable String getPeer() {
         return peer;
     }
 
     /**
      * The peer name you want to check.
      */
-    public SipPeerStatusAction setPeer(String peer) {
+    public SipPeerStatusAction setPeer(@Nullable String peer) {
         this.peer = peer;
         return this;
     }

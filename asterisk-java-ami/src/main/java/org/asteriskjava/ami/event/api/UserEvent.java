@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A user defined event raised from the dialplan.
@@ -38,16 +39,16 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @AsteriskName("UserEvent")
 public class UserEvent extends AbstractChannelEvent {
-    private String userEvent;
+    private @Nullable String userEvent;
 
     /**
      * The event name, as specified in the dialplan.
      */
-    public String getUserEvent() {
+    public @Nullable String getUserEvent() {
         return userEvent;
     }
 
-    public UserEvent setUserEvent(String userEvent) {
+    public UserEvent setUserEvent(@Nullable String userEvent) {
         this.userEvent = userEvent;
         return this;
     }

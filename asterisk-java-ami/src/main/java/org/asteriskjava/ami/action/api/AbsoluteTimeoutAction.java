@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -38,9 +39,9 @@ import java.time.Duration;
  * @since 1.0.0
  */
 public class AbsoluteTimeoutAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
+    private @Nullable String channel;
     @AsteriskDuration
-    private Duration timeout;
+    private @Nullable Duration timeout;
 
     @Override
     public String getAction() {
@@ -48,31 +49,31 @@ public class AbsoluteTimeoutAction extends AbstractManagerAction<DefaultActionRe
     }
 
     @Override
-    public AbsoluteTimeoutAction setActionId(String actionId) {
+    public AbsoluteTimeoutAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel name to hangup.
      */
-    public AbsoluteTimeoutAction setChannel(String channel) {
+    public AbsoluteTimeoutAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public Duration getTimeout() {
+    public @Nullable Duration getTimeout() {
         return timeout;
     }
 
     /**
      * Maximum duration of the call (sec).
      */
-    public AbsoluteTimeoutAction setTimeout(Duration timeout) {
+    public AbsoluteTimeoutAction setTimeout(@Nullable Duration timeout) {
         this.timeout = timeout;
         return this;
     }

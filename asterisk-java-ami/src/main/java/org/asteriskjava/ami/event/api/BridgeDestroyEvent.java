@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a bridge is destroyed.
@@ -33,23 +34,23 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class BridgeDestroyEvent extends ManagerEvent {
     @AsteriskName("BridgeUniqueid")
-    private String bridgeUniqueId;
-    private String bridgeType;
-    private String bridgeTechnology;
-    private String bridgeCreator;
-    private String bridgeName;
-    private Integer bridgeNumChannels;
-    private String bridgeVideoSourceMode;
-    private String bridgeVideoSource;
+    private @Nullable String bridgeUniqueId;
+    private @Nullable String bridgeType;
+    private @Nullable String bridgeTechnology;
+    private @Nullable String bridgeCreator;
+    private @Nullable String bridgeName;
+    private @Nullable Integer bridgeNumChannels;
+    private @Nullable String bridgeVideoSourceMode;
+    private @Nullable String bridgeVideoSource;
 
     /**
      * Unique id of the bridge.
      */
-    public String getBridgeUniqueId() {
+    public @Nullable String getBridgeUniqueId() {
         return bridgeUniqueId;
     }
 
-    public BridgeDestroyEvent setBridgeUniqueId(String bridgeUniqueId) {
+    public BridgeDestroyEvent setBridgeUniqueId(@Nullable String bridgeUniqueId) {
         this.bridgeUniqueId = bridgeUniqueId;
         return this;
     }
@@ -57,11 +58,11 @@ public class BridgeDestroyEvent extends ManagerEvent {
     /**
      * Type of the bridge, e.g. {@code basic}.
      */
-    public String getBridgeType() {
+    public @Nullable String getBridgeType() {
         return bridgeType;
     }
 
-    public BridgeDestroyEvent setBridgeType(String bridgeType) {
+    public BridgeDestroyEvent setBridgeType(@Nullable String bridgeType) {
         this.bridgeType = bridgeType;
         return this;
     }
@@ -69,11 +70,11 @@ public class BridgeDestroyEvent extends ManagerEvent {
     /**
      * Technology of the bridge, e.g. {@code simple_bridge}.
      */
-    public String getBridgeTechnology() {
+    public @Nullable String getBridgeTechnology() {
         return bridgeTechnology;
     }
 
-    public BridgeDestroyEvent setBridgeTechnology(String bridgeTechnology) {
+    public BridgeDestroyEvent setBridgeTechnology(@Nullable String bridgeTechnology) {
         this.bridgeTechnology = bridgeTechnology;
         return this;
     }
@@ -81,11 +82,11 @@ public class BridgeDestroyEvent extends ManagerEvent {
     /**
      * Creator of the bridge, {@code <unknown>} when not set.
      */
-    public String getBridgeCreator() {
+    public @Nullable String getBridgeCreator() {
         return bridgeCreator;
     }
 
-    public BridgeDestroyEvent setBridgeCreator(String bridgeCreator) {
+    public BridgeDestroyEvent setBridgeCreator(@Nullable String bridgeCreator) {
         this.bridgeCreator = bridgeCreator;
         return this;
     }
@@ -93,11 +94,11 @@ public class BridgeDestroyEvent extends ManagerEvent {
     /**
      * Name of the bridge, {@code <unknown>} when not set.
      */
-    public String getBridgeName() {
+    public @Nullable String getBridgeName() {
         return bridgeName;
     }
 
-    public BridgeDestroyEvent setBridgeName(String bridgeName) {
+    public BridgeDestroyEvent setBridgeName(@Nullable String bridgeName) {
         this.bridgeName = bridgeName;
         return this;
     }
@@ -105,11 +106,11 @@ public class BridgeDestroyEvent extends ManagerEvent {
     /**
      * Number of channels in the bridge.
      */
-    public Integer getBridgeNumChannels() {
+    public @Nullable Integer getBridgeNumChannels() {
         return bridgeNumChannels;
     }
 
-    public BridgeDestroyEvent setBridgeNumChannels(Integer bridgeNumChannels) {
+    public BridgeDestroyEvent setBridgeNumChannels(@Nullable Integer bridgeNumChannels) {
         this.bridgeNumChannels = bridgeNumChannels;
         return this;
     }
@@ -117,11 +118,11 @@ public class BridgeDestroyEvent extends ManagerEvent {
     /**
      * Video source mode of the bridge: {@code none}, {@code talker}, {@code single} or {@code sfu}.
      */
-    public String getBridgeVideoSourceMode() {
+    public @Nullable String getBridgeVideoSourceMode() {
         return bridgeVideoSourceMode;
     }
 
-    public BridgeDestroyEvent setBridgeVideoSourceMode(String bridgeVideoSourceMode) {
+    public BridgeDestroyEvent setBridgeVideoSourceMode(@Nullable String bridgeVideoSourceMode) {
         this.bridgeVideoSourceMode = bridgeVideoSourceMode;
         return this;
     }
@@ -129,11 +130,11 @@ public class BridgeDestroyEvent extends ManagerEvent {
     /**
      * Unique id of the channel that is the video source of the bridge, present in a video mode with a source.
      */
-    public String getBridgeVideoSource() {
+    public @Nullable String getBridgeVideoSource() {
         return bridgeVideoSource;
     }
 
-    public BridgeDestroyEvent setBridgeVideoSource(String bridgeVideoSource) {
+    public BridgeDestroyEvent setBridgeVideoSource(@Nullable String bridgeVideoSource) {
         this.bridgeVideoSource = bridgeVideoSource;
         return this;
     }

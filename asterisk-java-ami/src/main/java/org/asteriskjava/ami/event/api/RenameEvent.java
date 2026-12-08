@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when the name of a channel is changed.
@@ -34,35 +35,35 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class RenameEvent extends ManagerEvent {
-    private String channel;
+    private @Nullable String channel;
     @AsteriskName("Newname")
-    private String newName;
+    private @Nullable String newName;
     @AsteriskName("Uniqueid")
-    private String uniqueId;
+    private @Nullable String uniqueId;
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
-    public RenameEvent setChannel(String channel) {
+    public RenameEvent setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getNewName() {
+    public @Nullable String getNewName() {
         return newName;
     }
 
-    public RenameEvent setNewName(String newName) {
+    public RenameEvent setNewName(@Nullable String newName) {
         this.newName = newName;
         return this;
     }
 
-    public String getUniqueId() {
+    public @Nullable String getUniqueId() {
         return uniqueId;
     }
 
-    public RenameEvent setUniqueId(String uniqueId) {
+    public RenameEvent setUniqueId(@Nullable String uniqueId) {
         this.uniqueId = uniqueId;
         return this;
     }

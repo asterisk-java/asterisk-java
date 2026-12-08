@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.QueueRuleActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Queue Rules.
@@ -35,7 +36,7 @@ import org.asteriskjava.ami.action.api.response.QueueRuleActionResponse;
  * @since 4.0.0
  */
 public class QueueRuleAction extends AbstractManagerAction<QueueRuleActionResponse> {
-    private String rule;
+    private @Nullable String rule;
 
     @Override
     public String getAction() {
@@ -43,19 +44,19 @@ public class QueueRuleAction extends AbstractManagerAction<QueueRuleActionRespon
     }
 
     @Override
-    public QueueRuleAction setActionId(String actionId) {
+    public QueueRuleAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getRule() {
+    public @Nullable String getRule() {
         return rule;
     }
 
     /**
      * The name of the rule in queuerules.conf whose contents to list.
      */
-    public QueueRuleAction setRule(String rule) {
+    public QueueRuleAction setRule(@Nullable String rule) {
         this.rule = rule;
         return this;
     }

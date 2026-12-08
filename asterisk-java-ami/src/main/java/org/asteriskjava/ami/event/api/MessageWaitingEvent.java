@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when the state of messages in a voicemail mailbox has changed or when a channel has finished interacting with
@@ -34,21 +35,21 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class MessageWaitingEvent extends AbstractChannelEvent {
-    private String mailbox;
-    private Boolean waiting;
+    private @Nullable String mailbox;
+    private @Nullable Boolean waiting;
     @AsteriskName("New")
-    private Integer newMessages;
+    private @Nullable Integer newMessages;
     @AsteriskName("Old")
-    private Integer oldMessages;
+    private @Nullable Integer oldMessages;
 
     /**
      * The mailbox with the new message, specified as mailbox{@literal @}context.
      */
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
-    public MessageWaitingEvent setMailbox(String mailbox) {
+    public MessageWaitingEvent setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }
@@ -56,11 +57,11 @@ public class MessageWaitingEvent extends AbstractChannelEvent {
     /**
      * Whether or not the mailbox has messages waiting for it.
      */
-    public Boolean getWaiting() {
+    public @Nullable Boolean getWaiting() {
         return waiting;
     }
 
-    public MessageWaitingEvent setWaiting(Boolean waiting) {
+    public MessageWaitingEvent setWaiting(@Nullable Boolean waiting) {
         this.waiting = waiting;
         return this;
     }
@@ -68,11 +69,11 @@ public class MessageWaitingEvent extends AbstractChannelEvent {
     /**
      * The number of new messages.
      */
-    public Integer getNewMessages() {
+    public @Nullable Integer getNewMessages() {
         return newMessages;
     }
 
-    public MessageWaitingEvent setNewMessages(Integer newMessages) {
+    public MessageWaitingEvent setNewMessages(@Nullable Integer newMessages) {
         this.newMessages = newMessages;
         return this;
     }
@@ -80,11 +81,11 @@ public class MessageWaitingEvent extends AbstractChannelEvent {
     /**
      * The number of old messages.
      */
-    public Integer getOldMessages() {
+    public @Nullable Integer getOldMessages() {
         return oldMessages;
     }
 
-    public MessageWaitingEvent setOldMessages(Integer oldMessages) {
+    public MessageWaitingEvent setOldMessages(@Nullable Integer oldMessages) {
         this.oldMessages = oldMessages;
         return this;
     }

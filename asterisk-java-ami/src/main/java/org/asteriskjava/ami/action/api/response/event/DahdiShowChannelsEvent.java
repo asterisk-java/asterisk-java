@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.DahdiShowChannelsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code DAHDIShowChannels}, sent in response to {@link DahdiShowChannelsAction}.
@@ -29,105 +30,105 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
 @AsteriskName("DAHDIShowChannels")
 public class DahdiShowChannelsEvent extends ManagerEvent {
     @AsteriskName("DAHDIChannel")
-    private Integer dahdiChannel;
-    private String channel;
+    private @Nullable Integer dahdiChannel;
+    private @Nullable String channel;
     @AsteriskName("Uniqueid")
-    private String uniqueId;
-    private String accountCode;
-    private String signalling;
-    private Integer signallingCode;
-    private String context;
+    private @Nullable String uniqueId;
+    private @Nullable String accountCode;
+    private @Nullable String signalling;
+    private @Nullable Integer signallingCode;
+    private @Nullable String context;
     @AsteriskName("DND")
-    private Boolean dnd;
-    private String alarm;
-    private String description;
+    private @Nullable Boolean dnd;
+    private @Nullable String alarm;
+    private @Nullable String description;
 
-    public Integer getDahdiChannel() {
+    public @Nullable Integer getDahdiChannel() {
         return dahdiChannel;
     }
 
-    public DahdiShowChannelsEvent setDahdiChannel(Integer dahdiChannel) {
+    public DahdiShowChannelsEvent setDahdiChannel(@Nullable Integer dahdiChannel) {
         this.dahdiChannel = dahdiChannel;
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
-    public DahdiShowChannelsEvent setChannel(String channel) {
+    public DahdiShowChannelsEvent setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getUniqueId() {
+    public @Nullable String getUniqueId() {
         return uniqueId;
     }
 
-    public DahdiShowChannelsEvent setUniqueId(String uniqueId) {
+    public DahdiShowChannelsEvent setUniqueId(@Nullable String uniqueId) {
         this.uniqueId = uniqueId;
         return this;
     }
 
-    public String getAccountCode() {
+    public @Nullable String getAccountCode() {
         return accountCode;
     }
 
-    public DahdiShowChannelsEvent setAccountCode(String accountCode) {
+    public DahdiShowChannelsEvent setAccountCode(@Nullable String accountCode) {
         this.accountCode = accountCode;
         return this;
     }
 
-    public String getSignalling() {
+    public @Nullable String getSignalling() {
         return signalling;
     }
 
-    public DahdiShowChannelsEvent setSignalling(String signalling) {
+    public DahdiShowChannelsEvent setSignalling(@Nullable String signalling) {
         this.signalling = signalling;
         return this;
     }
 
-    public Integer getSignallingCode() {
+    public @Nullable Integer getSignallingCode() {
         return signallingCode;
     }
 
-    public DahdiShowChannelsEvent setSignallingCode(Integer signallingCode) {
+    public DahdiShowChannelsEvent setSignallingCode(@Nullable Integer signallingCode) {
         this.signallingCode = signallingCode;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public DahdiShowChannelsEvent setContext(String context) {
+    public DahdiShowChannelsEvent setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public Boolean getDnd() {
+    public @Nullable Boolean getDnd() {
         return dnd;
     }
 
-    public DahdiShowChannelsEvent setDnd(Boolean dnd) {
+    public DahdiShowChannelsEvent setDnd(@Nullable Boolean dnd) {
         this.dnd = dnd;
         return this;
     }
 
-    public String getAlarm() {
+    public @Nullable String getAlarm() {
         return alarm;
     }
 
-    public DahdiShowChannelsEvent setAlarm(String alarm) {
+    public DahdiShowChannelsEvent setAlarm(@Nullable String alarm) {
         this.alarm = alarm;
         return this;
     }
 
-    public String getDescription() {
+    public @Nullable String getDescription() {
         return description;
     }
 
-    public DahdiShowChannelsEvent setDescription(String description) {
+    public DahdiShowChannelsEvent setDescription(@Nullable String description) {
         this.description = description;
         return this;
     }

@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a caller joins a Queue.
  * <p>
@@ -31,18 +33,18 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class QueueCallerJoinEvent extends AbstractChannelEvent {
-    private String queue;
-    private Integer position;
-    private Integer count;
+    private @Nullable String queue;
+    private @Nullable Integer position;
+    private @Nullable Integer count;
 
     /**
      * The name of the queue.
      */
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
-    public QueueCallerJoinEvent setQueue(String queue) {
+    public QueueCallerJoinEvent setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
@@ -50,11 +52,11 @@ public class QueueCallerJoinEvent extends AbstractChannelEvent {
     /**
      * This channel's current position in the queue.
      */
-    public Integer getPosition() {
+    public @Nullable Integer getPosition() {
         return position;
     }
 
-    public QueueCallerJoinEvent setPosition(Integer position) {
+    public QueueCallerJoinEvent setPosition(@Nullable Integer position) {
         this.position = position;
         return this;
     }
@@ -62,11 +64,11 @@ public class QueueCallerJoinEvent extends AbstractChannelEvent {
     /**
      * The total number of channels in the queue.
      */
-    public Integer getCount() {
+    public @Nullable Integer getCount() {
         return count;
     }
 
-    public QueueCallerJoinEvent setCount(Integer count) {
+    public QueueCallerJoinEvent setCount(@Nullable Integer count) {
         this.count = count;
         return this;
     }

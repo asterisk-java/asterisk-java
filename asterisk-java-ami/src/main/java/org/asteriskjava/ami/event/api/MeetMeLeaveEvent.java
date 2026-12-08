@@ -17,6 +17,7 @@ package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -38,19 +39,19 @@ import java.time.Duration;
 @AsteriskName("MeetmeLeave")
 public class MeetMeLeaveEvent extends AbstractChannelEvent {
     @AsteriskName("Meetme")
-    private String meetMe;
-    private Integer user;
+    private @Nullable String meetMe;
+    private @Nullable Integer user;
     @AsteriskDuration
-    private Duration duration;
+    private @Nullable Duration duration;
 
     /**
      * The identifier for the MeetMe conference.
      */
-    public String getMeetMe() {
+    public @Nullable String getMeetMe() {
         return meetMe;
     }
 
-    public MeetMeLeaveEvent setMeetMe(String meetMe) {
+    public MeetMeLeaveEvent setMeetMe(@Nullable String meetMe) {
         this.meetMe = meetMe;
         return this;
     }
@@ -58,11 +59,11 @@ public class MeetMeLeaveEvent extends AbstractChannelEvent {
     /**
      * The identifier of the MeetMe user who joined.
      */
-    public Integer getUser() {
+    public @Nullable Integer getUser() {
         return user;
     }
 
-    public MeetMeLeaveEvent setUser(Integer user) {
+    public MeetMeLeaveEvent setUser(@Nullable Integer user) {
         this.user = user;
         return this;
     }
@@ -70,11 +71,11 @@ public class MeetMeLeaveEvent extends AbstractChannelEvent {
     /**
      * The length of time in seconds that the Meetme user was in the conference.
      */
-    public Duration getDuration() {
+    public @Nullable Duration getDuration() {
         return duration;
     }
 
-    public MeetMeLeaveEvent setDuration(Duration duration) {
+    public MeetMeLeaveEvent setDuration(@Nullable Duration duration) {
         this.duration = duration;
         return this;
     }

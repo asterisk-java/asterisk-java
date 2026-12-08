@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.BridgeListCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.BridgeListItemEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Get a list of bridges in the system.
@@ -44,7 +45,7 @@ import org.asteriskjava.ami.action.api.response.event.BridgeListItemEvent;
         @GeneratedEvents.Event(value = BridgeListCompleteEvent.class, complete = true)
 })
 public class BridgeListAction extends AbstractManagerAction<EventListActionResponse> {
-    private String bridgeType;
+    private @Nullable String bridgeType;
 
     @Override
     public String getAction() {
@@ -52,19 +53,19 @@ public class BridgeListAction extends AbstractManagerAction<EventListActionRespo
     }
 
     @Override
-    public BridgeListAction setActionId(String actionId) {
+    public BridgeListAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getBridgeType() {
+    public @Nullable String getBridgeType() {
         return bridgeType;
     }
 
     /**
      * Optional type for filtering the resulting list of bridges.
      */
-    public BridgeListAction setBridgeType(String bridgeType) {
+    public BridgeListAction setBridgeType(@Nullable String bridgeType) {
         this.bridgeType = bridgeType;
         return this;
     }

@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.AgentsCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.AgentsEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Lists agents and their status.
@@ -48,7 +49,7 @@ public class AgentsAction extends AbstractManagerAction<EventListActionResponse>
     }
 
     @Override
-    public AgentsAction setActionId(String actionId) {
+    public AgentsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

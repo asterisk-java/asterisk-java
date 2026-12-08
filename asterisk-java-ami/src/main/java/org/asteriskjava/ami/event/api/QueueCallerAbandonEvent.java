@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -37,20 +38,20 @@ import java.time.Duration;
  * @since 1.0.0
  */
 public class QueueCallerAbandonEvent extends AbstractChannelEvent {
-    private String queue;
-    private Integer position;
-    private Integer originalPosition;
+    private @Nullable String queue;
+    private @Nullable Integer position;
+    private @Nullable Integer originalPosition;
     @AsteriskDuration
-    private Duration holdTime;
+    private @Nullable Duration holdTime;
 
     /**
      * The name of the queue.
      */
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
-    public QueueCallerAbandonEvent setQueue(String queue) {
+    public QueueCallerAbandonEvent setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
@@ -58,11 +59,11 @@ public class QueueCallerAbandonEvent extends AbstractChannelEvent {
     /**
      * This channel's current position in the queue.
      */
-    public Integer getPosition() {
+    public @Nullable Integer getPosition() {
         return position;
     }
 
-    public QueueCallerAbandonEvent setPosition(Integer position) {
+    public QueueCallerAbandonEvent setPosition(@Nullable Integer position) {
         this.position = position;
         return this;
     }
@@ -70,11 +71,11 @@ public class QueueCallerAbandonEvent extends AbstractChannelEvent {
     /**
      * The channel's original position in the queue.
      */
-    public Integer getOriginalPosition() {
+    public @Nullable Integer getOriginalPosition() {
         return originalPosition;
     }
 
-    public QueueCallerAbandonEvent setOriginalPosition(Integer originalPosition) {
+    public QueueCallerAbandonEvent setOriginalPosition(@Nullable Integer originalPosition) {
         this.originalPosition = originalPosition;
         return this;
     }
@@ -82,11 +83,11 @@ public class QueueCallerAbandonEvent extends AbstractChannelEvent {
     /**
      * The time the channel was in the queue, expressed in seconds since 00:00, Jan 1, 1970 UTC.
      */
-    public Duration getHoldTime() {
+    public @Nullable Duration getHoldTime() {
         return holdTime;
     }
 
-    public QueueCallerAbandonEvent setHoldTime(Duration holdTime) {
+    public QueueCallerAbandonEvent setHoldTime(@Nullable Duration holdTime) {
         this.holdTime = holdTime;
         return this;
     }

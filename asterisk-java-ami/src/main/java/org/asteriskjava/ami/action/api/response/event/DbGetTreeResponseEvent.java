@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.DbGetTreeAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code DBGetTreeResponse}, sent in response to {@link DbGetTreeAction}.
@@ -27,24 +28,24 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  */
 @AsteriskName("DBGetTreeResponse")
 public class DbGetTreeResponseEvent extends ManagerEvent {
-    private String key;
+    private @Nullable String key;
     @AsteriskName("Val")
-    private String value;
+    private @Nullable String value;
 
-    public String getKey() {
+    public @Nullable String getKey() {
         return key;
     }
 
-    public DbGetTreeResponseEvent setKey(String key) {
+    public DbGetTreeResponseEvent setKey(@Nullable String key) {
         this.key = key;
         return this;
     }
 
-    public String getValue() {
+    public @Nullable String getValue() {
         return value;
     }
 
-    public DbGetTreeResponseEvent setValue(String value) {
+    public DbGetTreeResponseEvent setValue(@Nullable String value) {
         this.value = value;
         return this;
     }

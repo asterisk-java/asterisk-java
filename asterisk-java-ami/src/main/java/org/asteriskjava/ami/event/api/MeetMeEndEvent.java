@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a MeetMe conference ends.
@@ -35,16 +36,16 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("MeetmeEnd")
 public class MeetMeEndEvent extends ManagerEvent {
     @AsteriskName("Meetme")
-    private String meetMe;
+    private @Nullable String meetMe;
 
     /**
      * The identifier for the MeetMe conference.
      */
-    public String getMeetMe() {
+    public @Nullable String getMeetMe() {
         return meetMe;
     }
 
-    public MeetMeEndEvent setMeetMe(String meetMe) {
+    public MeetMeEndEvent setMeetMe(@Nullable String meetMe) {
         this.meetMe = meetMe;
         return this;
     }

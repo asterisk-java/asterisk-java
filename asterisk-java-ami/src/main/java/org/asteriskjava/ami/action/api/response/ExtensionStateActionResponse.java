@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response;
 import org.asteriskjava.ami.action.api.ExtensionStateAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.ExtensionState;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Corresponds to a {@link ExtensionStateAction}.
@@ -29,26 +30,26 @@ import org.asteriskjava.core.ExtensionState;
  */
 public class ExtensionStateActionResponse extends ManagerActionResponse {
     @AsteriskName("Exten")
-    private String extension;
-    private String context;
-    private String hint;
-    private ExtensionState status;
-    private String statusText;
+    private @Nullable String extension;
+    private @Nullable String context;
+    private @Nullable String hint;
+    private @Nullable ExtensionState status;
+    private @Nullable String statusText;
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
-    public ExtensionStateActionResponse setExtension(String extension) {
+    public ExtensionStateActionResponse setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public ExtensionStateActionResponse setContext(String context) {
+    public ExtensionStateActionResponse setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
@@ -56,11 +57,11 @@ public class ExtensionStateActionResponse extends ManagerActionResponse {
     /**
      * Hint of the extension.
      */
-    public String getHint() {
+    public @Nullable String getHint() {
         return hint;
     }
 
-    public ExtensionStateActionResponse setHint(String hint) {
+    public ExtensionStateActionResponse setHint(@Nullable String hint) {
         this.hint = hint;
         return this;
     }
@@ -68,11 +69,11 @@ public class ExtensionStateActionResponse extends ManagerActionResponse {
     /**
      * State of the extension.
      */
-    public ExtensionState getStatus() {
+    public @Nullable ExtensionState getStatus() {
         return status;
     }
 
-    public ExtensionStateActionResponse setStatus(ExtensionState status) {
+    public ExtensionStateActionResponse setStatus(@Nullable ExtensionState status) {
         this.status = status;
         return this;
     }
@@ -80,11 +81,11 @@ public class ExtensionStateActionResponse extends ManagerActionResponse {
     /**
      * State of the extension as text, e.g. {@code InUse&Ringing}.
      */
-    public String getStatusText() {
+    public @Nullable String getStatusText() {
         return statusText;
     }
 
-    public ExtensionStateActionResponse setStatusText(String statusText) {
+    public ExtensionStateActionResponse setStatusText(@Nullable String statusText) {
         this.statusText = statusText;
         return this;
     }

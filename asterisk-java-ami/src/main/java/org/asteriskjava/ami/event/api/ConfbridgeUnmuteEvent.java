@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a confbridge participant unmutes.
@@ -32,26 +33,26 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 4.0.0
  */
 public class ConfbridgeUnmuteEvent extends AbstractChannelEvent {
-    private String conference;
+    private @Nullable String conference;
     @AsteriskName("BridgeUniqueid")
-    private String bridgeUniqueId;
-    private String bridgeType;
-    private String bridgeTechnology;
-    private String bridgeCreator;
-    private String bridgeName;
-    private Integer bridgeNumChannels;
-    private String bridgeVideoSourceMode;
-    private String bridgeVideoSource;
-    private Boolean admin;
+    private @Nullable String bridgeUniqueId;
+    private @Nullable String bridgeType;
+    private @Nullable String bridgeTechnology;
+    private @Nullable String bridgeCreator;
+    private @Nullable String bridgeName;
+    private @Nullable Integer bridgeNumChannels;
+    private @Nullable String bridgeVideoSourceMode;
+    private @Nullable String bridgeVideoSource;
+    private @Nullable Boolean admin;
 
     /**
      * The name of the Confbridge conference.
      */
-    public String getConference() {
+    public @Nullable String getConference() {
         return conference;
     }
 
-    public ConfbridgeUnmuteEvent setConference(String conference) {
+    public ConfbridgeUnmuteEvent setConference(@Nullable String conference) {
         this.conference = conference;
         return this;
     }
@@ -59,11 +60,11 @@ public class ConfbridgeUnmuteEvent extends AbstractChannelEvent {
     /**
      * Unique id of the bridge.
      */
-    public String getBridgeUniqueId() {
+    public @Nullable String getBridgeUniqueId() {
         return bridgeUniqueId;
     }
 
-    public ConfbridgeUnmuteEvent setBridgeUniqueId(String bridgeUniqueId) {
+    public ConfbridgeUnmuteEvent setBridgeUniqueId(@Nullable String bridgeUniqueId) {
         this.bridgeUniqueId = bridgeUniqueId;
         return this;
     }
@@ -71,11 +72,11 @@ public class ConfbridgeUnmuteEvent extends AbstractChannelEvent {
     /**
      * Type of the bridge, e.g. {@code basic}.
      */
-    public String getBridgeType() {
+    public @Nullable String getBridgeType() {
         return bridgeType;
     }
 
-    public ConfbridgeUnmuteEvent setBridgeType(String bridgeType) {
+    public ConfbridgeUnmuteEvent setBridgeType(@Nullable String bridgeType) {
         this.bridgeType = bridgeType;
         return this;
     }
@@ -83,11 +84,11 @@ public class ConfbridgeUnmuteEvent extends AbstractChannelEvent {
     /**
      * Technology of the bridge, e.g. {@code simple_bridge}.
      */
-    public String getBridgeTechnology() {
+    public @Nullable String getBridgeTechnology() {
         return bridgeTechnology;
     }
 
-    public ConfbridgeUnmuteEvent setBridgeTechnology(String bridgeTechnology) {
+    public ConfbridgeUnmuteEvent setBridgeTechnology(@Nullable String bridgeTechnology) {
         this.bridgeTechnology = bridgeTechnology;
         return this;
     }
@@ -95,11 +96,11 @@ public class ConfbridgeUnmuteEvent extends AbstractChannelEvent {
     /**
      * Creator of the bridge, {@code <unknown>} when not set.
      */
-    public String getBridgeCreator() {
+    public @Nullable String getBridgeCreator() {
         return bridgeCreator;
     }
 
-    public ConfbridgeUnmuteEvent setBridgeCreator(String bridgeCreator) {
+    public ConfbridgeUnmuteEvent setBridgeCreator(@Nullable String bridgeCreator) {
         this.bridgeCreator = bridgeCreator;
         return this;
     }
@@ -107,11 +108,11 @@ public class ConfbridgeUnmuteEvent extends AbstractChannelEvent {
     /**
      * Name of the bridge, {@code <unknown>} when not set.
      */
-    public String getBridgeName() {
+    public @Nullable String getBridgeName() {
         return bridgeName;
     }
 
-    public ConfbridgeUnmuteEvent setBridgeName(String bridgeName) {
+    public ConfbridgeUnmuteEvent setBridgeName(@Nullable String bridgeName) {
         this.bridgeName = bridgeName;
         return this;
     }
@@ -119,11 +120,11 @@ public class ConfbridgeUnmuteEvent extends AbstractChannelEvent {
     /**
      * Number of channels in the bridge.
      */
-    public Integer getBridgeNumChannels() {
+    public @Nullable Integer getBridgeNumChannels() {
         return bridgeNumChannels;
     }
 
-    public ConfbridgeUnmuteEvent setBridgeNumChannels(Integer bridgeNumChannels) {
+    public ConfbridgeUnmuteEvent setBridgeNumChannels(@Nullable Integer bridgeNumChannels) {
         this.bridgeNumChannels = bridgeNumChannels;
         return this;
     }
@@ -131,11 +132,11 @@ public class ConfbridgeUnmuteEvent extends AbstractChannelEvent {
     /**
      * Video source mode of the bridge: {@code none}, {@code talker}, {@code single} or {@code sfu}.
      */
-    public String getBridgeVideoSourceMode() {
+    public @Nullable String getBridgeVideoSourceMode() {
         return bridgeVideoSourceMode;
     }
 
-    public ConfbridgeUnmuteEvent setBridgeVideoSourceMode(String bridgeVideoSourceMode) {
+    public ConfbridgeUnmuteEvent setBridgeVideoSourceMode(@Nullable String bridgeVideoSourceMode) {
         this.bridgeVideoSourceMode = bridgeVideoSourceMode;
         return this;
     }
@@ -143,11 +144,11 @@ public class ConfbridgeUnmuteEvent extends AbstractChannelEvent {
     /**
      * Unique id of the channel that is the video source of the bridge, present in a video mode with a source.
      */
-    public String getBridgeVideoSource() {
+    public @Nullable String getBridgeVideoSource() {
         return bridgeVideoSource;
     }
 
-    public ConfbridgeUnmuteEvent setBridgeVideoSource(String bridgeVideoSource) {
+    public ConfbridgeUnmuteEvent setBridgeVideoSource(@Nullable String bridgeVideoSource) {
         this.bridgeVideoSource = bridgeVideoSource;
         return this;
     }
@@ -155,11 +156,11 @@ public class ConfbridgeUnmuteEvent extends AbstractChannelEvent {
     /**
      * Identifies this user as an admin user.
      */
-    public Boolean getAdmin() {
+    public @Nullable Boolean getAdmin() {
         return admin;
     }
 
-    public ConfbridgeUnmuteEvent setAdmin(Boolean admin) {
+    public ConfbridgeUnmuteEvent setAdmin(@Nullable Boolean admin) {
         this.admin = admin;
         return this;
     }

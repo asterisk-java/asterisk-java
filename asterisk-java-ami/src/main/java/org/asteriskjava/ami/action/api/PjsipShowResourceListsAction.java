@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ResourceListDetailCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.ResourceListDetailEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Displays settings for configured resource lists.
@@ -48,7 +49,7 @@ public class PjsipShowResourceListsAction extends AbstractManagerAction<EventLis
     }
 
     @Override
-    public PjsipShowResourceListsAction setActionId(String actionId) {
+    public PjsipShowResourceListsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

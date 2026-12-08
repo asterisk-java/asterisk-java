@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.PresenceStateActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Check Presence State.
@@ -34,7 +35,7 @@ import org.asteriskjava.ami.action.api.response.PresenceStateActionResponse;
  * @since 4.0.0
  */
 public class PresenceStateAction extends AbstractManagerAction<PresenceStateActionResponse> {
-    private String provider;
+    private @Nullable String provider;
 
     @Override
     public String getAction() {
@@ -42,19 +43,19 @@ public class PresenceStateAction extends AbstractManagerAction<PresenceStateActi
     }
 
     @Override
-    public PresenceStateAction setActionId(String actionId) {
+    public PresenceStateAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getProvider() {
+    public @Nullable String getProvider() {
         return provider;
     }
 
     /**
      * Presence Provider to check the state of.
      */
-    public PresenceStateAction setProvider(String provider) {
+    public PresenceStateAction setProvider(@Nullable String provider) {
         this.provider = provider;
         return this;
     }

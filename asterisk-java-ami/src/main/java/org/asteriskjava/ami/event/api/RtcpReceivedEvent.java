@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when an RTCP packet is received.
@@ -36,40 +37,40 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("RTCPReceived")
 public class RtcpReceivedEvent extends AbstractChannelEvent {
     @AsteriskName("SSRC")
-    private String ssrc;
+    private @Nullable String ssrc;
     @AsteriskName("PT")
-    private String packetType;
-    private String from;
+    private @Nullable String packetType;
+    private @Nullable String from;
     @AsteriskName("RTT")
-    private String roundTripTime;
-    private String reportCount;
+    private @Nullable String roundTripTime;
+    private @Nullable String reportCount;
     @AsteriskName("SentNTP")
-    private String sentNtp;
+    private @Nullable String sentNtp;
     @AsteriskName("SentRTP")
-    private String sentRtp;
-    private String sentPackets;
-    private String sentOctets;
+    private @Nullable String sentRtp;
+    private @Nullable String sentPackets;
+    private @Nullable String sentOctets;
     @AsteriskName("ReportXSourceSSRC")
-    private String reportXSourceSsrc;
-    private String reportXFractionLost;
-    private String reportXCumulativeLost;
-    private String reportXHighestSequence;
-    private String reportXSequenceNumberCycles;
+    private @Nullable String reportXSourceSsrc;
+    private @Nullable String reportXFractionLost;
+    private @Nullable String reportXCumulativeLost;
+    private @Nullable String reportXHighestSequence;
+    private @Nullable String reportXSequenceNumberCycles;
     @AsteriskName("ReportXIAJitter")
-    private String reportXiaJitter;
+    private @Nullable String reportXiaJitter;
     @AsteriskName("ReportXLSR")
-    private String reportXlsr;
+    private @Nullable String reportXlsr;
     @AsteriskName("ReportXDLSR")
-    private String reportXdlsr;
+    private @Nullable String reportXdlsr;
 
     /**
      * The SSRC identifier for the remote system.
      */
-    public String getSsrc() {
+    public @Nullable String getSsrc() {
         return ssrc;
     }
 
-    public RtcpReceivedEvent setSsrc(String ssrc) {
+    public RtcpReceivedEvent setSsrc(@Nullable String ssrc) {
         this.ssrc = ssrc;
         return this;
     }
@@ -77,11 +78,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The type of packet for this RTCP report.
      */
-    public String getPacketType() {
+    public @Nullable String getPacketType() {
         return packetType;
     }
 
-    public RtcpReceivedEvent setPacketType(String packetType) {
+    public RtcpReceivedEvent setPacketType(@Nullable String packetType) {
         this.packetType = packetType;
         return this;
     }
@@ -89,11 +90,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The address the report was received from.
      */
-    public String getFrom() {
+    public @Nullable String getFrom() {
         return from;
     }
 
-    public RtcpReceivedEvent setFrom(String from) {
+    public RtcpReceivedEvent setFrom(@Nullable String from) {
         this.from = from;
         return this;
     }
@@ -101,11 +102,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * Calculated Round-Trip Time in seconds.
      */
-    public String getRoundTripTime() {
+    public @Nullable String getRoundTripTime() {
         return roundTripTime;
     }
 
-    public RtcpReceivedEvent setRoundTripTime(String roundTripTime) {
+    public RtcpReceivedEvent setRoundTripTime(@Nullable String roundTripTime) {
         this.roundTripTime = roundTripTime;
         return this;
     }
@@ -113,11 +114,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The number of reports that were received.
      */
-    public String getReportCount() {
+    public @Nullable String getReportCount() {
         return reportCount;
     }
 
-    public RtcpReceivedEvent setReportCount(String reportCount) {
+    public RtcpReceivedEvent setReportCount(@Nullable String reportCount) {
         this.reportCount = reportCount;
         return this;
     }
@@ -125,11 +126,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The time the sender generated the report.
      */
-    public String getSentNtp() {
+    public @Nullable String getSentNtp() {
         return sentNtp;
     }
 
-    public RtcpReceivedEvent setSentNtp(String sentNtp) {
+    public RtcpReceivedEvent setSentNtp(@Nullable String sentNtp) {
         this.sentNtp = sentNtp;
         return this;
     }
@@ -137,11 +138,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The sender's last RTP timestamp.
      */
-    public String getSentRtp() {
+    public @Nullable String getSentRtp() {
         return sentRtp;
     }
 
-    public RtcpReceivedEvent setSentRtp(String sentRtp) {
+    public RtcpReceivedEvent setSentRtp(@Nullable String sentRtp) {
         this.sentRtp = sentRtp;
         return this;
     }
@@ -149,11 +150,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The number of packets the sender has sent.
      */
-    public String getSentPackets() {
+    public @Nullable String getSentPackets() {
         return sentPackets;
     }
 
-    public RtcpReceivedEvent setSentPackets(String sentPackets) {
+    public RtcpReceivedEvent setSentPackets(@Nullable String sentPackets) {
         this.sentPackets = sentPackets;
         return this;
     }
@@ -161,11 +162,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The number of bytes the sender has sent.
      */
-    public String getSentOctets() {
+    public @Nullable String getSentOctets() {
         return sentOctets;
     }
 
-    public RtcpReceivedEvent setSentOctets(String sentOctets) {
+    public RtcpReceivedEvent setSentOctets(@Nullable String sentOctets) {
         this.sentOctets = sentOctets;
         return this;
     }
@@ -173,11 +174,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The SSRC for the source of this report block.
      */
-    public String getReportXSourceSsrc() {
+    public @Nullable String getReportXSourceSsrc() {
         return reportXSourceSsrc;
     }
 
-    public RtcpReceivedEvent setReportXSourceSsrc(String reportXSourceSsrc) {
+    public RtcpReceivedEvent setReportXSourceSsrc(@Nullable String reportXSourceSsrc) {
         this.reportXSourceSsrc = reportXSourceSsrc;
         return this;
     }
@@ -185,11 +186,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The fraction of RTP data packets from ReportXSourceSSRC lost since the previous SR or RR report was sent.
      */
-    public String getReportXFractionLost() {
+    public @Nullable String getReportXFractionLost() {
         return reportXFractionLost;
     }
 
-    public RtcpReceivedEvent setReportXFractionLost(String reportXFractionLost) {
+    public RtcpReceivedEvent setReportXFractionLost(@Nullable String reportXFractionLost) {
         this.reportXFractionLost = reportXFractionLost;
         return this;
     }
@@ -197,11 +198,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The total number of RTP data packets from ReportXSourceSSRC lost since the beginning of reception.
      */
-    public String getReportXCumulativeLost() {
+    public @Nullable String getReportXCumulativeLost() {
         return reportXCumulativeLost;
     }
 
-    public RtcpReceivedEvent setReportXCumulativeLost(String reportXCumulativeLost) {
+    public RtcpReceivedEvent setReportXCumulativeLost(@Nullable String reportXCumulativeLost) {
         this.reportXCumulativeLost = reportXCumulativeLost;
         return this;
     }
@@ -209,11 +210,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The highest sequence number received in an RTP data packet from ReportXSourceSSRC.
      */
-    public String getReportXHighestSequence() {
+    public @Nullable String getReportXHighestSequence() {
         return reportXHighestSequence;
     }
 
-    public RtcpReceivedEvent setReportXHighestSequence(String reportXHighestSequence) {
+    public RtcpReceivedEvent setReportXHighestSequence(@Nullable String reportXHighestSequence) {
         this.reportXHighestSequence = reportXHighestSequence;
         return this;
     }
@@ -221,11 +222,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The number of sequence number cycles seen for the RTP data received from ReportXSourceSSRC.
      */
-    public String getReportXSequenceNumberCycles() {
+    public @Nullable String getReportXSequenceNumberCycles() {
         return reportXSequenceNumberCycles;
     }
 
-    public RtcpReceivedEvent setReportXSequenceNumberCycles(String reportXSequenceNumberCycles) {
+    public RtcpReceivedEvent setReportXSequenceNumberCycles(@Nullable String reportXSequenceNumberCycles) {
         this.reportXSequenceNumberCycles = reportXSequenceNumberCycles;
         return this;
     }
@@ -233,11 +234,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * An estimate of the statistical variance of the RTP data packet interarrival time, measured in timestamp units.
      */
-    public String getReportXiaJitter() {
+    public @Nullable String getReportXiaJitter() {
         return reportXiaJitter;
     }
 
-    public RtcpReceivedEvent setReportXiaJitter(String reportXiaJitter) {
+    public RtcpReceivedEvent setReportXiaJitter(@Nullable String reportXiaJitter) {
         this.reportXiaJitter = reportXiaJitter;
         return this;
     }
@@ -245,11 +246,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
     /**
      * The last SR timestamp received from ReportXSourceSSRC.
      */
-    public String getReportXlsr() {
+    public @Nullable String getReportXlsr() {
         return reportXlsr;
     }
 
-    public RtcpReceivedEvent setReportXlsr(String reportXlsr) {
+    public RtcpReceivedEvent setReportXlsr(@Nullable String reportXlsr) {
         this.reportXlsr = reportXlsr;
         return this;
     }
@@ -258,11 +259,11 @@ public class RtcpReceivedEvent extends AbstractChannelEvent {
      * The delay, expressed in units of 1/65536 seconds, between receiving the last SR packet from ReportXSourceSSRC and
      * sending this report.
      */
-    public String getReportXdlsr() {
+    public @Nullable String getReportXdlsr() {
         return reportXdlsr;
     }
 
-    public RtcpReceivedEvent setReportXdlsr(String reportXdlsr) {
+    public RtcpReceivedEvent setReportXdlsr(@Nullable String reportXdlsr) {
         this.reportXdlsr = reportXdlsr;
         return this;
     }

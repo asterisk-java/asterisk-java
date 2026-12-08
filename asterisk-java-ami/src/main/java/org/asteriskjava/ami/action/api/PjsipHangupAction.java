@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ChannelHungupEvent;
 import org.asteriskjava.ami.action.api.response.event.ChannelsHungupListCompleteEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Hangup an incoming PJSIP channel with a SIP response code.
@@ -46,8 +47,8 @@ import org.asteriskjava.core.annotation.Since;
         @GeneratedEvents.Event(value = ChannelsHungupListCompleteEvent.class, complete = true)
 })
 public class PjsipHangupAction extends AbstractManagerAction<EventListActionResponse> {
-    private String channel;
-    private Integer cause;
+    private @Nullable String channel;
+    private @Nullable Integer cause;
 
     @Override
     public String getAction() {
@@ -55,31 +56,31 @@ public class PjsipHangupAction extends AbstractManagerAction<EventListActionResp
     }
 
     @Override
-    public PjsipHangupAction setActionId(String actionId) {
+    public PjsipHangupAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * The exact channel name to be hungup, or to use a regular expression, set this parameter to: /regex/.
      */
-    public PjsipHangupAction setChannel(String channel) {
+    public PjsipHangupAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public Integer getCause() {
+    public @Nullable Integer getCause() {
         return cause;
     }
 
     /**
      * May be one of...
      */
-    public PjsipHangupAction setCause(Integer cause) {
+    public PjsipHangupAction setCause(@Nullable Integer cause) {
         this.cause = cause;
         return this;
     }

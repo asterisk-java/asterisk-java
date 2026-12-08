@@ -15,6 +15,7 @@
  */
 package org.asteriskjava.ami.databind.deserializer;
 
+import org.jspecify.annotations.Nullable;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.BeanDescription;
 import tools.jackson.databind.DeserializationConfig;
@@ -62,7 +63,7 @@ public class AsteriskMapDeserializer extends ValueDeserializer<Map<Object, Objec
         return map;
     }
 
-    private void put(Map<Object, Object> map, DeserializationContext ctxt, String text) {
+    private void put(Map<Object, Object> map, DeserializationContext ctxt, @Nullable String text) {
         if (text == null) {
             return;
         }
@@ -78,7 +79,7 @@ public class AsteriskMapDeserializer extends ValueDeserializer<Map<Object, Objec
 
     public static class Lookup extends Deserializers.Base {
         @Override
-        public ValueDeserializer<?> findMapDeserializer(MapType type, DeserializationConfig config,
+        public @Nullable ValueDeserializer<?> findMapDeserializer(MapType type, DeserializationConfig config,
                                                         BeanDescription.Supplier beanDescRef,
                                                         KeyDeserializer keyDeserializer,
                                                         TypeDeserializer elementTypeDeserializer,

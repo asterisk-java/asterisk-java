@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.FaxStatsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code FAXStats}, sent in response to {@link FaxStatsAction}.
@@ -27,23 +28,23 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  */
 @AsteriskName("FAXStats")
 public class FaxStatsEvent extends ManagerEvent {
-    private Integer currentSessions;
-    private Integer reservedSessions;
-    private Integer transmitAttempts;
-    private Integer receiveAttempts;
+    private @Nullable Integer currentSessions;
+    private @Nullable Integer reservedSessions;
+    private @Nullable Integer transmitAttempts;
+    private @Nullable Integer receiveAttempts;
     @AsteriskName("CompletedFAXes")
-    private Integer completedFaxes;
+    private @Nullable Integer completedFaxes;
     @AsteriskName("FailedFAXes")
-    private Integer failedFaxes;
+    private @Nullable Integer failedFaxes;
 
     /**
      * Number of active FAX sessions.
      */
-    public Integer getCurrentSessions() {
+    public @Nullable Integer getCurrentSessions() {
         return currentSessions;
     }
 
-    public FaxStatsEvent setCurrentSessions(Integer currentSessions) {
+    public FaxStatsEvent setCurrentSessions(@Nullable Integer currentSessions) {
         this.currentSessions = currentSessions;
         return this;
     }
@@ -51,11 +52,11 @@ public class FaxStatsEvent extends ManagerEvent {
     /**
      * Number of reserved FAX sessions.
      */
-    public Integer getReservedSessions() {
+    public @Nullable Integer getReservedSessions() {
         return reservedSessions;
     }
 
-    public FaxStatsEvent setReservedSessions(Integer reservedSessions) {
+    public FaxStatsEvent setReservedSessions(@Nullable Integer reservedSessions) {
         this.reservedSessions = reservedSessions;
         return this;
     }
@@ -63,11 +64,11 @@ public class FaxStatsEvent extends ManagerEvent {
     /**
      * Total FAX sessions for which Asterisk is/was the transmitter.
      */
-    public Integer getTransmitAttempts() {
+    public @Nullable Integer getTransmitAttempts() {
         return transmitAttempts;
     }
 
-    public FaxStatsEvent setTransmitAttempts(Integer transmitAttempts) {
+    public FaxStatsEvent setTransmitAttempts(@Nullable Integer transmitAttempts) {
         this.transmitAttempts = transmitAttempts;
         return this;
     }
@@ -75,11 +76,11 @@ public class FaxStatsEvent extends ManagerEvent {
     /**
      * Total FAX sessions for which Asterisk is/was the recipient.
      */
-    public Integer getReceiveAttempts() {
+    public @Nullable Integer getReceiveAttempts() {
         return receiveAttempts;
     }
 
-    public FaxStatsEvent setReceiveAttempts(Integer receiveAttempts) {
+    public FaxStatsEvent setReceiveAttempts(@Nullable Integer receiveAttempts) {
         this.receiveAttempts = receiveAttempts;
         return this;
     }
@@ -87,11 +88,11 @@ public class FaxStatsEvent extends ManagerEvent {
     /**
      * Total FAX sessions which have been completed successfully.
      */
-    public Integer getCompletedFaxes() {
+    public @Nullable Integer getCompletedFaxes() {
         return completedFaxes;
     }
 
-    public FaxStatsEvent setCompletedFaxes(Integer completedFaxes) {
+    public FaxStatsEvent setCompletedFaxes(@Nullable Integer completedFaxes) {
         this.completedFaxes = completedFaxes;
         return this;
     }
@@ -99,11 +100,11 @@ public class FaxStatsEvent extends ManagerEvent {
     /**
      * Total FAX sessions which failed to complete successfully.
      */
-    public Integer getFailedFaxes() {
+    public @Nullable Integer getFailedFaxes() {
         return failedFaxes;
     }
 
-    public FaxStatsEvent setFailedFaxes(Integer failedFaxes) {
+    public FaxStatsEvent setFailedFaxes(@Nullable Integer failedFaxes) {
         this.failedFaxes = failedFaxes;
         return this;
     }

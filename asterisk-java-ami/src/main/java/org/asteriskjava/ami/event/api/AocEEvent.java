@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when an Advice of Charge message is sent at the end of a call.
@@ -33,155 +34,155 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @AsteriskName("AOC-E")
 public class AocEEvent extends AbstractChannelEvent {
-    private String chargingAssociation;
-    private String number;
-    private String plan;
+    private @Nullable String chargingAssociation;
+    private @Nullable String number;
+    private @Nullable String plan;
     @AsteriskName("ID")
-    private String id;
-    private String charge;
-    private String type;
+    private @Nullable String id;
+    private @Nullable String charge;
+    private @Nullable String type;
     @AsteriskName("BillingID")
-    private String billingId;
-    private String totalType;
-    private String currency;
-    private String name;
-    private String cost;
-    private String multiplier;
-    private String units;
-    private String numberOf;
-    private String typeOf;
+    private @Nullable String billingId;
+    private @Nullable String totalType;
+    private @Nullable String currency;
+    private @Nullable String name;
+    private @Nullable String cost;
+    private @Nullable String multiplier;
+    private @Nullable String units;
+    private @Nullable String numberOf;
+    private @Nullable String typeOf;
 
-    public String getChargingAssociation() {
+    public @Nullable String getChargingAssociation() {
         return chargingAssociation;
     }
 
-    public AocEEvent setChargingAssociation(String chargingAssociation) {
+    public AocEEvent setChargingAssociation(@Nullable String chargingAssociation) {
         this.chargingAssociation = chargingAssociation;
         return this;
     }
 
-    public String getNumber() {
+    public @Nullable String getNumber() {
         return number;
     }
 
-    public AocEEvent setNumber(String number) {
+    public AocEEvent setNumber(@Nullable String number) {
         this.number = number;
         return this;
     }
 
-    public String getPlan() {
+    public @Nullable String getPlan() {
         return plan;
     }
 
-    public AocEEvent setPlan(String plan) {
+    public AocEEvent setPlan(@Nullable String plan) {
         this.plan = plan;
         return this;
     }
 
-    public String getId() {
+    public @Nullable String getId() {
         return id;
     }
 
-    public AocEEvent setId(String id) {
+    public AocEEvent setId(@Nullable String id) {
         this.id = id;
         return this;
     }
 
-    public String getCharge() {
+    public @Nullable String getCharge() {
         return charge;
     }
 
-    public AocEEvent setCharge(String charge) {
+    public AocEEvent setCharge(@Nullable String charge) {
         this.charge = charge;
         return this;
     }
 
-    public String getType() {
+    public @Nullable String getType() {
         return type;
     }
 
-    public AocEEvent setType(String type) {
+    public AocEEvent setType(@Nullable String type) {
         this.type = type;
         return this;
     }
 
-    public String getBillingId() {
+    public @Nullable String getBillingId() {
         return billingId;
     }
 
-    public AocEEvent setBillingId(String billingId) {
+    public AocEEvent setBillingId(@Nullable String billingId) {
         this.billingId = billingId;
         return this;
     }
 
-    public String getTotalType() {
+    public @Nullable String getTotalType() {
         return totalType;
     }
 
-    public AocEEvent setTotalType(String totalType) {
+    public AocEEvent setTotalType(@Nullable String totalType) {
         this.totalType = totalType;
         return this;
     }
 
-    public String getCurrency() {
+    public @Nullable String getCurrency() {
         return currency;
     }
 
-    public AocEEvent setCurrency(String currency) {
+    public AocEEvent setCurrency(@Nullable String currency) {
         this.currency = currency;
         return this;
     }
 
-    public String getName() {
+    public @Nullable String getName() {
         return name;
     }
 
-    public AocEEvent setName(String name) {
+    public AocEEvent setName(@Nullable String name) {
         this.name = name;
         return this;
     }
 
-    public String getCost() {
+    public @Nullable String getCost() {
         return cost;
     }
 
-    public AocEEvent setCost(String cost) {
+    public AocEEvent setCost(@Nullable String cost) {
         this.cost = cost;
         return this;
     }
 
-    public String getMultiplier() {
+    public @Nullable String getMultiplier() {
         return multiplier;
     }
 
-    public AocEEvent setMultiplier(String multiplier) {
+    public AocEEvent setMultiplier(@Nullable String multiplier) {
         this.multiplier = multiplier;
         return this;
     }
 
-    public String getUnits() {
+    public @Nullable String getUnits() {
         return units;
     }
 
-    public AocEEvent setUnits(String units) {
+    public AocEEvent setUnits(@Nullable String units) {
         this.units = units;
         return this;
     }
 
-    public String getNumberOf() {
+    public @Nullable String getNumberOf() {
         return numberOf;
     }
 
-    public AocEEvent setNumberOf(String numberOf) {
+    public AocEEvent setNumberOf(@Nullable String numberOf) {
         this.numberOf = numberOf;
         return this;
     }
 
-    public String getTypeOf() {
+    public @Nullable String getTypeOf() {
         return typeOf;
     }
 
-    public AocEEvent setTypeOf(String typeOf) {
+    public AocEEvent setTypeOf(@Nullable String typeOf) {
         this.typeOf = typeOf;
         return this;
     }

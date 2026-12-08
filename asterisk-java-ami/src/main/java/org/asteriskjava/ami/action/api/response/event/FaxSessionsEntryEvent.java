@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.FaxSessionsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code FAXSessionsEntry}, sent in response to {@link FaxSessionsAction}.
@@ -27,22 +28,22 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  */
 @AsteriskName("FAXSessionsEntry")
 public class FaxSessionsEntryEvent extends ManagerEvent {
-    private String channel;
-    private String technology;
-    private Integer sessionNumber;
-    private String sessionType;
-    private String operation;
-    private String state;
-    private String files;
+    private @Nullable String channel;
+    private @Nullable String technology;
+    private @Nullable Integer sessionNumber;
+    private @Nullable String sessionType;
+    private @Nullable String operation;
+    private @Nullable String state;
+    private @Nullable String files;
 
     /**
      * Name of the channel responsible for the FAX session.
      */
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
-    public FaxSessionsEntryEvent setChannel(String channel) {
+    public FaxSessionsEntryEvent setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
@@ -50,11 +51,11 @@ public class FaxSessionsEntryEvent extends ManagerEvent {
     /**
      * The FAX technology that the FAX session is using.
      */
-    public String getTechnology() {
+    public @Nullable String getTechnology() {
         return technology;
     }
 
-    public FaxSessionsEntryEvent setTechnology(String technology) {
+    public FaxSessionsEntryEvent setTechnology(@Nullable String technology) {
         this.technology = technology;
         return this;
     }
@@ -62,11 +63,11 @@ public class FaxSessionsEntryEvent extends ManagerEvent {
     /**
      * The numerical identifier for this particular session.
      */
-    public Integer getSessionNumber() {
+    public @Nullable Integer getSessionNumber() {
         return sessionNumber;
     }
 
-    public FaxSessionsEntryEvent setSessionNumber(Integer sessionNumber) {
+    public FaxSessionsEntryEvent setSessionNumber(@Nullable Integer sessionNumber) {
         this.sessionNumber = sessionNumber;
         return this;
     }
@@ -74,11 +75,11 @@ public class FaxSessionsEntryEvent extends ManagerEvent {
     /**
      * FAX session passthru/relay type.
      */
-    public String getSessionType() {
+    public @Nullable String getSessionType() {
         return sessionType;
     }
 
-    public FaxSessionsEntryEvent setSessionType(String sessionType) {
+    public FaxSessionsEntryEvent setSessionType(@Nullable String sessionType) {
         this.sessionType = sessionType;
         return this;
     }
@@ -86,11 +87,11 @@ public class FaxSessionsEntryEvent extends ManagerEvent {
     /**
      * FAX session operation type.
      */
-    public String getOperation() {
+    public @Nullable String getOperation() {
         return operation;
     }
 
-    public FaxSessionsEntryEvent setOperation(String operation) {
+    public FaxSessionsEntryEvent setOperation(@Nullable String operation) {
         this.operation = operation;
         return this;
     }
@@ -98,11 +99,11 @@ public class FaxSessionsEntryEvent extends ManagerEvent {
     /**
      * Current state of the FAX session.
      */
-    public String getState() {
+    public @Nullable String getState() {
         return state;
     }
 
-    public FaxSessionsEntryEvent setState(String state) {
+    public FaxSessionsEntryEvent setState(@Nullable String state) {
         this.state = state;
         return this;
     }
@@ -110,11 +111,11 @@ public class FaxSessionsEntryEvent extends ManagerEvent {
     /**
      * File or list of files associated with this FAX session.
      */
-    public String getFiles() {
+    public @Nullable String getFiles() {
         return files;
     }
 
-    public FaxSessionsEntryEvent setFiles(String files) {
+    public FaxSessionsEntryEvent setFiles(@Nullable String files) {
         this.files = files;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.CoreSettingsAction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Corresponds to a {@link CoreSettingsAction} and contains the current settings summary of the Asterisk server.
@@ -25,113 +26,113 @@ import org.asteriskjava.ami.action.api.CoreSettingsAction;
  * @since 1.0.0
  */
 public class CoreSettingsActionResponse extends ManagerActionResponse {
-    private String amiVersion;
-    private String asteriskVersion;
-    private String systemName;
-    private Integer coreMaxCalls;
-    private Double coreMaxLoadAvg;
-    private String coreRunUser;
-    private String coreRunGroup;
-    private Integer coreMaxFilehandles;
-    private Boolean coreRealtimeEnabled;
-    private Boolean coreCdrEnabled;
-    private Boolean coreHttpEnabled;
+    private @Nullable String amiVersion;
+    private @Nullable String asteriskVersion;
+    private @Nullable String systemName;
+    private @Nullable Integer coreMaxCalls;
+    private @Nullable Double coreMaxLoadAvg;
+    private @Nullable String coreRunUser;
+    private @Nullable String coreRunGroup;
+    private @Nullable Integer coreMaxFilehandles;
+    private @Nullable Boolean coreRealtimeEnabled;
+    private @Nullable Boolean coreCdrEnabled;
+    private @Nullable Boolean coreHttpEnabled;
 
-    public String getAmiVersion() {
+    public @Nullable String getAmiVersion() {
         return amiVersion;
     }
 
-    public CoreSettingsActionResponse setAmiVersion(String amiVersion) {
+    public CoreSettingsActionResponse setAmiVersion(@Nullable String amiVersion) {
         this.amiVersion = amiVersion;
         return this;
     }
 
-    public String getAsteriskVersion() {
+    public @Nullable String getAsteriskVersion() {
         return asteriskVersion;
     }
 
-    public CoreSettingsActionResponse setAsteriskVersion(String asteriskVersion) {
+    public CoreSettingsActionResponse setAsteriskVersion(@Nullable String asteriskVersion) {
         this.asteriskVersion = asteriskVersion;
         return this;
     }
 
-    public String getSystemName() {
+    public @Nullable String getSystemName() {
         return systemName;
     }
 
-    public CoreSettingsActionResponse setSystemName(String systemName) {
+    public CoreSettingsActionResponse setSystemName(@Nullable String systemName) {
         this.systemName = systemName;
         return this;
     }
 
-    public Integer getCoreMaxCalls() {
+    public @Nullable Integer getCoreMaxCalls() {
         return coreMaxCalls;
     }
 
-    public CoreSettingsActionResponse setCoreMaxCalls(Integer coreMaxCalls) {
+    public CoreSettingsActionResponse setCoreMaxCalls(@Nullable Integer coreMaxCalls) {
         this.coreMaxCalls = coreMaxCalls;
         return this;
     }
 
-    public Double getCoreMaxLoadAvg() {
+    public @Nullable Double getCoreMaxLoadAvg() {
         return coreMaxLoadAvg;
     }
 
-    public CoreSettingsActionResponse setCoreMaxLoadAvg(Double coreMaxLoadAvg) {
+    public CoreSettingsActionResponse setCoreMaxLoadAvg(@Nullable Double coreMaxLoadAvg) {
         this.coreMaxLoadAvg = coreMaxLoadAvg;
         return this;
     }
 
-    public String getCoreRunUser() {
+    public @Nullable String getCoreRunUser() {
         return coreRunUser;
     }
 
-    public CoreSettingsActionResponse setCoreRunUser(String coreRunUser) {
+    public CoreSettingsActionResponse setCoreRunUser(@Nullable String coreRunUser) {
         this.coreRunUser = coreRunUser;
         return this;
     }
 
-    public String getCoreRunGroup() {
+    public @Nullable String getCoreRunGroup() {
         return coreRunGroup;
     }
 
-    public CoreSettingsActionResponse setCoreRunGroup(String coreRunGroup) {
+    public CoreSettingsActionResponse setCoreRunGroup(@Nullable String coreRunGroup) {
         this.coreRunGroup = coreRunGroup;
         return this;
     }
 
-    public Integer getCoreMaxFilehandles() {
+    public @Nullable Integer getCoreMaxFilehandles() {
         return coreMaxFilehandles;
     }
 
-    public CoreSettingsActionResponse setCoreMaxFilehandles(Integer coreMaxFilehandles) {
+    public CoreSettingsActionResponse setCoreMaxFilehandles(@Nullable Integer coreMaxFilehandles) {
         this.coreMaxFilehandles = coreMaxFilehandles;
         return this;
     }
 
-    public Boolean isCoreRealtimeEnabled() {
+    public @Nullable Boolean isCoreRealtimeEnabled() {
         return coreRealtimeEnabled;
     }
 
-    public CoreSettingsActionResponse setCoreRealtimeEnabled(Boolean coreRealtimeEnabled) {
+    public CoreSettingsActionResponse setCoreRealtimeEnabled(@Nullable Boolean coreRealtimeEnabled) {
         this.coreRealtimeEnabled = coreRealtimeEnabled;
         return this;
     }
 
-    public Boolean isCoreCdrEnabled() {
+    public @Nullable Boolean isCoreCdrEnabled() {
         return coreCdrEnabled;
     }
 
-    public CoreSettingsActionResponse setCoreCdrEnabled(Boolean coreCdrEnabled) {
+    public CoreSettingsActionResponse setCoreCdrEnabled(@Nullable Boolean coreCdrEnabled) {
         this.coreCdrEnabled = coreCdrEnabled;
         return this;
     }
 
-    public Boolean isCoreHttpEnabled() {
+    public @Nullable Boolean isCoreHttpEnabled() {
         return coreHttpEnabled;
     }
 
-    public CoreSettingsActionResponse setCoreHttpEnabled(Boolean coreHttpEnabled) {
+    public CoreSettingsActionResponse setCoreHttpEnabled(@Nullable Boolean coreHttpEnabled) {
         this.coreHttpEnabled = coreHttpEnabled;
         return this;
     }

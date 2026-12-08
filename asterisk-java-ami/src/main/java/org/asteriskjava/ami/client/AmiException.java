@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.client;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Base class of the exceptions of the AMI client.
  *
@@ -26,7 +28,7 @@ public class AmiException extends RuntimeException {
         super(message);
     }
 
-    public AmiException(String message, Throwable cause) {
+    public AmiException(@Nullable String message, @Nullable Throwable cause) {
         super(message, cause);
     }
 }

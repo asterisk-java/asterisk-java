@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.MwiGetAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code MWIGet}, sent in response to {@link MwiGetAction}.
@@ -27,18 +28,18 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  */
 @AsteriskName("MWIGet")
 public class MwiGetEvent extends ManagerEvent {
-    private String mailbox;
-    private Integer oldMessages;
-    private Integer newMessages;
+    private @Nullable String mailbox;
+    private @Nullable Integer oldMessages;
+    private @Nullable Integer newMessages;
 
     /**
      * Specific mailbox ID.
      */
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
-    public MwiGetEvent setMailbox(String mailbox) {
+    public MwiGetEvent setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }
@@ -46,11 +47,11 @@ public class MwiGetEvent extends ManagerEvent {
     /**
      * The number of old messages in the mailbox.
      */
-    public Integer getOldMessages() {
+    public @Nullable Integer getOldMessages() {
         return oldMessages;
     }
 
-    public MwiGetEvent setOldMessages(Integer oldMessages) {
+    public MwiGetEvent setOldMessages(@Nullable Integer oldMessages) {
         this.oldMessages = oldMessages;
         return this;
     }
@@ -58,11 +59,11 @@ public class MwiGetEvent extends ManagerEvent {
     /**
      * The number of new messages in the mailbox.
      */
-    public Integer getNewMessages() {
+    public @Nullable Integer getNewMessages() {
         return newMessages;
     }
 
-    public MwiGetEvent setNewMessages(Integer newMessages) {
+    public MwiGetEvent setNewMessages(@Nullable Integer newMessages) {
         this.newMessages = newMessages;
         return this;
     }

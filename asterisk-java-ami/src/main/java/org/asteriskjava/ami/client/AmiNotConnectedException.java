@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.client;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * An action was not sent because the client is not {@link AmiConnectionState#CONNECTED}, e.g. it is reconnecting or
  * closed. The client does not queue actions until it is connected again.
@@ -27,7 +29,7 @@ public class AmiNotConnectedException extends AmiException {
         super(message);
     }
 
-    public AmiNotConnectedException(String message, Throwable cause) {
+    public AmiNotConnectedException(@Nullable String message, @Nullable Throwable cause) {
         super(message, cause);
     }
 }

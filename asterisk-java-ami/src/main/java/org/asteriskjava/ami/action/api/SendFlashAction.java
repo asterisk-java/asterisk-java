@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Send a hook flash on a specific channel.
@@ -34,8 +35,8 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.3.0", "22.0.0", "23.0.0", "24.0.0"})
 public class SendFlashAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private Boolean receive;
+    private @Nullable String channel;
+    private @Nullable Boolean receive;
 
     @Override
     public String getAction() {
@@ -43,31 +44,31 @@ public class SendFlashAction extends AbstractManagerAction<DefaultActionResponse
     }
 
     @Override
-    public SendFlashAction setActionId(String actionId) {
+    public SendFlashAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel name to send hook flash to.
      */
-    public SendFlashAction setChannel(String channel) {
+    public SendFlashAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public Boolean getReceive() {
+    public @Nullable Boolean getReceive() {
         return receive;
     }
 
     /**
      * Emulate receiving a hook flash on this channel instead of sending it out.
      */
-    public SendFlashAction setReceive(Boolean receive) {
+    public SendFlashAction setReceive(@Nullable Boolean receive) {
         this.receive = receive;
         return this;
     }

@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a hangup handler is about to be called.
  * <p>
@@ -32,16 +34,16 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class HangupHandlerRunEvent extends AbstractChannelEvent {
-    private String handler;
+    private @Nullable String handler;
 
     /**
      * Hangup handler parameter string passed to the Gosub application.
      */
-    public String getHandler() {
+    public @Nullable String getHandler() {
         return handler;
     }
 
-    public HangupHandlerRunEvent setHandler(String handler) {
+    public HangupHandlerRunEvent setHandler(@Nullable String handler) {
         this.handler = handler;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Unregister an outbound registration.
@@ -35,7 +36,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class PjsipUnregisterAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String registration;
+    private @Nullable String registration;
 
     @Override
     public String getAction() {
@@ -43,19 +44,19 @@ public class PjsipUnregisterAction extends AbstractManagerAction<DefaultActionRe
     }
 
     @Override
-    public PjsipUnregisterAction setActionId(String actionId) {
+    public PjsipUnregisterAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getRegistration() {
+    public @Nullable String getRegistration() {
         return registration;
     }
 
     /**
      * The outbound registration to unregister or '*all' to unregister them all.
      */
-    public PjsipUnregisterAction setRegistration(String registration) {
+    public PjsipUnregisterAction setRegistration(@Nullable String registration) {
         this.registration = registration;
         return this;
     }

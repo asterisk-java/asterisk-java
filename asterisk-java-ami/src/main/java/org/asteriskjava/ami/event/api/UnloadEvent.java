@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a module has been unloaded in Asterisk.
@@ -32,8 +33,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 4.0.0
  */
 public class UnloadEvent extends ManagerEvent {
-    private String module;
-    private Status status;
+    private @Nullable String module;
+    private @Nullable Status status;
 
     public enum Status {
         @AsteriskName("Success")
@@ -44,11 +45,11 @@ public class UnloadEvent extends ManagerEvent {
     /**
      * The name of the module that was unloaded.
      */
-    public String getModule() {
+    public @Nullable String getModule() {
         return module;
     }
 
-    public UnloadEvent setModule(String module) {
+    public UnloadEvent setModule(@Nullable String module) {
         this.module = module;
         return this;
     }
@@ -56,11 +57,11 @@ public class UnloadEvent extends ManagerEvent {
     /**
      * The result of the unload request.
      */
-    public Status getStatus() {
+    public @Nullable Status getStatus() {
         return status;
     }
 
-    public UnloadEvent setStatus(Status status) {
+    public UnloadEvent setStatus(@Nullable Status status) {
         this.status = status;
         return this;
     }

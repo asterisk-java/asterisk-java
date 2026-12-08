@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.AuthListCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.AuthListEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Lists PJSIP Auths.
@@ -48,7 +49,7 @@ public class PjsipShowAuthsAction extends AbstractManagerAction<EventListActionR
     }
 
     @Override
-    public PjsipShowAuthsAction setActionId(String actionId) {
+    public PjsipShowAuthsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

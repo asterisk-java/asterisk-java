@@ -17,6 +17,7 @@ package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -38,20 +39,20 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  */
 @AsteriskName("DTMFEnd")
 public class DtmfEndEvent extends AbstractChannelEvent {
-    private String digit;
+    private @Nullable String digit;
     @AsteriskName("DurationMs")
     @AsteriskDuration(MILLIS)
-    private Duration duration;
-    private DtmfDirection direction;
+    private @Nullable Duration duration;
+    private @Nullable DtmfDirection direction;
 
     /**
      * DTMF digit received or transmitted (0-9, A-E, # or *.
      */
-    public String getDigit() {
+    public @Nullable String getDigit() {
         return digit;
     }
 
-    public DtmfEndEvent setDigit(String digit) {
+    public DtmfEndEvent setDigit(@Nullable String digit) {
         this.digit = digit;
         return this;
     }
@@ -59,20 +60,20 @@ public class DtmfEndEvent extends AbstractChannelEvent {
     /**
      * Duration (in milliseconds) DTMF was sent/received.
      */
-    public Duration getDuration() {
+    public @Nullable Duration getDuration() {
         return duration;
     }
 
-    public DtmfEndEvent setDuration(Duration duration) {
+    public DtmfEndEvent setDuration(@Nullable Duration duration) {
         this.duration = duration;
         return this;
     }
 
-    public DtmfDirection getDirection() {
+    public @Nullable DtmfDirection getDirection() {
         return direction;
     }
 
-    public DtmfEndEvent setDirection(DtmfDirection direction) {
+    public DtmfEndEvent setDirection(@Nullable DtmfDirection direction) {
         this.direction = direction;
         return this;
     }

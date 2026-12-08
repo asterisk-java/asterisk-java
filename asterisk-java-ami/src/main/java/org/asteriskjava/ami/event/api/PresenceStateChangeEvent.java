@@ -17,6 +17,7 @@ package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.action.api.PresenceStateListAction;
 import org.asteriskjava.ami.action.api.response.PresenceState;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a presence state changes.
@@ -38,19 +39,19 @@ import org.asteriskjava.ami.action.api.response.PresenceState;
  * @since 4.0.0
  */
 public class PresenceStateChangeEvent extends ManagerEvent {
-    private String presentity;
-    private PresenceState status;
-    private String subtype;
-    private String message;
+    private @Nullable String presentity;
+    private @Nullable PresenceState status;
+    private @Nullable String subtype;
+    private @Nullable String message;
 
     /**
      * The entity whose presence state has changed.
      */
-    public String getPresentity() {
+    public @Nullable String getPresentity() {
         return presentity;
     }
 
-    public PresenceStateChangeEvent setPresentity(String presentity) {
+    public PresenceStateChangeEvent setPresentity(@Nullable String presentity) {
         this.presentity = presentity;
         return this;
     }
@@ -58,11 +59,11 @@ public class PresenceStateChangeEvent extends ManagerEvent {
     /**
      * The new status of the presentity.
      */
-    public PresenceState getStatus() {
+    public @Nullable PresenceState getStatus() {
         return status;
     }
 
-    public PresenceStateChangeEvent setStatus(PresenceState status) {
+    public PresenceStateChangeEvent setStatus(@Nullable PresenceState status) {
         this.status = status;
         return this;
     }
@@ -70,11 +71,11 @@ public class PresenceStateChangeEvent extends ManagerEvent {
     /**
      * The new subtype of the presentity.
      */
-    public String getSubtype() {
+    public @Nullable String getSubtype() {
         return subtype;
     }
 
-    public PresenceStateChangeEvent setSubtype(String subtype) {
+    public PresenceStateChangeEvent setSubtype(@Nullable String subtype) {
         this.subtype = subtype;
         return this;
     }
@@ -82,11 +83,11 @@ public class PresenceStateChangeEvent extends ManagerEvent {
     /**
      * The new message of the presentity.
      */
-    public String getMessage() {
+    public @Nullable String getMessage() {
         return message;
     }
 
-    public PresenceStateChangeEvent setMessage(String message) {
+    public PresenceStateChangeEvent setMessage(@Nullable String message) {
         this.message = message;
         return this;
     }

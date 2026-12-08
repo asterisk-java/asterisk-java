@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Optimize away a local channel when possible.
@@ -37,7 +38,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class LocalOptimizeAwayAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
+    private @Nullable String channel;
 
     @Override
     public String getAction() {
@@ -45,19 +46,19 @@ public class LocalOptimizeAwayAction extends AbstractManagerAction<DefaultAction
     }
 
     @Override
-    public LocalOptimizeAwayAction setActionId(String actionId) {
+    public LocalOptimizeAwayAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * The channel name to optimize away.
      */
-    public LocalOptimizeAwayAction setChannel(String channel) {
+    public LocalOptimizeAwayAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }

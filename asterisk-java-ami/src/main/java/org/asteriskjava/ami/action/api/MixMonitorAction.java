@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.MixMonitorActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Record a call and mix the audio during the recording. Use of StopMixMonitor is required to guarantee the audio file
@@ -36,10 +37,10 @@ import org.asteriskjava.ami.action.api.response.MixMonitorActionResponse;
  * @since 1.0.0
  */
 public class MixMonitorAction extends AbstractManagerAction<MixMonitorActionResponse> {
-    private String channel;
-    private String file;
-    private String options;
-    private String command;
+    private @Nullable String channel;
+    private @Nullable String file;
+    private @Nullable String options;
+    private @Nullable String command;
 
     @Override
     public String getAction() {
@@ -47,36 +48,36 @@ public class MixMonitorAction extends AbstractManagerAction<MixMonitorActionResp
     }
 
     @Override
-    public MixMonitorAction setActionId(String actionId) {
+    public MixMonitorAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Used to specify the channel to record.
      */
-    public MixMonitorAction setChannel(String channel) {
+    public MixMonitorAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getFile() {
+    public @Nullable String getFile() {
         return file;
     }
 
     /**
      * Is the name of the file created in the monitor spool directory.
      */
-    public MixMonitorAction setFile(String file) {
+    public MixMonitorAction setFile(@Nullable String file) {
         this.file = file;
         return this;
     }
 
-    public String getOptions() {
+    public @Nullable String getOptions() {
         return options;
     }
 
@@ -84,19 +85,19 @@ public class MixMonitorAction extends AbstractManagerAction<MixMonitorActionResp
      * Options that apply to the MixMonitor in the same way as they would apply if invoked from the MixMonitor
      * application.
      */
-    public MixMonitorAction setOptions(String options) {
+    public MixMonitorAction setOptions(@Nullable String options) {
         this.options = options;
         return this;
     }
 
-    public String getCommand() {
+    public @Nullable String getCommand() {
         return command;
     }
 
     /**
      * Will be executed when the recording is over.
      */
-    public MixMonitorAction setCommand(String command) {
+    public MixMonitorAction setCommand(@Nullable String command) {
         this.command = command;
         return this;
     }

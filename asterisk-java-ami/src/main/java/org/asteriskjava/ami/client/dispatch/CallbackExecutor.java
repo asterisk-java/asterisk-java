@@ -15,6 +15,7 @@
  */
 package org.asteriskjava.ami.client.dispatch;
 
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -49,16 +50,16 @@ public final class CallbackExecutor implements Executor {
     private static final Logger logger = LoggerFactory.getLogger(CallbackExecutor.class);
     private static final String THREAD_NAME_PREFIX = "asterisk-java-ami-callback-";
     private static final AtomicInteger platformThreadSequence = new AtomicInteger();
-    private static final ThreadFactory virtualThreadFactory = virtualThreadFactory();
+    private static final @Nullable ThreadFactory virtualThreadFactory = virtualThreadFactory();
 
     private final Queue<Runnable> tasks = new ConcurrentLinkedQueue<>();
     private final AtomicBoolean scheduled = new AtomicBoolean();
     private final Executor delegate;
-    private final ExecutorService owned;
+    private final @Nullable ExecutorService owned;
 
-    private volatile Thread drainingThread;
+    private volatile @Nullable Thread drainingThread;
 
-    private CallbackExecutor(Executor delegate, ExecutorService owned) {
+    private CallbackExecutor(Executor delegate, @Nullable ExecutorService owned) {
         this.delegate = delegate;
         this.owned = owned;
     }
@@ -74,8 +75,9 @@ public final class CallbackExecutor implements Executor {
      * Runs the callbacks on a virtual thread on Java 21 and later, and on one platform thread of its own on older Java.
      */
     public static CallbackExecutor create() {
-        if (virtualThreadFactory != null) {
-            return new CallbackExecutor(task -> virtualThreadFactory.newThread(task).start(), null);
+        ThreadFactory factory = virtualThreadFactory;
+        if (factory != null) {
+            return new CallbackExecutor(task -> requireNonNull(factory.newThread(task), "thread").start(), null);
         }
         ExecutorService platformThread = Executors.newSingleThreadExecutor(
                 task -> new Thread(task, THREAD_NAME_PREFIX + platformThreadSequence.incrementAndGet()));
@@ -108,7 +110,7 @@ public final class CallbackExecutor implements Executor {
      * {@link IllegalStateException} while it is not done: the callback that completes it could not run before the wait
      * ends. Its stages added with an {@code *Async} method without an executor run on this executor.
      */
-    public <T> CompletableFuture<T> newFuture() {
+    public <T extends @Nullable Object> CompletableFuture<T> newFuture() {
         return new CallbackFuture<>(this);
     }
 
@@ -156,7 +158,7 @@ public final class CallbackExecutor implements Executor {
         }
     }
 
-    private static ThreadFactory virtualThreadFactory() {
+    private static @Nullable ThreadFactory virtualThreadFactory() {
         if (Runtime.version().feature() < 21) {
             return null;
         }
@@ -176,7 +178,7 @@ public final class CallbackExecutor implements Executor {
         }
     }
 
-    private static final class CallbackFuture<T> extends CompletableFuture<T> {
+    private static final class CallbackFuture<T extends @Nullable Object> extends CompletableFuture<T> {
         private final CallbackExecutor executor;
 
         private CallbackFuture(CallbackExecutor executor) {
@@ -184,7 +186,7 @@ public final class CallbackExecutor implements Executor {
         }
 
         @Override
-        public <U> CompletableFuture<U> newIncompleteFuture() {
+        public <U extends @Nullable Object> CompletableFuture<U> newIncompleteFuture() {
             return new CallbackFuture<>(executor);
         }
 

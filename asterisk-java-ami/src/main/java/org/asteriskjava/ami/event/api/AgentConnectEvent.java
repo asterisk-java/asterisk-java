@@ -19,6 +19,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.ChannelState;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.util.Map;
@@ -44,48 +45,48 @@ import java.util.Map;
  * @since 1.0.0
  */
 public class AgentConnectEvent extends AbstractChannelEvent {
-    private String destChannel;
-    private ChannelState destChannelState;
+    private @Nullable String destChannel;
+    private @Nullable ChannelState destChannelState;
     @AsteriskName("DestChannelStateDesc")
-    private String destChannelStateDescription;
+    private @Nullable String destChannelStateDescription;
     @AsteriskName("DestCallerIDNum")
-    private String destCallerIdNum;
+    private @Nullable String destCallerIdNum;
     @AsteriskName("DestCallerIDName")
-    private String destCallerIdName;
-    private String destConnectedLineNum;
-    private String destConnectedLineName;
-    private String destLanguage;
-    private String destAccountCode;
-    private String destContext;
+    private @Nullable String destCallerIdName;
+    private @Nullable String destConnectedLineNum;
+    private @Nullable String destConnectedLineName;
+    private @Nullable String destLanguage;
+    private @Nullable String destAccountCode;
+    private @Nullable String destContext;
     @AsteriskName("DestExten")
-    private String destExtension;
-    private Integer destPriority;
+    private @Nullable String destExtension;
+    private @Nullable Integer destPriority;
     @AsteriskName("DestUniqueid")
-    private String destUniqueId;
+    private @Nullable String destUniqueId;
     @AsteriskName("DestLinkedid")
-    private String destLinkedId;
+    private @Nullable String destLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("DestTenantid")
-    private String destTenantId;
+    private @Nullable String destTenantId;
     @AsteriskName("DestChanVariable")
-    private Map<String, String> destChannelVariables;
-    private String queue;
-    private String memberName;
+    private @Nullable Map<String, String> destChannelVariables;
+    private @Nullable String queue;
+    private @Nullable String memberName;
     @AsteriskName("Interface")
-    private String iface;
+    private @Nullable String iface;
     @AsteriskDuration
-    private Duration ringTime;
+    private @Nullable Duration ringTime;
     @AsteriskDuration
-    private Duration holdTime;
+    private @Nullable Duration holdTime;
 
     /**
      * Name of the queue member channel.
      */
-    public String getDestChannel() {
+    public @Nullable String getDestChannel() {
         return destChannel;
     }
 
-    public AgentConnectEvent setDestChannel(String destChannel) {
+    public AgentConnectEvent setDestChannel(@Nullable String destChannel) {
         this.destChannel = destChannel;
         return this;
     }
@@ -93,11 +94,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * State of the queue member channel.
      */
-    public ChannelState getDestChannelState() {
+    public @Nullable ChannelState getDestChannelState() {
         return destChannelState;
     }
 
-    public AgentConnectEvent setDestChannelState(ChannelState destChannelState) {
+    public AgentConnectEvent setDestChannelState(@Nullable ChannelState destChannelState) {
         this.destChannelState = destChannelState;
         return this;
     }
@@ -105,11 +106,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * State of the queue member channel as text, e.g. {@code Up}.
      */
-    public String getDestChannelStateDescription() {
+    public @Nullable String getDestChannelStateDescription() {
         return destChannelStateDescription;
     }
 
-    public AgentConnectEvent setDestChannelStateDescription(String destChannelStateDescription) {
+    public AgentConnectEvent setDestChannelStateDescription(@Nullable String destChannelStateDescription) {
         this.destChannelStateDescription = destChannelStateDescription;
         return this;
     }
@@ -117,11 +118,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Caller ID number of the queue member channel, {@code <unknown>} when not set.
      */
-    public String getDestCallerIdNum() {
+    public @Nullable String getDestCallerIdNum() {
         return destCallerIdNum;
     }
 
-    public AgentConnectEvent setDestCallerIdNum(String destCallerIdNum) {
+    public AgentConnectEvent setDestCallerIdNum(@Nullable String destCallerIdNum) {
         this.destCallerIdNum = destCallerIdNum;
         return this;
     }
@@ -129,11 +130,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Caller ID name of the queue member channel, {@code <unknown>} when not set.
      */
-    public String getDestCallerIdName() {
+    public @Nullable String getDestCallerIdName() {
         return destCallerIdName;
     }
 
-    public AgentConnectEvent setDestCallerIdName(String destCallerIdName) {
+    public AgentConnectEvent setDestCallerIdName(@Nullable String destCallerIdName) {
         this.destCallerIdName = destCallerIdName;
         return this;
     }
@@ -141,11 +142,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Connected line number of the queue member channel, {@code <unknown>} when not set.
      */
-    public String getDestConnectedLineNum() {
+    public @Nullable String getDestConnectedLineNum() {
         return destConnectedLineNum;
     }
 
-    public AgentConnectEvent setDestConnectedLineNum(String destConnectedLineNum) {
+    public AgentConnectEvent setDestConnectedLineNum(@Nullable String destConnectedLineNum) {
         this.destConnectedLineNum = destConnectedLineNum;
         return this;
     }
@@ -153,11 +154,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Connected line name of the queue member channel, {@code <unknown>} when not set.
      */
-    public String getDestConnectedLineName() {
+    public @Nullable String getDestConnectedLineName() {
         return destConnectedLineName;
     }
 
-    public AgentConnectEvent setDestConnectedLineName(String destConnectedLineName) {
+    public AgentConnectEvent setDestConnectedLineName(@Nullable String destConnectedLineName) {
         this.destConnectedLineName = destConnectedLineName;
         return this;
     }
@@ -165,11 +166,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Language of the queue member channel.
      */
-    public String getDestLanguage() {
+    public @Nullable String getDestLanguage() {
         return destLanguage;
     }
 
-    public AgentConnectEvent setDestLanguage(String destLanguage) {
+    public AgentConnectEvent setDestLanguage(@Nullable String destLanguage) {
         this.destLanguage = destLanguage;
         return this;
     }
@@ -177,11 +178,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Account code of the queue member channel.
      */
-    public String getDestAccountCode() {
+    public @Nullable String getDestAccountCode() {
         return destAccountCode;
     }
 
-    public AgentConnectEvent setDestAccountCode(String destAccountCode) {
+    public AgentConnectEvent setDestAccountCode(@Nullable String destAccountCode) {
         this.destAccountCode = destAccountCode;
         return this;
     }
@@ -189,11 +190,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Dialplan context of the queue member channel.
      */
-    public String getDestContext() {
+    public @Nullable String getDestContext() {
         return destContext;
     }
 
-    public AgentConnectEvent setDestContext(String destContext) {
+    public AgentConnectEvent setDestContext(@Nullable String destContext) {
         this.destContext = destContext;
         return this;
     }
@@ -201,11 +202,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Dialplan extension of the queue member channel.
      */
-    public String getDestExtension() {
+    public @Nullable String getDestExtension() {
         return destExtension;
     }
 
-    public AgentConnectEvent setDestExtension(String destExtension) {
+    public AgentConnectEvent setDestExtension(@Nullable String destExtension) {
         this.destExtension = destExtension;
         return this;
     }
@@ -213,11 +214,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Dialplan priority of the queue member channel.
      */
-    public Integer getDestPriority() {
+    public @Nullable Integer getDestPriority() {
         return destPriority;
     }
 
-    public AgentConnectEvent setDestPriority(Integer destPriority) {
+    public AgentConnectEvent setDestPriority(@Nullable Integer destPriority) {
         this.destPriority = destPriority;
         return this;
     }
@@ -225,11 +226,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Unique id of the queue member channel.
      */
-    public String getDestUniqueId() {
+    public @Nullable String getDestUniqueId() {
         return destUniqueId;
     }
 
-    public AgentConnectEvent setDestUniqueId(String destUniqueId) {
+    public AgentConnectEvent setDestUniqueId(@Nullable String destUniqueId) {
         this.destUniqueId = destUniqueId;
         return this;
     }
@@ -237,11 +238,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Unique id of the oldest channel associated with the queue member channel.
      */
-    public String getDestLinkedId() {
+    public @Nullable String getDestLinkedId() {
         return destLinkedId;
     }
 
-    public AgentConnectEvent setDestLinkedId(String destLinkedId) {
+    public AgentConnectEvent setDestLinkedId(@Nullable String destLinkedId) {
         this.destLinkedId = destLinkedId;
         return this;
     }
@@ -249,11 +250,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Tenant id of the queue member channel, present when set.
      */
-    public String getDestTenantId() {
+    public @Nullable String getDestTenantId() {
         return destTenantId;
     }
 
-    public AgentConnectEvent setDestTenantId(String destTenantId) {
+    public AgentConnectEvent setDestTenantId(@Nullable String destTenantId) {
         this.destTenantId = destTenantId;
         return this;
     }
@@ -261,11 +262,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * Variables of the queue member channel listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getDestChannelVariables() {
+    public @Nullable Map<String, String> getDestChannelVariables() {
         return destChannelVariables;
     }
 
-    public AgentConnectEvent setDestChannelVariables(Map<String, String> destChannelVariables) {
+    public AgentConnectEvent setDestChannelVariables(@Nullable Map<String, String> destChannelVariables) {
         this.destChannelVariables = destChannelVariables;
         return this;
     }
@@ -273,11 +274,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * The name of the queue.
      */
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
-    public AgentConnectEvent setQueue(String queue) {
+    public AgentConnectEvent setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
@@ -285,11 +286,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * The name of the queue member.
      */
-    public String getMemberName() {
+    public @Nullable String getMemberName() {
         return memberName;
     }
 
-    public AgentConnectEvent setMemberName(String memberName) {
+    public AgentConnectEvent setMemberName(@Nullable String memberName) {
         this.memberName = memberName;
         return this;
     }
@@ -297,11 +298,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * The queue member's channel technology or location.
      */
-    public String getInterface() {
+    public @Nullable String getInterface() {
         return iface;
     }
 
-    public AgentConnectEvent setInterface(String iface) {
+    public AgentConnectEvent setInterface(@Nullable String iface) {
         this.iface = iface;
         return this;
     }
@@ -309,11 +310,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * The time the queue member was rung, expressed in seconds since 00:00, Jan 1, 1970 UTC.
      */
-    public Duration getRingTime() {
+    public @Nullable Duration getRingTime() {
         return ringTime;
     }
 
-    public AgentConnectEvent setRingTime(Duration ringTime) {
+    public AgentConnectEvent setRingTime(@Nullable Duration ringTime) {
         this.ringTime = ringTime;
         return this;
     }
@@ -321,11 +322,11 @@ public class AgentConnectEvent extends AbstractChannelEvent {
     /**
      * The time the channel was in the queue, expressed in seconds since 00:00, Jan 1, 1970 UTC.
      */
-    public Duration getHoldTime() {
+    public @Nullable Duration getHoldTime() {
         return holdTime;
     }
 
-    public AgentConnectEvent setHoldTime(Duration holdTime) {
+    public AgentConnectEvent setHoldTime(@Nullable Duration holdTime) {
         this.holdTime = holdTime;
         return this;
     }

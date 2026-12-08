@@ -18,6 +18,7 @@ package org.asteriskjava.ami.event.api;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.ChannelState;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -43,189 +44,189 @@ import java.util.Map;
  * @since 1.0.0
  */
 public class AttendedTransferEvent extends ManagerEvent {
-    private TransferResult result;
-    private String origTransfererChannel;
-    private ChannelState origTransfererChannelState;
+    private @Nullable TransferResult result;
+    private @Nullable String origTransfererChannel;
+    private @Nullable ChannelState origTransfererChannelState;
     @AsteriskName("OrigTransfererChannelStateDesc")
-    private String origTransfererChannelStateDescription;
+    private @Nullable String origTransfererChannelStateDescription;
     @AsteriskName("OrigTransfererCallerIDNum")
-    private String origTransfererCallerIdNum;
+    private @Nullable String origTransfererCallerIdNum;
     @AsteriskName("OrigTransfererCallerIDName")
-    private String origTransfererCallerIdName;
-    private String origTransfererConnectedLineNum;
-    private String origTransfererConnectedLineName;
-    private String origTransfererLanguage;
-    private String origTransfererAccountCode;
-    private String origTransfererContext;
+    private @Nullable String origTransfererCallerIdName;
+    private @Nullable String origTransfererConnectedLineNum;
+    private @Nullable String origTransfererConnectedLineName;
+    private @Nullable String origTransfererLanguage;
+    private @Nullable String origTransfererAccountCode;
+    private @Nullable String origTransfererContext;
     @AsteriskName("OrigTransfererExten")
-    private String origTransfererExtension;
-    private Integer origTransfererPriority;
+    private @Nullable String origTransfererExtension;
+    private @Nullable Integer origTransfererPriority;
     @AsteriskName("OrigTransfererUniqueid")
-    private String origTransfererUniqueId;
+    private @Nullable String origTransfererUniqueId;
     @AsteriskName("OrigTransfererLinkedid")
-    private String origTransfererLinkedId;
+    private @Nullable String origTransfererLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("OrigTransfererTenantid")
-    private String origTransfererTenantId;
+    private @Nullable String origTransfererTenantId;
     @AsteriskName("OrigTransfererChanVariable")
-    private Map<String, String> origTransfererChannelVariables;
+    private @Nullable Map<String, String> origTransfererChannelVariables;
     @AsteriskName("OrigBridgeUniqueid")
-    private String origBridgeUniqueId;
-    private String origBridgeType;
-    private String origBridgeTechnology;
-    private String origBridgeCreator;
-    private String origBridgeName;
-    private Integer origBridgeNumChannels;
-    private String origBridgeVideoSourceMode;
-    private String origBridgeVideoSource;
-    private String secondTransfererChannel;
-    private ChannelState secondTransfererChannelState;
+    private @Nullable String origBridgeUniqueId;
+    private @Nullable String origBridgeType;
+    private @Nullable String origBridgeTechnology;
+    private @Nullable String origBridgeCreator;
+    private @Nullable String origBridgeName;
+    private @Nullable Integer origBridgeNumChannels;
+    private @Nullable String origBridgeVideoSourceMode;
+    private @Nullable String origBridgeVideoSource;
+    private @Nullable String secondTransfererChannel;
+    private @Nullable ChannelState secondTransfererChannelState;
     @AsteriskName("SecondTransfererChannelStateDesc")
-    private String secondTransfererChannelStateDescription;
+    private @Nullable String secondTransfererChannelStateDescription;
     @AsteriskName("SecondTransfererCallerIDNum")
-    private String secondTransfererCallerIdNum;
+    private @Nullable String secondTransfererCallerIdNum;
     @AsteriskName("SecondTransfererCallerIDName")
-    private String secondTransfererCallerIdName;
-    private String secondTransfererConnectedLineNum;
-    private String secondTransfererConnectedLineName;
-    private String secondTransfererLanguage;
-    private String secondTransfererAccountCode;
-    private String secondTransfererContext;
+    private @Nullable String secondTransfererCallerIdName;
+    private @Nullable String secondTransfererConnectedLineNum;
+    private @Nullable String secondTransfererConnectedLineName;
+    private @Nullable String secondTransfererLanguage;
+    private @Nullable String secondTransfererAccountCode;
+    private @Nullable String secondTransfererContext;
     @AsteriskName("SecondTransfererExten")
-    private String secondTransfererExtension;
-    private Integer secondTransfererPriority;
+    private @Nullable String secondTransfererExtension;
+    private @Nullable Integer secondTransfererPriority;
     @AsteriskName("SecondTransfererUniqueid")
-    private String secondTransfererUniqueId;
+    private @Nullable String secondTransfererUniqueId;
     @AsteriskName("SecondTransfererLinkedid")
-    private String secondTransfererLinkedId;
+    private @Nullable String secondTransfererLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("SecondTransfererTenantid")
-    private String secondTransfererTenantId;
+    private @Nullable String secondTransfererTenantId;
     @AsteriskName("SecondTransfererChanVariable")
-    private Map<String, String> secondTransfererChannelVariables;
+    private @Nullable Map<String, String> secondTransfererChannelVariables;
     @AsteriskName("SecondBridgeUniqueid")
-    private String secondBridgeUniqueId;
-    private String secondBridgeType;
-    private String secondBridgeTechnology;
-    private String secondBridgeCreator;
-    private String secondBridgeName;
-    private Integer secondBridgeNumChannels;
-    private String secondBridgeVideoSourceMode;
-    private String secondBridgeVideoSource;
+    private @Nullable String secondBridgeUniqueId;
+    private @Nullable String secondBridgeType;
+    private @Nullable String secondBridgeTechnology;
+    private @Nullable String secondBridgeCreator;
+    private @Nullable String secondBridgeName;
+    private @Nullable Integer secondBridgeNumChannels;
+    private @Nullable String secondBridgeVideoSourceMode;
+    private @Nullable String secondBridgeVideoSource;
     @AsteriskName("DestType")
-    private DestinationType destinationType;
+    private @Nullable DestinationType destinationType;
     @AsteriskName("DestBridgeUniqueid")
-    private String destBridgeUniqueId;
-    private String destBridgeType;
-    private String destBridgeTechnology;
-    private String destBridgeCreator;
-    private String destBridgeName;
-    private Integer destBridgeNumChannels;
-    private String destBridgeVideoSourceMode;
-    private String destBridgeVideoSource;
+    private @Nullable String destBridgeUniqueId;
+    private @Nullable String destBridgeType;
+    private @Nullable String destBridgeTechnology;
+    private @Nullable String destBridgeCreator;
+    private @Nullable String destBridgeName;
+    private @Nullable Integer destBridgeNumChannels;
+    private @Nullable String destBridgeVideoSourceMode;
+    private @Nullable String destBridgeVideoSource;
     @AsteriskName("DestApp")
-    private String destinationApplication;
-    private String localOneChannel;
-    private ChannelState localOneChannelState;
+    private @Nullable String destinationApplication;
+    private @Nullable String localOneChannel;
+    private @Nullable ChannelState localOneChannelState;
     @AsteriskName("LocalOneChannelStateDesc")
-    private String localOneChannelStateDescription;
+    private @Nullable String localOneChannelStateDescription;
     @AsteriskName("LocalOneCallerIDNum")
-    private String localOneCallerIdNum;
+    private @Nullable String localOneCallerIdNum;
     @AsteriskName("LocalOneCallerIDName")
-    private String localOneCallerIdName;
-    private String localOneConnectedLineNum;
-    private String localOneConnectedLineName;
-    private String localOneLanguage;
-    private String localOneAccountCode;
-    private String localOneContext;
+    private @Nullable String localOneCallerIdName;
+    private @Nullable String localOneConnectedLineNum;
+    private @Nullable String localOneConnectedLineName;
+    private @Nullable String localOneLanguage;
+    private @Nullable String localOneAccountCode;
+    private @Nullable String localOneContext;
     @AsteriskName("LocalOneExten")
-    private String localOneExtension;
-    private Integer localOnePriority;
+    private @Nullable String localOneExtension;
+    private @Nullable Integer localOnePriority;
     @AsteriskName("LocalOneUniqueid")
-    private String localOneUniqueId;
+    private @Nullable String localOneUniqueId;
     @AsteriskName("LocalOneLinkedid")
-    private String localOneLinkedId;
+    private @Nullable String localOneLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("LocalOneTenantid")
-    private String localOneTenantId;
+    private @Nullable String localOneTenantId;
     @AsteriskName("LocalOneChanVariable")
-    private Map<String, String> localOneChannelVariables;
-    private String localTwoChannel;
-    private ChannelState localTwoChannelState;
+    private @Nullable Map<String, String> localOneChannelVariables;
+    private @Nullable String localTwoChannel;
+    private @Nullable ChannelState localTwoChannelState;
     @AsteriskName("LocalTwoChannelStateDesc")
-    private String localTwoChannelStateDescription;
+    private @Nullable String localTwoChannelStateDescription;
     @AsteriskName("LocalTwoCallerIDNum")
-    private String localTwoCallerIdNum;
+    private @Nullable String localTwoCallerIdNum;
     @AsteriskName("LocalTwoCallerIDName")
-    private String localTwoCallerIdName;
-    private String localTwoConnectedLineNum;
-    private String localTwoConnectedLineName;
-    private String localTwoLanguage;
-    private String localTwoAccountCode;
-    private String localTwoContext;
+    private @Nullable String localTwoCallerIdName;
+    private @Nullable String localTwoConnectedLineNum;
+    private @Nullable String localTwoConnectedLineName;
+    private @Nullable String localTwoLanguage;
+    private @Nullable String localTwoAccountCode;
+    private @Nullable String localTwoContext;
     @AsteriskName("LocalTwoExten")
-    private String localTwoExtension;
-    private Integer localTwoPriority;
+    private @Nullable String localTwoExtension;
+    private @Nullable Integer localTwoPriority;
     @AsteriskName("LocalTwoUniqueid")
-    private String localTwoUniqueId;
+    private @Nullable String localTwoUniqueId;
     @AsteriskName("LocalTwoLinkedid")
-    private String localTwoLinkedId;
+    private @Nullable String localTwoLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("LocalTwoTenantid")
-    private String localTwoTenantId;
+    private @Nullable String localTwoTenantId;
     @AsteriskName("LocalTwoChanVariable")
-    private Map<String, String> localTwoChannelVariables;
-    private String destTransfererChannel;
-    private String transfereeChannel;
-    private ChannelState transfereeChannelState;
+    private @Nullable Map<String, String> localTwoChannelVariables;
+    private @Nullable String destTransfererChannel;
+    private @Nullable String transfereeChannel;
+    private @Nullable ChannelState transfereeChannelState;
     @AsteriskName("TransfereeChannelStateDesc")
-    private String transfereeChannelStateDescription;
+    private @Nullable String transfereeChannelStateDescription;
     @AsteriskName("TransfereeCallerIDNum")
-    private String transfereeCallerIdNum;
+    private @Nullable String transfereeCallerIdNum;
     @AsteriskName("TransfereeCallerIDName")
-    private String transfereeCallerIdName;
-    private String transfereeConnectedLineNum;
-    private String transfereeConnectedLineName;
-    private String transfereeLanguage;
-    private String transfereeAccountCode;
-    private String transfereeContext;
+    private @Nullable String transfereeCallerIdName;
+    private @Nullable String transfereeConnectedLineNum;
+    private @Nullable String transfereeConnectedLineName;
+    private @Nullable String transfereeLanguage;
+    private @Nullable String transfereeAccountCode;
+    private @Nullable String transfereeContext;
     @AsteriskName("TransfereeExten")
-    private String transfereeExtension;
-    private Integer transfereePriority;
+    private @Nullable String transfereeExtension;
+    private @Nullable Integer transfereePriority;
     @AsteriskName("TransfereeUniqueid")
-    private String transfereeUniqueId;
+    private @Nullable String transfereeUniqueId;
     @AsteriskName("TransfereeLinkedid")
-    private String transfereeLinkedId;
+    private @Nullable String transfereeLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("TransfereeTenantid")
-    private String transfereeTenantId;
+    private @Nullable String transfereeTenantId;
     @AsteriskName("TransfereeChanVariable")
-    private Map<String, String> transfereeChannelVariables;
-    private String transferTargetChannel;
-    private ChannelState transferTargetChannelState;
+    private @Nullable Map<String, String> transfereeChannelVariables;
+    private @Nullable String transferTargetChannel;
+    private @Nullable ChannelState transferTargetChannelState;
     @AsteriskName("TransferTargetChannelStateDesc")
-    private String transferTargetChannelStateDescription;
+    private @Nullable String transferTargetChannelStateDescription;
     @AsteriskName("TransferTargetCallerIDNum")
-    private String transferTargetCallerIdNum;
+    private @Nullable String transferTargetCallerIdNum;
     @AsteriskName("TransferTargetCallerIDName")
-    private String transferTargetCallerIdName;
-    private String transferTargetConnectedLineNum;
-    private String transferTargetConnectedLineName;
-    private String transferTargetLanguage;
-    private String transferTargetAccountCode;
-    private String transferTargetContext;
+    private @Nullable String transferTargetCallerIdName;
+    private @Nullable String transferTargetConnectedLineNum;
+    private @Nullable String transferTargetConnectedLineName;
+    private @Nullable String transferTargetLanguage;
+    private @Nullable String transferTargetAccountCode;
+    private @Nullable String transferTargetContext;
     @AsteriskName("TransferTargetExten")
-    private String transferTargetExtension;
-    private Integer transferTargetPriority;
+    private @Nullable String transferTargetExtension;
+    private @Nullable Integer transferTargetPriority;
     @AsteriskName("TransferTargetUniqueid")
-    private String transferTargetUniqueId;
+    private @Nullable String transferTargetUniqueId;
     @AsteriskName("TransferTargetLinkedid")
-    private String transferTargetLinkedId;
+    private @Nullable String transferTargetLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("TransferTargetTenantid")
-    private String transferTargetTenantId;
+    private @Nullable String transferTargetTenantId;
     @AsteriskName("TransferTargetChanVariable")
-    private Map<String, String> transferTargetChannelVariables;
+    private @Nullable Map<String, String> transferTargetChannelVariables;
 
     public enum DestinationType {
         @AsteriskName("Bridge")
@@ -244,11 +245,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Indicates if the transfer was successful or if it failed.
      */
-    public TransferResult getResult() {
+    public @Nullable TransferResult getResult() {
         return result;
     }
 
-    public AttendedTransferEvent setResult(TransferResult result) {
+    public AttendedTransferEvent setResult(@Nullable TransferResult result) {
         this.result = result;
         return this;
     }
@@ -256,11 +257,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Name of the transferer's channel in the original bridge.
      */
-    public String getOrigTransfererChannel() {
+    public @Nullable String getOrigTransfererChannel() {
         return origTransfererChannel;
     }
 
-    public AttendedTransferEvent setOrigTransfererChannel(String origTransfererChannel) {
+    public AttendedTransferEvent setOrigTransfererChannel(@Nullable String origTransfererChannel) {
         this.origTransfererChannel = origTransfererChannel;
         return this;
     }
@@ -268,11 +269,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the transferer's channel in the original bridge.
      */
-    public ChannelState getOrigTransfererChannelState() {
+    public @Nullable ChannelState getOrigTransfererChannelState() {
         return origTransfererChannelState;
     }
 
-    public AttendedTransferEvent setOrigTransfererChannelState(ChannelState origTransfererChannelState) {
+    public AttendedTransferEvent setOrigTransfererChannelState(@Nullable ChannelState origTransfererChannelState) {
         this.origTransfererChannelState = origTransfererChannelState;
         return this;
     }
@@ -280,11 +281,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the transferer's channel in the original bridge as text, e.g. {@code Up}.
      */
-    public String getOrigTransfererChannelStateDescription() {
+    public @Nullable String getOrigTransfererChannelStateDescription() {
         return origTransfererChannelStateDescription;
     }
 
-    public AttendedTransferEvent setOrigTransfererChannelStateDescription(String origTransfererChannelStateDescription) {
+    public AttendedTransferEvent setOrigTransfererChannelStateDescription(@Nullable String origTransfererChannelStateDescription) {
         this.origTransfererChannelStateDescription = origTransfererChannelStateDescription;
         return this;
     }
@@ -292,11 +293,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID number of the transferer's channel in the original bridge, {@code <unknown>} when not set.
      */
-    public String getOrigTransfererCallerIdNum() {
+    public @Nullable String getOrigTransfererCallerIdNum() {
         return origTransfererCallerIdNum;
     }
 
-    public AttendedTransferEvent setOrigTransfererCallerIdNum(String origTransfererCallerIdNum) {
+    public AttendedTransferEvent setOrigTransfererCallerIdNum(@Nullable String origTransfererCallerIdNum) {
         this.origTransfererCallerIdNum = origTransfererCallerIdNum;
         return this;
     }
@@ -304,11 +305,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID name of the transferer's channel in the original bridge, {@code <unknown>} when not set.
      */
-    public String getOrigTransfererCallerIdName() {
+    public @Nullable String getOrigTransfererCallerIdName() {
         return origTransfererCallerIdName;
     }
 
-    public AttendedTransferEvent setOrigTransfererCallerIdName(String origTransfererCallerIdName) {
+    public AttendedTransferEvent setOrigTransfererCallerIdName(@Nullable String origTransfererCallerIdName) {
         this.origTransfererCallerIdName = origTransfererCallerIdName;
         return this;
     }
@@ -316,11 +317,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line number of the transferer's channel in the original bridge, {@code <unknown>} when not set.
      */
-    public String getOrigTransfererConnectedLineNum() {
+    public @Nullable String getOrigTransfererConnectedLineNum() {
         return origTransfererConnectedLineNum;
     }
 
-    public AttendedTransferEvent setOrigTransfererConnectedLineNum(String origTransfererConnectedLineNum) {
+    public AttendedTransferEvent setOrigTransfererConnectedLineNum(@Nullable String origTransfererConnectedLineNum) {
         this.origTransfererConnectedLineNum = origTransfererConnectedLineNum;
         return this;
     }
@@ -328,11 +329,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line name of the transferer's channel in the original bridge, {@code <unknown>} when not set.
      */
-    public String getOrigTransfererConnectedLineName() {
+    public @Nullable String getOrigTransfererConnectedLineName() {
         return origTransfererConnectedLineName;
     }
 
-    public AttendedTransferEvent setOrigTransfererConnectedLineName(String origTransfererConnectedLineName) {
+    public AttendedTransferEvent setOrigTransfererConnectedLineName(@Nullable String origTransfererConnectedLineName) {
         this.origTransfererConnectedLineName = origTransfererConnectedLineName;
         return this;
     }
@@ -340,11 +341,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Language of the transferer's channel in the original bridge.
      */
-    public String getOrigTransfererLanguage() {
+    public @Nullable String getOrigTransfererLanguage() {
         return origTransfererLanguage;
     }
 
-    public AttendedTransferEvent setOrigTransfererLanguage(String origTransfererLanguage) {
+    public AttendedTransferEvent setOrigTransfererLanguage(@Nullable String origTransfererLanguage) {
         this.origTransfererLanguage = origTransfererLanguage;
         return this;
     }
@@ -352,11 +353,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Account code of the transferer's channel in the original bridge.
      */
-    public String getOrigTransfererAccountCode() {
+    public @Nullable String getOrigTransfererAccountCode() {
         return origTransfererAccountCode;
     }
 
-    public AttendedTransferEvent setOrigTransfererAccountCode(String origTransfererAccountCode) {
+    public AttendedTransferEvent setOrigTransfererAccountCode(@Nullable String origTransfererAccountCode) {
         this.origTransfererAccountCode = origTransfererAccountCode;
         return this;
     }
@@ -364,11 +365,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan context of the transferer's channel in the original bridge.
      */
-    public String getOrigTransfererContext() {
+    public @Nullable String getOrigTransfererContext() {
         return origTransfererContext;
     }
 
-    public AttendedTransferEvent setOrigTransfererContext(String origTransfererContext) {
+    public AttendedTransferEvent setOrigTransfererContext(@Nullable String origTransfererContext) {
         this.origTransfererContext = origTransfererContext;
         return this;
     }
@@ -376,11 +377,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan extension of the transferer's channel in the original bridge.
      */
-    public String getOrigTransfererExtension() {
+    public @Nullable String getOrigTransfererExtension() {
         return origTransfererExtension;
     }
 
-    public AttendedTransferEvent setOrigTransfererExtension(String origTransfererExtension) {
+    public AttendedTransferEvent setOrigTransfererExtension(@Nullable String origTransfererExtension) {
         this.origTransfererExtension = origTransfererExtension;
         return this;
     }
@@ -388,11 +389,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan priority of the transferer's channel in the original bridge.
      */
-    public Integer getOrigTransfererPriority() {
+    public @Nullable Integer getOrigTransfererPriority() {
         return origTransfererPriority;
     }
 
-    public AttendedTransferEvent setOrigTransfererPriority(Integer origTransfererPriority) {
+    public AttendedTransferEvent setOrigTransfererPriority(@Nullable Integer origTransfererPriority) {
         this.origTransfererPriority = origTransfererPriority;
         return this;
     }
@@ -400,11 +401,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the transferer's channel in the original bridge.
      */
-    public String getOrigTransfererUniqueId() {
+    public @Nullable String getOrigTransfererUniqueId() {
         return origTransfererUniqueId;
     }
 
-    public AttendedTransferEvent setOrigTransfererUniqueId(String origTransfererUniqueId) {
+    public AttendedTransferEvent setOrigTransfererUniqueId(@Nullable String origTransfererUniqueId) {
         this.origTransfererUniqueId = origTransfererUniqueId;
         return this;
     }
@@ -412,11 +413,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the transferer's channel in the original bridge.
      */
-    public String getOrigTransfererLinkedId() {
+    public @Nullable String getOrigTransfererLinkedId() {
         return origTransfererLinkedId;
     }
 
-    public AttendedTransferEvent setOrigTransfererLinkedId(String origTransfererLinkedId) {
+    public AttendedTransferEvent setOrigTransfererLinkedId(@Nullable String origTransfererLinkedId) {
         this.origTransfererLinkedId = origTransfererLinkedId;
         return this;
     }
@@ -424,11 +425,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Tenant id of the transferer's channel in the original bridge, present when set.
      */
-    public String getOrigTransfererTenantId() {
+    public @Nullable String getOrigTransfererTenantId() {
         return origTransfererTenantId;
     }
 
-    public AttendedTransferEvent setOrigTransfererTenantId(String origTransfererTenantId) {
+    public AttendedTransferEvent setOrigTransfererTenantId(@Nullable String origTransfererTenantId) {
         this.origTransfererTenantId = origTransfererTenantId;
         return this;
     }
@@ -437,11 +438,11 @@ public class AttendedTransferEvent extends ManagerEvent {
      * Variables of the transferer's channel in the original bridge listed in {@code channelvars} of
      * {@code manager.conf}, by name.
      */
-    public Map<String, String> getOrigTransfererChannelVariables() {
+    public @Nullable Map<String, String> getOrigTransfererChannelVariables() {
         return origTransfererChannelVariables;
     }
 
-    public AttendedTransferEvent setOrigTransfererChannelVariables(Map<String, String> origTransfererChannelVariables) {
+    public AttendedTransferEvent setOrigTransfererChannelVariables(@Nullable Map<String, String> origTransfererChannelVariables) {
         this.origTransfererChannelVariables = origTransfererChannelVariables;
         return this;
     }
@@ -449,11 +450,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the original bridge of the transferer.
      */
-    public String getOrigBridgeUniqueId() {
+    public @Nullable String getOrigBridgeUniqueId() {
         return origBridgeUniqueId;
     }
 
-    public AttendedTransferEvent setOrigBridgeUniqueId(String origBridgeUniqueId) {
+    public AttendedTransferEvent setOrigBridgeUniqueId(@Nullable String origBridgeUniqueId) {
         this.origBridgeUniqueId = origBridgeUniqueId;
         return this;
     }
@@ -461,11 +462,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Type of the original bridge of the transferer, e.g. {@code basic}.
      */
-    public String getOrigBridgeType() {
+    public @Nullable String getOrigBridgeType() {
         return origBridgeType;
     }
 
-    public AttendedTransferEvent setOrigBridgeType(String origBridgeType) {
+    public AttendedTransferEvent setOrigBridgeType(@Nullable String origBridgeType) {
         this.origBridgeType = origBridgeType;
         return this;
     }
@@ -473,11 +474,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Technology of the original bridge of the transferer, e.g. {@code simple_bridge}.
      */
-    public String getOrigBridgeTechnology() {
+    public @Nullable String getOrigBridgeTechnology() {
         return origBridgeTechnology;
     }
 
-    public AttendedTransferEvent setOrigBridgeTechnology(String origBridgeTechnology) {
+    public AttendedTransferEvent setOrigBridgeTechnology(@Nullable String origBridgeTechnology) {
         this.origBridgeTechnology = origBridgeTechnology;
         return this;
     }
@@ -485,11 +486,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Creator of the original bridge of the transferer, {@code <unknown>} when not set.
      */
-    public String getOrigBridgeCreator() {
+    public @Nullable String getOrigBridgeCreator() {
         return origBridgeCreator;
     }
 
-    public AttendedTransferEvent setOrigBridgeCreator(String origBridgeCreator) {
+    public AttendedTransferEvent setOrigBridgeCreator(@Nullable String origBridgeCreator) {
         this.origBridgeCreator = origBridgeCreator;
         return this;
     }
@@ -497,11 +498,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Name of the original bridge of the transferer, {@code <unknown>} when not set.
      */
-    public String getOrigBridgeName() {
+    public @Nullable String getOrigBridgeName() {
         return origBridgeName;
     }
 
-    public AttendedTransferEvent setOrigBridgeName(String origBridgeName) {
+    public AttendedTransferEvent setOrigBridgeName(@Nullable String origBridgeName) {
         this.origBridgeName = origBridgeName;
         return this;
     }
@@ -509,11 +510,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Number of channels in the original bridge of the transferer.
      */
-    public Integer getOrigBridgeNumChannels() {
+    public @Nullable Integer getOrigBridgeNumChannels() {
         return origBridgeNumChannels;
     }
 
-    public AttendedTransferEvent setOrigBridgeNumChannels(Integer origBridgeNumChannels) {
+    public AttendedTransferEvent setOrigBridgeNumChannels(@Nullable Integer origBridgeNumChannels) {
         this.origBridgeNumChannels = origBridgeNumChannels;
         return this;
     }
@@ -522,11 +523,11 @@ public class AttendedTransferEvent extends ManagerEvent {
      * Video source mode of the original bridge of the transferer: {@code none}, {@code talker}, {@code single} or
      * {@code sfu}.
      */
-    public String getOrigBridgeVideoSourceMode() {
+    public @Nullable String getOrigBridgeVideoSourceMode() {
         return origBridgeVideoSourceMode;
     }
 
-    public AttendedTransferEvent setOrigBridgeVideoSourceMode(String origBridgeVideoSourceMode) {
+    public AttendedTransferEvent setOrigBridgeVideoSourceMode(@Nullable String origBridgeVideoSourceMode) {
         this.origBridgeVideoSourceMode = origBridgeVideoSourceMode;
         return this;
     }
@@ -535,11 +536,11 @@ public class AttendedTransferEvent extends ManagerEvent {
      * Unique id of the channel that is the video source of the original bridge of the transferer, present in a video
      * mode with a source.
      */
-    public String getOrigBridgeVideoSource() {
+    public @Nullable String getOrigBridgeVideoSource() {
         return origBridgeVideoSource;
     }
 
-    public AttendedTransferEvent setOrigBridgeVideoSource(String origBridgeVideoSource) {
+    public AttendedTransferEvent setOrigBridgeVideoSource(@Nullable String origBridgeVideoSource) {
         this.origBridgeVideoSource = origBridgeVideoSource;
         return this;
     }
@@ -547,11 +548,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Name of the transferer's channel in the second bridge.
      */
-    public String getSecondTransfererChannel() {
+    public @Nullable String getSecondTransfererChannel() {
         return secondTransfererChannel;
     }
 
-    public AttendedTransferEvent setSecondTransfererChannel(String secondTransfererChannel) {
+    public AttendedTransferEvent setSecondTransfererChannel(@Nullable String secondTransfererChannel) {
         this.secondTransfererChannel = secondTransfererChannel;
         return this;
     }
@@ -559,11 +560,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the transferer's channel in the second bridge.
      */
-    public ChannelState getSecondTransfererChannelState() {
+    public @Nullable ChannelState getSecondTransfererChannelState() {
         return secondTransfererChannelState;
     }
 
-    public AttendedTransferEvent setSecondTransfererChannelState(ChannelState secondTransfererChannelState) {
+    public AttendedTransferEvent setSecondTransfererChannelState(@Nullable ChannelState secondTransfererChannelState) {
         this.secondTransfererChannelState = secondTransfererChannelState;
         return this;
     }
@@ -571,11 +572,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the transferer's channel in the second bridge as text, e.g. {@code Up}.
      */
-    public String getSecondTransfererChannelStateDescription() {
+    public @Nullable String getSecondTransfererChannelStateDescription() {
         return secondTransfererChannelStateDescription;
     }
 
-    public AttendedTransferEvent setSecondTransfererChannelStateDescription(String secondTransfererChannelStateDescription) {
+    public AttendedTransferEvent setSecondTransfererChannelStateDescription(@Nullable String secondTransfererChannelStateDescription) {
         this.secondTransfererChannelStateDescription = secondTransfererChannelStateDescription;
         return this;
     }
@@ -583,11 +584,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID number of the transferer's channel in the second bridge, {@code <unknown>} when not set.
      */
-    public String getSecondTransfererCallerIdNum() {
+    public @Nullable String getSecondTransfererCallerIdNum() {
         return secondTransfererCallerIdNum;
     }
 
-    public AttendedTransferEvent setSecondTransfererCallerIdNum(String secondTransfererCallerIdNum) {
+    public AttendedTransferEvent setSecondTransfererCallerIdNum(@Nullable String secondTransfererCallerIdNum) {
         this.secondTransfererCallerIdNum = secondTransfererCallerIdNum;
         return this;
     }
@@ -595,11 +596,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID name of the transferer's channel in the second bridge, {@code <unknown>} when not set.
      */
-    public String getSecondTransfererCallerIdName() {
+    public @Nullable String getSecondTransfererCallerIdName() {
         return secondTransfererCallerIdName;
     }
 
-    public AttendedTransferEvent setSecondTransfererCallerIdName(String secondTransfererCallerIdName) {
+    public AttendedTransferEvent setSecondTransfererCallerIdName(@Nullable String secondTransfererCallerIdName) {
         this.secondTransfererCallerIdName = secondTransfererCallerIdName;
         return this;
     }
@@ -607,11 +608,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line number of the transferer's channel in the second bridge, {@code <unknown>} when not set.
      */
-    public String getSecondTransfererConnectedLineNum() {
+    public @Nullable String getSecondTransfererConnectedLineNum() {
         return secondTransfererConnectedLineNum;
     }
 
-    public AttendedTransferEvent setSecondTransfererConnectedLineNum(String secondTransfererConnectedLineNum) {
+    public AttendedTransferEvent setSecondTransfererConnectedLineNum(@Nullable String secondTransfererConnectedLineNum) {
         this.secondTransfererConnectedLineNum = secondTransfererConnectedLineNum;
         return this;
     }
@@ -619,11 +620,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line name of the transferer's channel in the second bridge, {@code <unknown>} when not set.
      */
-    public String getSecondTransfererConnectedLineName() {
+    public @Nullable String getSecondTransfererConnectedLineName() {
         return secondTransfererConnectedLineName;
     }
 
-    public AttendedTransferEvent setSecondTransfererConnectedLineName(String secondTransfererConnectedLineName) {
+    public AttendedTransferEvent setSecondTransfererConnectedLineName(@Nullable String secondTransfererConnectedLineName) {
         this.secondTransfererConnectedLineName = secondTransfererConnectedLineName;
         return this;
     }
@@ -631,11 +632,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Language of the transferer's channel in the second bridge.
      */
-    public String getSecondTransfererLanguage() {
+    public @Nullable String getSecondTransfererLanguage() {
         return secondTransfererLanguage;
     }
 
-    public AttendedTransferEvent setSecondTransfererLanguage(String secondTransfererLanguage) {
+    public AttendedTransferEvent setSecondTransfererLanguage(@Nullable String secondTransfererLanguage) {
         this.secondTransfererLanguage = secondTransfererLanguage;
         return this;
     }
@@ -643,11 +644,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Account code of the transferer's channel in the second bridge.
      */
-    public String getSecondTransfererAccountCode() {
+    public @Nullable String getSecondTransfererAccountCode() {
         return secondTransfererAccountCode;
     }
 
-    public AttendedTransferEvent setSecondTransfererAccountCode(String secondTransfererAccountCode) {
+    public AttendedTransferEvent setSecondTransfererAccountCode(@Nullable String secondTransfererAccountCode) {
         this.secondTransfererAccountCode = secondTransfererAccountCode;
         return this;
     }
@@ -655,11 +656,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan context of the transferer's channel in the second bridge.
      */
-    public String getSecondTransfererContext() {
+    public @Nullable String getSecondTransfererContext() {
         return secondTransfererContext;
     }
 
-    public AttendedTransferEvent setSecondTransfererContext(String secondTransfererContext) {
+    public AttendedTransferEvent setSecondTransfererContext(@Nullable String secondTransfererContext) {
         this.secondTransfererContext = secondTransfererContext;
         return this;
     }
@@ -667,11 +668,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan extension of the transferer's channel in the second bridge.
      */
-    public String getSecondTransfererExtension() {
+    public @Nullable String getSecondTransfererExtension() {
         return secondTransfererExtension;
     }
 
-    public AttendedTransferEvent setSecondTransfererExtension(String secondTransfererExtension) {
+    public AttendedTransferEvent setSecondTransfererExtension(@Nullable String secondTransfererExtension) {
         this.secondTransfererExtension = secondTransfererExtension;
         return this;
     }
@@ -679,11 +680,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan priority of the transferer's channel in the second bridge.
      */
-    public Integer getSecondTransfererPriority() {
+    public @Nullable Integer getSecondTransfererPriority() {
         return secondTransfererPriority;
     }
 
-    public AttendedTransferEvent setSecondTransfererPriority(Integer secondTransfererPriority) {
+    public AttendedTransferEvent setSecondTransfererPriority(@Nullable Integer secondTransfererPriority) {
         this.secondTransfererPriority = secondTransfererPriority;
         return this;
     }
@@ -691,11 +692,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the transferer's channel in the second bridge.
      */
-    public String getSecondTransfererUniqueId() {
+    public @Nullable String getSecondTransfererUniqueId() {
         return secondTransfererUniqueId;
     }
 
-    public AttendedTransferEvent setSecondTransfererUniqueId(String secondTransfererUniqueId) {
+    public AttendedTransferEvent setSecondTransfererUniqueId(@Nullable String secondTransfererUniqueId) {
         this.secondTransfererUniqueId = secondTransfererUniqueId;
         return this;
     }
@@ -703,11 +704,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the transferer's channel in the second bridge.
      */
-    public String getSecondTransfererLinkedId() {
+    public @Nullable String getSecondTransfererLinkedId() {
         return secondTransfererLinkedId;
     }
 
-    public AttendedTransferEvent setSecondTransfererLinkedId(String secondTransfererLinkedId) {
+    public AttendedTransferEvent setSecondTransfererLinkedId(@Nullable String secondTransfererLinkedId) {
         this.secondTransfererLinkedId = secondTransfererLinkedId;
         return this;
     }
@@ -715,11 +716,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Tenant id of the transferer's channel in the second bridge, present when set.
      */
-    public String getSecondTransfererTenantId() {
+    public @Nullable String getSecondTransfererTenantId() {
         return secondTransfererTenantId;
     }
 
-    public AttendedTransferEvent setSecondTransfererTenantId(String secondTransfererTenantId) {
+    public AttendedTransferEvent setSecondTransfererTenantId(@Nullable String secondTransfererTenantId) {
         this.secondTransfererTenantId = secondTransfererTenantId;
         return this;
     }
@@ -728,11 +729,11 @@ public class AttendedTransferEvent extends ManagerEvent {
      * Variables of the transferer's channel in the second bridge listed in {@code channelvars} of {@code manager.conf},
      * by name.
      */
-    public Map<String, String> getSecondTransfererChannelVariables() {
+    public @Nullable Map<String, String> getSecondTransfererChannelVariables() {
         return secondTransfererChannelVariables;
     }
 
-    public AttendedTransferEvent setSecondTransfererChannelVariables(Map<String, String> secondTransfererChannelVariables) {
+    public AttendedTransferEvent setSecondTransfererChannelVariables(@Nullable Map<String, String> secondTransfererChannelVariables) {
         this.secondTransfererChannelVariables = secondTransfererChannelVariables;
         return this;
     }
@@ -740,11 +741,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the second bridge of the transferer.
      */
-    public String getSecondBridgeUniqueId() {
+    public @Nullable String getSecondBridgeUniqueId() {
         return secondBridgeUniqueId;
     }
 
-    public AttendedTransferEvent setSecondBridgeUniqueId(String secondBridgeUniqueId) {
+    public AttendedTransferEvent setSecondBridgeUniqueId(@Nullable String secondBridgeUniqueId) {
         this.secondBridgeUniqueId = secondBridgeUniqueId;
         return this;
     }
@@ -752,11 +753,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Type of the second bridge of the transferer, e.g. {@code basic}.
      */
-    public String getSecondBridgeType() {
+    public @Nullable String getSecondBridgeType() {
         return secondBridgeType;
     }
 
-    public AttendedTransferEvent setSecondBridgeType(String secondBridgeType) {
+    public AttendedTransferEvent setSecondBridgeType(@Nullable String secondBridgeType) {
         this.secondBridgeType = secondBridgeType;
         return this;
     }
@@ -764,11 +765,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Technology of the second bridge of the transferer, e.g. {@code simple_bridge}.
      */
-    public String getSecondBridgeTechnology() {
+    public @Nullable String getSecondBridgeTechnology() {
         return secondBridgeTechnology;
     }
 
-    public AttendedTransferEvent setSecondBridgeTechnology(String secondBridgeTechnology) {
+    public AttendedTransferEvent setSecondBridgeTechnology(@Nullable String secondBridgeTechnology) {
         this.secondBridgeTechnology = secondBridgeTechnology;
         return this;
     }
@@ -776,11 +777,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Creator of the second bridge of the transferer, {@code <unknown>} when not set.
      */
-    public String getSecondBridgeCreator() {
+    public @Nullable String getSecondBridgeCreator() {
         return secondBridgeCreator;
     }
 
-    public AttendedTransferEvent setSecondBridgeCreator(String secondBridgeCreator) {
+    public AttendedTransferEvent setSecondBridgeCreator(@Nullable String secondBridgeCreator) {
         this.secondBridgeCreator = secondBridgeCreator;
         return this;
     }
@@ -788,11 +789,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Name of the second bridge of the transferer, {@code <unknown>} when not set.
      */
-    public String getSecondBridgeName() {
+    public @Nullable String getSecondBridgeName() {
         return secondBridgeName;
     }
 
-    public AttendedTransferEvent setSecondBridgeName(String secondBridgeName) {
+    public AttendedTransferEvent setSecondBridgeName(@Nullable String secondBridgeName) {
         this.secondBridgeName = secondBridgeName;
         return this;
     }
@@ -800,11 +801,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Number of channels in the second bridge of the transferer.
      */
-    public Integer getSecondBridgeNumChannels() {
+    public @Nullable Integer getSecondBridgeNumChannels() {
         return secondBridgeNumChannels;
     }
 
-    public AttendedTransferEvent setSecondBridgeNumChannels(Integer secondBridgeNumChannels) {
+    public AttendedTransferEvent setSecondBridgeNumChannels(@Nullable Integer secondBridgeNumChannels) {
         this.secondBridgeNumChannels = secondBridgeNumChannels;
         return this;
     }
@@ -813,11 +814,11 @@ public class AttendedTransferEvent extends ManagerEvent {
      * Video source mode of the second bridge of the transferer: {@code none}, {@code talker}, {@code single} or
      * {@code sfu}.
      */
-    public String getSecondBridgeVideoSourceMode() {
+    public @Nullable String getSecondBridgeVideoSourceMode() {
         return secondBridgeVideoSourceMode;
     }
 
-    public AttendedTransferEvent setSecondBridgeVideoSourceMode(String secondBridgeVideoSourceMode) {
+    public AttendedTransferEvent setSecondBridgeVideoSourceMode(@Nullable String secondBridgeVideoSourceMode) {
         this.secondBridgeVideoSourceMode = secondBridgeVideoSourceMode;
         return this;
     }
@@ -826,11 +827,11 @@ public class AttendedTransferEvent extends ManagerEvent {
      * Unique id of the channel that is the video source of the second bridge of the transferer, present in a video mode
      * with a source.
      */
-    public String getSecondBridgeVideoSource() {
+    public @Nullable String getSecondBridgeVideoSource() {
         return secondBridgeVideoSource;
     }
 
-    public AttendedTransferEvent setSecondBridgeVideoSource(String secondBridgeVideoSource) {
+    public AttendedTransferEvent setSecondBridgeVideoSource(@Nullable String secondBridgeVideoSource) {
         this.secondBridgeVideoSource = secondBridgeVideoSource;
         return this;
     }
@@ -838,11 +839,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Indicates the method by which the attended transfer completed.
      */
-    public DestinationType getDestinationType() {
+    public @Nullable DestinationType getDestinationType() {
         return destinationType;
     }
 
-    public AttendedTransferEvent setDestinationType(DestinationType destinationType) {
+    public AttendedTransferEvent setDestinationType(@Nullable DestinationType destinationType) {
         this.destinationType = destinationType;
         return this;
     }
@@ -850,11 +851,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the destination bridge.
      */
-    public String getDestBridgeUniqueId() {
+    public @Nullable String getDestBridgeUniqueId() {
         return destBridgeUniqueId;
     }
 
-    public AttendedTransferEvent setDestBridgeUniqueId(String destBridgeUniqueId) {
+    public AttendedTransferEvent setDestBridgeUniqueId(@Nullable String destBridgeUniqueId) {
         this.destBridgeUniqueId = destBridgeUniqueId;
         return this;
     }
@@ -862,11 +863,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Type of the destination bridge, e.g. {@code basic}.
      */
-    public String getDestBridgeType() {
+    public @Nullable String getDestBridgeType() {
         return destBridgeType;
     }
 
-    public AttendedTransferEvent setDestBridgeType(String destBridgeType) {
+    public AttendedTransferEvent setDestBridgeType(@Nullable String destBridgeType) {
         this.destBridgeType = destBridgeType;
         return this;
     }
@@ -874,11 +875,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Technology of the destination bridge, e.g. {@code simple_bridge}.
      */
-    public String getDestBridgeTechnology() {
+    public @Nullable String getDestBridgeTechnology() {
         return destBridgeTechnology;
     }
 
-    public AttendedTransferEvent setDestBridgeTechnology(String destBridgeTechnology) {
+    public AttendedTransferEvent setDestBridgeTechnology(@Nullable String destBridgeTechnology) {
         this.destBridgeTechnology = destBridgeTechnology;
         return this;
     }
@@ -886,11 +887,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Creator of the destination bridge, {@code <unknown>} when not set.
      */
-    public String getDestBridgeCreator() {
+    public @Nullable String getDestBridgeCreator() {
         return destBridgeCreator;
     }
 
-    public AttendedTransferEvent setDestBridgeCreator(String destBridgeCreator) {
+    public AttendedTransferEvent setDestBridgeCreator(@Nullable String destBridgeCreator) {
         this.destBridgeCreator = destBridgeCreator;
         return this;
     }
@@ -898,11 +899,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Name of the destination bridge, {@code <unknown>} when not set.
      */
-    public String getDestBridgeName() {
+    public @Nullable String getDestBridgeName() {
         return destBridgeName;
     }
 
-    public AttendedTransferEvent setDestBridgeName(String destBridgeName) {
+    public AttendedTransferEvent setDestBridgeName(@Nullable String destBridgeName) {
         this.destBridgeName = destBridgeName;
         return this;
     }
@@ -910,11 +911,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Number of channels in the destination bridge.
      */
-    public Integer getDestBridgeNumChannels() {
+    public @Nullable Integer getDestBridgeNumChannels() {
         return destBridgeNumChannels;
     }
 
-    public AttendedTransferEvent setDestBridgeNumChannels(Integer destBridgeNumChannels) {
+    public AttendedTransferEvent setDestBridgeNumChannels(@Nullable Integer destBridgeNumChannels) {
         this.destBridgeNumChannels = destBridgeNumChannels;
         return this;
     }
@@ -922,11 +923,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Video source mode of the destination bridge: {@code none}, {@code talker}, {@code single} or {@code sfu}.
      */
-    public String getDestBridgeVideoSourceMode() {
+    public @Nullable String getDestBridgeVideoSourceMode() {
         return destBridgeVideoSourceMode;
     }
 
-    public AttendedTransferEvent setDestBridgeVideoSourceMode(String destBridgeVideoSourceMode) {
+    public AttendedTransferEvent setDestBridgeVideoSourceMode(@Nullable String destBridgeVideoSourceMode) {
         this.destBridgeVideoSourceMode = destBridgeVideoSourceMode;
         return this;
     }
@@ -935,11 +936,11 @@ public class AttendedTransferEvent extends ManagerEvent {
      * Unique id of the channel that is the video source of the destination bridge, present in a video mode with a
      * source.
      */
-    public String getDestBridgeVideoSource() {
+    public @Nullable String getDestBridgeVideoSource() {
         return destBridgeVideoSource;
     }
 
-    public AttendedTransferEvent setDestBridgeVideoSource(String destBridgeVideoSource) {
+    public AttendedTransferEvent setDestBridgeVideoSource(@Nullable String destBridgeVideoSource) {
         this.destBridgeVideoSource = destBridgeVideoSource;
         return this;
     }
@@ -947,11 +948,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Indicates the application that is running when the transfer completes.
      */
-    public String getDestinationApplication() {
+    public @Nullable String getDestinationApplication() {
         return destinationApplication;
     }
 
-    public AttendedTransferEvent setDestinationApplication(String destinationApplication) {
+    public AttendedTransferEvent setDestinationApplication(@Nullable String destinationApplication) {
         this.destinationApplication = destinationApplication;
         return this;
     }
@@ -959,11 +960,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Name of the first local channel (;1).
      */
-    public String getLocalOneChannel() {
+    public @Nullable String getLocalOneChannel() {
         return localOneChannel;
     }
 
-    public AttendedTransferEvent setLocalOneChannel(String localOneChannel) {
+    public AttendedTransferEvent setLocalOneChannel(@Nullable String localOneChannel) {
         this.localOneChannel = localOneChannel;
         return this;
     }
@@ -971,11 +972,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the first local channel (;1).
      */
-    public ChannelState getLocalOneChannelState() {
+    public @Nullable ChannelState getLocalOneChannelState() {
         return localOneChannelState;
     }
 
-    public AttendedTransferEvent setLocalOneChannelState(ChannelState localOneChannelState) {
+    public AttendedTransferEvent setLocalOneChannelState(@Nullable ChannelState localOneChannelState) {
         this.localOneChannelState = localOneChannelState;
         return this;
     }
@@ -983,11 +984,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the first local channel (;1) as text, e.g. {@code Up}.
      */
-    public String getLocalOneChannelStateDescription() {
+    public @Nullable String getLocalOneChannelStateDescription() {
         return localOneChannelStateDescription;
     }
 
-    public AttendedTransferEvent setLocalOneChannelStateDescription(String localOneChannelStateDescription) {
+    public AttendedTransferEvent setLocalOneChannelStateDescription(@Nullable String localOneChannelStateDescription) {
         this.localOneChannelStateDescription = localOneChannelStateDescription;
         return this;
     }
@@ -995,11 +996,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID number of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneCallerIdNum() {
+    public @Nullable String getLocalOneCallerIdNum() {
         return localOneCallerIdNum;
     }
 
-    public AttendedTransferEvent setLocalOneCallerIdNum(String localOneCallerIdNum) {
+    public AttendedTransferEvent setLocalOneCallerIdNum(@Nullable String localOneCallerIdNum) {
         this.localOneCallerIdNum = localOneCallerIdNum;
         return this;
     }
@@ -1007,11 +1008,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID name of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneCallerIdName() {
+    public @Nullable String getLocalOneCallerIdName() {
         return localOneCallerIdName;
     }
 
-    public AttendedTransferEvent setLocalOneCallerIdName(String localOneCallerIdName) {
+    public AttendedTransferEvent setLocalOneCallerIdName(@Nullable String localOneCallerIdName) {
         this.localOneCallerIdName = localOneCallerIdName;
         return this;
     }
@@ -1019,11 +1020,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line number of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneConnectedLineNum() {
+    public @Nullable String getLocalOneConnectedLineNum() {
         return localOneConnectedLineNum;
     }
 
-    public AttendedTransferEvent setLocalOneConnectedLineNum(String localOneConnectedLineNum) {
+    public AttendedTransferEvent setLocalOneConnectedLineNum(@Nullable String localOneConnectedLineNum) {
         this.localOneConnectedLineNum = localOneConnectedLineNum;
         return this;
     }
@@ -1031,11 +1032,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line name of the first local channel (;1), {@code <unknown>} when not set.
      */
-    public String getLocalOneConnectedLineName() {
+    public @Nullable String getLocalOneConnectedLineName() {
         return localOneConnectedLineName;
     }
 
-    public AttendedTransferEvent setLocalOneConnectedLineName(String localOneConnectedLineName) {
+    public AttendedTransferEvent setLocalOneConnectedLineName(@Nullable String localOneConnectedLineName) {
         this.localOneConnectedLineName = localOneConnectedLineName;
         return this;
     }
@@ -1043,11 +1044,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Language of the first local channel (;1).
      */
-    public String getLocalOneLanguage() {
+    public @Nullable String getLocalOneLanguage() {
         return localOneLanguage;
     }
 
-    public AttendedTransferEvent setLocalOneLanguage(String localOneLanguage) {
+    public AttendedTransferEvent setLocalOneLanguage(@Nullable String localOneLanguage) {
         this.localOneLanguage = localOneLanguage;
         return this;
     }
@@ -1055,11 +1056,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Account code of the first local channel (;1).
      */
-    public String getLocalOneAccountCode() {
+    public @Nullable String getLocalOneAccountCode() {
         return localOneAccountCode;
     }
 
-    public AttendedTransferEvent setLocalOneAccountCode(String localOneAccountCode) {
+    public AttendedTransferEvent setLocalOneAccountCode(@Nullable String localOneAccountCode) {
         this.localOneAccountCode = localOneAccountCode;
         return this;
     }
@@ -1067,11 +1068,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan context of the first local channel (;1).
      */
-    public String getLocalOneContext() {
+    public @Nullable String getLocalOneContext() {
         return localOneContext;
     }
 
-    public AttendedTransferEvent setLocalOneContext(String localOneContext) {
+    public AttendedTransferEvent setLocalOneContext(@Nullable String localOneContext) {
         this.localOneContext = localOneContext;
         return this;
     }
@@ -1079,11 +1080,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan extension of the first local channel (;1).
      */
-    public String getLocalOneExtension() {
+    public @Nullable String getLocalOneExtension() {
         return localOneExtension;
     }
 
-    public AttendedTransferEvent setLocalOneExtension(String localOneExtension) {
+    public AttendedTransferEvent setLocalOneExtension(@Nullable String localOneExtension) {
         this.localOneExtension = localOneExtension;
         return this;
     }
@@ -1091,11 +1092,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan priority of the first local channel (;1).
      */
-    public Integer getLocalOnePriority() {
+    public @Nullable Integer getLocalOnePriority() {
         return localOnePriority;
     }
 
-    public AttendedTransferEvent setLocalOnePriority(Integer localOnePriority) {
+    public AttendedTransferEvent setLocalOnePriority(@Nullable Integer localOnePriority) {
         this.localOnePriority = localOnePriority;
         return this;
     }
@@ -1103,11 +1104,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the first local channel (;1).
      */
-    public String getLocalOneUniqueId() {
+    public @Nullable String getLocalOneUniqueId() {
         return localOneUniqueId;
     }
 
-    public AttendedTransferEvent setLocalOneUniqueId(String localOneUniqueId) {
+    public AttendedTransferEvent setLocalOneUniqueId(@Nullable String localOneUniqueId) {
         this.localOneUniqueId = localOneUniqueId;
         return this;
     }
@@ -1115,11 +1116,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the first local channel (;1).
      */
-    public String getLocalOneLinkedId() {
+    public @Nullable String getLocalOneLinkedId() {
         return localOneLinkedId;
     }
 
-    public AttendedTransferEvent setLocalOneLinkedId(String localOneLinkedId) {
+    public AttendedTransferEvent setLocalOneLinkedId(@Nullable String localOneLinkedId) {
         this.localOneLinkedId = localOneLinkedId;
         return this;
     }
@@ -1127,11 +1128,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Tenant id of the first local channel (;1), present when set.
      */
-    public String getLocalOneTenantId() {
+    public @Nullable String getLocalOneTenantId() {
         return localOneTenantId;
     }
 
-    public AttendedTransferEvent setLocalOneTenantId(String localOneTenantId) {
+    public AttendedTransferEvent setLocalOneTenantId(@Nullable String localOneTenantId) {
         this.localOneTenantId = localOneTenantId;
         return this;
     }
@@ -1139,11 +1140,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Variables of the first local channel (;1) listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getLocalOneChannelVariables() {
+    public @Nullable Map<String, String> getLocalOneChannelVariables() {
         return localOneChannelVariables;
     }
 
-    public AttendedTransferEvent setLocalOneChannelVariables(Map<String, String> localOneChannelVariables) {
+    public AttendedTransferEvent setLocalOneChannelVariables(@Nullable Map<String, String> localOneChannelVariables) {
         this.localOneChannelVariables = localOneChannelVariables;
         return this;
     }
@@ -1151,11 +1152,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Name of the second local channel (;2).
      */
-    public String getLocalTwoChannel() {
+    public @Nullable String getLocalTwoChannel() {
         return localTwoChannel;
     }
 
-    public AttendedTransferEvent setLocalTwoChannel(String localTwoChannel) {
+    public AttendedTransferEvent setLocalTwoChannel(@Nullable String localTwoChannel) {
         this.localTwoChannel = localTwoChannel;
         return this;
     }
@@ -1163,11 +1164,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the second local channel (;2).
      */
-    public ChannelState getLocalTwoChannelState() {
+    public @Nullable ChannelState getLocalTwoChannelState() {
         return localTwoChannelState;
     }
 
-    public AttendedTransferEvent setLocalTwoChannelState(ChannelState localTwoChannelState) {
+    public AttendedTransferEvent setLocalTwoChannelState(@Nullable ChannelState localTwoChannelState) {
         this.localTwoChannelState = localTwoChannelState;
         return this;
     }
@@ -1175,11 +1176,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the second local channel (;2) as text, e.g. {@code Up}.
      */
-    public String getLocalTwoChannelStateDescription() {
+    public @Nullable String getLocalTwoChannelStateDescription() {
         return localTwoChannelStateDescription;
     }
 
-    public AttendedTransferEvent setLocalTwoChannelStateDescription(String localTwoChannelStateDescription) {
+    public AttendedTransferEvent setLocalTwoChannelStateDescription(@Nullable String localTwoChannelStateDescription) {
         this.localTwoChannelStateDescription = localTwoChannelStateDescription;
         return this;
     }
@@ -1187,11 +1188,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID number of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoCallerIdNum() {
+    public @Nullable String getLocalTwoCallerIdNum() {
         return localTwoCallerIdNum;
     }
 
-    public AttendedTransferEvent setLocalTwoCallerIdNum(String localTwoCallerIdNum) {
+    public AttendedTransferEvent setLocalTwoCallerIdNum(@Nullable String localTwoCallerIdNum) {
         this.localTwoCallerIdNum = localTwoCallerIdNum;
         return this;
     }
@@ -1199,11 +1200,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID name of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoCallerIdName() {
+    public @Nullable String getLocalTwoCallerIdName() {
         return localTwoCallerIdName;
     }
 
-    public AttendedTransferEvent setLocalTwoCallerIdName(String localTwoCallerIdName) {
+    public AttendedTransferEvent setLocalTwoCallerIdName(@Nullable String localTwoCallerIdName) {
         this.localTwoCallerIdName = localTwoCallerIdName;
         return this;
     }
@@ -1211,11 +1212,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line number of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoConnectedLineNum() {
+    public @Nullable String getLocalTwoConnectedLineNum() {
         return localTwoConnectedLineNum;
     }
 
-    public AttendedTransferEvent setLocalTwoConnectedLineNum(String localTwoConnectedLineNum) {
+    public AttendedTransferEvent setLocalTwoConnectedLineNum(@Nullable String localTwoConnectedLineNum) {
         this.localTwoConnectedLineNum = localTwoConnectedLineNum;
         return this;
     }
@@ -1223,11 +1224,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line name of the second local channel (;2), {@code <unknown>} when not set.
      */
-    public String getLocalTwoConnectedLineName() {
+    public @Nullable String getLocalTwoConnectedLineName() {
         return localTwoConnectedLineName;
     }
 
-    public AttendedTransferEvent setLocalTwoConnectedLineName(String localTwoConnectedLineName) {
+    public AttendedTransferEvent setLocalTwoConnectedLineName(@Nullable String localTwoConnectedLineName) {
         this.localTwoConnectedLineName = localTwoConnectedLineName;
         return this;
     }
@@ -1235,11 +1236,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Language of the second local channel (;2).
      */
-    public String getLocalTwoLanguage() {
+    public @Nullable String getLocalTwoLanguage() {
         return localTwoLanguage;
     }
 
-    public AttendedTransferEvent setLocalTwoLanguage(String localTwoLanguage) {
+    public AttendedTransferEvent setLocalTwoLanguage(@Nullable String localTwoLanguage) {
         this.localTwoLanguage = localTwoLanguage;
         return this;
     }
@@ -1247,11 +1248,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Account code of the second local channel (;2).
      */
-    public String getLocalTwoAccountCode() {
+    public @Nullable String getLocalTwoAccountCode() {
         return localTwoAccountCode;
     }
 
-    public AttendedTransferEvent setLocalTwoAccountCode(String localTwoAccountCode) {
+    public AttendedTransferEvent setLocalTwoAccountCode(@Nullable String localTwoAccountCode) {
         this.localTwoAccountCode = localTwoAccountCode;
         return this;
     }
@@ -1259,11 +1260,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan context of the second local channel (;2).
      */
-    public String getLocalTwoContext() {
+    public @Nullable String getLocalTwoContext() {
         return localTwoContext;
     }
 
-    public AttendedTransferEvent setLocalTwoContext(String localTwoContext) {
+    public AttendedTransferEvent setLocalTwoContext(@Nullable String localTwoContext) {
         this.localTwoContext = localTwoContext;
         return this;
     }
@@ -1271,11 +1272,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan extension of the second local channel (;2).
      */
-    public String getLocalTwoExtension() {
+    public @Nullable String getLocalTwoExtension() {
         return localTwoExtension;
     }
 
-    public AttendedTransferEvent setLocalTwoExtension(String localTwoExtension) {
+    public AttendedTransferEvent setLocalTwoExtension(@Nullable String localTwoExtension) {
         this.localTwoExtension = localTwoExtension;
         return this;
     }
@@ -1283,11 +1284,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan priority of the second local channel (;2).
      */
-    public Integer getLocalTwoPriority() {
+    public @Nullable Integer getLocalTwoPriority() {
         return localTwoPriority;
     }
 
-    public AttendedTransferEvent setLocalTwoPriority(Integer localTwoPriority) {
+    public AttendedTransferEvent setLocalTwoPriority(@Nullable Integer localTwoPriority) {
         this.localTwoPriority = localTwoPriority;
         return this;
     }
@@ -1295,11 +1296,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the second local channel (;2).
      */
-    public String getLocalTwoUniqueId() {
+    public @Nullable String getLocalTwoUniqueId() {
         return localTwoUniqueId;
     }
 
-    public AttendedTransferEvent setLocalTwoUniqueId(String localTwoUniqueId) {
+    public AttendedTransferEvent setLocalTwoUniqueId(@Nullable String localTwoUniqueId) {
         this.localTwoUniqueId = localTwoUniqueId;
         return this;
     }
@@ -1307,11 +1308,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the second local channel (;2).
      */
-    public String getLocalTwoLinkedId() {
+    public @Nullable String getLocalTwoLinkedId() {
         return localTwoLinkedId;
     }
 
-    public AttendedTransferEvent setLocalTwoLinkedId(String localTwoLinkedId) {
+    public AttendedTransferEvent setLocalTwoLinkedId(@Nullable String localTwoLinkedId) {
         this.localTwoLinkedId = localTwoLinkedId;
         return this;
     }
@@ -1319,11 +1320,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Tenant id of the second local channel (;2), present when set.
      */
-    public String getLocalTwoTenantId() {
+    public @Nullable String getLocalTwoTenantId() {
         return localTwoTenantId;
     }
 
-    public AttendedTransferEvent setLocalTwoTenantId(String localTwoTenantId) {
+    public AttendedTransferEvent setLocalTwoTenantId(@Nullable String localTwoTenantId) {
         this.localTwoTenantId = localTwoTenantId;
         return this;
     }
@@ -1331,11 +1332,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Variables of the second local channel (;2) listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getLocalTwoChannelVariables() {
+    public @Nullable Map<String, String> getLocalTwoChannelVariables() {
         return localTwoChannelVariables;
     }
 
-    public AttendedTransferEvent setLocalTwoChannelVariables(Map<String, String> localTwoChannelVariables) {
+    public AttendedTransferEvent setLocalTwoChannelVariables(@Nullable Map<String, String> localTwoChannelVariables) {
         this.localTwoChannelVariables = localTwoChannelVariables;
         return this;
     }
@@ -1343,11 +1344,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * The name of the surviving transferer channel when a transfer results in a threeway call.
      */
-    public String getDestTransfererChannel() {
+    public @Nullable String getDestTransfererChannel() {
         return destTransfererChannel;
     }
 
-    public AttendedTransferEvent setDestTransfererChannel(String destTransfererChannel) {
+    public AttendedTransferEvent setDestTransfererChannel(@Nullable String destTransfererChannel) {
         this.destTransfererChannel = destTransfererChannel;
         return this;
     }
@@ -1355,11 +1356,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Name of the transferred channel.
      */
-    public String getTransfereeChannel() {
+    public @Nullable String getTransfereeChannel() {
         return transfereeChannel;
     }
 
-    public AttendedTransferEvent setTransfereeChannel(String transfereeChannel) {
+    public AttendedTransferEvent setTransfereeChannel(@Nullable String transfereeChannel) {
         this.transfereeChannel = transfereeChannel;
         return this;
     }
@@ -1367,11 +1368,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the transferred channel.
      */
-    public ChannelState getTransfereeChannelState() {
+    public @Nullable ChannelState getTransfereeChannelState() {
         return transfereeChannelState;
     }
 
-    public AttendedTransferEvent setTransfereeChannelState(ChannelState transfereeChannelState) {
+    public AttendedTransferEvent setTransfereeChannelState(@Nullable ChannelState transfereeChannelState) {
         this.transfereeChannelState = transfereeChannelState;
         return this;
     }
@@ -1379,11 +1380,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the transferred channel as text, e.g. {@code Up}.
      */
-    public String getTransfereeChannelStateDescription() {
+    public @Nullable String getTransfereeChannelStateDescription() {
         return transfereeChannelStateDescription;
     }
 
-    public AttendedTransferEvent setTransfereeChannelStateDescription(String transfereeChannelStateDescription) {
+    public AttendedTransferEvent setTransfereeChannelStateDescription(@Nullable String transfereeChannelStateDescription) {
         this.transfereeChannelStateDescription = transfereeChannelStateDescription;
         return this;
     }
@@ -1391,11 +1392,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID number of the transferred channel, {@code <unknown>} when not set.
      */
-    public String getTransfereeCallerIdNum() {
+    public @Nullable String getTransfereeCallerIdNum() {
         return transfereeCallerIdNum;
     }
 
-    public AttendedTransferEvent setTransfereeCallerIdNum(String transfereeCallerIdNum) {
+    public AttendedTransferEvent setTransfereeCallerIdNum(@Nullable String transfereeCallerIdNum) {
         this.transfereeCallerIdNum = transfereeCallerIdNum;
         return this;
     }
@@ -1403,11 +1404,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID name of the transferred channel, {@code <unknown>} when not set.
      */
-    public String getTransfereeCallerIdName() {
+    public @Nullable String getTransfereeCallerIdName() {
         return transfereeCallerIdName;
     }
 
-    public AttendedTransferEvent setTransfereeCallerIdName(String transfereeCallerIdName) {
+    public AttendedTransferEvent setTransfereeCallerIdName(@Nullable String transfereeCallerIdName) {
         this.transfereeCallerIdName = transfereeCallerIdName;
         return this;
     }
@@ -1415,11 +1416,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line number of the transferred channel, {@code <unknown>} when not set.
      */
-    public String getTransfereeConnectedLineNum() {
+    public @Nullable String getTransfereeConnectedLineNum() {
         return transfereeConnectedLineNum;
     }
 
-    public AttendedTransferEvent setTransfereeConnectedLineNum(String transfereeConnectedLineNum) {
+    public AttendedTransferEvent setTransfereeConnectedLineNum(@Nullable String transfereeConnectedLineNum) {
         this.transfereeConnectedLineNum = transfereeConnectedLineNum;
         return this;
     }
@@ -1427,11 +1428,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line name of the transferred channel, {@code <unknown>} when not set.
      */
-    public String getTransfereeConnectedLineName() {
+    public @Nullable String getTransfereeConnectedLineName() {
         return transfereeConnectedLineName;
     }
 
-    public AttendedTransferEvent setTransfereeConnectedLineName(String transfereeConnectedLineName) {
+    public AttendedTransferEvent setTransfereeConnectedLineName(@Nullable String transfereeConnectedLineName) {
         this.transfereeConnectedLineName = transfereeConnectedLineName;
         return this;
     }
@@ -1439,11 +1440,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Language of the transferred channel.
      */
-    public String getTransfereeLanguage() {
+    public @Nullable String getTransfereeLanguage() {
         return transfereeLanguage;
     }
 
-    public AttendedTransferEvent setTransfereeLanguage(String transfereeLanguage) {
+    public AttendedTransferEvent setTransfereeLanguage(@Nullable String transfereeLanguage) {
         this.transfereeLanguage = transfereeLanguage;
         return this;
     }
@@ -1451,11 +1452,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Account code of the transferred channel.
      */
-    public String getTransfereeAccountCode() {
+    public @Nullable String getTransfereeAccountCode() {
         return transfereeAccountCode;
     }
 
-    public AttendedTransferEvent setTransfereeAccountCode(String transfereeAccountCode) {
+    public AttendedTransferEvent setTransfereeAccountCode(@Nullable String transfereeAccountCode) {
         this.transfereeAccountCode = transfereeAccountCode;
         return this;
     }
@@ -1463,11 +1464,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan context of the transferred channel.
      */
-    public String getTransfereeContext() {
+    public @Nullable String getTransfereeContext() {
         return transfereeContext;
     }
 
-    public AttendedTransferEvent setTransfereeContext(String transfereeContext) {
+    public AttendedTransferEvent setTransfereeContext(@Nullable String transfereeContext) {
         this.transfereeContext = transfereeContext;
         return this;
     }
@@ -1475,11 +1476,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan extension of the transferred channel.
      */
-    public String getTransfereeExtension() {
+    public @Nullable String getTransfereeExtension() {
         return transfereeExtension;
     }
 
-    public AttendedTransferEvent setTransfereeExtension(String transfereeExtension) {
+    public AttendedTransferEvent setTransfereeExtension(@Nullable String transfereeExtension) {
         this.transfereeExtension = transfereeExtension;
         return this;
     }
@@ -1487,11 +1488,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan priority of the transferred channel.
      */
-    public Integer getTransfereePriority() {
+    public @Nullable Integer getTransfereePriority() {
         return transfereePriority;
     }
 
-    public AttendedTransferEvent setTransfereePriority(Integer transfereePriority) {
+    public AttendedTransferEvent setTransfereePriority(@Nullable Integer transfereePriority) {
         this.transfereePriority = transfereePriority;
         return this;
     }
@@ -1499,11 +1500,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the transferred channel.
      */
-    public String getTransfereeUniqueId() {
+    public @Nullable String getTransfereeUniqueId() {
         return transfereeUniqueId;
     }
 
-    public AttendedTransferEvent setTransfereeUniqueId(String transfereeUniqueId) {
+    public AttendedTransferEvent setTransfereeUniqueId(@Nullable String transfereeUniqueId) {
         this.transfereeUniqueId = transfereeUniqueId;
         return this;
     }
@@ -1511,11 +1512,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the transferred channel.
      */
-    public String getTransfereeLinkedId() {
+    public @Nullable String getTransfereeLinkedId() {
         return transfereeLinkedId;
     }
 
-    public AttendedTransferEvent setTransfereeLinkedId(String transfereeLinkedId) {
+    public AttendedTransferEvent setTransfereeLinkedId(@Nullable String transfereeLinkedId) {
         this.transfereeLinkedId = transfereeLinkedId;
         return this;
     }
@@ -1523,11 +1524,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Tenant id of the transferred channel, present when set.
      */
-    public String getTransfereeTenantId() {
+    public @Nullable String getTransfereeTenantId() {
         return transfereeTenantId;
     }
 
-    public AttendedTransferEvent setTransfereeTenantId(String transfereeTenantId) {
+    public AttendedTransferEvent setTransfereeTenantId(@Nullable String transfereeTenantId) {
         this.transfereeTenantId = transfereeTenantId;
         return this;
     }
@@ -1535,11 +1536,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Variables of the transferred channel listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getTransfereeChannelVariables() {
+    public @Nullable Map<String, String> getTransfereeChannelVariables() {
         return transfereeChannelVariables;
     }
 
-    public AttendedTransferEvent setTransfereeChannelVariables(Map<String, String> transfereeChannelVariables) {
+    public AttendedTransferEvent setTransfereeChannelVariables(@Nullable Map<String, String> transfereeChannelVariables) {
         this.transfereeChannelVariables = transfereeChannelVariables;
         return this;
     }
@@ -1547,11 +1548,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Name of the transfer target channel.
      */
-    public String getTransferTargetChannel() {
+    public @Nullable String getTransferTargetChannel() {
         return transferTargetChannel;
     }
 
-    public AttendedTransferEvent setTransferTargetChannel(String transferTargetChannel) {
+    public AttendedTransferEvent setTransferTargetChannel(@Nullable String transferTargetChannel) {
         this.transferTargetChannel = transferTargetChannel;
         return this;
     }
@@ -1559,11 +1560,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the transfer target channel.
      */
-    public ChannelState getTransferTargetChannelState() {
+    public @Nullable ChannelState getTransferTargetChannelState() {
         return transferTargetChannelState;
     }
 
-    public AttendedTransferEvent setTransferTargetChannelState(ChannelState transferTargetChannelState) {
+    public AttendedTransferEvent setTransferTargetChannelState(@Nullable ChannelState transferTargetChannelState) {
         this.transferTargetChannelState = transferTargetChannelState;
         return this;
     }
@@ -1571,11 +1572,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * State of the transfer target channel as text, e.g. {@code Up}.
      */
-    public String getTransferTargetChannelStateDescription() {
+    public @Nullable String getTransferTargetChannelStateDescription() {
         return transferTargetChannelStateDescription;
     }
 
-    public AttendedTransferEvent setTransferTargetChannelStateDescription(String transferTargetChannelStateDescription) {
+    public AttendedTransferEvent setTransferTargetChannelStateDescription(@Nullable String transferTargetChannelStateDescription) {
         this.transferTargetChannelStateDescription = transferTargetChannelStateDescription;
         return this;
     }
@@ -1583,11 +1584,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID number of the transfer target channel, {@code <unknown>} when not set.
      */
-    public String getTransferTargetCallerIdNum() {
+    public @Nullable String getTransferTargetCallerIdNum() {
         return transferTargetCallerIdNum;
     }
 
-    public AttendedTransferEvent setTransferTargetCallerIdNum(String transferTargetCallerIdNum) {
+    public AttendedTransferEvent setTransferTargetCallerIdNum(@Nullable String transferTargetCallerIdNum) {
         this.transferTargetCallerIdNum = transferTargetCallerIdNum;
         return this;
     }
@@ -1595,11 +1596,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Caller ID name of the transfer target channel, {@code <unknown>} when not set.
      */
-    public String getTransferTargetCallerIdName() {
+    public @Nullable String getTransferTargetCallerIdName() {
         return transferTargetCallerIdName;
     }
 
-    public AttendedTransferEvent setTransferTargetCallerIdName(String transferTargetCallerIdName) {
+    public AttendedTransferEvent setTransferTargetCallerIdName(@Nullable String transferTargetCallerIdName) {
         this.transferTargetCallerIdName = transferTargetCallerIdName;
         return this;
     }
@@ -1607,11 +1608,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line number of the transfer target channel, {@code <unknown>} when not set.
      */
-    public String getTransferTargetConnectedLineNum() {
+    public @Nullable String getTransferTargetConnectedLineNum() {
         return transferTargetConnectedLineNum;
     }
 
-    public AttendedTransferEvent setTransferTargetConnectedLineNum(String transferTargetConnectedLineNum) {
+    public AttendedTransferEvent setTransferTargetConnectedLineNum(@Nullable String transferTargetConnectedLineNum) {
         this.transferTargetConnectedLineNum = transferTargetConnectedLineNum;
         return this;
     }
@@ -1619,11 +1620,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Connected line name of the transfer target channel, {@code <unknown>} when not set.
      */
-    public String getTransferTargetConnectedLineName() {
+    public @Nullable String getTransferTargetConnectedLineName() {
         return transferTargetConnectedLineName;
     }
 
-    public AttendedTransferEvent setTransferTargetConnectedLineName(String transferTargetConnectedLineName) {
+    public AttendedTransferEvent setTransferTargetConnectedLineName(@Nullable String transferTargetConnectedLineName) {
         this.transferTargetConnectedLineName = transferTargetConnectedLineName;
         return this;
     }
@@ -1631,11 +1632,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Language of the transfer target channel.
      */
-    public String getTransferTargetLanguage() {
+    public @Nullable String getTransferTargetLanguage() {
         return transferTargetLanguage;
     }
 
-    public AttendedTransferEvent setTransferTargetLanguage(String transferTargetLanguage) {
+    public AttendedTransferEvent setTransferTargetLanguage(@Nullable String transferTargetLanguage) {
         this.transferTargetLanguage = transferTargetLanguage;
         return this;
     }
@@ -1643,11 +1644,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Account code of the transfer target channel.
      */
-    public String getTransferTargetAccountCode() {
+    public @Nullable String getTransferTargetAccountCode() {
         return transferTargetAccountCode;
     }
 
-    public AttendedTransferEvent setTransferTargetAccountCode(String transferTargetAccountCode) {
+    public AttendedTransferEvent setTransferTargetAccountCode(@Nullable String transferTargetAccountCode) {
         this.transferTargetAccountCode = transferTargetAccountCode;
         return this;
     }
@@ -1655,11 +1656,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan context of the transfer target channel.
      */
-    public String getTransferTargetContext() {
+    public @Nullable String getTransferTargetContext() {
         return transferTargetContext;
     }
 
-    public AttendedTransferEvent setTransferTargetContext(String transferTargetContext) {
+    public AttendedTransferEvent setTransferTargetContext(@Nullable String transferTargetContext) {
         this.transferTargetContext = transferTargetContext;
         return this;
     }
@@ -1667,11 +1668,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan extension of the transfer target channel.
      */
-    public String getTransferTargetExtension() {
+    public @Nullable String getTransferTargetExtension() {
         return transferTargetExtension;
     }
 
-    public AttendedTransferEvent setTransferTargetExtension(String transferTargetExtension) {
+    public AttendedTransferEvent setTransferTargetExtension(@Nullable String transferTargetExtension) {
         this.transferTargetExtension = transferTargetExtension;
         return this;
     }
@@ -1679,11 +1680,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Dialplan priority of the transfer target channel.
      */
-    public Integer getTransferTargetPriority() {
+    public @Nullable Integer getTransferTargetPriority() {
         return transferTargetPriority;
     }
 
-    public AttendedTransferEvent setTransferTargetPriority(Integer transferTargetPriority) {
+    public AttendedTransferEvent setTransferTargetPriority(@Nullable Integer transferTargetPriority) {
         this.transferTargetPriority = transferTargetPriority;
         return this;
     }
@@ -1691,11 +1692,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the transfer target channel.
      */
-    public String getTransferTargetUniqueId() {
+    public @Nullable String getTransferTargetUniqueId() {
         return transferTargetUniqueId;
     }
 
-    public AttendedTransferEvent setTransferTargetUniqueId(String transferTargetUniqueId) {
+    public AttendedTransferEvent setTransferTargetUniqueId(@Nullable String transferTargetUniqueId) {
         this.transferTargetUniqueId = transferTargetUniqueId;
         return this;
     }
@@ -1703,11 +1704,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the transfer target channel.
      */
-    public String getTransferTargetLinkedId() {
+    public @Nullable String getTransferTargetLinkedId() {
         return transferTargetLinkedId;
     }
 
-    public AttendedTransferEvent setTransferTargetLinkedId(String transferTargetLinkedId) {
+    public AttendedTransferEvent setTransferTargetLinkedId(@Nullable String transferTargetLinkedId) {
         this.transferTargetLinkedId = transferTargetLinkedId;
         return this;
     }
@@ -1715,11 +1716,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Tenant id of the transfer target channel, present when set.
      */
-    public String getTransferTargetTenantId() {
+    public @Nullable String getTransferTargetTenantId() {
         return transferTargetTenantId;
     }
 
-    public AttendedTransferEvent setTransferTargetTenantId(String transferTargetTenantId) {
+    public AttendedTransferEvent setTransferTargetTenantId(@Nullable String transferTargetTenantId) {
         this.transferTargetTenantId = transferTargetTenantId;
         return this;
     }
@@ -1727,11 +1728,11 @@ public class AttendedTransferEvent extends ManagerEvent {
     /**
      * Variables of the transfer target channel listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getTransferTargetChannelVariables() {
+    public @Nullable Map<String, String> getTransferTargetChannelVariables() {
         return transferTargetChannelVariables;
     }
 
-    public AttendedTransferEvent setTransferTargetChannelVariables(Map<String, String> transferTargetChannelVariables) {
+    public AttendedTransferEvent setTransferTargetChannelVariables(@Nullable Map<String, String> transferTargetChannelVariables) {
         this.transferTargetChannelVariables = transferTargetChannelVariables;
         return this;
     }

@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.PeerEntryEvent;
 import org.asteriskjava.ami.action.api.response.event.PeerListCompleteEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List SIP peers (text format).
@@ -47,7 +48,7 @@ public class SipPeersAction extends AbstractManagerAction<EventListActionRespons
     }
 
     @Override
-    public SipPeersAction setActionId(String actionId) {
+    public SipPeersAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

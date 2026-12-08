@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.DahdiShowStatusAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code DAHDIShowStatusComplete}, completes the event list of {@link DahdiShowStatusAction}.
@@ -28,13 +29,13 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.8.0", "22.0.0", "23.0.0", "24.0.0"})
 @AsteriskName("DAHDIShowStatusComplete")
 public class DahdiShowStatusCompleteEvent extends ListCompleteEvent {
-    private Integer items;
+    private @Nullable Integer items;
 
-    public Integer getItems() {
+    public @Nullable Integer getItems() {
         return items;
     }
 
-    public DahdiShowStatusCompleteEvent setItems(Integer items) {
+    public DahdiShowStatusCompleteEvent setItems(@Nullable Integer items) {
         this.items = items;
         return this;
     }

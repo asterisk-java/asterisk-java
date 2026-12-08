@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Expire all objects from a memory cache and populate it with all objects from the backend.
@@ -32,7 +33,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class SorceryMemoryCachePopulateAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String cache;
+    private @Nullable String cache;
 
     @Override
     public String getAction() {
@@ -40,19 +41,19 @@ public class SorceryMemoryCachePopulateAction extends AbstractManagerAction<Defa
     }
 
     @Override
-    public SorceryMemoryCachePopulateAction setActionId(String actionId) {
+    public SorceryMemoryCachePopulateAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getCache() {
+    public @Nullable String getCache() {
         return cache;
     }
 
     /**
      * The name of the cache to populate.
      */
-    public SorceryMemoryCachePopulateAction setCache(String cache) {
+    public SorceryMemoryCachePopulateAction setCache(@Nullable String cache) {
         this.cache = cache;
         return this;
     }

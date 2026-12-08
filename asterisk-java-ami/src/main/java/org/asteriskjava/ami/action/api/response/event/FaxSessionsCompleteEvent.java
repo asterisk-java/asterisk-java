@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.FaxSessionsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code FAXSessionsComplete}, completes the event list of {@link FaxSessionsAction}.
@@ -26,13 +27,13 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @AsteriskName("FAXSessionsComplete")
 public class FaxSessionsCompleteEvent extends ListCompleteEvent {
-    private Integer total;
+    private @Nullable Integer total;
 
-    public Integer getTotal() {
+    public @Nullable Integer getTotal() {
         return total;
     }
 
-    public FaxSessionsCompleteEvent setTotal(Integer total) {
+    public FaxSessionsCompleteEvent setTotal(@Nullable Integer total) {
         this.total = total;
         return this;
     }

@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ContactListCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.ContactListEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Lists PJSIP Contacts.
@@ -50,7 +51,7 @@ public class PjsipShowContactsAction extends AbstractManagerAction<EventListActi
     }
 
     @Override
-    public PjsipShowContactsAction setActionId(String actionId) {
+    public PjsipShowContactsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

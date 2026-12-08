@@ -27,6 +27,7 @@ import org.asteriskjava.ami.databind.deserializer.AsteriskDurationDeserializer;
 import org.asteriskjava.ami.databind.deserializer.AsteriskLocalDateTimeDeserializer;
 import org.asteriskjava.ami.databind.serializer.AsteriskBooleanSerializer;
 import org.asteriskjava.ami.databind.serializer.AsteriskDurationSerializer;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.PropertyName;
 import tools.jackson.databind.cfg.CoercionAction;
 import tools.jackson.databind.cfg.CoercionInputShape;
@@ -138,7 +139,7 @@ public class AsteriskJacksonFactory {
             return super.findSerializer(config, a);
         }
 
-        private static AsteriskName enumConstantAnnotation(Enum<?> enumValue) {
+        private static @Nullable AsteriskName enumConstantAnnotation(Enum<?> enumValue) {
             try {
                 return enumValue.getDeclaringClass().getField(enumValue.name()).getAnnotation(AsteriskName.class);
             } catch (NoSuchFieldException e) {

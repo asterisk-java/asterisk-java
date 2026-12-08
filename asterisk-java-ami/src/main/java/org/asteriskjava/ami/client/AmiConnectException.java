@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.client;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * The client could not connect: the TCP connection failed, the peer is not the Asterisk Manager Interface, or the
  * connection was closed or timed out before the login completed.
@@ -27,7 +29,7 @@ public class AmiConnectException extends AmiException {
         super(message);
     }
 
-    public AmiConnectException(String message, Throwable cause) {
+    public AmiConnectException(@Nullable String message, @Nullable Throwable cause) {
         super(message, cause);
     }
 }

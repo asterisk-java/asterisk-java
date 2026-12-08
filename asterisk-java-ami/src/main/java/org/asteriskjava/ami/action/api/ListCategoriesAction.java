@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.ListCategoriesActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List categories in configuration file.
@@ -34,7 +35,7 @@ import org.asteriskjava.ami.action.api.response.ListCategoriesActionResponse;
  * @since 4.0.0
  */
 public class ListCategoriesAction extends AbstractManagerAction<ListCategoriesActionResponse> {
-    private String filename;
+    private @Nullable String filename;
 
     @Override
     public String getAction() {
@@ -42,16 +43,16 @@ public class ListCategoriesAction extends AbstractManagerAction<ListCategoriesAc
     }
 
     @Override
-    public ListCategoriesAction setActionId(String actionId) {
+    public ListCategoriesAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getFilename() {
+    public @Nullable String getFilename() {
         return filename;
     }
 
-    public ListCategoriesAction setFilename(String filename) {
+    public ListCategoriesAction setFilename(@Nullable String filename) {
         this.filename = filename;
         return this;
     }

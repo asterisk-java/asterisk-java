@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.FaxSessionAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code FAXSession}, sent in response to {@link FaxSessionAction}.
@@ -27,26 +28,26 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  */
 @AsteriskName("FAXSession")
 public class FaxSessionEvent extends ManagerEvent {
-    private Integer sessionNumber;
-    private String operation;
-    private String state;
-    private Boolean errorCorrectionMode;
-    private Integer dataRate;
-    private String imageResolution;
-    private Integer pageNumber;
-    private String fileName;
-    private Integer pagesTransmitted;
-    private Integer pagesReceived;
-    private Integer totalBadLines;
+    private @Nullable Integer sessionNumber;
+    private @Nullable String operation;
+    private @Nullable String state;
+    private @Nullable Boolean errorCorrectionMode;
+    private @Nullable Integer dataRate;
+    private @Nullable String imageResolution;
+    private @Nullable Integer pageNumber;
+    private @Nullable String fileName;
+    private @Nullable Integer pagesTransmitted;
+    private @Nullable Integer pagesReceived;
+    private @Nullable Integer totalBadLines;
 
     /**
      * The numerical identifier for this particular session.
      */
-    public Integer getSessionNumber() {
+    public @Nullable Integer getSessionNumber() {
         return sessionNumber;
     }
 
-    public FaxSessionEvent setSessionNumber(Integer sessionNumber) {
+    public FaxSessionEvent setSessionNumber(@Nullable Integer sessionNumber) {
         this.sessionNumber = sessionNumber;
         return this;
     }
@@ -54,11 +55,11 @@ public class FaxSessionEvent extends ManagerEvent {
     /**
      * FAX session operation type.
      */
-    public String getOperation() {
+    public @Nullable String getOperation() {
         return operation;
     }
 
-    public FaxSessionEvent setOperation(String operation) {
+    public FaxSessionEvent setOperation(@Nullable String operation) {
         this.operation = operation;
         return this;
     }
@@ -66,11 +67,11 @@ public class FaxSessionEvent extends ManagerEvent {
     /**
      * Current state of the FAX session.
      */
-    public String getState() {
+    public @Nullable String getState() {
         return state;
     }
 
-    public FaxSessionEvent setState(String state) {
+    public FaxSessionEvent setState(@Nullable String state) {
         this.state = state;
         return this;
     }
@@ -78,11 +79,11 @@ public class FaxSessionEvent extends ManagerEvent {
     /**
      * Whether error correcting mode is enabled for the FAX session.
      */
-    public Boolean getErrorCorrectionMode() {
+    public @Nullable Boolean getErrorCorrectionMode() {
         return errorCorrectionMode;
     }
 
-    public FaxSessionEvent setErrorCorrectionMode(Boolean errorCorrectionMode) {
+    public FaxSessionEvent setErrorCorrectionMode(@Nullable Boolean errorCorrectionMode) {
         this.errorCorrectionMode = errorCorrectionMode;
         return this;
     }
@@ -90,11 +91,11 @@ public class FaxSessionEvent extends ManagerEvent {
     /**
      * Bit rate of the FAX.
      */
-    public Integer getDataRate() {
+    public @Nullable Integer getDataRate() {
         return dataRate;
     }
 
-    public FaxSessionEvent setDataRate(Integer dataRate) {
+    public FaxSessionEvent setDataRate(@Nullable Integer dataRate) {
         this.dataRate = dataRate;
         return this;
     }
@@ -102,11 +103,11 @@ public class FaxSessionEvent extends ManagerEvent {
     /**
      * Resolution of each page of the FAX.
      */
-    public String getImageResolution() {
+    public @Nullable String getImageResolution() {
         return imageResolution;
     }
 
-    public FaxSessionEvent setImageResolution(String imageResolution) {
+    public FaxSessionEvent setImageResolution(@Nullable String imageResolution) {
         this.imageResolution = imageResolution;
         return this;
     }
@@ -114,11 +115,11 @@ public class FaxSessionEvent extends ManagerEvent {
     /**
      * Current number of pages transferred during this FAX session.
      */
-    public Integer getPageNumber() {
+    public @Nullable Integer getPageNumber() {
         return pageNumber;
     }
 
-    public FaxSessionEvent setPageNumber(Integer pageNumber) {
+    public FaxSessionEvent setPageNumber(@Nullable Integer pageNumber) {
         this.pageNumber = pageNumber;
         return this;
     }
@@ -126,11 +127,11 @@ public class FaxSessionEvent extends ManagerEvent {
     /**
      * Filename of the image being sent/received for this FAX session.
      */
-    public String getFileName() {
+    public @Nullable String getFileName() {
         return fileName;
     }
 
-    public FaxSessionEvent setFileName(String fileName) {
+    public FaxSessionEvent setFileName(@Nullable String fileName) {
         this.fileName = fileName;
         return this;
     }
@@ -138,11 +139,11 @@ public class FaxSessionEvent extends ManagerEvent {
     /**
      * Total number of pages sent during this session.
      */
-    public Integer getPagesTransmitted() {
+    public @Nullable Integer getPagesTransmitted() {
         return pagesTransmitted;
     }
 
-    public FaxSessionEvent setPagesTransmitted(Integer pagesTransmitted) {
+    public FaxSessionEvent setPagesTransmitted(@Nullable Integer pagesTransmitted) {
         this.pagesTransmitted = pagesTransmitted;
         return this;
     }
@@ -150,11 +151,11 @@ public class FaxSessionEvent extends ManagerEvent {
     /**
      * Total number of pages received during this session.
      */
-    public Integer getPagesReceived() {
+    public @Nullable Integer getPagesReceived() {
         return pagesReceived;
     }
 
-    public FaxSessionEvent setPagesReceived(Integer pagesReceived) {
+    public FaxSessionEvent setPagesReceived(@Nullable Integer pagesReceived) {
         this.pagesReceived = pagesReceived;
         return this;
     }
@@ -162,11 +163,11 @@ public class FaxSessionEvent extends ManagerEvent {
     /**
      * Total number of bad lines sent/received during this session.
      */
-    public Integer getTotalBadLines() {
+    public @Nullable Integer getTotalBadLines() {
         return totalBadLines;
     }
 
-    public FaxSessionEvent setTotalBadLines(Integer totalBadLines) {
+    public FaxSessionEvent setTotalBadLines(@Nullable Integer totalBadLines) {
         this.totalBadLines = totalBadLines;
         return this;
     }

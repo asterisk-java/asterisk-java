@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.PeerEntryEvent;
 import org.asteriskjava.ami.action.api.response.event.PeerListCompleteEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List IAX peers.
@@ -48,7 +49,7 @@ public class IaxPeersAction extends AbstractManagerAction<EventListActionRespons
     }
 
     @Override
-    public IaxPeersAction setActionId(String actionId) {
+    public IaxPeersAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

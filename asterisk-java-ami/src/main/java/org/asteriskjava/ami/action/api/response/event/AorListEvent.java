@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.PjsipShowAorsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -28,37 +29,37 @@ import java.time.Duration;
  * @since 4.0.0
  */
 public class AorListEvent extends ManagerEvent {
-    private String objectType;
-    private String objectName;
+    private @Nullable String objectType;
+    private @Nullable String objectName;
     @AsteriskDuration
-    private Duration minimumExpiration;
+    private @Nullable Duration minimumExpiration;
     @AsteriskDuration
-    private Duration defaultExpiration;
+    private @Nullable Duration defaultExpiration;
     @AsteriskDuration
-    private Duration qualifyTimeout;
-    private Boolean qualify2xxOnly;
-    private String mailboxes;
-    private Boolean supportPath;
-    private Boolean removeUnavailable;
-    private String voicemailExtension;
-    private Integer maxContacts;
-    private Boolean authenticateQualify;
-    private String contacts;
+    private @Nullable Duration qualifyTimeout;
+    private @Nullable Boolean qualify2xxOnly;
+    private @Nullable String mailboxes;
+    private @Nullable Boolean supportPath;
+    private @Nullable Boolean removeUnavailable;
+    private @Nullable String voicemailExtension;
+    private @Nullable Integer maxContacts;
+    private @Nullable Boolean authenticateQualify;
+    private @Nullable String contacts;
     @AsteriskDuration
-    private Duration maximumExpiration;
+    private @Nullable Duration maximumExpiration;
     @AsteriskDuration
-    private Duration qualifyFrequency;
-    private Boolean removeExisting;
-    private String outboundProxy;
+    private @Nullable Duration qualifyFrequency;
+    private @Nullable Boolean removeExisting;
+    private @Nullable String outboundProxy;
 
     /**
      * The object's type.
      */
-    public String getObjectType() {
+    public @Nullable String getObjectType() {
         return objectType;
     }
 
-    public AorListEvent setObjectType(String objectType) {
+    public AorListEvent setObjectType(@Nullable String objectType) {
         this.objectType = objectType;
         return this;
     }
@@ -66,11 +67,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * The name of this object.
      */
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public AorListEvent setObjectName(String objectName) {
+    public AorListEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
@@ -78,11 +79,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Minimum keep alive time for an AoR.
      */
-    public Duration getMinimumExpiration() {
+    public @Nullable Duration getMinimumExpiration() {
         return minimumExpiration;
     }
 
-    public AorListEvent setMinimumExpiration(Duration minimumExpiration) {
+    public AorListEvent setMinimumExpiration(@Nullable Duration minimumExpiration) {
         this.minimumExpiration = minimumExpiration;
         return this;
     }
@@ -90,11 +91,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Default expiration time in seconds for contacts that are dynamically bound to an AoR.
      */
-    public Duration getDefaultExpiration() {
+    public @Nullable Duration getDefaultExpiration() {
         return defaultExpiration;
     }
 
-    public AorListEvent setDefaultExpiration(Duration defaultExpiration) {
+    public AorListEvent setDefaultExpiration(@Nullable Duration defaultExpiration) {
         this.defaultExpiration = defaultExpiration;
         return this;
     }
@@ -102,11 +103,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Timeout for qualify.
      */
-    public Duration getQualifyTimeout() {
+    public @Nullable Duration getQualifyTimeout() {
         return qualifyTimeout;
     }
 
-    public AorListEvent setQualifyTimeout(Duration qualifyTimeout) {
+    public AorListEvent setQualifyTimeout(@Nullable Duration qualifyTimeout) {
         this.qualifyTimeout = qualifyTimeout;
         return this;
     }
@@ -114,11 +115,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Only qualify contact if OPTIONS request returns 2XX.
      */
-    public Boolean getQualify2xxOnly() {
+    public @Nullable Boolean getQualify2xxOnly() {
         return qualify2xxOnly;
     }
 
-    public AorListEvent setQualify2xxOnly(Boolean qualify2xxOnly) {
+    public AorListEvent setQualify2xxOnly(@Nullable Boolean qualify2xxOnly) {
         this.qualify2xxOnly = qualify2xxOnly;
         return this;
     }
@@ -126,11 +127,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Allow subscriptions for the specified mailbox(es).
      */
-    public String getMailboxes() {
+    public @Nullable String getMailboxes() {
         return mailboxes;
     }
 
-    public AorListEvent setMailboxes(String mailboxes) {
+    public AorListEvent setMailboxes(@Nullable String mailboxes) {
         this.mailboxes = mailboxes;
         return this;
     }
@@ -138,11 +139,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Enables Path support for REGISTER requests and Route support for other requests.
      */
-    public Boolean getSupportPath() {
+    public @Nullable Boolean getSupportPath() {
         return supportPath;
     }
 
-    public AorListEvent setSupportPath(Boolean supportPath) {
+    public AorListEvent setSupportPath(@Nullable Boolean supportPath) {
         this.supportPath = supportPath;
         return this;
     }
@@ -150,11 +151,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Determines whether new contacts should replace unavailable ones.
      */
-    public Boolean getRemoveUnavailable() {
+    public @Nullable Boolean getRemoveUnavailable() {
         return removeUnavailable;
     }
 
-    public AorListEvent setRemoveUnavailable(Boolean removeUnavailable) {
+    public AorListEvent setRemoveUnavailable(@Nullable Boolean removeUnavailable) {
         this.removeUnavailable = removeUnavailable;
         return this;
     }
@@ -162,11 +163,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * The voicemail extension to send in the NOTIFY Message-Account header.
      */
-    public String getVoicemailExtension() {
+    public @Nullable String getVoicemailExtension() {
         return voicemailExtension;
     }
 
-    public AorListEvent setVoicemailExtension(String voicemailExtension) {
+    public AorListEvent setVoicemailExtension(@Nullable String voicemailExtension) {
         this.voicemailExtension = voicemailExtension;
         return this;
     }
@@ -174,11 +175,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Maximum number of contacts that can bind to an AoR.
      */
-    public Integer getMaxContacts() {
+    public @Nullable Integer getMaxContacts() {
         return maxContacts;
     }
 
-    public AorListEvent setMaxContacts(Integer maxContacts) {
+    public AorListEvent setMaxContacts(@Nullable Integer maxContacts) {
         this.maxContacts = maxContacts;
         return this;
     }
@@ -186,11 +187,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Authenticates a qualify challenge response if needed.
      */
-    public Boolean getAuthenticateQualify() {
+    public @Nullable Boolean getAuthenticateQualify() {
         return authenticateQualify;
     }
 
-    public AorListEvent setAuthenticateQualify(Boolean authenticateQualify) {
+    public AorListEvent setAuthenticateQualify(@Nullable Boolean authenticateQualify) {
         this.authenticateQualify = authenticateQualify;
         return this;
     }
@@ -198,11 +199,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * A comma-separated list of contacts associated with this AoR.
      */
-    public String getContacts() {
+    public @Nullable String getContacts() {
         return contacts;
     }
 
-    public AorListEvent setContacts(String contacts) {
+    public AorListEvent setContacts(@Nullable String contacts) {
         this.contacts = contacts;
         return this;
     }
@@ -210,11 +211,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Maximum time to keep an AoR.
      */
-    public Duration getMaximumExpiration() {
+    public @Nullable Duration getMaximumExpiration() {
         return maximumExpiration;
     }
 
-    public AorListEvent setMaximumExpiration(Duration maximumExpiration) {
+    public AorListEvent setMaximumExpiration(@Nullable Duration maximumExpiration) {
         this.maximumExpiration = maximumExpiration;
         return this;
     }
@@ -222,11 +223,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Interval at which to qualify an AoR.
      */
-    public Duration getQualifyFrequency() {
+    public @Nullable Duration getQualifyFrequency() {
         return qualifyFrequency;
     }
 
-    public AorListEvent setQualifyFrequency(Duration qualifyFrequency) {
+    public AorListEvent setQualifyFrequency(@Nullable Duration qualifyFrequency) {
         this.qualifyFrequency = qualifyFrequency;
         return this;
     }
@@ -234,11 +235,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Determines whether new contacts replace existing ones.
      */
-    public Boolean getRemoveExisting() {
+    public @Nullable Boolean getRemoveExisting() {
         return removeExisting;
     }
 
-    public AorListEvent setRemoveExisting(Boolean removeExisting) {
+    public AorListEvent setRemoveExisting(@Nullable Boolean removeExisting) {
         this.removeExisting = removeExisting;
         return this;
     }
@@ -246,11 +247,11 @@ public class AorListEvent extends ManagerEvent {
     /**
      * Outbound proxy used when sending OPTIONS request.
      */
-    public String getOutboundProxy() {
+    public @Nullable String getOutboundProxy() {
         return outboundProxy;
     }
 
-    public AorListEvent setOutboundProxy(String outboundProxy) {
+    public AorListEvent setOutboundProxy(@Nullable String outboundProxy) {
         this.outboundProxy = outboundProxy;
         return this;
     }

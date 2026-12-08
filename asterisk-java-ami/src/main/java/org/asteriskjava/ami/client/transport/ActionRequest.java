@@ -17,6 +17,7 @@ package org.asteriskjava.ami.client.transport;
 
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.databind.AsteriskEncoder;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -36,9 +37,10 @@ public final class ActionRequest {
     private final String actionId;
     private final byte[] encoded;
     private final ExchangeRules rules;
-    private final Duration timeout;
+    private final @Nullable Duration timeout;
 
-    private ActionRequest(String name, String actionId, byte[] encoded, ExchangeRules rules, Duration timeout) {
+    private ActionRequest(String name, String actionId, byte[] encoded, ExchangeRules rules,
+            @Nullable Duration timeout) {
         this.name = name;
         this.actionId = actionId;
         this.encoded = encoded;
@@ -52,7 +54,7 @@ public final class ActionRequest {
      * @param timeout how long the whole exchange may take; {@code null} for no limit
      */
     public static ActionRequest of(ManagerAction<?> action, String actionId, AsteriskEncoder encoder,
-            Duration timeout) {
+            @Nullable Duration timeout) {
         return new ActionRequest(action.getAction(), actionId, encoder.encode(action, actionId).getBytes(UTF_8),
                 ExchangeRules.of(action.getClass()), timeout);
     }
@@ -97,7 +99,7 @@ public final class ActionRequest {
         return rules;
     }
 
-    Duration timeout() {
+    @Nullable Duration timeout() {
         return timeout;
     }
 

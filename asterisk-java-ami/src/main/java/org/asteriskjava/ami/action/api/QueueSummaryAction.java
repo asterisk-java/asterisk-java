@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.QueueSummaryCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.QueueSummaryEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show queue summary.
@@ -42,7 +43,7 @@ import org.asteriskjava.ami.action.api.response.event.QueueSummaryEvent;
         @GeneratedEvents.Event(value = QueueSummaryCompleteEvent.class, complete = true)
 })
 public class QueueSummaryAction extends AbstractManagerAction<EventListActionResponse> {
-    private String queue;
+    private @Nullable String queue;
 
     @Override
     public String getAction() {
@@ -50,19 +51,19 @@ public class QueueSummaryAction extends AbstractManagerAction<EventListActionRes
     }
 
     @Override
-    public QueueSummaryAction setActionId(String actionId) {
+    public QueueSummaryAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
     /**
      * Queue for which the summary is requested.
      */
-    public QueueSummaryAction setQueue(String queue) {
+    public QueueSummaryAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }

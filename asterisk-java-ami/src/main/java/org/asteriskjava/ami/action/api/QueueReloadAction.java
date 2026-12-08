@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskBoolean;
+import org.jspecify.annotations.Nullable;
 
 import static org.asteriskjava.ami.databind.utils.BooleanFormat.YES_NO;
 
@@ -35,13 +36,13 @@ import static org.asteriskjava.ami.databind.utils.BooleanFormat.YES_NO;
  * @since 4.0.0
  */
 public class QueueReloadAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String queue;
+    private @Nullable String queue;
     @AsteriskBoolean(YES_NO)
-    private Boolean members;
+    private @Nullable Boolean members;
     @AsteriskBoolean(YES_NO)
-    private Boolean rules;
+    private @Nullable Boolean rules;
     @AsteriskBoolean(YES_NO)
-    private Boolean parameters;
+    private @Nullable Boolean parameters;
 
     @Override
     public String getAction() {
@@ -49,55 +50,55 @@ public class QueueReloadAction extends AbstractManagerAction<DefaultActionRespon
     }
 
     @Override
-    public QueueReloadAction setActionId(String actionId) {
+    public QueueReloadAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
     /**
      * The name of the queue to take action on.
      */
-    public QueueReloadAction setQueue(String queue) {
+    public QueueReloadAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
 
-    public Boolean getMembers() {
+    public @Nullable Boolean getMembers() {
         return members;
     }
 
     /**
      * Whether to reload the queue's members.
      */
-    public QueueReloadAction setMembers(Boolean members) {
+    public QueueReloadAction setMembers(@Nullable Boolean members) {
         this.members = members;
         return this;
     }
 
-    public Boolean getRules() {
+    public @Nullable Boolean getRules() {
         return rules;
     }
 
     /**
      * Whether to reload queuerules.conf.
      */
-    public QueueReloadAction setRules(Boolean rules) {
+    public QueueReloadAction setRules(@Nullable Boolean rules) {
         this.rules = rules;
         return this;
     }
 
-    public Boolean getParameters() {
+    public @Nullable Boolean getParameters() {
         return parameters;
     }
 
     /**
      * Whether to reload the other queue options.
      */
-    public QueueReloadAction setParameters(Boolean parameters) {
+    public QueueReloadAction setParameters(@Nullable Boolean parameters) {
         this.parameters = parameters;
         return this;
     }

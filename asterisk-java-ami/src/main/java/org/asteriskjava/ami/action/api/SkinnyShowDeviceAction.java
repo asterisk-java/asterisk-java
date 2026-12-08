@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.SkinnyShowDeviceActionResponse;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show SKINNY device (text format).
@@ -33,7 +34,7 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.0.0"})
 public class SkinnyShowDeviceAction extends AbstractManagerAction<SkinnyShowDeviceActionResponse> {
-    private String device;
+    private @Nullable String device;
 
     @Override
     public String getAction() {
@@ -41,19 +42,19 @@ public class SkinnyShowDeviceAction extends AbstractManagerAction<SkinnyShowDevi
     }
 
     @Override
-    public SkinnyShowDeviceAction setActionId(String actionId) {
+    public SkinnyShowDeviceAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getDevice() {
+    public @Nullable String getDevice() {
         return device;
     }
 
     /**
      * The device name you want to check.
      */
-    public SkinnyShowDeviceAction setDevice(String device) {
+    public SkinnyShowDeviceAction setDevice(@Nullable String device) {
         this.device = device;
         return this;
     }

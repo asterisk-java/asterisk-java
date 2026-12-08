@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Makes a queue member temporarily unavailable.
@@ -38,10 +39,10 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class QueuePauseAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskName("Interface")
-    private String iface;
-    private Boolean paused;
-    private String queue;
-    private String reason;
+    private @Nullable String iface;
+    private @Nullable Boolean paused;
+    private @Nullable String queue;
+    private @Nullable String reason;
 
     @Override
     public String getAction() {
@@ -49,55 +50,55 @@ public class QueuePauseAction extends AbstractManagerAction<DefaultActionRespons
     }
 
     @Override
-    public QueuePauseAction setActionId(String actionId) {
+    public QueuePauseAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getInterface() {
+    public @Nullable String getInterface() {
         return iface;
     }
 
     /**
      * The name of the interface (tech/name) to pause or unpause.
      */
-    public QueuePauseAction setInterface(String iface) {
+    public QueuePauseAction setInterface(@Nullable String iface) {
         this.iface = iface;
         return this;
     }
 
-    public Boolean getPaused() {
+    public @Nullable Boolean getPaused() {
         return paused;
     }
 
     /**
      * Pause or unpause the interface.
      */
-    public QueuePauseAction setPaused(Boolean paused) {
+    public QueuePauseAction setPaused(@Nullable Boolean paused) {
         this.paused = paused;
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
     /**
      * The name of the queue in which to pause or unpause this member.
      */
-    public QueuePauseAction setQueue(String queue) {
+    public QueuePauseAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
 
-    public String getReason() {
+    public @Nullable String getReason() {
         return reason;
     }
 
     /**
      * Text description, returned in the event QueueMemberPause.
      */
-    public QueuePauseAction setReason(String reason) {
+    public QueuePauseAction setReason(@Nullable String reason) {
         this.reason = reason;
         return this;
     }

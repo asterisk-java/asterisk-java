@@ -18,6 +18,7 @@ package org.asteriskjava.ami.event.api;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.HangupCause;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a channel is hung up.
@@ -35,20 +36,20 @@ import org.asteriskjava.core.annotation.Since;
  * @since 1.0.0
  */
 public class HangupEvent extends AbstractChannelEvent {
-    private HangupCause cause;
+    private @Nullable HangupCause cause;
     @AsteriskName("Cause-txt")
-    private String causeText;
+    private @Nullable String causeText;
     @Since({"20.17.0", "22.7.0", "23.1.0", "24.0.0"})
-    private Integer techCause;
+    private @Nullable Integer techCause;
 
     /**
      * A numeric cause code for why the channel was hung up.
      */
-    public HangupCause getCause() {
+    public @Nullable HangupCause getCause() {
         return cause;
     }
 
-    public HangupEvent setCause(HangupCause cause) {
+    public HangupEvent setCause(@Nullable HangupCause cause) {
         this.cause = cause;
         return this;
     }
@@ -56,11 +57,11 @@ public class HangupEvent extends AbstractChannelEvent {
     /**
      * A description of why the channel was hung up.
      */
-    public String getCauseText() {
+    public @Nullable String getCauseText() {
         return causeText;
     }
 
-    public HangupEvent setCauseText(String causeText) {
+    public HangupEvent setCauseText(@Nullable String causeText) {
         this.causeText = causeText;
         return this;
     }
@@ -68,11 +69,11 @@ public class HangupEvent extends AbstractChannelEvent {
     /**
      * A technology-specific off-nominal numeric cause code for why the channel was hung up.
      */
-    public Integer getTechCause() {
+    public @Nullable Integer getTechCause() {
         return techCause;
     }
 
-    public HangupEvent setTechCause(Integer techCause) {
+    public HangupEvent setTechCause(@Nullable Integer techCause) {
         this.techCause = techCause;
         return this;
     }

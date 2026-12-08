@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when an alarm is cleared on a DAHDI channel.
@@ -34,16 +35,16 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class AlarmClearEvent extends ManagerEvent {
     @AsteriskName("DAHDIChannel")
-    private String dahdiChannel;
+    private @Nullable String dahdiChannel;
 
     /**
      * The DAHDI channel on which the alarm was cleared.
      */
-    public String getDahdiChannel() {
+    public @Nullable String getDahdiChannel() {
         return dahdiChannel;
     }
 
-    public AlarmClearEvent setDahdiChannel(String dahdiChannel) {
+    public AlarmClearEvent setDahdiChannel(@Nullable String dahdiChannel) {
         this.dahdiChannel = dahdiChannel;
         return this;
     }

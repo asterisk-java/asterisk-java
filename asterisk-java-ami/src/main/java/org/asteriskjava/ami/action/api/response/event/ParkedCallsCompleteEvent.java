@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.ParkedCallsAction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code ParkedCallsComplete}, completes the event list of {@link ParkedCallsAction}.
@@ -24,13 +25,13 @@ import org.asteriskjava.ami.action.api.ParkedCallsAction;
  * @since 4.0.0
  */
 public class ParkedCallsCompleteEvent extends ListCompleteEvent {
-    private Integer total;
+    private @Nullable Integer total;
 
-    public Integer getTotal() {
+    public @Nullable Integer getTotal() {
         return total;
     }
 
-    public ParkedCallsCompleteEvent setTotal(Integer total) {
+    public ParkedCallsCompleteEvent setTotal(@Nullable Integer total) {
         this.total = total;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.databind.deserializer;
 
 import org.asteriskjava.core.AsteriskCode;
+import org.jspecify.annotations.Nullable;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.BeanDescription;
 import tools.jackson.databind.DeserializationConfig;
@@ -42,7 +43,7 @@ public class AsteriskCodeDeserializer<E extends Enum<E> & AsteriskCode> extends 
     }
 
     @Override
-    public E deserialize(JsonParser p, DeserializationContext ctxt) {
+    public @Nullable E deserialize(JsonParser p, DeserializationContext ctxt) {
         String text = p.getValueAsString();
         if (text == null || text.isBlank()) {
             return null;
@@ -60,7 +61,7 @@ public class AsteriskCodeDeserializer<E extends Enum<E> & AsteriskCode> extends 
      */
     public static class Lookup extends Deserializers.Base {
         @Override
-        public ValueDeserializer<?> findEnumDeserializer(JavaType type, DeserializationConfig config,
+        public @Nullable ValueDeserializer<?> findEnumDeserializer(JavaType type, DeserializationConfig config,
                                                          BeanDescription.Supplier beanDescRef) {
             return AsteriskCode.class.isAssignableFrom(type.getRawClass()) ? create(type.getRawClass()) : null;
         }

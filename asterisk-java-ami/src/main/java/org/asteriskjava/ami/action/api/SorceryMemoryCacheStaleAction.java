@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Marks ALL objects in a sorcery memory cache as stale.
@@ -32,7 +33,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class SorceryMemoryCacheStaleAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String cache;
+    private @Nullable String cache;
 
     @Override
     public String getAction() {
@@ -40,19 +41,19 @@ public class SorceryMemoryCacheStaleAction extends AbstractManagerAction<Default
     }
 
     @Override
-    public SorceryMemoryCacheStaleAction setActionId(String actionId) {
+    public SorceryMemoryCacheStaleAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getCache() {
+    public @Nullable String getCache() {
         return cache;
     }
 
     /**
      * The name of the cache to mark all object as stale in.
      */
-    public SorceryMemoryCacheStaleAction setCache(String cache) {
+    public SorceryMemoryCacheStaleAction setCache(@Nullable String cache) {
         this.cache = cache;
         return this;
     }

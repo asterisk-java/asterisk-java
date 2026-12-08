@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a hangup handler is removed from the handler stack by the CHANNEL() function.
  * <p>
@@ -30,16 +32,16 @@ package org.asteriskjava.ami.event.api;
  * @since 4.0.0
  */
 public class HangupHandlerPopEvent extends AbstractChannelEvent {
-    private String handler;
+    private @Nullable String handler;
 
     /**
      * Hangup handler parameter string passed to the Gosub application.
      */
-    public String getHandler() {
+    public @Nullable String getHandler() {
         return handler;
     }
 
-    public HangupHandlerPopEvent setHandler(String handler) {
+    public HangupHandlerPopEvent setHandler(@Nullable String handler) {
         this.handler = handler;
         return this;
     }

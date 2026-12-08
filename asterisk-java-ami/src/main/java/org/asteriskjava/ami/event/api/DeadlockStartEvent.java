@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a probable deadlock has started. Delivery of this event is attempted but not guaranteed, and could fail
  * for example if the manager itself is deadlocked.
@@ -31,16 +33,16 @@ package org.asteriskjava.ami.event.api;
  * @since 4.0.0
  */
 public class DeadlockStartEvent extends ManagerEvent {
-    private String mutex;
+    private @Nullable String mutex;
 
     /**
      * The mutex involved in the deadlock.
      */
-    public String getMutex() {
+    public @Nullable String getMutex() {
         return mutex;
     }
 
-    public DeadlockStartEvent setMutex(String mutex) {
+    public DeadlockStartEvent setMutex(@Nullable String mutex) {
         this.mutex = mutex;
         return this;
     }

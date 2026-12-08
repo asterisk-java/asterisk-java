@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.DahdiShowStatusCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.DahdiShowStatusEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show status of DAHDI spans.
@@ -49,7 +50,7 @@ public class DahdiShowStatusAction extends AbstractManagerAction<EventListAction
     }
 
     @Override
-    public DahdiShowStatusAction setActionId(String actionId) {
+    public DahdiShowStatusAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

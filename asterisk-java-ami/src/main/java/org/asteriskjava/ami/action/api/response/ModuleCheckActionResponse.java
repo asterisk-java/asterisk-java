@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.ModuleCheckAction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Corresponds to a {@link ModuleCheckAction}.
@@ -26,16 +27,16 @@ import org.asteriskjava.ami.action.api.ModuleCheckAction;
  * @since 4.0.0
  */
 public class ModuleCheckActionResponse extends ManagerActionResponse {
-    private String version;
+    private @Nullable String version;
 
     /**
      * Version of the module; empty since Asterisk dropped module versions.
      */
-    public String getVersion() {
+    public @Nullable String getVersion() {
         return version;
     }
 
-    public ModuleCheckActionResponse setVersion(String version) {
+    public ModuleCheckActionResponse setVersion(@Nullable String version) {
         this.version = version;
         return this;
     }

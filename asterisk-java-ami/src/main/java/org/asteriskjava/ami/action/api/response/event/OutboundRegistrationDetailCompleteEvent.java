@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.PjsipShowRegistrationsOutboundAction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code OutboundRegistrationDetailComplete}, completes the event list of
@@ -25,23 +26,23 @@ import org.asteriskjava.ami.action.api.PjsipShowRegistrationsOutboundAction;
  * @since 4.0.0
  */
 public class OutboundRegistrationDetailCompleteEvent extends ListCompleteEvent {
-    private Integer registered;
-    private Integer notRegistered;
+    private @Nullable Integer registered;
+    private @Nullable Integer notRegistered;
 
-    public Integer getRegistered() {
+    public @Nullable Integer getRegistered() {
         return registered;
     }
 
-    public OutboundRegistrationDetailCompleteEvent setRegistered(Integer registered) {
+    public OutboundRegistrationDetailCompleteEvent setRegistered(@Nullable Integer registered) {
         this.registered = registered;
         return this;
     }
 
-    public Integer getNotRegistered() {
+    public @Nullable Integer getNotRegistered() {
         return notRegistered;
     }
 
-    public OutboundRegistrationDetailCompleteEvent setNotRegistered(Integer notRegistered) {
+    public OutboundRegistrationDetailCompleteEvent setNotRegistered(@Nullable Integer notRegistered) {
         this.notRegistered = notRegistered;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when the Do Not Disturb state is changed on a DAHDI channel.
@@ -35,8 +36,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("DNDState")
 public class DndStateEvent extends ManagerEvent {
     @AsteriskName("DAHDIChannel")
-    private String dahdiChannel;
-    private Status status;
+    private @Nullable String dahdiChannel;
+    private @Nullable Status status;
 
     public enum Status {
         @AsteriskName("enabled")
@@ -49,20 +50,20 @@ public class DndStateEvent extends ManagerEvent {
     /**
      * The DAHDI channel on which DND status changed.
      */
-    public String getDahdiChannel() {
+    public @Nullable String getDahdiChannel() {
         return dahdiChannel;
     }
 
-    public DndStateEvent setDahdiChannel(String dahdiChannel) {
+    public DndStateEvent setDahdiChannel(@Nullable String dahdiChannel) {
         this.dahdiChannel = dahdiChannel;
         return this;
     }
 
-    public Status getStatus() {
+    public @Nullable Status getStatus() {
         return status;
     }
 
-    public DndStateEvent setStatus(Status status) {
+    public DndStateEvent setStatus(@Nullable Status status) {
         this.status = status;
         return this;
     }

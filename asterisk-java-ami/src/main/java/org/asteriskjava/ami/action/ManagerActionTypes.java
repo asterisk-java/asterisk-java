@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action;
 
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
+import org.jspecify.annotations.Nullable;
 
 import java.lang.reflect.ParameterizedType;
 import java.lang.reflect.Type;
@@ -76,7 +77,7 @@ public final class ManagerActionTypes {
      * type variable when it is not (a raw supertype, or a type parameter of the class of {@code type} that
      * {@code type} does not bind), {@code null} when {@code type} is not a {@link ManagerAction}.
      */
-    private static Type responseArgument(Type type) {
+    private static @Nullable Type responseArgument(@Nullable Type type) {
         Class<?> rawClass = rawClass(type);
         if (rawClass == null || !ManagerAction.class.isAssignableFrom(rawClass)) {
             return null;
@@ -103,7 +104,7 @@ public final class ManagerActionTypes {
         return argument;
     }
 
-    private static Class<?> rawClass(Type type) {
+    private static @Nullable Class<?> rawClass(@Nullable Type type) {
         if (type instanceof Class<?> typeClass) {
             return typeClass;
         }

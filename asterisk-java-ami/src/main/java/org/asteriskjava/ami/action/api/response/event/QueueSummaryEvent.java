@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.QueueSummaryAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -29,76 +30,76 @@ import java.time.Duration;
  * @since 4.0.0
  */
 public class QueueSummaryEvent extends ManagerEvent {
-    private String queue;
-    private Integer loggedIn;
-    private Integer available;
-    private Integer callers;
+    private @Nullable String queue;
+    private @Nullable Integer loggedIn;
+    private @Nullable Integer available;
+    private @Nullable Integer callers;
     @AsteriskDuration
-    private Duration holdTime;
+    private @Nullable Duration holdTime;
     @AsteriskDuration
-    private Duration talkTime;
+    private @Nullable Duration talkTime;
     @AsteriskDuration
-    private Duration longestHoldTime;
+    private @Nullable Duration longestHoldTime;
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
-    public QueueSummaryEvent setQueue(String queue) {
+    public QueueSummaryEvent setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
 
-    public Integer getLoggedIn() {
+    public @Nullable Integer getLoggedIn() {
         return loggedIn;
     }
 
-    public QueueSummaryEvent setLoggedIn(Integer loggedIn) {
+    public QueueSummaryEvent setLoggedIn(@Nullable Integer loggedIn) {
         this.loggedIn = loggedIn;
         return this;
     }
 
-    public Integer getAvailable() {
+    public @Nullable Integer getAvailable() {
         return available;
     }
 
-    public QueueSummaryEvent setAvailable(Integer available) {
+    public QueueSummaryEvent setAvailable(@Nullable Integer available) {
         this.available = available;
         return this;
     }
 
-    public Integer getCallers() {
+    public @Nullable Integer getCallers() {
         return callers;
     }
 
-    public QueueSummaryEvent setCallers(Integer callers) {
+    public QueueSummaryEvent setCallers(@Nullable Integer callers) {
         this.callers = callers;
         return this;
     }
 
-    public Duration getHoldTime() {
+    public @Nullable Duration getHoldTime() {
         return holdTime;
     }
 
-    public QueueSummaryEvent setHoldTime(Duration holdTime) {
+    public QueueSummaryEvent setHoldTime(@Nullable Duration holdTime) {
         this.holdTime = holdTime;
         return this;
     }
 
-    public Duration getTalkTime() {
+    public @Nullable Duration getTalkTime() {
         return talkTime;
     }
 
-    public QueueSummaryEvent setTalkTime(Duration talkTime) {
+    public QueueSummaryEvent setTalkTime(@Nullable Duration talkTime) {
         this.talkTime = talkTime;
         return this;
     }
 
-    public Duration getLongestHoldTime() {
+    public @Nullable Duration getLongestHoldTime() {
         return longestHoldTime;
     }
 
-    public QueueSummaryEvent setLongestHoldTime(Duration longestHoldTime) {
+    public QueueSummaryEvent setLongestHoldTime(@Nullable Duration longestHoldTime) {
         this.longestHoldTime = longestHoldTime;
         return this;
     }

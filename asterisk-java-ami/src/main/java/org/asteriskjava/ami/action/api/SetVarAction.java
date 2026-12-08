@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Sets a channel variable or function value.
@@ -36,9 +37,9 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class SetVarAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private String variable;
-    private String value;
+    private @Nullable String channel;
+    private @Nullable String variable;
+    private @Nullable String value;
 
     @Override
     public String getAction() {
@@ -46,43 +47,43 @@ public class SetVarAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public SetVarAction setActionId(String actionId) {
+    public SetVarAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel to set variable for.
      */
-    public SetVarAction setChannel(String channel) {
+    public SetVarAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getVariable() {
+    public @Nullable String getVariable() {
         return variable;
     }
 
     /**
      * Variable name, function or expression.
      */
-    public SetVarAction setVariable(String variable) {
+    public SetVarAction setVariable(@Nullable String variable) {
         this.variable = variable;
         return this;
     }
 
-    public String getValue() {
+    public @Nullable String getValue() {
         return value;
     }
 
     /**
      * Variable or function value.
      */
-    public SetVarAction setValue(String value) {
+    public SetVarAction setValue(@Nullable String value) {
         this.value = value;
         return this;
     }

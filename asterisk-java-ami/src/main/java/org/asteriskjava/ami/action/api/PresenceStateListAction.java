@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.PresenceStateListCompleteEvent;
 import org.asteriskjava.ami.event.api.PresenceStateChangeEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List the current known presence states.
@@ -48,7 +49,7 @@ public class PresenceStateListAction extends AbstractManagerAction<EventListActi
     }
 
     @Override
-    public PresenceStateListAction setActionId(String actionId) {
+    public PresenceStateListAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

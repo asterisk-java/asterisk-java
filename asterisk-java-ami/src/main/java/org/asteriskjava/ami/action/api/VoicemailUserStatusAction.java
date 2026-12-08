@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.VoicemailUserDetailCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.VoicemailUserDetailEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show the status of given voicemail user's info.
@@ -39,8 +40,8 @@ import org.asteriskjava.ami.action.api.response.event.VoicemailUserDetailEvent;
         @GeneratedEvents.Event(value = VoicemailUserDetailCompleteEvent.class, complete = true)
 })
 public class VoicemailUserStatusAction extends AbstractManagerAction<EventListActionResponse> {
-    private String context;
-    private String mailbox;
+    private @Nullable String context;
+    private @Nullable String mailbox;
 
     @Override
     public String getAction() {
@@ -48,31 +49,31 @@ public class VoicemailUserStatusAction extends AbstractManagerAction<EventListAc
     }
 
     @Override
-    public VoicemailUserStatusAction setActionId(String actionId) {
+    public VoicemailUserStatusAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * The context you want to check.
      */
-    public VoicemailUserStatusAction setContext(String context) {
+    public VoicemailUserStatusAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
     /**
      * The mailbox you want to check.
      */
-    public VoicemailUserStatusAction setMailbox(String mailbox) {
+    public VoicemailUserStatusAction setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }

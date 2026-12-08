@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.AorListCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.AorListEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Lists PJSIP AORs.
@@ -48,7 +49,7 @@ public class PjsipShowAorsAction extends AbstractManagerAction<EventListActionRe
     }
 
     @Override
-    public PjsipShowAorsAction setActionId(String actionId) {
+    public PjsipShowAorsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

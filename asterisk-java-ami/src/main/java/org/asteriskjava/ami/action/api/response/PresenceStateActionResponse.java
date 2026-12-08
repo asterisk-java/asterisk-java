@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.PresenceStateAction;
 import org.asteriskjava.ami.action.api.response.PresenceState;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Corresponds to a {@link PresenceStateAction}.
@@ -25,18 +26,18 @@ import org.asteriskjava.ami.action.api.response.PresenceState;
  * @since 4.0.0
  */
 public class PresenceStateActionResponse extends ManagerActionResponse {
-    private PresenceState state;
-    private String subtype;
-    private String presenceMessage;
+    private @Nullable PresenceState state;
+    private @Nullable String subtype;
+    private @Nullable String presenceMessage;
 
     /**
      * Presence state.
      */
-    public PresenceState getState() {
+    public @Nullable PresenceState getState() {
         return state;
     }
 
-    public PresenceStateActionResponse setState(PresenceState state) {
+    public PresenceStateActionResponse setState(@Nullable PresenceState state) {
         this.state = state;
         return this;
     }
@@ -44,11 +45,11 @@ public class PresenceStateActionResponse extends ManagerActionResponse {
     /**
      * Subtype of the state, present when set.
      */
-    public String getSubtype() {
+    public @Nullable String getSubtype() {
         return subtype;
     }
 
-    public PresenceStateActionResponse setSubtype(String subtype) {
+    public PresenceStateActionResponse setSubtype(@Nullable String subtype) {
         this.subtype = subtype;
         return this;
     }
@@ -56,11 +57,11 @@ public class PresenceStateActionResponse extends ManagerActionResponse {
     /**
      * Message of the state, present when set.
      */
-    public String getPresenceMessage() {
+    public @Nullable String getPresenceMessage() {
         return presenceMessage;
     }
 
-    public PresenceStateActionResponse setPresenceMessage(String presenceMessage) {
+    public PresenceStateActionResponse setPresenceMessage(@Nullable String presenceMessage) {
         this.presenceMessage = presenceMessage;
         return this;
     }

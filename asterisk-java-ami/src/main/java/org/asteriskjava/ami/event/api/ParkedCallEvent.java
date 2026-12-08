@@ -20,6 +20,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.ChannelState;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.util.Map;
@@ -44,48 +45,48 @@ import java.util.Map;
  * @since 1.0.0
  */
 public class ParkedCallEvent extends ManagerEvent {
-    private String parkeeChannel;
-    private ChannelState parkeeChannelState;
+    private @Nullable String parkeeChannel;
+    private @Nullable ChannelState parkeeChannelState;
     @AsteriskName("ParkeeChannelStateDesc")
-    private String parkeeChannelStateDescription;
+    private @Nullable String parkeeChannelStateDescription;
     @AsteriskName("ParkeeCallerIDNum")
-    private String parkeeCallerIdNum;
+    private @Nullable String parkeeCallerIdNum;
     @AsteriskName("ParkeeCallerIDName")
-    private String parkeeCallerIdName;
-    private String parkeeConnectedLineNum;
-    private String parkeeConnectedLineName;
-    private String parkeeLanguage;
-    private String parkeeAccountCode;
-    private String parkeeContext;
+    private @Nullable String parkeeCallerIdName;
+    private @Nullable String parkeeConnectedLineNum;
+    private @Nullable String parkeeConnectedLineName;
+    private @Nullable String parkeeLanguage;
+    private @Nullable String parkeeAccountCode;
+    private @Nullable String parkeeContext;
     @AsteriskName("ParkeeExten")
-    private String parkeeExtension;
-    private Integer parkeePriority;
+    private @Nullable String parkeeExtension;
+    private @Nullable Integer parkeePriority;
     @AsteriskName("ParkeeUniqueid")
-    private String parkeeUniqueId;
+    private @Nullable String parkeeUniqueId;
     @AsteriskName("ParkeeLinkedid")
-    private String parkeeLinkedId;
+    private @Nullable String parkeeLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("ParkeeTenantid")
-    private String parkeeTenantId;
+    private @Nullable String parkeeTenantId;
     @AsteriskName("ParkeeChanVariable")
-    private Map<String, String> parkeeChannelVariables;
-    private String parkerDialString;
+    private @Nullable Map<String, String> parkeeChannelVariables;
+    private @Nullable String parkerDialString;
     @AsteriskName("Parkinglot")
-    private String parkingLot;
-    private String parkingSpace;
+    private @Nullable String parkingLot;
+    private @Nullable String parkingSpace;
     @AsteriskDuration
-    private Duration parkingTimeout;
+    private @Nullable Duration parkingTimeout;
     @AsteriskDuration
-    private Duration parkingDuration;
+    private @Nullable Duration parkingDuration;
 
     /**
      * Name of the parked channel.
      */
-    public String getParkeeChannel() {
+    public @Nullable String getParkeeChannel() {
         return parkeeChannel;
     }
 
-    public ParkedCallEvent setParkeeChannel(String parkeeChannel) {
+    public ParkedCallEvent setParkeeChannel(@Nullable String parkeeChannel) {
         this.parkeeChannel = parkeeChannel;
         return this;
     }
@@ -93,11 +94,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * State of the parked channel.
      */
-    public ChannelState getParkeeChannelState() {
+    public @Nullable ChannelState getParkeeChannelState() {
         return parkeeChannelState;
     }
 
-    public ParkedCallEvent setParkeeChannelState(ChannelState parkeeChannelState) {
+    public ParkedCallEvent setParkeeChannelState(@Nullable ChannelState parkeeChannelState) {
         this.parkeeChannelState = parkeeChannelState;
         return this;
     }
@@ -105,11 +106,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * State of the parked channel as text, e.g. {@code Up}.
      */
-    public String getParkeeChannelStateDescription() {
+    public @Nullable String getParkeeChannelStateDescription() {
         return parkeeChannelStateDescription;
     }
 
-    public ParkedCallEvent setParkeeChannelStateDescription(String parkeeChannelStateDescription) {
+    public ParkedCallEvent setParkeeChannelStateDescription(@Nullable String parkeeChannelStateDescription) {
         this.parkeeChannelStateDescription = parkeeChannelStateDescription;
         return this;
     }
@@ -117,11 +118,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Caller ID number of the parked channel, {@code <unknown>} when not set.
      */
-    public String getParkeeCallerIdNum() {
+    public @Nullable String getParkeeCallerIdNum() {
         return parkeeCallerIdNum;
     }
 
-    public ParkedCallEvent setParkeeCallerIdNum(String parkeeCallerIdNum) {
+    public ParkedCallEvent setParkeeCallerIdNum(@Nullable String parkeeCallerIdNum) {
         this.parkeeCallerIdNum = parkeeCallerIdNum;
         return this;
     }
@@ -129,11 +130,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Caller ID name of the parked channel, {@code <unknown>} when not set.
      */
-    public String getParkeeCallerIdName() {
+    public @Nullable String getParkeeCallerIdName() {
         return parkeeCallerIdName;
     }
 
-    public ParkedCallEvent setParkeeCallerIdName(String parkeeCallerIdName) {
+    public ParkedCallEvent setParkeeCallerIdName(@Nullable String parkeeCallerIdName) {
         this.parkeeCallerIdName = parkeeCallerIdName;
         return this;
     }
@@ -141,11 +142,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Connected line number of the parked channel, {@code <unknown>} when not set.
      */
-    public String getParkeeConnectedLineNum() {
+    public @Nullable String getParkeeConnectedLineNum() {
         return parkeeConnectedLineNum;
     }
 
-    public ParkedCallEvent setParkeeConnectedLineNum(String parkeeConnectedLineNum) {
+    public ParkedCallEvent setParkeeConnectedLineNum(@Nullable String parkeeConnectedLineNum) {
         this.parkeeConnectedLineNum = parkeeConnectedLineNum;
         return this;
     }
@@ -153,11 +154,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Connected line name of the parked channel, {@code <unknown>} when not set.
      */
-    public String getParkeeConnectedLineName() {
+    public @Nullable String getParkeeConnectedLineName() {
         return parkeeConnectedLineName;
     }
 
-    public ParkedCallEvent setParkeeConnectedLineName(String parkeeConnectedLineName) {
+    public ParkedCallEvent setParkeeConnectedLineName(@Nullable String parkeeConnectedLineName) {
         this.parkeeConnectedLineName = parkeeConnectedLineName;
         return this;
     }
@@ -165,11 +166,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Language of the parked channel.
      */
-    public String getParkeeLanguage() {
+    public @Nullable String getParkeeLanguage() {
         return parkeeLanguage;
     }
 
-    public ParkedCallEvent setParkeeLanguage(String parkeeLanguage) {
+    public ParkedCallEvent setParkeeLanguage(@Nullable String parkeeLanguage) {
         this.parkeeLanguage = parkeeLanguage;
         return this;
     }
@@ -177,11 +178,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Account code of the parked channel.
      */
-    public String getParkeeAccountCode() {
+    public @Nullable String getParkeeAccountCode() {
         return parkeeAccountCode;
     }
 
-    public ParkedCallEvent setParkeeAccountCode(String parkeeAccountCode) {
+    public ParkedCallEvent setParkeeAccountCode(@Nullable String parkeeAccountCode) {
         this.parkeeAccountCode = parkeeAccountCode;
         return this;
     }
@@ -189,11 +190,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Dialplan context of the parked channel.
      */
-    public String getParkeeContext() {
+    public @Nullable String getParkeeContext() {
         return parkeeContext;
     }
 
-    public ParkedCallEvent setParkeeContext(String parkeeContext) {
+    public ParkedCallEvent setParkeeContext(@Nullable String parkeeContext) {
         this.parkeeContext = parkeeContext;
         return this;
     }
@@ -201,11 +202,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Dialplan extension of the parked channel.
      */
-    public String getParkeeExtension() {
+    public @Nullable String getParkeeExtension() {
         return parkeeExtension;
     }
 
-    public ParkedCallEvent setParkeeExtension(String parkeeExtension) {
+    public ParkedCallEvent setParkeeExtension(@Nullable String parkeeExtension) {
         this.parkeeExtension = parkeeExtension;
         return this;
     }
@@ -213,11 +214,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Dialplan priority of the parked channel.
      */
-    public Integer getParkeePriority() {
+    public @Nullable Integer getParkeePriority() {
         return parkeePriority;
     }
 
-    public ParkedCallEvent setParkeePriority(Integer parkeePriority) {
+    public ParkedCallEvent setParkeePriority(@Nullable Integer parkeePriority) {
         this.parkeePriority = parkeePriority;
         return this;
     }
@@ -225,11 +226,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Unique id of the parked channel.
      */
-    public String getParkeeUniqueId() {
+    public @Nullable String getParkeeUniqueId() {
         return parkeeUniqueId;
     }
 
-    public ParkedCallEvent setParkeeUniqueId(String parkeeUniqueId) {
+    public ParkedCallEvent setParkeeUniqueId(@Nullable String parkeeUniqueId) {
         this.parkeeUniqueId = parkeeUniqueId;
         return this;
     }
@@ -237,11 +238,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the parked channel.
      */
-    public String getParkeeLinkedId() {
+    public @Nullable String getParkeeLinkedId() {
         return parkeeLinkedId;
     }
 
-    public ParkedCallEvent setParkeeLinkedId(String parkeeLinkedId) {
+    public ParkedCallEvent setParkeeLinkedId(@Nullable String parkeeLinkedId) {
         this.parkeeLinkedId = parkeeLinkedId;
         return this;
     }
@@ -249,11 +250,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Tenant id of the parked channel, present when set.
      */
-    public String getParkeeTenantId() {
+    public @Nullable String getParkeeTenantId() {
         return parkeeTenantId;
     }
 
-    public ParkedCallEvent setParkeeTenantId(String parkeeTenantId) {
+    public ParkedCallEvent setParkeeTenantId(@Nullable String parkeeTenantId) {
         this.parkeeTenantId = parkeeTenantId;
         return this;
     }
@@ -261,11 +262,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Variables of the parked channel listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getParkeeChannelVariables() {
+    public @Nullable Map<String, String> getParkeeChannelVariables() {
         return parkeeChannelVariables;
     }
 
-    public ParkedCallEvent setParkeeChannelVariables(Map<String, String> parkeeChannelVariables) {
+    public ParkedCallEvent setParkeeChannelVariables(@Nullable Map<String, String> parkeeChannelVariables) {
         this.parkeeChannelVariables = parkeeChannelVariables;
         return this;
     }
@@ -273,11 +274,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Dial String that can be used to call back the parker on ParkingTimeout.
      */
-    public String getParkerDialString() {
+    public @Nullable String getParkerDialString() {
         return parkerDialString;
     }
 
-    public ParkedCallEvent setParkerDialString(String parkerDialString) {
+    public ParkedCallEvent setParkerDialString(@Nullable String parkerDialString) {
         this.parkerDialString = parkerDialString;
         return this;
     }
@@ -285,11 +286,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Name of the parking lot that the parkee is parked in.
      */
-    public String getParkingLot() {
+    public @Nullable String getParkingLot() {
         return parkingLot;
     }
 
-    public ParkedCallEvent setParkingLot(String parkingLot) {
+    public ParkedCallEvent setParkingLot(@Nullable String parkingLot) {
         this.parkingLot = parkingLot;
         return this;
     }
@@ -297,11 +298,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Parking Space that the parkee is parked in.
      */
-    public String getParkingSpace() {
+    public @Nullable String getParkingSpace() {
         return parkingSpace;
     }
 
-    public ParkedCallEvent setParkingSpace(String parkingSpace) {
+    public ParkedCallEvent setParkingSpace(@Nullable String parkingSpace) {
         this.parkingSpace = parkingSpace;
         return this;
     }
@@ -309,11 +310,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Time remaining until the parkee is forcefully removed from parking in seconds.
      */
-    public Duration getParkingTimeout() {
+    public @Nullable Duration getParkingTimeout() {
         return parkingTimeout;
     }
 
-    public ParkedCallEvent setParkingTimeout(Duration parkingTimeout) {
+    public ParkedCallEvent setParkingTimeout(@Nullable Duration parkingTimeout) {
         this.parkingTimeout = parkingTimeout;
         return this;
     }
@@ -321,11 +322,11 @@ public class ParkedCallEvent extends ManagerEvent {
     /**
      * Time the parkee has been in the parking bridge (in seconds).
      */
-    public Duration getParkingDuration() {
+    public @Nullable Duration getParkingDuration() {
         return parkingDuration;
     }
 
-    public ParkedCallEvent setParkingDuration(Duration parkingDuration) {
+    public ParkedCallEvent setParkingDuration(@Nullable Duration parkingDuration) {
         this.parkingDuration = parkingDuration;
         return this;
     }

@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a request fails due to some aspect of the requested item not being supported by the service.
  * <p>
@@ -31,16 +33,16 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class RequestNotSupportedEvent extends AbstractSecurityEvent {
-    private String requestType;
+    private @Nullable String requestType;
 
     /**
      * The type of request attempted.
      */
-    public String getRequestType() {
+    public @Nullable String getRequestType() {
         return requestType;
     }
 
-    public RequestNotSupportedEvent setRequestType(String requestType) {
+    public RequestNotSupportedEvent setRequestType(@Nullable String requestType) {
         this.requestType = requestType;
         return this;
     }

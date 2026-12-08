@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Cancel an attended transfer.
@@ -32,7 +33,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class CancelAtxferAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
+    private @Nullable String channel;
 
     @Override
     public String getAction() {
@@ -40,19 +41,19 @@ public class CancelAtxferAction extends AbstractManagerAction<DefaultActionRespo
     }
 
     @Override
-    public CancelAtxferAction setActionId(String actionId) {
+    public CancelAtxferAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * The transferer channel.
      */
-    public CancelAtxferAction setChannel(String channel) {
+    public CancelAtxferAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }

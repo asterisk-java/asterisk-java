@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.SkinnyDevicesAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code DeviceEntry}, sent in response to {@link SkinnyDevicesAction}.
@@ -29,85 +30,85 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.0.0"})
 public class DeviceEntryEvent extends ManagerEvent {
     @AsteriskName("Channeltype")
-    private String channelType;
-    private String objectName;
-    private String channelObjectType;
-    private String deviceId;
+    private @Nullable String channelType;
+    private @Nullable String objectName;
+    private @Nullable String channelObjectType;
+    private @Nullable String deviceId;
     @AsteriskName("IPaddress")
-    private String ipAddress;
-    private String type;
+    private @Nullable String ipAddress;
+    private @Nullable String type;
     @AsteriskName("Devicestatus")
-    private String deviceStatus;
-    private Integer numberOfLines;
+    private @Nullable String deviceStatus;
+    private @Nullable Integer numberOfLines;
 
-    public String getChannelType() {
+    public @Nullable String getChannelType() {
         return channelType;
     }
 
-    public DeviceEntryEvent setChannelType(String channelType) {
+    public DeviceEntryEvent setChannelType(@Nullable String channelType) {
         this.channelType = channelType;
         return this;
     }
 
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public DeviceEntryEvent setObjectName(String objectName) {
+    public DeviceEntryEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
 
-    public String getChannelObjectType() {
+    public @Nullable String getChannelObjectType() {
         return channelObjectType;
     }
 
-    public DeviceEntryEvent setChannelObjectType(String channelObjectType) {
+    public DeviceEntryEvent setChannelObjectType(@Nullable String channelObjectType) {
         this.channelObjectType = channelObjectType;
         return this;
     }
 
-    public String getDeviceId() {
+    public @Nullable String getDeviceId() {
         return deviceId;
     }
 
-    public DeviceEntryEvent setDeviceId(String deviceId) {
+    public DeviceEntryEvent setDeviceId(@Nullable String deviceId) {
         this.deviceId = deviceId;
         return this;
     }
 
-    public String getIpAddress() {
+    public @Nullable String getIpAddress() {
         return ipAddress;
     }
 
-    public DeviceEntryEvent setIpAddress(String ipAddress) {
+    public DeviceEntryEvent setIpAddress(@Nullable String ipAddress) {
         this.ipAddress = ipAddress;
         return this;
     }
 
-    public String getType() {
+    public @Nullable String getType() {
         return type;
     }
 
-    public DeviceEntryEvent setType(String type) {
+    public DeviceEntryEvent setType(@Nullable String type) {
         this.type = type;
         return this;
     }
 
-    public String getDeviceStatus() {
+    public @Nullable String getDeviceStatus() {
         return deviceStatus;
     }
 
-    public DeviceEntryEvent setDeviceStatus(String deviceStatus) {
+    public DeviceEntryEvent setDeviceStatus(@Nullable String deviceStatus) {
         this.deviceStatus = deviceStatus;
         return this;
     }
 
-    public Integer getNumberOfLines() {
+    public @Nullable Integer getNumberOfLines() {
         return numberOfLines;
     }
 
-    public DeviceEntryEvent setNumberOfLines(Integer numberOfLines) {
+    public DeviceEntryEvent setNumberOfLines(@Nullable Integer numberOfLines) {
         this.numberOfLines = numberOfLines;
         return this;
     }

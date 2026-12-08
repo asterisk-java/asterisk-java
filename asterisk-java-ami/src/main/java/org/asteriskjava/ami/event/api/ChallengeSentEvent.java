@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when an Asterisk service sends an authentication challenge to a request.
  * <p>
@@ -31,16 +33,16 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class ChallengeSentEvent extends AbstractSecurityEvent {
-    private String challenge;
+    private @Nullable String challenge;
 
     /**
      * The challenge that was sent.
      */
-    public String getChallenge() {
+    public @Nullable String getChallenge() {
         return challenge;
     }
 
-    public ChallengeSentEvent setChallenge(String challenge) {
+    public ChallengeSentEvent setChallenge(@Nullable String challenge) {
         this.challenge = challenge;
         return this;
     }

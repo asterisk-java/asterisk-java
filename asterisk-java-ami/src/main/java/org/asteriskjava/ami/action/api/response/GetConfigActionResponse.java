@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response;
 import org.asteriskjava.ami.action.api.GetConfigAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskAttributes;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Map;
@@ -38,18 +39,18 @@ public class GetConfigActionResponse extends ManagerActionResponse {
     private static final String LINE_PREFIX = "Line-";
 
     @AsteriskName("Category")
-    private List<String> categories;
+    private @Nullable List<String> categories;
     @AsteriskAttributes
-    private Map<String, List<String>> attributes;
+    private @Nullable Map<String, List<String>> attributes;
 
     /**
      * Names of the categories, in the order of the file.
      */
-    public List<String> getCategories() {
+    public @Nullable List<String> getCategories() {
         return categories;
     }
 
-    public GetConfigActionResponse setCategories(List<String> categories) {
+    public GetConfigActionResponse setCategories(@Nullable List<String> categories) {
         this.categories = categories;
         return this;
     }
@@ -69,11 +70,11 @@ public class GetConfigActionResponse extends ManagerActionResponse {
      * Headers of the response that have no field of their own, e.g. {@code Line-000000} with the lines of the first
      * category, or {@code IsTemplate} and {@code Templates}.
      */
-    public Map<String, List<String>> getAttributes() {
+    public @Nullable Map<String, List<String>> getAttributes() {
         return attributes;
     }
 
-    public GetConfigActionResponse setAttributes(Map<String, List<String>> attributes) {
+    public GetConfigActionResponse setAttributes(@Nullable Map<String, List<String>> attributes) {
         this.attributes = attributes;
         return this;
     }

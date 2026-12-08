@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when monitoring is muted or unmuted on a channel.
@@ -32,8 +33,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 4.0.0
  */
 public class MixMonitorMuteEvent extends AbstractChannelEvent {
-    private Direction direction;
-    private Boolean state;
+    private @Nullable Direction direction;
+    private @Nullable Boolean state;
 
     public enum Direction {
         @AsteriskName("read")
@@ -49,11 +50,11 @@ public class MixMonitorMuteEvent extends AbstractChannelEvent {
      * Which part of the recording was muted or unmuted: read, write or both (from channel, to channel or both
      * directions).
      */
-    public Direction getDirection() {
+    public @Nullable Direction getDirection() {
         return direction;
     }
 
-    public MixMonitorMuteEvent setDirection(Direction direction) {
+    public MixMonitorMuteEvent setDirection(@Nullable Direction direction) {
         this.direction = direction;
         return this;
     }
@@ -61,11 +62,11 @@ public class MixMonitorMuteEvent extends AbstractChannelEvent {
     /**
      * If the monitoring was muted or unmuted: 1 when muted, 0 when unmuted.
      */
-    public Boolean getState() {
+    public @Nullable Boolean getState() {
         return state;
     }
 
-    public MixMonitorMuteEvent setState(Boolean state) {
+    public MixMonitorMuteEvent setState(@Nullable Boolean state) {
         this.state = state;
         return this;
     }

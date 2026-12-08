@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskAttributes;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -38,9 +39,9 @@ import java.util.Map;
  * @since 1.0.0
  */
 public class UserEventAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String userEvent;
+    private @Nullable String userEvent;
     @AsteriskAttributes
-    private Map<String, String> headers;
+    private @Nullable Map<String, String> headers;
 
     @Override
     public String getAction() {
@@ -48,31 +49,31 @@ public class UserEventAction extends AbstractManagerAction<DefaultActionResponse
     }
 
     @Override
-    public UserEventAction setActionId(String actionId) {
+    public UserEventAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getUserEvent() {
+    public @Nullable String getUserEvent() {
         return userEvent;
     }
 
     /**
      * Event string to send.
      */
-    public UserEventAction setUserEvent(String userEvent) {
+    public UserEventAction setUserEvent(@Nullable String userEvent) {
         this.userEvent = userEvent;
         return this;
     }
 
-    public Map<String, String> getHeaders() {
+    public @Nullable Map<String, String> getHeaders() {
         return headers;
     }
 
     /**
      * Headers sent with the event, each as {@code Name: value}.
      */
-    public UserEventAction setHeaders(Map<String, String> headers) {
+    public UserEventAction setHeaders(@Nullable Map<String, String> headers) {
         this.headers = headers;
         return this;
     }

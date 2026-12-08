@@ -18,6 +18,7 @@ package org.asteriskjava.ami.event.api;
 import org.asteriskjava.ami.action.api.ExtensionStateListAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.ExtensionState;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a hint changes due to a device state change.
@@ -38,20 +39,20 @@ import org.asteriskjava.core.ExtensionState;
  */
 public class ExtensionStatusEvent extends ManagerEvent {
     @AsteriskName("Exten")
-    private String extension;
-    private String context;
-    private String hint;
-    private ExtensionState status;
-    private String statusText;
+    private @Nullable String extension;
+    private @Nullable String context;
+    private @Nullable String hint;
+    private @Nullable ExtensionState status;
+    private @Nullable String statusText;
 
     /**
      * Name of the extension.
      */
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
-    public ExtensionStatusEvent setExtension(String extension) {
+    public ExtensionStatusEvent setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
@@ -59,11 +60,11 @@ public class ExtensionStatusEvent extends ManagerEvent {
     /**
      * Context that owns the extension.
      */
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public ExtensionStatusEvent setContext(String context) {
+    public ExtensionStatusEvent setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
@@ -71,11 +72,11 @@ public class ExtensionStatusEvent extends ManagerEvent {
     /**
      * Hint set for the extension.
      */
-    public String getHint() {
+    public @Nullable String getHint() {
         return hint;
     }
 
-    public ExtensionStatusEvent setHint(String hint) {
+    public ExtensionStatusEvent setHint(@Nullable String hint) {
         this.hint = hint;
         return this;
     }
@@ -83,11 +84,11 @@ public class ExtensionStatusEvent extends ManagerEvent {
     /**
      * Numerical value of the extension status.
      */
-    public ExtensionState getStatus() {
+    public @Nullable ExtensionState getStatus() {
         return status;
     }
 
-    public ExtensionStatusEvent setStatus(ExtensionState status) {
+    public ExtensionStatusEvent setStatus(@Nullable ExtensionState status) {
         this.status = status;
         return this;
     }
@@ -95,11 +96,11 @@ public class ExtensionStatusEvent extends ManagerEvent {
     /**
      * Text representation of Status.
      */
-    public String getStatusText() {
+    public @Nullable String getStatusText() {
         return statusText;
     }
 
-    public ExtensionStatusEvent setStatusText(String statusText) {
+    public ExtensionStatusEvent setStatusText(@Nullable String statusText) {
         this.statusText = statusText;
         return this;
     }

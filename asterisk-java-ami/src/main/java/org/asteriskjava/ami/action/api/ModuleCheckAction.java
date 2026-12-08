@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.ModuleCheckActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Check if module is loaded.
@@ -36,7 +37,7 @@ import org.asteriskjava.ami.action.api.response.ModuleCheckActionResponse;
  * @since 1.0.0
  */
 public class ModuleCheckAction extends AbstractManagerAction<ModuleCheckActionResponse> {
-    private String module;
+    private @Nullable String module;
 
     @Override
     public String getAction() {
@@ -44,19 +45,19 @@ public class ModuleCheckAction extends AbstractManagerAction<ModuleCheckActionRe
     }
 
     @Override
-    public ModuleCheckAction setActionId(String actionId) {
+    public ModuleCheckAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getModule() {
+    public @Nullable String getModule() {
         return module;
     }
 
     /**
      * Asterisk module name (not including extension).
      */
-    public ModuleCheckAction setModule(String module) {
+    public ModuleCheckAction setModule(@Nullable String module) {
         this.module = module;
         return this;
     }

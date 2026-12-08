@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.SkinnyShowLineAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Corresponds to a {@link SkinnyShowLineAction}.
@@ -26,400 +27,400 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class SkinnyShowLineActionResponse extends ManagerActionResponse {
     @AsteriskName("Channeltype")
-    private String channelType;
-    private String objectName;
-    private String channelObjectType;
-    private String device;
-    private String lineLabel;
-    private String extension;
-    private String context;
-    private String callGroup;
-    private String pickupGroup;
-    private String namedCallGroup;
-    private String namedPickupGroup;
-    private String language;
+    private @Nullable String channelType;
+    private @Nullable String objectName;
+    private @Nullable String channelObjectType;
+    private @Nullable String device;
+    private @Nullable String lineLabel;
+    private @Nullable String extension;
+    private @Nullable String context;
+    private @Nullable String callGroup;
+    private @Nullable String pickupGroup;
+    private @Nullable String namedCallGroup;
+    private @Nullable String namedPickupGroup;
+    private @Nullable String language;
     @AsteriskName("Accountcode")
-    private String accountCode;
+    private @Nullable String accountCode;
     @AsteriskName("AMAflags")
-    private String amaFlags;
+    private @Nullable String amaFlags;
     @AsteriskName("Callerid")
-    private String callerId;
-    private Boolean hideCallerId;
+    private @Nullable String callerId;
+    private @Nullable Boolean hideCallerId;
     @AsteriskName("CFwdAll")
-    private String callForwardAll;
+    private @Nullable String callForwardAll;
     @AsteriskName("CFwdBusy")
-    private String callForwardBusy;
+    private @Nullable String callForwardBusy;
     @AsteriskName("CFwdNoAnswer")
-    private String callForwardNoAnswer;
-    private String voicemailBox;
-    private String voicemailNumber;
+    private @Nullable String callForwardNoAnswer;
+    private @Nullable String voicemailBox;
+    private @Nullable String voicemailNumber;
     @AsteriskName("MWIblink")
-    private Boolean mwiBlink;
-    private String regExtension;
+    private @Nullable Boolean mwiBlink;
+    private @Nullable String regExtension;
     @AsteriskName("Regcontext")
-    private String regContext;
+    private @Nullable String regContext;
     @AsteriskName("MoHInterpret")
-    private String mohInterpret;
+    private @Nullable String mohInterpret;
     @AsteriskName("MoHSuggest")
-    private String mohSuggest;
+    private @Nullable String mohSuggest;
     @AsteriskName("LastDialedNr")
-    private String lastDialedNumber;
+    private @Nullable String lastDialedNumber;
     @AsteriskName("LastCallerID")
-    private String lastCallerId;
-    private Boolean transfer;
+    private @Nullable String lastCallerId;
+    private @Nullable Boolean transfer;
     @AsteriskName("Callwaiting")
-    private Boolean callWaiting;
+    private @Nullable Boolean callWaiting;
     @AsteriskName("3WayCalling")
-    private Boolean threeWayCalling;
-    private Boolean canForward;
-    private Boolean doNotDisturb;
+    private @Nullable Boolean threeWayCalling;
+    private @Nullable Boolean canForward;
+    private @Nullable Boolean doNotDisturb;
     @AsteriskName("NAT")
-    private Boolean nat;
+    private @Nullable Boolean nat;
     @AsteriskName("immediate")
-    private Boolean immediate;
-    private String group;
+    private @Nullable Boolean immediate;
+    private @Nullable String group;
     @AsteriskName("Parkinglot")
-    private String parkingLot;
-    private String codecs;
+    private @Nullable String parkingLot;
+    private @Nullable String codecs;
 
-    public String getChannelType() {
+    public @Nullable String getChannelType() {
         return channelType;
     }
 
-    public SkinnyShowLineActionResponse setChannelType(String channelType) {
+    public SkinnyShowLineActionResponse setChannelType(@Nullable String channelType) {
         this.channelType = channelType;
         return this;
     }
 
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public SkinnyShowLineActionResponse setObjectName(String objectName) {
+    public SkinnyShowLineActionResponse setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
 
-    public String getChannelObjectType() {
+    public @Nullable String getChannelObjectType() {
         return channelObjectType;
     }
 
-    public SkinnyShowLineActionResponse setChannelObjectType(String channelObjectType) {
+    public SkinnyShowLineActionResponse setChannelObjectType(@Nullable String channelObjectType) {
         this.channelObjectType = channelObjectType;
         return this;
     }
 
-    public String getDevice() {
+    public @Nullable String getDevice() {
         return device;
     }
 
-    public SkinnyShowLineActionResponse setDevice(String device) {
+    public SkinnyShowLineActionResponse setDevice(@Nullable String device) {
         this.device = device;
         return this;
     }
 
-    public String getLineLabel() {
+    public @Nullable String getLineLabel() {
         return lineLabel;
     }
 
-    public SkinnyShowLineActionResponse setLineLabel(String lineLabel) {
+    public SkinnyShowLineActionResponse setLineLabel(@Nullable String lineLabel) {
         this.lineLabel = lineLabel;
         return this;
     }
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
-    public SkinnyShowLineActionResponse setExtension(String extension) {
+    public SkinnyShowLineActionResponse setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public SkinnyShowLineActionResponse setContext(String context) {
+    public SkinnyShowLineActionResponse setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getCallGroup() {
+    public @Nullable String getCallGroup() {
         return callGroup;
     }
 
-    public SkinnyShowLineActionResponse setCallGroup(String callGroup) {
+    public SkinnyShowLineActionResponse setCallGroup(@Nullable String callGroup) {
         this.callGroup = callGroup;
         return this;
     }
 
-    public String getPickupGroup() {
+    public @Nullable String getPickupGroup() {
         return pickupGroup;
     }
 
-    public SkinnyShowLineActionResponse setPickupGroup(String pickupGroup) {
+    public SkinnyShowLineActionResponse setPickupGroup(@Nullable String pickupGroup) {
         this.pickupGroup = pickupGroup;
         return this;
     }
 
-    public String getNamedCallGroup() {
+    public @Nullable String getNamedCallGroup() {
         return namedCallGroup;
     }
 
-    public SkinnyShowLineActionResponse setNamedCallGroup(String namedCallGroup) {
+    public SkinnyShowLineActionResponse setNamedCallGroup(@Nullable String namedCallGroup) {
         this.namedCallGroup = namedCallGroup;
         return this;
     }
 
-    public String getNamedPickupGroup() {
+    public @Nullable String getNamedPickupGroup() {
         return namedPickupGroup;
     }
 
-    public SkinnyShowLineActionResponse setNamedPickupGroup(String namedPickupGroup) {
+    public SkinnyShowLineActionResponse setNamedPickupGroup(@Nullable String namedPickupGroup) {
         this.namedPickupGroup = namedPickupGroup;
         return this;
     }
 
-    public String getLanguage() {
+    public @Nullable String getLanguage() {
         return language;
     }
 
-    public SkinnyShowLineActionResponse setLanguage(String language) {
+    public SkinnyShowLineActionResponse setLanguage(@Nullable String language) {
         this.language = language;
         return this;
     }
 
-    public String getAccountCode() {
+    public @Nullable String getAccountCode() {
         return accountCode;
     }
 
-    public SkinnyShowLineActionResponse setAccountCode(String accountCode) {
+    public SkinnyShowLineActionResponse setAccountCode(@Nullable String accountCode) {
         this.accountCode = accountCode;
         return this;
     }
 
-    public String getAmaFlags() {
+    public @Nullable String getAmaFlags() {
         return amaFlags;
     }
 
-    public SkinnyShowLineActionResponse setAmaFlags(String amaFlags) {
+    public SkinnyShowLineActionResponse setAmaFlags(@Nullable String amaFlags) {
         this.amaFlags = amaFlags;
         return this;
     }
 
-    public String getCallerId() {
+    public @Nullable String getCallerId() {
         return callerId;
     }
 
-    public SkinnyShowLineActionResponse setCallerId(String callerId) {
+    public SkinnyShowLineActionResponse setCallerId(@Nullable String callerId) {
         this.callerId = callerId;
         return this;
     }
 
-    public Boolean getHideCallerId() {
+    public @Nullable Boolean getHideCallerId() {
         return hideCallerId;
     }
 
-    public SkinnyShowLineActionResponse setHideCallerId(Boolean hideCallerId) {
+    public SkinnyShowLineActionResponse setHideCallerId(@Nullable Boolean hideCallerId) {
         this.hideCallerId = hideCallerId;
         return this;
     }
 
-    public String getCallForwardAll() {
+    public @Nullable String getCallForwardAll() {
         return callForwardAll;
     }
 
-    public SkinnyShowLineActionResponse setCallForwardAll(String callForwardAll) {
+    public SkinnyShowLineActionResponse setCallForwardAll(@Nullable String callForwardAll) {
         this.callForwardAll = callForwardAll;
         return this;
     }
 
-    public String getCallForwardBusy() {
+    public @Nullable String getCallForwardBusy() {
         return callForwardBusy;
     }
 
-    public SkinnyShowLineActionResponse setCallForwardBusy(String callForwardBusy) {
+    public SkinnyShowLineActionResponse setCallForwardBusy(@Nullable String callForwardBusy) {
         this.callForwardBusy = callForwardBusy;
         return this;
     }
 
-    public String getCallForwardNoAnswer() {
+    public @Nullable String getCallForwardNoAnswer() {
         return callForwardNoAnswer;
     }
 
-    public SkinnyShowLineActionResponse setCallForwardNoAnswer(String callForwardNoAnswer) {
+    public SkinnyShowLineActionResponse setCallForwardNoAnswer(@Nullable String callForwardNoAnswer) {
         this.callForwardNoAnswer = callForwardNoAnswer;
         return this;
     }
 
-    public String getVoicemailBox() {
+    public @Nullable String getVoicemailBox() {
         return voicemailBox;
     }
 
-    public SkinnyShowLineActionResponse setVoicemailBox(String voicemailBox) {
+    public SkinnyShowLineActionResponse setVoicemailBox(@Nullable String voicemailBox) {
         this.voicemailBox = voicemailBox;
         return this;
     }
 
-    public String getVoicemailNumber() {
+    public @Nullable String getVoicemailNumber() {
         return voicemailNumber;
     }
 
-    public SkinnyShowLineActionResponse setVoicemailNumber(String voicemailNumber) {
+    public SkinnyShowLineActionResponse setVoicemailNumber(@Nullable String voicemailNumber) {
         this.voicemailNumber = voicemailNumber;
         return this;
     }
 
-    public Boolean getMwiBlink() {
+    public @Nullable Boolean getMwiBlink() {
         return mwiBlink;
     }
 
-    public SkinnyShowLineActionResponse setMwiBlink(Boolean mwiBlink) {
+    public SkinnyShowLineActionResponse setMwiBlink(@Nullable Boolean mwiBlink) {
         this.mwiBlink = mwiBlink;
         return this;
     }
 
-    public String getRegExtension() {
+    public @Nullable String getRegExtension() {
         return regExtension;
     }
 
-    public SkinnyShowLineActionResponse setRegExtension(String regExtension) {
+    public SkinnyShowLineActionResponse setRegExtension(@Nullable String regExtension) {
         this.regExtension = regExtension;
         return this;
     }
 
-    public String getRegContext() {
+    public @Nullable String getRegContext() {
         return regContext;
     }
 
-    public SkinnyShowLineActionResponse setRegContext(String regContext) {
+    public SkinnyShowLineActionResponse setRegContext(@Nullable String regContext) {
         this.regContext = regContext;
         return this;
     }
 
-    public String getMohInterpret() {
+    public @Nullable String getMohInterpret() {
         return mohInterpret;
     }
 
-    public SkinnyShowLineActionResponse setMohInterpret(String mohInterpret) {
+    public SkinnyShowLineActionResponse setMohInterpret(@Nullable String mohInterpret) {
         this.mohInterpret = mohInterpret;
         return this;
     }
 
-    public String getMohSuggest() {
+    public @Nullable String getMohSuggest() {
         return mohSuggest;
     }
 
-    public SkinnyShowLineActionResponse setMohSuggest(String mohSuggest) {
+    public SkinnyShowLineActionResponse setMohSuggest(@Nullable String mohSuggest) {
         this.mohSuggest = mohSuggest;
         return this;
     }
 
-    public String getLastDialedNumber() {
+    public @Nullable String getLastDialedNumber() {
         return lastDialedNumber;
     }
 
-    public SkinnyShowLineActionResponse setLastDialedNumber(String lastDialedNumber) {
+    public SkinnyShowLineActionResponse setLastDialedNumber(@Nullable String lastDialedNumber) {
         this.lastDialedNumber = lastDialedNumber;
         return this;
     }
 
-    public String getLastCallerId() {
+    public @Nullable String getLastCallerId() {
         return lastCallerId;
     }
 
-    public SkinnyShowLineActionResponse setLastCallerId(String lastCallerId) {
+    public SkinnyShowLineActionResponse setLastCallerId(@Nullable String lastCallerId) {
         this.lastCallerId = lastCallerId;
         return this;
     }
 
-    public Boolean getTransfer() {
+    public @Nullable Boolean getTransfer() {
         return transfer;
     }
 
-    public SkinnyShowLineActionResponse setTransfer(Boolean transfer) {
+    public SkinnyShowLineActionResponse setTransfer(@Nullable Boolean transfer) {
         this.transfer = transfer;
         return this;
     }
 
-    public Boolean getCallWaiting() {
+    public @Nullable Boolean getCallWaiting() {
         return callWaiting;
     }
 
-    public SkinnyShowLineActionResponse setCallWaiting(Boolean callWaiting) {
+    public SkinnyShowLineActionResponse setCallWaiting(@Nullable Boolean callWaiting) {
         this.callWaiting = callWaiting;
         return this;
     }
 
-    public Boolean getThreeWayCalling() {
+    public @Nullable Boolean getThreeWayCalling() {
         return threeWayCalling;
     }
 
-    public SkinnyShowLineActionResponse setThreeWayCalling(Boolean threeWayCalling) {
+    public SkinnyShowLineActionResponse setThreeWayCalling(@Nullable Boolean threeWayCalling) {
         this.threeWayCalling = threeWayCalling;
         return this;
     }
 
-    public Boolean getCanForward() {
+    public @Nullable Boolean getCanForward() {
         return canForward;
     }
 
-    public SkinnyShowLineActionResponse setCanForward(Boolean canForward) {
+    public SkinnyShowLineActionResponse setCanForward(@Nullable Boolean canForward) {
         this.canForward = canForward;
         return this;
     }
 
-    public Boolean getDoNotDisturb() {
+    public @Nullable Boolean getDoNotDisturb() {
         return doNotDisturb;
     }
 
-    public SkinnyShowLineActionResponse setDoNotDisturb(Boolean doNotDisturb) {
+    public SkinnyShowLineActionResponse setDoNotDisturb(@Nullable Boolean doNotDisturb) {
         this.doNotDisturb = doNotDisturb;
         return this;
     }
 
-    public Boolean getNat() {
+    public @Nullable Boolean getNat() {
         return nat;
     }
 
-    public SkinnyShowLineActionResponse setNat(Boolean nat) {
+    public SkinnyShowLineActionResponse setNat(@Nullable Boolean nat) {
         this.nat = nat;
         return this;
     }
 
-    public Boolean getImmediate() {
+    public @Nullable Boolean getImmediate() {
         return immediate;
     }
 
-    public SkinnyShowLineActionResponse setImmediate(Boolean immediate) {
+    public SkinnyShowLineActionResponse setImmediate(@Nullable Boolean immediate) {
         this.immediate = immediate;
         return this;
     }
 
-    public String getGroup() {
+    public @Nullable String getGroup() {
         return group;
     }
 
-    public SkinnyShowLineActionResponse setGroup(String group) {
+    public SkinnyShowLineActionResponse setGroup(@Nullable String group) {
         this.group = group;
         return this;
     }
 
-    public String getParkingLot() {
+    public @Nullable String getParkingLot() {
         return parkingLot;
     }
 
-    public SkinnyShowLineActionResponse setParkingLot(String parkingLot) {
+    public SkinnyShowLineActionResponse setParkingLot(@Nullable String parkingLot) {
         this.parkingLot = parkingLot;
         return this;
     }
 
-    public String getCodecs() {
+    public @Nullable String getCodecs() {
         return codecs;
     }
 
-    public SkinnyShowLineActionResponse setCodecs(String codecs) {
+    public SkinnyShowLineActionResponse setCodecs(@Nullable String codecs) {
         this.codecs = codecs;
         return this;
     }

@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.RegistrationsCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.RegistryEntryEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show IAX registrations.
@@ -45,7 +46,7 @@ public class IaxRegistryAction extends AbstractManagerAction<EventListActionResp
     }
 
     @Override
-    public IaxRegistryAction setActionId(String actionId) {
+    public IaxRegistryAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

@@ -18,6 +18,7 @@ package org.asteriskjava.ami.event.api;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.ChannelState;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -37,65 +38,65 @@ import java.util.Map;
  * @since 1.0.0
  */
 public class ChanSpyStartEvent extends ManagerEvent {
-    private String spyerChannel;
-    private ChannelState spyerChannelState;
+    private @Nullable String spyerChannel;
+    private @Nullable ChannelState spyerChannelState;
     @AsteriskName("SpyerChannelStateDesc")
-    private String spyerChannelStateDescription;
+    private @Nullable String spyerChannelStateDescription;
     @AsteriskName("SpyerCallerIDNum")
-    private String spyerCallerIdNum;
+    private @Nullable String spyerCallerIdNum;
     @AsteriskName("SpyerCallerIDName")
-    private String spyerCallerIdName;
-    private String spyerConnectedLineNum;
-    private String spyerConnectedLineName;
-    private String spyerLanguage;
-    private String spyerAccountCode;
-    private String spyerContext;
+    private @Nullable String spyerCallerIdName;
+    private @Nullable String spyerConnectedLineNum;
+    private @Nullable String spyerConnectedLineName;
+    private @Nullable String spyerLanguage;
+    private @Nullable String spyerAccountCode;
+    private @Nullable String spyerContext;
     @AsteriskName("SpyerExten")
-    private String spyerExtension;
-    private Integer spyerPriority;
+    private @Nullable String spyerExtension;
+    private @Nullable Integer spyerPriority;
     @AsteriskName("SpyerUniqueid")
-    private String spyerUniqueId;
+    private @Nullable String spyerUniqueId;
     @AsteriskName("SpyerLinkedid")
-    private String spyerLinkedId;
+    private @Nullable String spyerLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("SpyerTenantid")
-    private String spyerTenantId;
+    private @Nullable String spyerTenantId;
     @AsteriskName("SpyerChanVariable")
-    private Map<String, String> spyerChannelVariables;
-    private String spyeeChannel;
-    private ChannelState spyeeChannelState;
+    private @Nullable Map<String, String> spyerChannelVariables;
+    private @Nullable String spyeeChannel;
+    private @Nullable ChannelState spyeeChannelState;
     @AsteriskName("SpyeeChannelStateDesc")
-    private String spyeeChannelStateDescription;
+    private @Nullable String spyeeChannelStateDescription;
     @AsteriskName("SpyeeCallerIDNum")
-    private String spyeeCallerIdNum;
+    private @Nullable String spyeeCallerIdNum;
     @AsteriskName("SpyeeCallerIDName")
-    private String spyeeCallerIdName;
-    private String spyeeConnectedLineNum;
-    private String spyeeConnectedLineName;
-    private String spyeeLanguage;
-    private String spyeeAccountCode;
-    private String spyeeContext;
+    private @Nullable String spyeeCallerIdName;
+    private @Nullable String spyeeConnectedLineNum;
+    private @Nullable String spyeeConnectedLineName;
+    private @Nullable String spyeeLanguage;
+    private @Nullable String spyeeAccountCode;
+    private @Nullable String spyeeContext;
     @AsteriskName("SpyeeExten")
-    private String spyeeExtension;
-    private Integer spyeePriority;
+    private @Nullable String spyeeExtension;
+    private @Nullable Integer spyeePriority;
     @AsteriskName("SpyeeUniqueid")
-    private String spyeeUniqueId;
+    private @Nullable String spyeeUniqueId;
     @AsteriskName("SpyeeLinkedid")
-    private String spyeeLinkedId;
+    private @Nullable String spyeeLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("SpyeeTenantid")
-    private String spyeeTenantId;
+    private @Nullable String spyeeTenantId;
     @AsteriskName("SpyeeChanVariable")
-    private Map<String, String> spyeeChannelVariables;
+    private @Nullable Map<String, String> spyeeChannelVariables;
 
     /**
      * Name of the spying channel.
      */
-    public String getSpyerChannel() {
+    public @Nullable String getSpyerChannel() {
         return spyerChannel;
     }
 
-    public ChanSpyStartEvent setSpyerChannel(String spyerChannel) {
+    public ChanSpyStartEvent setSpyerChannel(@Nullable String spyerChannel) {
         this.spyerChannel = spyerChannel;
         return this;
     }
@@ -103,11 +104,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * State of the spying channel.
      */
-    public ChannelState getSpyerChannelState() {
+    public @Nullable ChannelState getSpyerChannelState() {
         return spyerChannelState;
     }
 
-    public ChanSpyStartEvent setSpyerChannelState(ChannelState spyerChannelState) {
+    public ChanSpyStartEvent setSpyerChannelState(@Nullable ChannelState spyerChannelState) {
         this.spyerChannelState = spyerChannelState;
         return this;
     }
@@ -115,11 +116,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * State of the spying channel as text, e.g. {@code Up}.
      */
-    public String getSpyerChannelStateDescription() {
+    public @Nullable String getSpyerChannelStateDescription() {
         return spyerChannelStateDescription;
     }
 
-    public ChanSpyStartEvent setSpyerChannelStateDescription(String spyerChannelStateDescription) {
+    public ChanSpyStartEvent setSpyerChannelStateDescription(@Nullable String spyerChannelStateDescription) {
         this.spyerChannelStateDescription = spyerChannelStateDescription;
         return this;
     }
@@ -127,11 +128,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Caller ID number of the spying channel, {@code <unknown>} when not set.
      */
-    public String getSpyerCallerIdNum() {
+    public @Nullable String getSpyerCallerIdNum() {
         return spyerCallerIdNum;
     }
 
-    public ChanSpyStartEvent setSpyerCallerIdNum(String spyerCallerIdNum) {
+    public ChanSpyStartEvent setSpyerCallerIdNum(@Nullable String spyerCallerIdNum) {
         this.spyerCallerIdNum = spyerCallerIdNum;
         return this;
     }
@@ -139,11 +140,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Caller ID name of the spying channel, {@code <unknown>} when not set.
      */
-    public String getSpyerCallerIdName() {
+    public @Nullable String getSpyerCallerIdName() {
         return spyerCallerIdName;
     }
 
-    public ChanSpyStartEvent setSpyerCallerIdName(String spyerCallerIdName) {
+    public ChanSpyStartEvent setSpyerCallerIdName(@Nullable String spyerCallerIdName) {
         this.spyerCallerIdName = spyerCallerIdName;
         return this;
     }
@@ -151,11 +152,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Connected line number of the spying channel, {@code <unknown>} when not set.
      */
-    public String getSpyerConnectedLineNum() {
+    public @Nullable String getSpyerConnectedLineNum() {
         return spyerConnectedLineNum;
     }
 
-    public ChanSpyStartEvent setSpyerConnectedLineNum(String spyerConnectedLineNum) {
+    public ChanSpyStartEvent setSpyerConnectedLineNum(@Nullable String spyerConnectedLineNum) {
         this.spyerConnectedLineNum = spyerConnectedLineNum;
         return this;
     }
@@ -163,11 +164,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Connected line name of the spying channel, {@code <unknown>} when not set.
      */
-    public String getSpyerConnectedLineName() {
+    public @Nullable String getSpyerConnectedLineName() {
         return spyerConnectedLineName;
     }
 
-    public ChanSpyStartEvent setSpyerConnectedLineName(String spyerConnectedLineName) {
+    public ChanSpyStartEvent setSpyerConnectedLineName(@Nullable String spyerConnectedLineName) {
         this.spyerConnectedLineName = spyerConnectedLineName;
         return this;
     }
@@ -175,11 +176,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Language of the spying channel.
      */
-    public String getSpyerLanguage() {
+    public @Nullable String getSpyerLanguage() {
         return spyerLanguage;
     }
 
-    public ChanSpyStartEvent setSpyerLanguage(String spyerLanguage) {
+    public ChanSpyStartEvent setSpyerLanguage(@Nullable String spyerLanguage) {
         this.spyerLanguage = spyerLanguage;
         return this;
     }
@@ -187,11 +188,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Account code of the spying channel.
      */
-    public String getSpyerAccountCode() {
+    public @Nullable String getSpyerAccountCode() {
         return spyerAccountCode;
     }
 
-    public ChanSpyStartEvent setSpyerAccountCode(String spyerAccountCode) {
+    public ChanSpyStartEvent setSpyerAccountCode(@Nullable String spyerAccountCode) {
         this.spyerAccountCode = spyerAccountCode;
         return this;
     }
@@ -199,11 +200,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Dialplan context of the spying channel.
      */
-    public String getSpyerContext() {
+    public @Nullable String getSpyerContext() {
         return spyerContext;
     }
 
-    public ChanSpyStartEvent setSpyerContext(String spyerContext) {
+    public ChanSpyStartEvent setSpyerContext(@Nullable String spyerContext) {
         this.spyerContext = spyerContext;
         return this;
     }
@@ -211,11 +212,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Dialplan extension of the spying channel.
      */
-    public String getSpyerExtension() {
+    public @Nullable String getSpyerExtension() {
         return spyerExtension;
     }
 
-    public ChanSpyStartEvent setSpyerExtension(String spyerExtension) {
+    public ChanSpyStartEvent setSpyerExtension(@Nullable String spyerExtension) {
         this.spyerExtension = spyerExtension;
         return this;
     }
@@ -223,11 +224,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Dialplan priority of the spying channel.
      */
-    public Integer getSpyerPriority() {
+    public @Nullable Integer getSpyerPriority() {
         return spyerPriority;
     }
 
-    public ChanSpyStartEvent setSpyerPriority(Integer spyerPriority) {
+    public ChanSpyStartEvent setSpyerPriority(@Nullable Integer spyerPriority) {
         this.spyerPriority = spyerPriority;
         return this;
     }
@@ -235,11 +236,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Unique id of the spying channel.
      */
-    public String getSpyerUniqueId() {
+    public @Nullable String getSpyerUniqueId() {
         return spyerUniqueId;
     }
 
-    public ChanSpyStartEvent setSpyerUniqueId(String spyerUniqueId) {
+    public ChanSpyStartEvent setSpyerUniqueId(@Nullable String spyerUniqueId) {
         this.spyerUniqueId = spyerUniqueId;
         return this;
     }
@@ -247,11 +248,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the spying channel.
      */
-    public String getSpyerLinkedId() {
+    public @Nullable String getSpyerLinkedId() {
         return spyerLinkedId;
     }
 
-    public ChanSpyStartEvent setSpyerLinkedId(String spyerLinkedId) {
+    public ChanSpyStartEvent setSpyerLinkedId(@Nullable String spyerLinkedId) {
         this.spyerLinkedId = spyerLinkedId;
         return this;
     }
@@ -259,11 +260,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Tenant id of the spying channel, present when set.
      */
-    public String getSpyerTenantId() {
+    public @Nullable String getSpyerTenantId() {
         return spyerTenantId;
     }
 
-    public ChanSpyStartEvent setSpyerTenantId(String spyerTenantId) {
+    public ChanSpyStartEvent setSpyerTenantId(@Nullable String spyerTenantId) {
         this.spyerTenantId = spyerTenantId;
         return this;
     }
@@ -271,11 +272,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Variables of the spying channel listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getSpyerChannelVariables() {
+    public @Nullable Map<String, String> getSpyerChannelVariables() {
         return spyerChannelVariables;
     }
 
-    public ChanSpyStartEvent setSpyerChannelVariables(Map<String, String> spyerChannelVariables) {
+    public ChanSpyStartEvent setSpyerChannelVariables(@Nullable Map<String, String> spyerChannelVariables) {
         this.spyerChannelVariables = spyerChannelVariables;
         return this;
     }
@@ -283,11 +284,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Name of the spied channel.
      */
-    public String getSpyeeChannel() {
+    public @Nullable String getSpyeeChannel() {
         return spyeeChannel;
     }
 
-    public ChanSpyStartEvent setSpyeeChannel(String spyeeChannel) {
+    public ChanSpyStartEvent setSpyeeChannel(@Nullable String spyeeChannel) {
         this.spyeeChannel = spyeeChannel;
         return this;
     }
@@ -295,11 +296,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * State of the spied channel.
      */
-    public ChannelState getSpyeeChannelState() {
+    public @Nullable ChannelState getSpyeeChannelState() {
         return spyeeChannelState;
     }
 
-    public ChanSpyStartEvent setSpyeeChannelState(ChannelState spyeeChannelState) {
+    public ChanSpyStartEvent setSpyeeChannelState(@Nullable ChannelState spyeeChannelState) {
         this.spyeeChannelState = spyeeChannelState;
         return this;
     }
@@ -307,11 +308,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * State of the spied channel as text, e.g. {@code Up}.
      */
-    public String getSpyeeChannelStateDescription() {
+    public @Nullable String getSpyeeChannelStateDescription() {
         return spyeeChannelStateDescription;
     }
 
-    public ChanSpyStartEvent setSpyeeChannelStateDescription(String spyeeChannelStateDescription) {
+    public ChanSpyStartEvent setSpyeeChannelStateDescription(@Nullable String spyeeChannelStateDescription) {
         this.spyeeChannelStateDescription = spyeeChannelStateDescription;
         return this;
     }
@@ -319,11 +320,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Caller ID number of the spied channel, {@code <unknown>} when not set.
      */
-    public String getSpyeeCallerIdNum() {
+    public @Nullable String getSpyeeCallerIdNum() {
         return spyeeCallerIdNum;
     }
 
-    public ChanSpyStartEvent setSpyeeCallerIdNum(String spyeeCallerIdNum) {
+    public ChanSpyStartEvent setSpyeeCallerIdNum(@Nullable String spyeeCallerIdNum) {
         this.spyeeCallerIdNum = spyeeCallerIdNum;
         return this;
     }
@@ -331,11 +332,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Caller ID name of the spied channel, {@code <unknown>} when not set.
      */
-    public String getSpyeeCallerIdName() {
+    public @Nullable String getSpyeeCallerIdName() {
         return spyeeCallerIdName;
     }
 
-    public ChanSpyStartEvent setSpyeeCallerIdName(String spyeeCallerIdName) {
+    public ChanSpyStartEvent setSpyeeCallerIdName(@Nullable String spyeeCallerIdName) {
         this.spyeeCallerIdName = spyeeCallerIdName;
         return this;
     }
@@ -343,11 +344,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Connected line number of the spied channel, {@code <unknown>} when not set.
      */
-    public String getSpyeeConnectedLineNum() {
+    public @Nullable String getSpyeeConnectedLineNum() {
         return spyeeConnectedLineNum;
     }
 
-    public ChanSpyStartEvent setSpyeeConnectedLineNum(String spyeeConnectedLineNum) {
+    public ChanSpyStartEvent setSpyeeConnectedLineNum(@Nullable String spyeeConnectedLineNum) {
         this.spyeeConnectedLineNum = spyeeConnectedLineNum;
         return this;
     }
@@ -355,11 +356,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Connected line name of the spied channel, {@code <unknown>} when not set.
      */
-    public String getSpyeeConnectedLineName() {
+    public @Nullable String getSpyeeConnectedLineName() {
         return spyeeConnectedLineName;
     }
 
-    public ChanSpyStartEvent setSpyeeConnectedLineName(String spyeeConnectedLineName) {
+    public ChanSpyStartEvent setSpyeeConnectedLineName(@Nullable String spyeeConnectedLineName) {
         this.spyeeConnectedLineName = spyeeConnectedLineName;
         return this;
     }
@@ -367,11 +368,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Language of the spied channel.
      */
-    public String getSpyeeLanguage() {
+    public @Nullable String getSpyeeLanguage() {
         return spyeeLanguage;
     }
 
-    public ChanSpyStartEvent setSpyeeLanguage(String spyeeLanguage) {
+    public ChanSpyStartEvent setSpyeeLanguage(@Nullable String spyeeLanguage) {
         this.spyeeLanguage = spyeeLanguage;
         return this;
     }
@@ -379,11 +380,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Account code of the spied channel.
      */
-    public String getSpyeeAccountCode() {
+    public @Nullable String getSpyeeAccountCode() {
         return spyeeAccountCode;
     }
 
-    public ChanSpyStartEvent setSpyeeAccountCode(String spyeeAccountCode) {
+    public ChanSpyStartEvent setSpyeeAccountCode(@Nullable String spyeeAccountCode) {
         this.spyeeAccountCode = spyeeAccountCode;
         return this;
     }
@@ -391,11 +392,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Dialplan context of the spied channel.
      */
-    public String getSpyeeContext() {
+    public @Nullable String getSpyeeContext() {
         return spyeeContext;
     }
 
-    public ChanSpyStartEvent setSpyeeContext(String spyeeContext) {
+    public ChanSpyStartEvent setSpyeeContext(@Nullable String spyeeContext) {
         this.spyeeContext = spyeeContext;
         return this;
     }
@@ -403,11 +404,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Dialplan extension of the spied channel.
      */
-    public String getSpyeeExtension() {
+    public @Nullable String getSpyeeExtension() {
         return spyeeExtension;
     }
 
-    public ChanSpyStartEvent setSpyeeExtension(String spyeeExtension) {
+    public ChanSpyStartEvent setSpyeeExtension(@Nullable String spyeeExtension) {
         this.spyeeExtension = spyeeExtension;
         return this;
     }
@@ -415,11 +416,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Dialplan priority of the spied channel.
      */
-    public Integer getSpyeePriority() {
+    public @Nullable Integer getSpyeePriority() {
         return spyeePriority;
     }
 
-    public ChanSpyStartEvent setSpyeePriority(Integer spyeePriority) {
+    public ChanSpyStartEvent setSpyeePriority(@Nullable Integer spyeePriority) {
         this.spyeePriority = spyeePriority;
         return this;
     }
@@ -427,11 +428,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Unique id of the spied channel.
      */
-    public String getSpyeeUniqueId() {
+    public @Nullable String getSpyeeUniqueId() {
         return spyeeUniqueId;
     }
 
-    public ChanSpyStartEvent setSpyeeUniqueId(String spyeeUniqueId) {
+    public ChanSpyStartEvent setSpyeeUniqueId(@Nullable String spyeeUniqueId) {
         this.spyeeUniqueId = spyeeUniqueId;
         return this;
     }
@@ -439,11 +440,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Unique id of the oldest channel associated with the spied channel.
      */
-    public String getSpyeeLinkedId() {
+    public @Nullable String getSpyeeLinkedId() {
         return spyeeLinkedId;
     }
 
-    public ChanSpyStartEvent setSpyeeLinkedId(String spyeeLinkedId) {
+    public ChanSpyStartEvent setSpyeeLinkedId(@Nullable String spyeeLinkedId) {
         this.spyeeLinkedId = spyeeLinkedId;
         return this;
     }
@@ -451,11 +452,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Tenant id of the spied channel, present when set.
      */
-    public String getSpyeeTenantId() {
+    public @Nullable String getSpyeeTenantId() {
         return spyeeTenantId;
     }
 
-    public ChanSpyStartEvent setSpyeeTenantId(String spyeeTenantId) {
+    public ChanSpyStartEvent setSpyeeTenantId(@Nullable String spyeeTenantId) {
         this.spyeeTenantId = spyeeTenantId;
         return this;
     }
@@ -463,11 +464,11 @@ public class ChanSpyStartEvent extends ManagerEvent {
     /**
      * Variables of the spied channel listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getSpyeeChannelVariables() {
+    public @Nullable Map<String, String> getSpyeeChannelVariables() {
         return spyeeChannelVariables;
     }
 
-    public ChanSpyStartEvent setSpyeeChannelVariables(Map<String, String> spyeeChannelVariables) {
+    public ChanSpyStartEvent setSpyeeChannelVariables(@Nullable Map<String, String> spyeeChannelVariables) {
         this.spyeeChannelVariables = spyeeChannelVariables;
         return this;
     }

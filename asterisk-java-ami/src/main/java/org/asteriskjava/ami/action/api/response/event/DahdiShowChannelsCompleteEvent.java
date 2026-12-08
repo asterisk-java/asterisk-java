@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.DahdiShowChannelsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code DAHDIShowChannelsComplete}, completes the event list of {@link DahdiShowChannelsAction}.
@@ -27,13 +28,13 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @AsteriskName("DAHDIShowChannelsComplete")
 public class DahdiShowChannelsCompleteEvent extends ListCompleteEvent {
-    private Integer items;
+    private @Nullable Integer items;
 
-    public Integer getItems() {
+    public @Nullable Integer getItems() {
         return items;
     }
 
-    public DahdiShowChannelsCompleteEvent setItems(Integer items) {
+    public DahdiShowChannelsCompleteEvent setItems(@Nullable Integer items) {
         this.items = items;
         return this;
     }

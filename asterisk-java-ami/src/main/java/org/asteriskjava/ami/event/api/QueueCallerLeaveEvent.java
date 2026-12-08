@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a caller leaves a Queue.
  * <p>
@@ -32,18 +34,18 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class QueueCallerLeaveEvent extends AbstractChannelEvent {
-    private String queue;
-    private Integer count;
-    private Integer position;
+    private @Nullable String queue;
+    private @Nullable Integer count;
+    private @Nullable Integer position;
 
     /**
      * The name of the queue.
      */
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
-    public QueueCallerLeaveEvent setQueue(String queue) {
+    public QueueCallerLeaveEvent setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
@@ -51,11 +53,11 @@ public class QueueCallerLeaveEvent extends AbstractChannelEvent {
     /**
      * The total number of channels in the queue.
      */
-    public Integer getCount() {
+    public @Nullable Integer getCount() {
         return count;
     }
 
-    public QueueCallerLeaveEvent setCount(Integer count) {
+    public QueueCallerLeaveEvent setCount(@Nullable Integer count) {
         this.count = count;
         return this;
     }
@@ -63,11 +65,11 @@ public class QueueCallerLeaveEvent extends AbstractChannelEvent {
     /**
      * This channel's current position in the queue.
      */
-    public Integer getPosition() {
+    public @Nullable Integer getPosition() {
         return position;
     }
 
-    public QueueCallerLeaveEvent setPosition(Integer position) {
+    public QueueCallerLeaveEvent setPosition(@Nullable Integer position) {
         this.position = position;
         return this;
     }

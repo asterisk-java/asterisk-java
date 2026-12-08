@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Remove interface from queue.
@@ -34,9 +35,9 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class QueueRemoveAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String queue;
+    private @Nullable String queue;
     @AsteriskName("Interface")
-    private String iface;
+    private @Nullable String iface;
 
     @Override
     public String getAction() {
@@ -44,31 +45,31 @@ public class QueueRemoveAction extends AbstractManagerAction<DefaultActionRespon
     }
 
     @Override
-    public QueueRemoveAction setActionId(String actionId) {
+    public QueueRemoveAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
     /**
      * The name of the queue to take action on.
      */
-    public QueueRemoveAction setQueue(String queue) {
+    public QueueRemoveAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
 
-    public String getInterface() {
+    public @Nullable String getInterface() {
         return iface;
     }
 
     /**
      * The interface (tech/name) to remove from queue.
      */
-    public QueueRemoveAction setInterface(String iface) {
+    public QueueRemoveAction setInterface(@Nullable String iface) {
         this.iface = iface;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.ShowDialPlanAction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code ShowDialPlanComplete}, completes the event list of {@link ShowDialPlanAction}.
@@ -25,33 +26,33 @@ import org.asteriskjava.ami.action.api.ShowDialPlanAction;
  * @since 4.0.0
  */
 public class ShowDialPlanCompleteEvent extends ListCompleteEvent {
-    private Integer listExtensions;
-    private Integer listPriorities;
-    private Integer listContexts;
+    private @Nullable Integer listExtensions;
+    private @Nullable Integer listPriorities;
+    private @Nullable Integer listContexts;
 
-    public Integer getListExtensions() {
+    public @Nullable Integer getListExtensions() {
         return listExtensions;
     }
 
-    public ShowDialPlanCompleteEvent setListExtensions(Integer listExtensions) {
+    public ShowDialPlanCompleteEvent setListExtensions(@Nullable Integer listExtensions) {
         this.listExtensions = listExtensions;
         return this;
     }
 
-    public Integer getListPriorities() {
+    public @Nullable Integer getListPriorities() {
         return listPriorities;
     }
 
-    public ShowDialPlanCompleteEvent setListPriorities(Integer listPriorities) {
+    public ShowDialPlanCompleteEvent setListPriorities(@Nullable Integer listPriorities) {
         this.listPriorities = listPriorities;
         return this;
     }
 
-    public Integer getListContexts() {
+    public @Nullable Integer getListContexts() {
         return listContexts;
     }
 
-    public ShowDialPlanCompleteEvent setListContexts(Integer listContexts) {
+    public ShowDialPlanCompleteEvent setListContexts(@Nullable Integer listContexts) {
         this.listContexts = listContexts;
         return this;
     }

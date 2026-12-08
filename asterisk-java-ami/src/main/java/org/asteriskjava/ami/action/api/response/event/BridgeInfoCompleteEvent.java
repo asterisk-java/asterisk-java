@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.BridgeInfoAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code BridgeInfoComplete}, completes the event list of {@link BridgeInfoAction}.
@@ -26,83 +27,83 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class BridgeInfoCompleteEvent extends ListCompleteEvent {
     @AsteriskName("BridgeUniqueid")
-    private String bridgeUniqueId;
-    private String bridgeType;
-    private String bridgeTechnology;
-    private String bridgeCreator;
-    private String bridgeName;
-    private Integer bridgeNumChannels;
-    private String bridgeVideoSourceMode;
-    private String bridgeVideoSource;
+    private @Nullable String bridgeUniqueId;
+    private @Nullable String bridgeType;
+    private @Nullable String bridgeTechnology;
+    private @Nullable String bridgeCreator;
+    private @Nullable String bridgeName;
+    private @Nullable Integer bridgeNumChannels;
+    private @Nullable String bridgeVideoSourceMode;
+    private @Nullable String bridgeVideoSource;
 
-    public String getBridgeUniqueId() {
+    public @Nullable String getBridgeUniqueId() {
         return bridgeUniqueId;
     }
 
-    public BridgeInfoCompleteEvent setBridgeUniqueId(String bridgeUniqueId) {
+    public BridgeInfoCompleteEvent setBridgeUniqueId(@Nullable String bridgeUniqueId) {
         this.bridgeUniqueId = bridgeUniqueId;
         return this;
     }
 
-    public String getBridgeType() {
+    public @Nullable String getBridgeType() {
         return bridgeType;
     }
 
-    public BridgeInfoCompleteEvent setBridgeType(String bridgeType) {
+    public BridgeInfoCompleteEvent setBridgeType(@Nullable String bridgeType) {
         this.bridgeType = bridgeType;
         return this;
     }
 
-    public String getBridgeTechnology() {
+    public @Nullable String getBridgeTechnology() {
         return bridgeTechnology;
     }
 
-    public BridgeInfoCompleteEvent setBridgeTechnology(String bridgeTechnology) {
+    public BridgeInfoCompleteEvent setBridgeTechnology(@Nullable String bridgeTechnology) {
         this.bridgeTechnology = bridgeTechnology;
         return this;
     }
 
-    public String getBridgeCreator() {
+    public @Nullable String getBridgeCreator() {
         return bridgeCreator;
     }
 
-    public BridgeInfoCompleteEvent setBridgeCreator(String bridgeCreator) {
+    public BridgeInfoCompleteEvent setBridgeCreator(@Nullable String bridgeCreator) {
         this.bridgeCreator = bridgeCreator;
         return this;
     }
 
-    public String getBridgeName() {
+    public @Nullable String getBridgeName() {
         return bridgeName;
     }
 
-    public BridgeInfoCompleteEvent setBridgeName(String bridgeName) {
+    public BridgeInfoCompleteEvent setBridgeName(@Nullable String bridgeName) {
         this.bridgeName = bridgeName;
         return this;
     }
 
-    public Integer getBridgeNumChannels() {
+    public @Nullable Integer getBridgeNumChannels() {
         return bridgeNumChannels;
     }
 
-    public BridgeInfoCompleteEvent setBridgeNumChannels(Integer bridgeNumChannels) {
+    public BridgeInfoCompleteEvent setBridgeNumChannels(@Nullable Integer bridgeNumChannels) {
         this.bridgeNumChannels = bridgeNumChannels;
         return this;
     }
 
-    public String getBridgeVideoSourceMode() {
+    public @Nullable String getBridgeVideoSourceMode() {
         return bridgeVideoSourceMode;
     }
 
-    public BridgeInfoCompleteEvent setBridgeVideoSourceMode(String bridgeVideoSourceMode) {
+    public BridgeInfoCompleteEvent setBridgeVideoSourceMode(@Nullable String bridgeVideoSourceMode) {
         this.bridgeVideoSourceMode = bridgeVideoSourceMode;
         return this;
     }
 
-    public String getBridgeVideoSource() {
+    public @Nullable String getBridgeVideoSource() {
         return bridgeVideoSource;
     }
 
-    public BridgeInfoCompleteEvent setBridgeVideoSource(String bridgeVideoSource) {
+    public BridgeInfoCompleteEvent setBridgeVideoSource(@Nullable String bridgeVideoSource) {
         this.bridgeVideoSource = bridgeVideoSource;
         return this;
     }

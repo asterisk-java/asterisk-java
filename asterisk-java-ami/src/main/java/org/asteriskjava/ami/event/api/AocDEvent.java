@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when an Advice of Charge message is sent during a call.
@@ -33,114 +34,114 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @AsteriskName("AOC-D")
 public class AocDEvent extends AbstractChannelEvent {
-    private String charge;
-    private String type;
+    private @Nullable String charge;
+    private @Nullable String type;
     @AsteriskName("BillingID")
-    private String billingId;
-    private String totalType;
-    private String currency;
-    private String name;
-    private String cost;
-    private String multiplier;
-    private String units;
-    private String numberOf;
-    private String typeOf;
+    private @Nullable String billingId;
+    private @Nullable String totalType;
+    private @Nullable String currency;
+    private @Nullable String name;
+    private @Nullable String cost;
+    private @Nullable String multiplier;
+    private @Nullable String units;
+    private @Nullable String numberOf;
+    private @Nullable String typeOf;
 
-    public String getCharge() {
+    public @Nullable String getCharge() {
         return charge;
     }
 
-    public AocDEvent setCharge(String charge) {
+    public AocDEvent setCharge(@Nullable String charge) {
         this.charge = charge;
         return this;
     }
 
-    public String getType() {
+    public @Nullable String getType() {
         return type;
     }
 
-    public AocDEvent setType(String type) {
+    public AocDEvent setType(@Nullable String type) {
         this.type = type;
         return this;
     }
 
-    public String getBillingId() {
+    public @Nullable String getBillingId() {
         return billingId;
     }
 
-    public AocDEvent setBillingId(String billingId) {
+    public AocDEvent setBillingId(@Nullable String billingId) {
         this.billingId = billingId;
         return this;
     }
 
-    public String getTotalType() {
+    public @Nullable String getTotalType() {
         return totalType;
     }
 
-    public AocDEvent setTotalType(String totalType) {
+    public AocDEvent setTotalType(@Nullable String totalType) {
         this.totalType = totalType;
         return this;
     }
 
-    public String getCurrency() {
+    public @Nullable String getCurrency() {
         return currency;
     }
 
-    public AocDEvent setCurrency(String currency) {
+    public AocDEvent setCurrency(@Nullable String currency) {
         this.currency = currency;
         return this;
     }
 
-    public String getName() {
+    public @Nullable String getName() {
         return name;
     }
 
-    public AocDEvent setName(String name) {
+    public AocDEvent setName(@Nullable String name) {
         this.name = name;
         return this;
     }
 
-    public String getCost() {
+    public @Nullable String getCost() {
         return cost;
     }
 
-    public AocDEvent setCost(String cost) {
+    public AocDEvent setCost(@Nullable String cost) {
         this.cost = cost;
         return this;
     }
 
-    public String getMultiplier() {
+    public @Nullable String getMultiplier() {
         return multiplier;
     }
 
-    public AocDEvent setMultiplier(String multiplier) {
+    public AocDEvent setMultiplier(@Nullable String multiplier) {
         this.multiplier = multiplier;
         return this;
     }
 
-    public String getUnits() {
+    public @Nullable String getUnits() {
         return units;
     }
 
-    public AocDEvent setUnits(String units) {
+    public AocDEvent setUnits(@Nullable String units) {
         this.units = units;
         return this;
     }
 
-    public String getNumberOf() {
+    public @Nullable String getNumberOf() {
         return numberOf;
     }
 
-    public AocDEvent setNumberOf(String numberOf) {
+    public AocDEvent setNumberOf(@Nullable String numberOf) {
         this.numberOf = numberOf;
         return this;
     }
 
-    public String getTypeOf() {
+    public @Nullable String getTypeOf() {
         return typeOf;
     }
 
-    public AocDEvent setTypeOf(String typeOf) {
+    public AocDEvent setTypeOf(@Nullable String typeOf) {
         this.typeOf = typeOf;
         return this;
     }

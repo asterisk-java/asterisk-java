@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.ListCategoriesAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -28,13 +29,13 @@ import java.util.List;
  */
 public class ListCategoriesActionResponse extends ManagerActionResponse {
     @AsteriskName("Category")
-    private List<String> categories;
+    private @Nullable List<String> categories;
 
-    public List<String> getCategories() {
+    public @Nullable List<String> getCategories() {
         return categories;
     }
 
-    public ListCategoriesActionResponse setCategories(List<String> categories) {
+    public ListCategoriesActionResponse setCategories(@Nullable List<String> categories) {
         this.categories = categories;
         return this;
     }

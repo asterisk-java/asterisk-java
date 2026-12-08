@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -38,11 +39,11 @@ import java.util.Map;
  */
 @Since({"20.0.0"})
 public class SipNotifyAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
+    private @Nullable String channel;
     @AsteriskName("Variable")
-    private Map<String, String> variables;
+    private @Nullable Map<String, String> variables;
     @AsteriskName("Call-ID")
-    private String callId;
+    private @Nullable String callId;
 
     @Override
     public String getAction() {
@@ -50,43 +51,43 @@ public class SipNotifyAction extends AbstractManagerAction<DefaultActionResponse
     }
 
     @Override
-    public SipNotifyAction setActionId(String actionId) {
+    public SipNotifyAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Peer to receive the notify.
      */
-    public SipNotifyAction setChannel(String channel) {
+    public SipNotifyAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public Map<String, String> getVariables() {
+    public @Nullable Map<String, String> getVariables() {
         return variables;
     }
 
     /**
      * At least one variable pair must be specified.
      */
-    public SipNotifyAction setVariables(Map<String, String> variables) {
+    public SipNotifyAction setVariables(@Nullable Map<String, String> variables) {
         this.variables = variables;
         return this;
     }
 
-    public String getCallId() {
+    public @Nullable String getCallId() {
         return callId;
     }
 
     /**
      * When specified, SIP notity will be sent as a part of an existing dialog.
      */
-    public SipNotifyAction setCallId(String callId) {
+    public SipNotifyAction setCallId(@Nullable String callId) {
         this.callId = callId;
         return this;
     }

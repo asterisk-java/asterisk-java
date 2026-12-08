@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a request provides an invalid password during an authentication attempt.
  * <p>
@@ -31,18 +33,18 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class InvalidPasswordEvent extends AbstractSecurityEvent {
-    private String challenge;
-    private String receivedChallenge;
-    private String receivedHash;
+    private @Nullable String challenge;
+    private @Nullable String receivedChallenge;
+    private @Nullable String receivedHash;
 
     /**
      * The challenge that was sent.
      */
-    public String getChallenge() {
+    public @Nullable String getChallenge() {
         return challenge;
     }
 
-    public InvalidPasswordEvent setChallenge(String challenge) {
+    public InvalidPasswordEvent setChallenge(@Nullable String challenge) {
         this.challenge = challenge;
         return this;
     }
@@ -50,11 +52,11 @@ public class InvalidPasswordEvent extends AbstractSecurityEvent {
     /**
      * The challenge that was received.
      */
-    public String getReceivedChallenge() {
+    public @Nullable String getReceivedChallenge() {
         return receivedChallenge;
     }
 
-    public InvalidPasswordEvent setReceivedChallenge(String receivedChallenge) {
+    public InvalidPasswordEvent setReceivedChallenge(@Nullable String receivedChallenge) {
         this.receivedChallenge = receivedChallenge;
         return this;
     }
@@ -62,11 +64,11 @@ public class InvalidPasswordEvent extends AbstractSecurityEvent {
     /**
      * The hash that was received.
      */
-    public String getReceivedHash() {
+    public @Nullable String getReceivedHash() {
         return receivedHash;
     }
 
-    public InvalidPasswordEvent setReceivedHash(String receivedHash) {
+    public InvalidPasswordEvent setReceivedHash(@Nullable String receivedHash) {
         this.receivedHash = receivedHash;
         return this;
     }

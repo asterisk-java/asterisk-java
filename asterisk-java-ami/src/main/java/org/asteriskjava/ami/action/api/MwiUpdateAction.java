@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Update the mailbox message counts.
@@ -33,9 +34,9 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class MwiUpdateAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String mailbox;
-    private Integer oldMessages;
-    private Integer newMessages;
+    private @Nullable String mailbox;
+    private @Nullable Integer oldMessages;
+    private @Nullable Integer newMessages;
 
     @Override
     public String getAction() {
@@ -43,43 +44,43 @@ public class MwiUpdateAction extends AbstractManagerAction<DefaultActionResponse
     }
 
     @Override
-    public MwiUpdateAction setActionId(String actionId) {
+    public MwiUpdateAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
     /**
      * Specific mailbox ID.
      */
-    public MwiUpdateAction setMailbox(String mailbox) {
+    public MwiUpdateAction setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }
 
-    public Integer getOldMessages() {
+    public @Nullable Integer getOldMessages() {
         return oldMessages;
     }
 
     /**
      * The number of old messages in the mailbox.
      */
-    public MwiUpdateAction setOldMessages(Integer oldMessages) {
+    public MwiUpdateAction setOldMessages(@Nullable Integer oldMessages) {
         this.oldMessages = oldMessages;
         return this;
     }
 
-    public Integer getNewMessages() {
+    public @Nullable Integer getNewMessages() {
         return newMessages;
     }
 
     /**
      * The number of new messages in the mailbox.
      */
-    public MwiUpdateAction setNewMessages(Integer newMessages) {
+    public MwiUpdateAction setNewMessages(@Nullable Integer newMessages) {
         this.newMessages = newMessages;
         return this;
     }

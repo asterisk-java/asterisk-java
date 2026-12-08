@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Suspend a bridging technology.
@@ -34,7 +35,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class BridgeTechnologySuspendAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String bridgeTechnology;
+    private @Nullable String bridgeTechnology;
 
     @Override
     public String getAction() {
@@ -42,19 +43,19 @@ public class BridgeTechnologySuspendAction extends AbstractManagerAction<Default
     }
 
     @Override
-    public BridgeTechnologySuspendAction setActionId(String actionId) {
+    public BridgeTechnologySuspendAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getBridgeTechnology() {
+    public @Nullable String getBridgeTechnology() {
         return bridgeTechnology;
     }
 
     /**
      * The name of the bridging technology to suspend.
      */
-    public BridgeTechnologySuspendAction setBridgeTechnology(String bridgeTechnology) {
+    public BridgeTechnologySuspendAction setBridgeTechnology(@Nullable String bridgeTechnology) {
         this.bridgeTechnology = bridgeTechnology;
         return this;
     }

@@ -18,6 +18,7 @@ package org.asteriskjava.ami.event.api;
 import org.asteriskjava.ami.databind.annotation.AsteriskLocalDateTime;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 
@@ -41,51 +42,51 @@ import java.time.Instant;
  */
 @AsteriskName("CEL")
 public class CelEvent extends ManagerEvent {
-    private String eventName;
-    private String accountCode;
+    private @Nullable String eventName;
+    private @Nullable String accountCode;
     @AsteriskName("CallerIDnum")
-    private String callerIdNum;
+    private @Nullable String callerIdNum;
     @AsteriskName("CallerIDname")
-    private String callerIdName;
+    private @Nullable String callerIdName;
     @AsteriskName("CallerIDani")
-    private String callerIdAni;
+    private @Nullable String callerIdAni;
     @AsteriskName("CallerIDrdnis")
-    private String callerIdRdnis;
+    private @Nullable String callerIdRdnis;
     @AsteriskName("CallerIDdnid")
-    private String callerIdDnid;
+    private @Nullable String callerIdDnid;
     @AsteriskName("Exten")
-    private String extension;
-    private String context;
-    private String application;
+    private @Nullable String extension;
+    private @Nullable String context;
+    private @Nullable String application;
     @AsteriskName("AppData")
-    private String applicationData;
+    private @Nullable String applicationData;
     @AsteriskLocalDateTime
-    private Instant eventTime;
+    private @Nullable Instant eventTime;
     @AsteriskName("AMAFlags")
-    private AmaFlags amaFlags;
+    private @Nullable AmaFlags amaFlags;
     @AsteriskName("UniqueID")
-    private String uniqueId;
+    private @Nullable String uniqueId;
     @AsteriskName("LinkedID")
-    private String linkedId;
-    private String userField;
-    private String peer;
-    private String peerAccount;
-    private String extra;
-    private String channel;
+    private @Nullable String linkedId;
+    private @Nullable String userField;
+    private @Nullable String peer;
+    private @Nullable String peerAccount;
+    private @Nullable String extra;
+    private @Nullable String channel;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("TenantID")
-    private String tenantId;
+    private @Nullable String tenantId;
     @AsteriskName("UserDefType")
-    private String userDefinedType;
+    private @Nullable String userDefinedType;
 
     /**
      * The name of the CEL event being raised.
      */
-    public String getEventName() {
+    public @Nullable String getEventName() {
         return eventName;
     }
 
-    public CelEvent setEventName(String eventName) {
+    public CelEvent setEventName(@Nullable String eventName) {
         this.eventName = eventName;
         return this;
     }
@@ -93,11 +94,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The channel's account code.
      */
-    public String getAccountCode() {
+    public @Nullable String getAccountCode() {
         return accountCode;
     }
 
-    public CelEvent setAccountCode(String accountCode) {
+    public CelEvent setAccountCode(@Nullable String accountCode) {
         this.accountCode = accountCode;
         return this;
     }
@@ -105,11 +106,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The Caller ID number.
      */
-    public String getCallerIdNum() {
+    public @Nullable String getCallerIdNum() {
         return callerIdNum;
     }
 
-    public CelEvent setCallerIdNum(String callerIdNum) {
+    public CelEvent setCallerIdNum(@Nullable String callerIdNum) {
         this.callerIdNum = callerIdNum;
         return this;
     }
@@ -117,11 +118,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The Caller ID name.
      */
-    public String getCallerIdName() {
+    public @Nullable String getCallerIdName() {
         return callerIdName;
     }
 
-    public CelEvent setCallerIdName(String callerIdName) {
+    public CelEvent setCallerIdName(@Nullable String callerIdName) {
         this.callerIdName = callerIdName;
         return this;
     }
@@ -129,11 +130,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The Caller ID Automatic Number Identification.
      */
-    public String getCallerIdAni() {
+    public @Nullable String getCallerIdAni() {
         return callerIdAni;
     }
 
-    public CelEvent setCallerIdAni(String callerIdAni) {
+    public CelEvent setCallerIdAni(@Nullable String callerIdAni) {
         this.callerIdAni = callerIdAni;
         return this;
     }
@@ -141,11 +142,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The Caller ID Redirected Dialed Number Identification Service.
      */
-    public String getCallerIdRdnis() {
+    public @Nullable String getCallerIdRdnis() {
         return callerIdRdnis;
     }
 
-    public CelEvent setCallerIdRdnis(String callerIdRdnis) {
+    public CelEvent setCallerIdRdnis(@Nullable String callerIdRdnis) {
         this.callerIdRdnis = callerIdRdnis;
         return this;
     }
@@ -153,11 +154,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The Caller ID Dialed Number Identifier.
      */
-    public String getCallerIdDnid() {
+    public @Nullable String getCallerIdDnid() {
         return callerIdDnid;
     }
 
-    public CelEvent setCallerIdDnid(String callerIdDnid) {
+    public CelEvent setCallerIdDnid(@Nullable String callerIdDnid) {
         this.callerIdDnid = callerIdDnid;
         return this;
     }
@@ -165,11 +166,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The dialplan extension the channel is currently executing in.
      */
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
-    public CelEvent setExtension(String extension) {
+    public CelEvent setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
@@ -177,11 +178,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The dialplan context the channel is currently executing in.
      */
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public CelEvent setContext(String context) {
+    public CelEvent setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
@@ -189,11 +190,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The dialplan application the channel is currently executing.
      */
-    public String getApplication() {
+    public @Nullable String getApplication() {
         return application;
     }
 
-    public CelEvent setApplication(String application) {
+    public CelEvent setApplication(@Nullable String application) {
         this.application = application;
         return this;
     }
@@ -201,11 +202,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The arguments passed to the dialplan Application.
      */
-    public String getApplicationData() {
+    public @Nullable String getApplicationData() {
         return applicationData;
     }
 
-    public CelEvent setApplicationData(String applicationData) {
+    public CelEvent setApplicationData(@Nullable String applicationData) {
         this.applicationData = applicationData;
         return this;
     }
@@ -213,11 +214,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The time the CEL event occurred.
      */
-    public Instant getEventTime() {
+    public @Nullable Instant getEventTime() {
         return eventTime;
     }
 
-    public CelEvent setEventTime(Instant eventTime) {
+    public CelEvent setEventTime(@Nullable Instant eventTime) {
         this.eventTime = eventTime;
         return this;
     }
@@ -225,11 +226,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * A flag that informs a billing system how to treat the CEL.
      */
-    public AmaFlags getAmaFlags() {
+    public @Nullable AmaFlags getAmaFlags() {
         return amaFlags;
     }
 
-    public CelEvent setAmaFlags(AmaFlags amaFlags) {
+    public CelEvent setAmaFlags(@Nullable AmaFlags amaFlags) {
         this.amaFlags = amaFlags;
         return this;
     }
@@ -237,11 +238,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The unique ID of the channel.
      */
-    public String getUniqueId() {
+    public @Nullable String getUniqueId() {
         return uniqueId;
     }
 
-    public CelEvent setUniqueId(String uniqueId) {
+    public CelEvent setUniqueId(@Nullable String uniqueId) {
         this.uniqueId = uniqueId;
         return this;
     }
@@ -249,11 +250,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * The linked ID of the channel, which ties this event to other related channel's events.
      */
-    public String getLinkedId() {
+    public @Nullable String getLinkedId() {
         return linkedId;
     }
 
-    public CelEvent setLinkedId(String linkedId) {
+    public CelEvent setLinkedId(@Nullable String linkedId) {
         this.linkedId = linkedId;
         return this;
     }
@@ -261,11 +262,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * A user defined field set on a channel, containing arbitrary application specific data.
      */
-    public String getUserField() {
+    public @Nullable String getUserField() {
         return userField;
     }
 
-    public CelEvent setUserField(String userField) {
+    public CelEvent setUserField(@Nullable String userField) {
         this.userField = userField;
         return this;
     }
@@ -273,11 +274,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * If this channel is in a bridge, the channel that it is in a bridge with.
      */
-    public String getPeer() {
+    public @Nullable String getPeer() {
         return peer;
     }
 
-    public CelEvent setPeer(String peer) {
+    public CelEvent setPeer(@Nullable String peer) {
         this.peer = peer;
         return this;
     }
@@ -285,11 +286,11 @@ public class CelEvent extends ManagerEvent {
     /**
      * If this channel is in a bridge, the accountcode of the channel it is in a bridge with.
      */
-    public String getPeerAccount() {
+    public @Nullable String getPeerAccount() {
         return peerAccount;
     }
 
-    public CelEvent setPeerAccount(String peerAccount) {
+    public CelEvent setPeerAccount(@Nullable String peerAccount) {
         this.peerAccount = peerAccount;
         return this;
     }
@@ -297,38 +298,38 @@ public class CelEvent extends ManagerEvent {
     /**
      * Some events will have event specific data that accompanies the CEL record.
      */
-    public String getExtra() {
+    public @Nullable String getExtra() {
         return extra;
     }
 
-    public CelEvent setExtra(String extra) {
+    public CelEvent setExtra(@Nullable String extra) {
         this.extra = extra;
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
-    public CelEvent setChannel(String channel) {
+    public CelEvent setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getTenantId() {
+    public @Nullable String getTenantId() {
         return tenantId;
     }
 
-    public CelEvent setTenantId(String tenantId) {
+    public CelEvent setTenantId(@Nullable String tenantId) {
         this.tenantId = tenantId;
         return this;
     }
 
-    public String getUserDefinedType() {
+    public @Nullable String getUserDefinedType() {
         return userDefinedType;
     }
 
-    public CelEvent setUserDefinedType(String userDefinedType) {
+    public CelEvent setUserDefinedType(@Nullable String userDefinedType) {
         this.userDefinedType = userDefinedType;
         return this;
     }

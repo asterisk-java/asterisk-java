@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a request violates an ACL check.
@@ -35,16 +36,16 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("FailedACL")
 public class FailedAclEvent extends AbstractSecurityEvent {
     @AsteriskName("ACLName")
-    private String aclName;
+    private @Nullable String aclName;
 
     /**
      * If available, the name of the ACL that failed.
      */
-    public String getAclName() {
+    public @Nullable String getAclName() {
         return aclName;
     }
 
-    public FailedAclEvent setAclName(String aclName) {
+    public FailedAclEvent setAclName(@Nullable String aclName) {
         this.aclName = aclName;
         return this;
     }

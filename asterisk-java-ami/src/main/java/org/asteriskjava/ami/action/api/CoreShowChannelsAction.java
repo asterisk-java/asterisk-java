@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.CoreShowChannelEvent;
 import org.asteriskjava.ami.action.api.response.event.CoreShowChannelsCompleteEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List currently active channels.
@@ -49,7 +50,7 @@ public class CoreShowChannelsAction extends AbstractManagerAction<EventListActio
     }
 
     @Override
-    public CoreShowChannelsAction setActionId(String actionId) {
+    public CoreShowChannelsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

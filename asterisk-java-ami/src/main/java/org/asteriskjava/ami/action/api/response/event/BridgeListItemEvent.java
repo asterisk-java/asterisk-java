@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.BridgeListAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code BridgeListItem}, sent in response to {@link BridgeListAction}.
@@ -27,73 +28,73 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  */
 public class BridgeListItemEvent extends ManagerEvent {
     @AsteriskName("BridgeUniqueid")
-    private String bridgeUniqueId;
-    private String bridgeType;
-    private String bridgeTechnology;
-    private String bridgeCreator;
-    private String bridgeName;
-    private Integer bridgeNumChannels;
-    private String bridgeVideoSourceMode;
+    private @Nullable String bridgeUniqueId;
+    private @Nullable String bridgeType;
+    private @Nullable String bridgeTechnology;
+    private @Nullable String bridgeCreator;
+    private @Nullable String bridgeName;
+    private @Nullable Integer bridgeNumChannels;
+    private @Nullable String bridgeVideoSourceMode;
 
-    public String getBridgeUniqueId() {
+    public @Nullable String getBridgeUniqueId() {
         return bridgeUniqueId;
     }
 
-    public BridgeListItemEvent setBridgeUniqueId(String bridgeUniqueId) {
+    public BridgeListItemEvent setBridgeUniqueId(@Nullable String bridgeUniqueId) {
         this.bridgeUniqueId = bridgeUniqueId;
         return this;
     }
 
-    public String getBridgeType() {
+    public @Nullable String getBridgeType() {
         return bridgeType;
     }
 
-    public BridgeListItemEvent setBridgeType(String bridgeType) {
+    public BridgeListItemEvent setBridgeType(@Nullable String bridgeType) {
         this.bridgeType = bridgeType;
         return this;
     }
 
-    public String getBridgeTechnology() {
+    public @Nullable String getBridgeTechnology() {
         return bridgeTechnology;
     }
 
-    public BridgeListItemEvent setBridgeTechnology(String bridgeTechnology) {
+    public BridgeListItemEvent setBridgeTechnology(@Nullable String bridgeTechnology) {
         this.bridgeTechnology = bridgeTechnology;
         return this;
     }
 
-    public String getBridgeCreator() {
+    public @Nullable String getBridgeCreator() {
         return bridgeCreator;
     }
 
-    public BridgeListItemEvent setBridgeCreator(String bridgeCreator) {
+    public BridgeListItemEvent setBridgeCreator(@Nullable String bridgeCreator) {
         this.bridgeCreator = bridgeCreator;
         return this;
     }
 
-    public String getBridgeName() {
+    public @Nullable String getBridgeName() {
         return bridgeName;
     }
 
-    public BridgeListItemEvent setBridgeName(String bridgeName) {
+    public BridgeListItemEvent setBridgeName(@Nullable String bridgeName) {
         this.bridgeName = bridgeName;
         return this;
     }
 
-    public Integer getBridgeNumChannels() {
+    public @Nullable Integer getBridgeNumChannels() {
         return bridgeNumChannels;
     }
 
-    public BridgeListItemEvent setBridgeNumChannels(Integer bridgeNumChannels) {
+    public BridgeListItemEvent setBridgeNumChannels(@Nullable Integer bridgeNumChannels) {
         this.bridgeNumChannels = bridgeNumChannels;
         return this;
     }
 
-    public String getBridgeVideoSourceMode() {
+    public @Nullable String getBridgeVideoSourceMode() {
         return bridgeVideoSourceMode;
     }
 
-    public BridgeListItemEvent setBridgeVideoSourceMode(String bridgeVideoSourceMode) {
+    public BridgeListItemEvent setBridgeVideoSourceMode(@Nullable String bridgeVideoSourceMode) {
         this.bridgeVideoSourceMode = bridgeVideoSourceMode;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a module has been reloaded in Asterisk.
@@ -33,8 +34,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class ReloadEvent extends ManagerEvent {
-    private String module;
-    private Status status;
+    private @Nullable String module;
+    private @Nullable Status status;
 
     public enum Status {
         @AsteriskName("0")
@@ -57,11 +58,11 @@ public class ReloadEvent extends ManagerEvent {
     /**
      * The name of the module that was reloaded, or All if all modules were reloaded.
      */
-    public String getModule() {
+    public @Nullable String getModule() {
         return module;
     }
 
-    public ReloadEvent setModule(String module) {
+    public ReloadEvent setModule(@Nullable String module) {
         this.module = module;
         return this;
     }
@@ -69,11 +70,11 @@ public class ReloadEvent extends ManagerEvent {
     /**
      * The numeric status code denoting the success or failure of the reload request.
      */
-    public Status getStatus() {
+    public @Nullable Status getStatus() {
         return status;
     }
 
-    public ReloadEvent setStatus(Status status) {
+    public ReloadEvent setStatus(@Nullable Status status) {
         this.status = status;
         return this;
     }

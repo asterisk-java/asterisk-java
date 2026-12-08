@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Lock a Confbridge conference.
@@ -33,7 +34,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class ConfbridgeLockAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String conference;
+    private @Nullable String conference;
 
     @Override
     public String getAction() {
@@ -41,16 +42,16 @@ public class ConfbridgeLockAction extends AbstractManagerAction<DefaultActionRes
     }
 
     @Override
-    public ConfbridgeLockAction setActionId(String actionId) {
+    public ConfbridgeLockAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getConference() {
+    public @Nullable String getConference() {
         return conference;
     }
 
-    public ConfbridgeLockAction setConference(String conference) {
+    public ConfbridgeLockAction setConference(@Nullable String conference) {
         this.conference = conference;
         return this;
     }

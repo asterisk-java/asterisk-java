@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Request to withdraw a caller from the queue back to the dialplan.
@@ -32,9 +33,9 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class QueueWithdrawCallerAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String queue;
-    private String caller;
-    private String withdrawInfo;
+    private @Nullable String queue;
+    private @Nullable String caller;
+    private @Nullable String withdrawInfo;
 
     @Override
     public String getAction() {
@@ -42,43 +43,43 @@ public class QueueWithdrawCallerAction extends AbstractManagerAction<DefaultActi
     }
 
     @Override
-    public QueueWithdrawCallerAction setActionId(String actionId) {
+    public QueueWithdrawCallerAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
     /**
      * The name of the queue to take action on.
      */
-    public QueueWithdrawCallerAction setQueue(String queue) {
+    public QueueWithdrawCallerAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
 
-    public String getCaller() {
+    public @Nullable String getCaller() {
         return caller;
     }
 
     /**
      * The caller (channel) to withdraw from the queue.
      */
-    public QueueWithdrawCallerAction setCaller(String caller) {
+    public QueueWithdrawCallerAction setCaller(@Nullable String caller) {
         this.caller = caller;
         return this;
     }
 
-    public String getWithdrawInfo() {
+    public @Nullable String getWithdrawInfo() {
         return withdrawInfo;
     }
 
     /**
      * Optional info to store.
      */
-    public QueueWithdrawCallerAction setWithdrawInfo(String withdrawInfo) {
+    public QueueWithdrawCallerAction setWithdrawInfo(@Nullable String withdrawInfo) {
         this.withdrawInfo = withdrawInfo;
         return this;
     }

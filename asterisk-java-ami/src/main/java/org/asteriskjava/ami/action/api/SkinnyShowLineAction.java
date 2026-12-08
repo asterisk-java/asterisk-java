@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.SkinnyShowLineActionResponse;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show SKINNY line (text format).
@@ -33,7 +34,7 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.0.0"})
 public class SkinnyShowLineAction extends AbstractManagerAction<SkinnyShowLineActionResponse> {
-    private String line;
+    private @Nullable String line;
 
     @Override
     public String getAction() {
@@ -41,19 +42,19 @@ public class SkinnyShowLineAction extends AbstractManagerAction<SkinnyShowLineAc
     }
 
     @Override
-    public SkinnyShowLineAction setActionId(String actionId) {
+    public SkinnyShowLineAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getLine() {
+    public @Nullable String getLine() {
         return line;
     }
 
     /**
      * The line name you want to check.
      */
-    public SkinnyShowLineAction setLine(String line) {
+    public SkinnyShowLineAction setLine(@Nullable String line) {
         this.line = line;
         return this;
     }

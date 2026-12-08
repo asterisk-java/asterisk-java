@@ -17,6 +17,7 @@ package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.action.api.response.PresenceState;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a hint changes due to a presence state change.
@@ -34,63 +35,63 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class PresenceStatusEvent extends ManagerEvent {
     @AsteriskName("Exten")
-    private String extension;
-    private String context;
-    private String hint;
-    private PresenceState status;
-    private String subtype;
-    private String message;
+    private @Nullable String extension;
+    private @Nullable String context;
+    private @Nullable String hint;
+    private @Nullable PresenceState status;
+    private @Nullable String subtype;
+    private @Nullable String message;
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
-    public PresenceStatusEvent setExtension(String extension) {
+    public PresenceStatusEvent setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public PresenceStatusEvent setContext(String context) {
+    public PresenceStatusEvent setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getHint() {
+    public @Nullable String getHint() {
         return hint;
     }
 
-    public PresenceStatusEvent setHint(String hint) {
+    public PresenceStatusEvent setHint(@Nullable String hint) {
         this.hint = hint;
         return this;
     }
 
-    public PresenceState getStatus() {
+    public @Nullable PresenceState getStatus() {
         return status;
     }
 
-    public PresenceStatusEvent setStatus(PresenceState status) {
+    public PresenceStatusEvent setStatus(@Nullable PresenceState status) {
         this.status = status;
         return this;
     }
 
-    public String getSubtype() {
+    public @Nullable String getSubtype() {
         return subtype;
     }
 
-    public PresenceStatusEvent setSubtype(String subtype) {
+    public PresenceStatusEvent setSubtype(@Nullable String subtype) {
         this.subtype = subtype;
         return this;
     }
 
-    public String getMessage() {
+    public @Nullable String getMessage() {
         return message;
     }
 
-    public PresenceStatusEvent setMessage(String message) {
+    public PresenceStatusEvent setMessage(@Nullable String message) {
         this.message = message;
         return this;
     }

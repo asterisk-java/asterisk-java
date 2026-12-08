@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when an Advice of Charge message is sent at the beginning of a call.
@@ -33,133 +34,133 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 @AsteriskName("AOC-S")
 public class AocSEvent extends AbstractChannelEvent {
-    private String chargeable;
-    private String rateType;
-    private String currency;
-    private String name;
-    private String cost;
-    private String multiplier;
-    private String chargingType;
-    private String stepFunction;
-    private String granularity;
-    private String length;
-    private String scale;
-    private String unit;
-    private String specialCode;
+    private @Nullable String chargeable;
+    private @Nullable String rateType;
+    private @Nullable String currency;
+    private @Nullable String name;
+    private @Nullable String cost;
+    private @Nullable String multiplier;
+    private @Nullable String chargingType;
+    private @Nullable String stepFunction;
+    private @Nullable String granularity;
+    private @Nullable String length;
+    private @Nullable String scale;
+    private @Nullable String unit;
+    private @Nullable String specialCode;
 
-    public String getChargeable() {
+    public @Nullable String getChargeable() {
         return chargeable;
     }
 
-    public AocSEvent setChargeable(String chargeable) {
+    public AocSEvent setChargeable(@Nullable String chargeable) {
         this.chargeable = chargeable;
         return this;
     }
 
-    public String getRateType() {
+    public @Nullable String getRateType() {
         return rateType;
     }
 
-    public AocSEvent setRateType(String rateType) {
+    public AocSEvent setRateType(@Nullable String rateType) {
         this.rateType = rateType;
         return this;
     }
 
-    public String getCurrency() {
+    public @Nullable String getCurrency() {
         return currency;
     }
 
-    public AocSEvent setCurrency(String currency) {
+    public AocSEvent setCurrency(@Nullable String currency) {
         this.currency = currency;
         return this;
     }
 
-    public String getName() {
+    public @Nullable String getName() {
         return name;
     }
 
-    public AocSEvent setName(String name) {
+    public AocSEvent setName(@Nullable String name) {
         this.name = name;
         return this;
     }
 
-    public String getCost() {
+    public @Nullable String getCost() {
         return cost;
     }
 
-    public AocSEvent setCost(String cost) {
+    public AocSEvent setCost(@Nullable String cost) {
         this.cost = cost;
         return this;
     }
 
-    public String getMultiplier() {
+    public @Nullable String getMultiplier() {
         return multiplier;
     }
 
-    public AocSEvent setMultiplier(String multiplier) {
+    public AocSEvent setMultiplier(@Nullable String multiplier) {
         this.multiplier = multiplier;
         return this;
     }
 
-    public String getChargingType() {
+    public @Nullable String getChargingType() {
         return chargingType;
     }
 
-    public AocSEvent setChargingType(String chargingType) {
+    public AocSEvent setChargingType(@Nullable String chargingType) {
         this.chargingType = chargingType;
         return this;
     }
 
-    public String getStepFunction() {
+    public @Nullable String getStepFunction() {
         return stepFunction;
     }
 
-    public AocSEvent setStepFunction(String stepFunction) {
+    public AocSEvent setStepFunction(@Nullable String stepFunction) {
         this.stepFunction = stepFunction;
         return this;
     }
 
-    public String getGranularity() {
+    public @Nullable String getGranularity() {
         return granularity;
     }
 
-    public AocSEvent setGranularity(String granularity) {
+    public AocSEvent setGranularity(@Nullable String granularity) {
         this.granularity = granularity;
         return this;
     }
 
-    public String getLength() {
+    public @Nullable String getLength() {
         return length;
     }
 
-    public AocSEvent setLength(String length) {
+    public AocSEvent setLength(@Nullable String length) {
         this.length = length;
         return this;
     }
 
-    public String getScale() {
+    public @Nullable String getScale() {
         return scale;
     }
 
-    public AocSEvent setScale(String scale) {
+    public AocSEvent setScale(@Nullable String scale) {
         this.scale = scale;
         return this;
     }
 
-    public String getUnit() {
+    public @Nullable String getUnit() {
         return unit;
     }
 
-    public AocSEvent setUnit(String unit) {
+    public AocSEvent setUnit(@Nullable String unit) {
         this.unit = unit;
         return this;
     }
 
-    public String getSpecialCode() {
+    public @Nullable String getSpecialCode() {
         return specialCode;
     }
 
-    public AocSEvent setSpecialCode(String specialCode) {
+    public AocSEvent setSpecialCode(@Nullable String specialCode) {
         this.specialCode = specialCode;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Unmute a Confbridge user.
@@ -33,8 +34,8 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class ConfbridgeUnmuteAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String conference;
-    private String channel;
+    private @Nullable String conference;
+    private @Nullable String channel;
 
     @Override
     public String getAction() {
@@ -42,28 +43,28 @@ public class ConfbridgeUnmuteAction extends AbstractManagerAction<DefaultActionR
     }
 
     @Override
-    public ConfbridgeUnmuteAction setActionId(String actionId) {
+    public ConfbridgeUnmuteAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getConference() {
+    public @Nullable String getConference() {
         return conference;
     }
 
-    public ConfbridgeUnmuteAction setConference(String conference) {
+    public ConfbridgeUnmuteAction setConference(@Nullable String conference) {
         this.conference = conference;
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * If this parameter is not a complete channel name, the first channel with this prefix will be used.
      */
-    public ConfbridgeUnmuteAction setChannel(String channel) {
+    public ConfbridgeUnmuteAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }

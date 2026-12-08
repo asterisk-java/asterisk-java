@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.DahdiShowChannelsCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.DahdiShowChannelsEvent;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show status of DAHDI channels.
@@ -43,7 +44,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 })
 public class DahdiShowChannelsAction extends AbstractManagerAction<EventListActionResponse> {
     @AsteriskName("DAHDIChannel")
-    private Integer dahdiChannel;
+    private @Nullable Integer dahdiChannel;
 
     @Override
     public String getAction() {
@@ -51,19 +52,19 @@ public class DahdiShowChannelsAction extends AbstractManagerAction<EventListActi
     }
 
     @Override
-    public DahdiShowChannelsAction setActionId(String actionId) {
+    public DahdiShowChannelsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public Integer getDahdiChannel() {
+    public @Nullable Integer getDahdiChannel() {
         return dahdiChannel;
     }
 
     /**
      * Specify the specific channel number to show.
      */
-    public DahdiShowChannelsAction setDahdiChannel(Integer dahdiChannel) {
+    public DahdiShowChannelsAction setDahdiChannel(@Nullable Integer dahdiChannel) {
         this.dahdiChannel = dahdiChannel;
         return this;
     }

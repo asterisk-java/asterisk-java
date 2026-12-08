@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.PjsipShowSubscriptionsInboundAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code InboundSubscriptionDetail}, sent in response to {@link PjsipShowSubscriptionsInboundAction}.
@@ -26,26 +27,26 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * @since 4.0.0
  */
 public class InboundSubscriptionDetailEvent extends ManagerEvent {
-    private String role;
-    private String endpoint;
+    private @Nullable String role;
+    private @Nullable String endpoint;
     @AsteriskName("Callid")
-    private String callId;
-    private String state;
+    private @Nullable String callId;
+    private @Nullable String state;
     @AsteriskName("Callerid")
-    private String callerId;
-    private String subscriptionType;
-    private String extension;
-    private String extensionStates;
-    private String mailboxes;
+    private @Nullable String callerId;
+    private @Nullable String subscriptionType;
+    private @Nullable String extension;
+    private @Nullable String extensionStates;
+    private @Nullable String mailboxes;
 
     /**
      * Asterisk's role for this subscription.
      */
-    public String getRole() {
+    public @Nullable String getRole() {
         return role;
     }
 
-    public InboundSubscriptionDetailEvent setRole(String role) {
+    public InboundSubscriptionDetailEvent setRole(@Nullable String role) {
         this.role = role;
         return this;
     }
@@ -53,11 +54,11 @@ public class InboundSubscriptionDetailEvent extends ManagerEvent {
     /**
      * The name of the endpoint associated with this subscription.
      */
-    public String getEndpoint() {
+    public @Nullable String getEndpoint() {
         return endpoint;
     }
 
-    public InboundSubscriptionDetailEvent setEndpoint(String endpoint) {
+    public InboundSubscriptionDetailEvent setEndpoint(@Nullable String endpoint) {
         this.endpoint = endpoint;
         return this;
     }
@@ -65,11 +66,11 @@ public class InboundSubscriptionDetailEvent extends ManagerEvent {
     /**
      * The CallID of the dialog associated with this subscription.
      */
-    public String getCallId() {
+    public @Nullable String getCallId() {
         return callId;
     }
 
-    public InboundSubscriptionDetailEvent setCallId(String callId) {
+    public InboundSubscriptionDetailEvent setCallId(@Nullable String callId) {
         this.callId = callId;
         return this;
     }
@@ -77,11 +78,11 @@ public class InboundSubscriptionDetailEvent extends ManagerEvent {
     /**
      * The current state of the subscription.
      */
-    public String getState() {
+    public @Nullable String getState() {
         return state;
     }
 
-    public InboundSubscriptionDetailEvent setState(String state) {
+    public InboundSubscriptionDetailEvent setState(@Nullable String state) {
         this.state = state;
         return this;
     }
@@ -89,11 +90,11 @@ public class InboundSubscriptionDetailEvent extends ManagerEvent {
     /**
      * The Caller ID of the endpoint associated with this subscription.
      */
-    public String getCallerId() {
+    public @Nullable String getCallerId() {
         return callerId;
     }
 
-    public InboundSubscriptionDetailEvent setCallerId(String callerId) {
+    public InboundSubscriptionDetailEvent setCallerId(@Nullable String callerId) {
         this.callerId = callerId;
         return this;
     }
@@ -102,11 +103,11 @@ public class InboundSubscriptionDetailEvent extends ManagerEvent {
      * Asterisk currently supports the following subscription types, but this could also be extended by third-party
      * modules so this list may not be exhaustive:.
      */
-    public String getSubscriptionType() {
+    public @Nullable String getSubscriptionType() {
         return subscriptionType;
     }
 
-    public InboundSubscriptionDetailEvent setSubscriptionType(String subscriptionType) {
+    public InboundSubscriptionDetailEvent setSubscriptionType(@Nullable String subscriptionType) {
         this.subscriptionType = subscriptionType;
         return this;
     }
@@ -114,11 +115,11 @@ public class InboundSubscriptionDetailEvent extends ManagerEvent {
     /**
      * If the SubscriptionType is extension_state this will be the monitored extension.
      */
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
-    public InboundSubscriptionDetailEvent setExtension(String extension) {
+    public InboundSubscriptionDetailEvent setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
@@ -126,11 +127,11 @@ public class InboundSubscriptionDetailEvent extends ManagerEvent {
     /**
      * If the SubscriptionType is extension_state this will be the monitored extension's state.
      */
-    public String getExtensionStates() {
+    public @Nullable String getExtensionStates() {
         return extensionStates;
     }
 
-    public InboundSubscriptionDetailEvent setExtensionStates(String extensionStates) {
+    public InboundSubscriptionDetailEvent setExtensionStates(@Nullable String extensionStates) {
         this.extensionStates = extensionStates;
         return this;
     }
@@ -138,11 +139,11 @@ public class InboundSubscriptionDetailEvent extends ManagerEvent {
     /**
      * If the SubscriptionType is mwi this will be a comma-separated list of mailboxes.
      */
-    public String getMailboxes() {
+    public @Nullable String getMailboxes() {
         return mailboxes;
     }
 
-    public InboundSubscriptionDetailEvent setMailboxes(String mailboxes) {
+    public InboundSubscriptionDetailEvent setMailboxes(@Nullable String mailboxes) {
         this.mailboxes = mailboxes;
         return this;
     }

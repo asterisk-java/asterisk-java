@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -40,11 +41,11 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  * @since 1.0.0
  */
 public class PlayDtmfAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private String digit;
+    private @Nullable String channel;
+    private @Nullable String digit;
     @AsteriskDuration(MILLIS)
-    private Duration duration;
-    private Boolean receive;
+    private @Nullable Duration duration;
+    private @Nullable Boolean receive;
 
     @Override
     public String getAction() {
@@ -52,55 +53,55 @@ public class PlayDtmfAction extends AbstractManagerAction<DefaultActionResponse>
     }
 
     @Override
-    public PlayDtmfAction setActionId(String actionId) {
+    public PlayDtmfAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel name to send digit to.
      */
-    public PlayDtmfAction setChannel(String channel) {
+    public PlayDtmfAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getDigit() {
+    public @Nullable String getDigit() {
         return digit;
     }
 
     /**
      * The DTMF digit to play.
      */
-    public PlayDtmfAction setDigit(String digit) {
+    public PlayDtmfAction setDigit(@Nullable String digit) {
         this.digit = digit;
         return this;
     }
 
-    public Duration getDuration() {
+    public @Nullable Duration getDuration() {
         return duration;
     }
 
     /**
      * The duration, in milliseconds, of the digit to be played.
      */
-    public PlayDtmfAction setDuration(Duration duration) {
+    public PlayDtmfAction setDuration(@Nullable Duration duration) {
         this.duration = duration;
         return this;
     }
 
-    public Boolean getReceive() {
+    public @Nullable Boolean getReceive() {
         return receive;
     }
 
     /**
      * Emulate receiving DTMF on this channel instead of sending it out.
      */
-    public PlayDtmfAction setReceive(Boolean receive) {
+    public PlayDtmfAction setReceive(@Nullable Boolean receive) {
         this.receive = receive;
         return this;
     }

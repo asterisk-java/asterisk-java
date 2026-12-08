@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Delete selected mailboxes.
@@ -33,7 +34,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class MwiDeleteAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String mailbox;
+    private @Nullable String mailbox;
 
     @Override
     public String getAction() {
@@ -41,19 +42,19 @@ public class MwiDeleteAction extends AbstractManagerAction<DefaultActionResponse
     }
 
     @Override
-    public MwiDeleteAction setActionId(String actionId) {
+    public MwiDeleteAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
     /**
      * Mailbox ID in the form of /regex/ for all mailboxes matching the regular expression.
      */
-    public MwiDeleteAction setMailbox(String mailbox) {
+    public MwiDeleteAction setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }

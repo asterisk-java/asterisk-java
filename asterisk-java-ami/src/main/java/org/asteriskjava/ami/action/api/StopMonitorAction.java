@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Stop monitoring a channel.
@@ -34,7 +35,7 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.0.0"})
 public class StopMonitorAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
+    private @Nullable String channel;
 
     @Override
     public String getAction() {
@@ -42,19 +43,19 @@ public class StopMonitorAction extends AbstractManagerAction<DefaultActionRespon
     }
 
     @Override
-    public StopMonitorAction setActionId(String actionId) {
+    public StopMonitorAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * The name of the channel monitored.
      */
-    public StopMonitorAction setChannel(String channel) {
+    public StopMonitorAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }

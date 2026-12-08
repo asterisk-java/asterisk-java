@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Qualify SIP peers.
@@ -31,7 +32,7 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.0.0"})
 public class SipQualifyPeerAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String peer;
+    private @Nullable String peer;
 
     @Override
     public String getAction() {
@@ -39,19 +40,19 @@ public class SipQualifyPeerAction extends AbstractManagerAction<DefaultActionRes
     }
 
     @Override
-    public SipQualifyPeerAction setActionId(String actionId) {
+    public SipQualifyPeerAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getPeer() {
+    public @Nullable String getPeer() {
         return peer;
     }
 
     /**
      * The peer name you want to qualify.
      */
-    public SipQualifyPeerAction setPeer(String peer) {
+    public SipQualifyPeerAction setPeer(@Nullable String peer) {
         this.peer = peer;
         return this;
     }

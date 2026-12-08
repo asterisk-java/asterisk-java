@@ -17,6 +17,7 @@ package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -39,20 +40,20 @@ import java.time.Duration;
 @AsteriskName("MeetmeTalking")
 public class MeetMeTalkingEvent extends AbstractChannelEvent {
     @AsteriskName("Meetme")
-    private String meetMe;
-    private Integer user;
+    private @Nullable String meetMe;
+    private @Nullable Integer user;
     @AsteriskDuration
-    private Duration duration;
-    private Boolean status;
+    private @Nullable Duration duration;
+    private @Nullable Boolean status;
 
     /**
      * The identifier for the MeetMe conference.
      */
-    public String getMeetMe() {
+    public @Nullable String getMeetMe() {
         return meetMe;
     }
 
-    public MeetMeTalkingEvent setMeetMe(String meetMe) {
+    public MeetMeTalkingEvent setMeetMe(@Nullable String meetMe) {
         this.meetMe = meetMe;
         return this;
     }
@@ -60,11 +61,11 @@ public class MeetMeTalkingEvent extends AbstractChannelEvent {
     /**
      * The identifier of the MeetMe user who joined.
      */
-    public Integer getUser() {
+    public @Nullable Integer getUser() {
         return user;
     }
 
-    public MeetMeTalkingEvent setUser(Integer user) {
+    public MeetMeTalkingEvent setUser(@Nullable Integer user) {
         this.user = user;
         return this;
     }
@@ -72,20 +73,20 @@ public class MeetMeTalkingEvent extends AbstractChannelEvent {
     /**
      * The length of time in seconds that the Meetme user has been in the conference at the time of this event.
      */
-    public Duration getDuration() {
+    public @Nullable Duration getDuration() {
         return duration;
     }
 
-    public MeetMeTalkingEvent setDuration(Duration duration) {
+    public MeetMeTalkingEvent setDuration(@Nullable Duration duration) {
         this.duration = duration;
         return this;
     }
 
-    public Boolean getStatus() {
+    public @Nullable Boolean getStatus() {
         return status;
     }
 
-    public MeetMeTalkingEvent setStatus(Boolean status) {
+    public MeetMeTalkingEvent setStatus(@Nullable Boolean status) {
         this.status = status;
         return this;
     }

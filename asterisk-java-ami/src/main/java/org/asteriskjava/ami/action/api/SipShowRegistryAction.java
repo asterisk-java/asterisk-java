@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.RegistrationsCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.RegistryEntryEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show SIP registrations (text format).
@@ -47,7 +48,7 @@ public class SipShowRegistryAction extends AbstractManagerAction<EventListAction
     }
 
     @Override
-    public SipShowRegistryAction setActionId(String actionId) {
+    public SipShowRegistryAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

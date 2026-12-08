@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.BridgeTechnologyListAction;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code BridgeTechnologyListItem}, sent in response to {@link BridgeTechnologyListAction}.
@@ -25,43 +26,43 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * @since 4.0.0
  */
 public class BridgeTechnologyListItemEvent extends ManagerEvent {
-    private String bridgeTechnology;
-    private String bridgeType;
-    private Integer bridgePriority;
-    private Boolean bridgeSuspended;
+    private @Nullable String bridgeTechnology;
+    private @Nullable String bridgeType;
+    private @Nullable Integer bridgePriority;
+    private @Nullable Boolean bridgeSuspended;
 
-    public String getBridgeTechnology() {
+    public @Nullable String getBridgeTechnology() {
         return bridgeTechnology;
     }
 
-    public BridgeTechnologyListItemEvent setBridgeTechnology(String bridgeTechnology) {
+    public BridgeTechnologyListItemEvent setBridgeTechnology(@Nullable String bridgeTechnology) {
         this.bridgeTechnology = bridgeTechnology;
         return this;
     }
 
-    public String getBridgeType() {
+    public @Nullable String getBridgeType() {
         return bridgeType;
     }
 
-    public BridgeTechnologyListItemEvent setBridgeType(String bridgeType) {
+    public BridgeTechnologyListItemEvent setBridgeType(@Nullable String bridgeType) {
         this.bridgeType = bridgeType;
         return this;
     }
 
-    public Integer getBridgePriority() {
+    public @Nullable Integer getBridgePriority() {
         return bridgePriority;
     }
 
-    public BridgeTechnologyListItemEvent setBridgePriority(Integer bridgePriority) {
+    public BridgeTechnologyListItemEvent setBridgePriority(@Nullable Integer bridgePriority) {
         this.bridgePriority = bridgePriority;
         return this;
     }
 
-    public Boolean getBridgeSuspended() {
+    public @Nullable Boolean getBridgeSuspended() {
         return bridgeSuspended;
     }
 
-    public BridgeTechnologyListItemEvent setBridgeSuspended(Boolean bridgeSuspended) {
+    public BridgeTechnologyListItemEvent setBridgeSuspended(@Nullable Boolean bridgeSuspended) {
         this.bridgeSuspended = bridgeSuspended;
         return this;
     }

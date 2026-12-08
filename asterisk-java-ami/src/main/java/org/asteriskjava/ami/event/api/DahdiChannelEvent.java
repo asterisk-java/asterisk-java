@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a DAHDI channel is created or an underlying technology is associated with a DAHDI channel.
@@ -35,20 +36,20 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("DAHDIChannel")
 public class DahdiChannelEvent extends AbstractChannelEvent {
     @AsteriskName("DAHDIGroup")
-    private String dahdiGroup;
+    private @Nullable String dahdiGroup;
     @AsteriskName("DAHDISpan")
-    private Integer dahdiSpan;
+    private @Nullable Integer dahdiSpan;
     @AsteriskName("DAHDIChannel")
-    private String dahdiChannel;
+    private @Nullable String dahdiChannel;
 
     /**
      * The DAHDI logical group associated with this channel.
      */
-    public String getDahdiGroup() {
+    public @Nullable String getDahdiGroup() {
         return dahdiGroup;
     }
 
-    public DahdiChannelEvent setDahdiGroup(String dahdiGroup) {
+    public DahdiChannelEvent setDahdiGroup(@Nullable String dahdiGroup) {
         this.dahdiGroup = dahdiGroup;
         return this;
     }
@@ -56,11 +57,11 @@ public class DahdiChannelEvent extends AbstractChannelEvent {
     /**
      * The DAHDI span associated with this channel.
      */
-    public Integer getDahdiSpan() {
+    public @Nullable Integer getDahdiSpan() {
         return dahdiSpan;
     }
 
-    public DahdiChannelEvent setDahdiSpan(Integer dahdiSpan) {
+    public DahdiChannelEvent setDahdiSpan(@Nullable Integer dahdiSpan) {
         this.dahdiSpan = dahdiSpan;
         return this;
     }
@@ -68,11 +69,11 @@ public class DahdiChannelEvent extends AbstractChannelEvent {
     /**
      * The DAHDI channel associated with this channel.
      */
-    public String getDahdiChannel() {
+    public @Nullable String getDahdiChannel() {
         return dahdiChannel;
     }
 
-    public DahdiChannelEvent setDahdiChannel(String dahdiChannel) {
+    public DahdiChannelEvent setDahdiChannel(@Nullable String dahdiChannel) {
         this.dahdiChannel = dahdiChannel;
         return this;
     }

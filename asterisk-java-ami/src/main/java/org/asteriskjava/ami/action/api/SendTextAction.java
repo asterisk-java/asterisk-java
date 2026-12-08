@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Sends a text message to channel. A content type can be optionally specified. If not set it is set to an empty string
@@ -38,10 +39,10 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class SendTextAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private String message;
+    private @Nullable String channel;
+    private @Nullable String message;
     @AsteriskName("Content-Type")
-    private String contentType;
+    private @Nullable String contentType;
 
     @Override
     public String getAction() {
@@ -49,43 +50,43 @@ public class SendTextAction extends AbstractManagerAction<DefaultActionResponse>
     }
 
     @Override
-    public SendTextAction setActionId(String actionId) {
+    public SendTextAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel to send message to.
      */
-    public SendTextAction setChannel(String channel) {
+    public SendTextAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getMessage() {
+    public @Nullable String getMessage() {
         return message;
     }
 
     /**
      * Message to send.
      */
-    public SendTextAction setMessage(String message) {
+    public SendTextAction setMessage(@Nullable String message) {
         this.message = message;
         return this;
     }
 
-    public String getContentType() {
+    public @Nullable String getContentType() {
         return contentType;
     }
 
     /**
      * The type of content in the message.
      */
-    public SendTextAction setContentType(String contentType) {
+    public SendTextAction setContentType(@Nullable String contentType) {
         this.contentType = contentType;
         return this;
     }

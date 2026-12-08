@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when two bridges are merged.
@@ -34,32 +35,32 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class BridgeMergeEvent extends ManagerEvent {
     @AsteriskName("ToBridgeUniqueid")
-    private String toBridgeUniqueId;
-    private String toBridgeType;
-    private String toBridgeTechnology;
-    private String toBridgeCreator;
-    private String toBridgeName;
-    private Integer toBridgeNumChannels;
-    private String toBridgeVideoSourceMode;
-    private String toBridgeVideoSource;
+    private @Nullable String toBridgeUniqueId;
+    private @Nullable String toBridgeType;
+    private @Nullable String toBridgeTechnology;
+    private @Nullable String toBridgeCreator;
+    private @Nullable String toBridgeName;
+    private @Nullable Integer toBridgeNumChannels;
+    private @Nullable String toBridgeVideoSourceMode;
+    private @Nullable String toBridgeVideoSource;
     @AsteriskName("FromBridgeUniqueid")
-    private String fromBridgeUniqueId;
-    private String fromBridgeType;
-    private String fromBridgeTechnology;
-    private String fromBridgeCreator;
-    private String fromBridgeName;
-    private Integer fromBridgeNumChannels;
-    private String fromBridgeVideoSourceMode;
-    private String fromBridgeVideoSource;
+    private @Nullable String fromBridgeUniqueId;
+    private @Nullable String fromBridgeType;
+    private @Nullable String fromBridgeTechnology;
+    private @Nullable String fromBridgeCreator;
+    private @Nullable String fromBridgeName;
+    private @Nullable Integer fromBridgeNumChannels;
+    private @Nullable String fromBridgeVideoSourceMode;
+    private @Nullable String fromBridgeVideoSource;
 
     /**
      * Unique id of the bridge that the other bridge is merged into.
      */
-    public String getToBridgeUniqueId() {
+    public @Nullable String getToBridgeUniqueId() {
         return toBridgeUniqueId;
     }
 
-    public BridgeMergeEvent setToBridgeUniqueId(String toBridgeUniqueId) {
+    public BridgeMergeEvent setToBridgeUniqueId(@Nullable String toBridgeUniqueId) {
         this.toBridgeUniqueId = toBridgeUniqueId;
         return this;
     }
@@ -67,11 +68,11 @@ public class BridgeMergeEvent extends ManagerEvent {
     /**
      * Type of the bridge that the other bridge is merged into, e.g. {@code basic}.
      */
-    public String getToBridgeType() {
+    public @Nullable String getToBridgeType() {
         return toBridgeType;
     }
 
-    public BridgeMergeEvent setToBridgeType(String toBridgeType) {
+    public BridgeMergeEvent setToBridgeType(@Nullable String toBridgeType) {
         this.toBridgeType = toBridgeType;
         return this;
     }
@@ -79,11 +80,11 @@ public class BridgeMergeEvent extends ManagerEvent {
     /**
      * Technology of the bridge that the other bridge is merged into, e.g. {@code simple_bridge}.
      */
-    public String getToBridgeTechnology() {
+    public @Nullable String getToBridgeTechnology() {
         return toBridgeTechnology;
     }
 
-    public BridgeMergeEvent setToBridgeTechnology(String toBridgeTechnology) {
+    public BridgeMergeEvent setToBridgeTechnology(@Nullable String toBridgeTechnology) {
         this.toBridgeTechnology = toBridgeTechnology;
         return this;
     }
@@ -91,11 +92,11 @@ public class BridgeMergeEvent extends ManagerEvent {
     /**
      * Creator of the bridge that the other bridge is merged into, {@code <unknown>} when not set.
      */
-    public String getToBridgeCreator() {
+    public @Nullable String getToBridgeCreator() {
         return toBridgeCreator;
     }
 
-    public BridgeMergeEvent setToBridgeCreator(String toBridgeCreator) {
+    public BridgeMergeEvent setToBridgeCreator(@Nullable String toBridgeCreator) {
         this.toBridgeCreator = toBridgeCreator;
         return this;
     }
@@ -103,11 +104,11 @@ public class BridgeMergeEvent extends ManagerEvent {
     /**
      * Name of the bridge that the other bridge is merged into, {@code <unknown>} when not set.
      */
-    public String getToBridgeName() {
+    public @Nullable String getToBridgeName() {
         return toBridgeName;
     }
 
-    public BridgeMergeEvent setToBridgeName(String toBridgeName) {
+    public BridgeMergeEvent setToBridgeName(@Nullable String toBridgeName) {
         this.toBridgeName = toBridgeName;
         return this;
     }
@@ -115,11 +116,11 @@ public class BridgeMergeEvent extends ManagerEvent {
     /**
      * Number of channels in the bridge that the other bridge is merged into.
      */
-    public Integer getToBridgeNumChannels() {
+    public @Nullable Integer getToBridgeNumChannels() {
         return toBridgeNumChannels;
     }
 
-    public BridgeMergeEvent setToBridgeNumChannels(Integer toBridgeNumChannels) {
+    public BridgeMergeEvent setToBridgeNumChannels(@Nullable Integer toBridgeNumChannels) {
         this.toBridgeNumChannels = toBridgeNumChannels;
         return this;
     }
@@ -128,11 +129,11 @@ public class BridgeMergeEvent extends ManagerEvent {
      * Video source mode of the bridge that the other bridge is merged into: {@code none}, {@code talker},
      * {@code single} or {@code sfu}.
      */
-    public String getToBridgeVideoSourceMode() {
+    public @Nullable String getToBridgeVideoSourceMode() {
         return toBridgeVideoSourceMode;
     }
 
-    public BridgeMergeEvent setToBridgeVideoSourceMode(String toBridgeVideoSourceMode) {
+    public BridgeMergeEvent setToBridgeVideoSourceMode(@Nullable String toBridgeVideoSourceMode) {
         this.toBridgeVideoSourceMode = toBridgeVideoSourceMode;
         return this;
     }
@@ -141,11 +142,11 @@ public class BridgeMergeEvent extends ManagerEvent {
      * Unique id of the channel that is the video source of the bridge that the other bridge is merged into, present in
      * a video mode with a source.
      */
-    public String getToBridgeVideoSource() {
+    public @Nullable String getToBridgeVideoSource() {
         return toBridgeVideoSource;
     }
 
-    public BridgeMergeEvent setToBridgeVideoSource(String toBridgeVideoSource) {
+    public BridgeMergeEvent setToBridgeVideoSource(@Nullable String toBridgeVideoSource) {
         this.toBridgeVideoSource = toBridgeVideoSource;
         return this;
     }
@@ -153,11 +154,11 @@ public class BridgeMergeEvent extends ManagerEvent {
     /**
      * Unique id of the bridge that is merged into the other bridge.
      */
-    public String getFromBridgeUniqueId() {
+    public @Nullable String getFromBridgeUniqueId() {
         return fromBridgeUniqueId;
     }
 
-    public BridgeMergeEvent setFromBridgeUniqueId(String fromBridgeUniqueId) {
+    public BridgeMergeEvent setFromBridgeUniqueId(@Nullable String fromBridgeUniqueId) {
         this.fromBridgeUniqueId = fromBridgeUniqueId;
         return this;
     }
@@ -165,11 +166,11 @@ public class BridgeMergeEvent extends ManagerEvent {
     /**
      * Type of the bridge that is merged into the other bridge, e.g. {@code basic}.
      */
-    public String getFromBridgeType() {
+    public @Nullable String getFromBridgeType() {
         return fromBridgeType;
     }
 
-    public BridgeMergeEvent setFromBridgeType(String fromBridgeType) {
+    public BridgeMergeEvent setFromBridgeType(@Nullable String fromBridgeType) {
         this.fromBridgeType = fromBridgeType;
         return this;
     }
@@ -177,11 +178,11 @@ public class BridgeMergeEvent extends ManagerEvent {
     /**
      * Technology of the bridge that is merged into the other bridge, e.g. {@code simple_bridge}.
      */
-    public String getFromBridgeTechnology() {
+    public @Nullable String getFromBridgeTechnology() {
         return fromBridgeTechnology;
     }
 
-    public BridgeMergeEvent setFromBridgeTechnology(String fromBridgeTechnology) {
+    public BridgeMergeEvent setFromBridgeTechnology(@Nullable String fromBridgeTechnology) {
         this.fromBridgeTechnology = fromBridgeTechnology;
         return this;
     }
@@ -189,11 +190,11 @@ public class BridgeMergeEvent extends ManagerEvent {
     /**
      * Creator of the bridge that is merged into the other bridge, {@code <unknown>} when not set.
      */
-    public String getFromBridgeCreator() {
+    public @Nullable String getFromBridgeCreator() {
         return fromBridgeCreator;
     }
 
-    public BridgeMergeEvent setFromBridgeCreator(String fromBridgeCreator) {
+    public BridgeMergeEvent setFromBridgeCreator(@Nullable String fromBridgeCreator) {
         this.fromBridgeCreator = fromBridgeCreator;
         return this;
     }
@@ -201,11 +202,11 @@ public class BridgeMergeEvent extends ManagerEvent {
     /**
      * Name of the bridge that is merged into the other bridge, {@code <unknown>} when not set.
      */
-    public String getFromBridgeName() {
+    public @Nullable String getFromBridgeName() {
         return fromBridgeName;
     }
 
-    public BridgeMergeEvent setFromBridgeName(String fromBridgeName) {
+    public BridgeMergeEvent setFromBridgeName(@Nullable String fromBridgeName) {
         this.fromBridgeName = fromBridgeName;
         return this;
     }
@@ -213,11 +214,11 @@ public class BridgeMergeEvent extends ManagerEvent {
     /**
      * Number of channels in the bridge that is merged into the other bridge.
      */
-    public Integer getFromBridgeNumChannels() {
+    public @Nullable Integer getFromBridgeNumChannels() {
         return fromBridgeNumChannels;
     }
 
-    public BridgeMergeEvent setFromBridgeNumChannels(Integer fromBridgeNumChannels) {
+    public BridgeMergeEvent setFromBridgeNumChannels(@Nullable Integer fromBridgeNumChannels) {
         this.fromBridgeNumChannels = fromBridgeNumChannels;
         return this;
     }
@@ -226,11 +227,11 @@ public class BridgeMergeEvent extends ManagerEvent {
      * Video source mode of the bridge that is merged into the other bridge: {@code none}, {@code talker},
      * {@code single} or {@code sfu}.
      */
-    public String getFromBridgeVideoSourceMode() {
+    public @Nullable String getFromBridgeVideoSourceMode() {
         return fromBridgeVideoSourceMode;
     }
 
-    public BridgeMergeEvent setFromBridgeVideoSourceMode(String fromBridgeVideoSourceMode) {
+    public BridgeMergeEvent setFromBridgeVideoSourceMode(@Nullable String fromBridgeVideoSourceMode) {
         this.fromBridgeVideoSourceMode = fromBridgeVideoSourceMode;
         return this;
     }
@@ -239,11 +240,11 @@ public class BridgeMergeEvent extends ManagerEvent {
      * Unique id of the channel that is the video source of the bridge that is merged into the other bridge, present in
      * a video mode with a source.
      */
-    public String getFromBridgeVideoSource() {
+    public @Nullable String getFromBridgeVideoSource() {
         return fromBridgeVideoSource;
     }
 
-    public BridgeMergeEvent setFromBridgeVideoSource(String fromBridgeVideoSource) {
+    public BridgeMergeEvent setFromBridgeVideoSource(@Nullable String fromBridgeVideoSource) {
         this.fromBridgeVideoSource = fromBridgeVideoSource;
         return this;
     }

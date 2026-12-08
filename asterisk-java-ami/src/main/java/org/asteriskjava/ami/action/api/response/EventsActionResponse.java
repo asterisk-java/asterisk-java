@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.EventMask;
 import org.asteriskjava.ami.action.api.EventsAction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Corresponds to a {@link EventsAction} and contains the current state of events.
@@ -25,13 +26,13 @@ import org.asteriskjava.ami.action.api.EventsAction;
  * @since 4.0.0
  */
 public class EventsActionResponse extends ManagerActionResponse {
-    private EventMask events;
+    private @Nullable EventMask events;
 
-    public EventMask getEvents() {
+    public @Nullable EventMask getEvents() {
         return events;
     }
 
-    public EventsActionResponse setEvents(EventMask events) {
+    public EventsActionResponse setEvents(@Nullable EventMask events) {
         this.events = events;
         return this;
     }

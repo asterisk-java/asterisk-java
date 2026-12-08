@@ -17,6 +17,7 @@ package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when SIPQualifyPeer has finished qualifying the specified peer.
@@ -32,16 +33,16 @@ import org.asteriskjava.core.annotation.Since;
 @Since({"20.0.0"})
 @AsteriskName("SIPQualifyPeerDone")
 public class SipQualifyPeerDoneEvent extends ManagerEvent {
-    private String peer;
+    private @Nullable String peer;
 
     /**
      * The name of the peer.
      */
-    public String getPeer() {
+    public @Nullable String getPeer() {
         return peer;
     }
 
-    public SipQualifyPeerDoneEvent setPeer(String peer) {
+    public SipQualifyPeerDoneEvent setPeer(@Nullable String peer) {
         this.peer = peer;
         return this;
     }

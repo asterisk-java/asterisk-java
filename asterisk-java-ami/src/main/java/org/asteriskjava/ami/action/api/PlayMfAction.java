@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -37,10 +38,10 @@ import static java.time.temporal.ChronoUnit.MILLIS;
  * @since 4.0.0
  */
 public class PlayMfAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private String digit;
+    private @Nullable String channel;
+    private @Nullable String digit;
     @AsteriskDuration(MILLIS)
-    private Duration duration;
+    private @Nullable Duration duration;
 
     @Override
     public String getAction() {
@@ -48,43 +49,43 @@ public class PlayMfAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public PlayMfAction setActionId(String actionId) {
+    public PlayMfAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel name to send digit to.
      */
-    public PlayMfAction setChannel(String channel) {
+    public PlayMfAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getDigit() {
+    public @Nullable String getDigit() {
         return digit;
     }
 
     /**
      * The MF digit to play.
      */
-    public PlayMfAction setDigit(String digit) {
+    public PlayMfAction setDigit(@Nullable String digit) {
         this.digit = digit;
         return this;
     }
 
-    public Duration getDuration() {
+    public @Nullable Duration getDuration() {
         return duration;
     }
 
     /**
      * The duration, in milliseconds, of the digit to be played.
      */
-    public PlayMfAction setDuration(Duration duration) {
+    public PlayMfAction setDuration(@Nullable Duration duration) {
         this.duration = duration;
         return this;
     }

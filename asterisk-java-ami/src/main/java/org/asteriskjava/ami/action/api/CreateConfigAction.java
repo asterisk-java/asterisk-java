@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Creates an empty file in the configuration directory.
@@ -35,7 +36,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class CreateConfigAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String filename;
+    private @Nullable String filename;
 
     @Override
     public String getAction() {
@@ -43,16 +44,16 @@ public class CreateConfigAction extends AbstractManagerAction<DefaultActionRespo
     }
 
     @Override
-    public CreateConfigAction setActionId(String actionId) {
+    public CreateConfigAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getFilename() {
+    public @Nullable String getFilename() {
         return filename;
     }
 
-    public CreateConfigAction setFilename(String filename) {
+    public CreateConfigAction setFilename(@Nullable String filename) {
         this.filename = filename;
         return this;
     }

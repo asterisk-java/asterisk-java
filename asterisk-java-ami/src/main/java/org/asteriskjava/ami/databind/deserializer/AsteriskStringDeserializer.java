@@ -15,6 +15,7 @@
  */
 package org.asteriskjava.ami.databind.deserializer;
 
+import org.jspecify.annotations.Nullable;
 import tools.jackson.core.JsonParser;
 import tools.jackson.core.JsonToken;
 import tools.jackson.databind.DeserializationContext;
@@ -33,7 +34,7 @@ public class AsteriskStringDeserializer extends StdScalarDeserializer<String> {
     }
 
     @Override
-    public String deserialize(JsonParser p, DeserializationContext ctxt) {
+    public @Nullable String deserialize(JsonParser p, DeserializationContext ctxt) {
         if (p.isExpectedStartArrayToken()) {
             String first = null;
             JsonToken token;

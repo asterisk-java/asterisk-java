@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Attended transfer.
@@ -34,10 +35,10 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 1.0.0
  */
 public class AtxferAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
+    private @Nullable String channel;
     @AsteriskName("Exten")
-    private String extension;
-    private String context;
+    private @Nullable String extension;
+    private @Nullable String context;
 
     @Override
     public String getAction() {
@@ -45,43 +46,43 @@ public class AtxferAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public AtxferAction setActionId(String actionId) {
+    public AtxferAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Transferer's channel.
      */
-    public AtxferAction setChannel(String channel) {
+    public AtxferAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
     /**
      * Extension to transfer to.
      */
-    public AtxferAction setExtension(String extension) {
+    public AtxferAction setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * Context to transfer to.
      */
-    public AtxferAction setContext(String context) {
+    public AtxferAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }

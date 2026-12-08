@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Destroy a bridge.
@@ -36,7 +37,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class BridgeDestroyAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskName("BridgeUniqueid")
-    private String bridgeUniqueId;
+    private @Nullable String bridgeUniqueId;
 
     @Override
     public String getAction() {
@@ -44,19 +45,19 @@ public class BridgeDestroyAction extends AbstractManagerAction<DefaultActionResp
     }
 
     @Override
-    public BridgeDestroyAction setActionId(String actionId) {
+    public BridgeDestroyAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getBridgeUniqueId() {
+    public @Nullable String getBridgeUniqueId() {
         return bridgeUniqueId;
     }
 
     /**
      * The unique ID of the bridge to destroy.
      */
-    public BridgeDestroyAction setBridgeUniqueId(String bridgeUniqueId) {
+    public BridgeDestroyAction setBridgeUniqueId(@Nullable String bridgeUniqueId) {
         this.bridgeUniqueId = bridgeUniqueId;
         return this;
     }

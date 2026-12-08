@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.PriShowSpansAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code PRIShowSpans}, sent in response to {@link PriShowSpansAction}.
@@ -27,63 +28,63 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  */
 @AsteriskName("PRIShowSpans")
 public class PriShowSpansEvent extends ManagerEvent {
-    private Integer span;
-    private Integer dChannel;
-    private String order;
-    private Boolean active;
-    private Boolean alarm;
-    private Boolean up;
+    private @Nullable Integer span;
+    private @Nullable Integer dChannel;
+    private @Nullable String order;
+    private @Nullable Boolean active;
+    private @Nullable Boolean alarm;
+    private @Nullable Boolean up;
 
-    public Integer getSpan() {
+    public @Nullable Integer getSpan() {
         return span;
     }
 
-    public PriShowSpansEvent setSpan(Integer span) {
+    public PriShowSpansEvent setSpan(@Nullable Integer span) {
         this.span = span;
         return this;
     }
 
-    public Integer getDChannel() {
+    public @Nullable Integer getDChannel() {
         return dChannel;
     }
 
-    public PriShowSpansEvent setDChannel(Integer dChannel) {
+    public PriShowSpansEvent setDChannel(@Nullable Integer dChannel) {
         this.dChannel = dChannel;
         return this;
     }
 
-    public String getOrder() {
+    public @Nullable String getOrder() {
         return order;
     }
 
-    public PriShowSpansEvent setOrder(String order) {
+    public PriShowSpansEvent setOrder(@Nullable String order) {
         this.order = order;
         return this;
     }
 
-    public Boolean getActive() {
+    public @Nullable Boolean getActive() {
         return active;
     }
 
-    public PriShowSpansEvent setActive(Boolean active) {
+    public PriShowSpansEvent setActive(@Nullable Boolean active) {
         this.active = active;
         return this;
     }
 
-    public Boolean getAlarm() {
+    public @Nullable Boolean getAlarm() {
         return alarm;
     }
 
-    public PriShowSpansEvent setAlarm(Boolean alarm) {
+    public PriShowSpansEvent setAlarm(@Nullable Boolean alarm) {
         this.alarm = alarm;
         return this;
     }
 
-    public Boolean getUp() {
+    public @Nullable Boolean getUp() {
         return up;
     }
 
-    public PriShowSpansEvent setUp(Boolean up) {
+    public PriShowSpansEvent setUp(@Nullable Boolean up) {
         this.up = up;
         return this;
     }

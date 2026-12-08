@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.StatusAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.AbstractChannelEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -33,43 +34,43 @@ import java.util.Map;
  * @since 4.0.0
  */
 public class StatusEvent extends AbstractChannelEvent {
-    private String type;
+    private @Nullable String type;
     @AsteriskName("DNID")
-    private String dnid;
-    private String effectiveConnectedLineNum;
-    private String effectiveConnectedLineName;
-    private Instant timeToHangup;
+    private @Nullable String dnid;
+    private @Nullable String effectiveConnectedLineNum;
+    private @Nullable String effectiveConnectedLineName;
+    private @Nullable Instant timeToHangup;
     @AsteriskName("BridgeID")
-    private String bridgeId;
-    private String application;
-    private String data;
+    private @Nullable String bridgeId;
+    private @Nullable String application;
+    private @Nullable String data;
     @AsteriskName("Nativeformats")
-    private String nativeFormats;
+    private @Nullable String nativeFormats;
     @AsteriskName("Readformat")
-    private String readFormat;
+    private @Nullable String readFormat;
     @AsteriskName("Readtrans")
-    private String readTranslation;
+    private @Nullable String readTranslation;
     @AsteriskName("Writeformat")
-    private String writeFormat;
+    private @Nullable String writeFormat;
     @AsteriskName("Writetrans")
-    private String writeTranslation;
+    private @Nullable String writeTranslation;
     @AsteriskName("Callgroup")
-    private String callGroup;
+    private @Nullable String callGroup;
     @AsteriskName("Pickupgroup")
-    private String pickupGroup;
+    private @Nullable String pickupGroup;
     @AsteriskDuration
-    private Duration seconds;
+    private @Nullable Duration seconds;
     @AsteriskName("Variable")
-    private Map<String, String> variables;
+    private @Nullable Map<String, String> variables;
 
     /**
      * Type of channel.
      */
-    public String getType() {
+    public @Nullable String getType() {
         return type;
     }
 
-    public StatusEvent setType(String type) {
+    public StatusEvent setType(@Nullable String type) {
         this.type = type;
         return this;
     }
@@ -77,29 +78,29 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Dialed number identifier.
      */
-    public String getDnid() {
+    public @Nullable String getDnid() {
         return dnid;
     }
 
-    public StatusEvent setDnid(String dnid) {
+    public StatusEvent setDnid(@Nullable String dnid) {
         this.dnid = dnid;
         return this;
     }
 
-    public String getEffectiveConnectedLineNum() {
+    public @Nullable String getEffectiveConnectedLineNum() {
         return effectiveConnectedLineNum;
     }
 
-    public StatusEvent setEffectiveConnectedLineNum(String effectiveConnectedLineNum) {
+    public StatusEvent setEffectiveConnectedLineNum(@Nullable String effectiveConnectedLineNum) {
         this.effectiveConnectedLineNum = effectiveConnectedLineNum;
         return this;
     }
 
-    public String getEffectiveConnectedLineName() {
+    public @Nullable String getEffectiveConnectedLineName() {
         return effectiveConnectedLineName;
     }
 
-    public StatusEvent setEffectiveConnectedLineName(String effectiveConnectedLineName) {
+    public StatusEvent setEffectiveConnectedLineName(@Nullable String effectiveConnectedLineName) {
         this.effectiveConnectedLineName = effectiveConnectedLineName;
         return this;
     }
@@ -107,11 +108,11 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Absolute lifetime of the channel.
      */
-    public Instant getTimeToHangup() {
+    public @Nullable Instant getTimeToHangup() {
         return timeToHangup;
     }
 
-    public StatusEvent setTimeToHangup(Instant timeToHangup) {
+    public StatusEvent setTimeToHangup(@Nullable Instant timeToHangup) {
         this.timeToHangup = timeToHangup;
         return this;
     }
@@ -119,11 +120,11 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Identifier of the bridge the channel is in, may be empty if not in one.
      */
-    public String getBridgeId() {
+    public @Nullable String getBridgeId() {
         return bridgeId;
     }
 
-    public StatusEvent setBridgeId(String bridgeId) {
+    public StatusEvent setBridgeId(@Nullable String bridgeId) {
         this.bridgeId = bridgeId;
         return this;
     }
@@ -131,11 +132,11 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Application currently executing on the channel.
      */
-    public String getApplication() {
+    public @Nullable String getApplication() {
         return application;
     }
 
-    public StatusEvent setApplication(String application) {
+    public StatusEvent setApplication(@Nullable String application) {
         this.application = application;
         return this;
     }
@@ -143,11 +144,11 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Data given to the currently executing channel.
      */
-    public String getData() {
+    public @Nullable String getData() {
         return data;
     }
 
-    public StatusEvent setData(String data) {
+    public StatusEvent setData(@Nullable String data) {
         this.data = data;
         return this;
     }
@@ -155,11 +156,11 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Media formats the connected party is willing to send or receive.
      */
-    public String getNativeFormats() {
+    public @Nullable String getNativeFormats() {
         return nativeFormats;
     }
 
-    public StatusEvent setNativeFormats(String nativeFormats) {
+    public StatusEvent setNativeFormats(@Nullable String nativeFormats) {
         this.nativeFormats = nativeFormats;
         return this;
     }
@@ -167,11 +168,11 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Media formats that frames from the channel are received in.
      */
-    public String getReadFormat() {
+    public @Nullable String getReadFormat() {
         return readFormat;
     }
 
-    public StatusEvent setReadFormat(String readFormat) {
+    public StatusEvent setReadFormat(@Nullable String readFormat) {
         this.readFormat = readFormat;
         return this;
     }
@@ -179,11 +180,11 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Translation path for media received in native formats.
      */
-    public String getReadTranslation() {
+    public @Nullable String getReadTranslation() {
         return readTranslation;
     }
 
-    public StatusEvent setReadTranslation(String readTranslation) {
+    public StatusEvent setReadTranslation(@Nullable String readTranslation) {
         this.readTranslation = readTranslation;
         return this;
     }
@@ -191,11 +192,11 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Media formats that frames to the channel are accepted in.
      */
-    public String getWriteFormat() {
+    public @Nullable String getWriteFormat() {
         return writeFormat;
     }
 
-    public StatusEvent setWriteFormat(String writeFormat) {
+    public StatusEvent setWriteFormat(@Nullable String writeFormat) {
         this.writeFormat = writeFormat;
         return this;
     }
@@ -203,11 +204,11 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Translation path for media sent to the connected party.
      */
-    public String getWriteTranslation() {
+    public @Nullable String getWriteTranslation() {
         return writeTranslation;
     }
 
-    public StatusEvent setWriteTranslation(String writeTranslation) {
+    public StatusEvent setWriteTranslation(@Nullable String writeTranslation) {
         this.writeTranslation = writeTranslation;
         return this;
     }
@@ -215,11 +216,11 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Configured call group on the channel.
      */
-    public String getCallGroup() {
+    public @Nullable String getCallGroup() {
         return callGroup;
     }
 
-    public StatusEvent setCallGroup(String callGroup) {
+    public StatusEvent setCallGroup(@Nullable String callGroup) {
         this.callGroup = callGroup;
         return this;
     }
@@ -227,11 +228,11 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Configured pickup group on the channel.
      */
-    public String getPickupGroup() {
+    public @Nullable String getPickupGroup() {
         return pickupGroup;
     }
 
-    public StatusEvent setPickupGroup(String pickupGroup) {
+    public StatusEvent setPickupGroup(@Nullable String pickupGroup) {
         this.pickupGroup = pickupGroup;
         return this;
     }
@@ -239,20 +240,20 @@ public class StatusEvent extends AbstractChannelEvent {
     /**
      * Number of seconds the channel has been active.
      */
-    public Duration getSeconds() {
+    public @Nullable Duration getSeconds() {
         return seconds;
     }
 
-    public StatusEvent setSeconds(Duration seconds) {
+    public StatusEvent setSeconds(@Nullable Duration seconds) {
         this.seconds = seconds;
         return this;
     }
 
-    public Map<String, String> getVariables() {
+    public @Nullable Map<String, String> getVariables() {
         return variables;
     }
 
-    public StatusEvent setVariables(Map<String, String> variables) {
+    public StatusEvent setVariables(@Nullable Map<String, String> variables) {
         this.variables = variables;
         return this;
     }

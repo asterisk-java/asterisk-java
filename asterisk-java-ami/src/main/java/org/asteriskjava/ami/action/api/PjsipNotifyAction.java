@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -40,15 +41,15 @@ import java.util.Map;
  * @since 1.0.0
  */
 public class PjsipNotifyAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String endpoint;
+    private @Nullable String endpoint;
     @AsteriskName("URI")
-    private String uri;
+    private @Nullable String uri;
     @AsteriskName("channel")
-    private String channel;
+    private @Nullable String channel;
     @Since({"20.1.0", "22.0.0", "23.0.0", "24.0.0"})
-    private String option;
+    private @Nullable String option;
     @AsteriskName("Variable")
-    private Map<String, String> variables;
+    private @Nullable Map<String, String> variables;
 
     @Override
     public String getAction() {
@@ -56,67 +57,67 @@ public class PjsipNotifyAction extends AbstractManagerAction<DefaultActionRespon
     }
 
     @Override
-    public PjsipNotifyAction setActionId(String actionId) {
+    public PjsipNotifyAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getEndpoint() {
+    public @Nullable String getEndpoint() {
         return endpoint;
     }
 
     /**
      * The endpoint to which to send the NOTIFY.
      */
-    public PjsipNotifyAction setEndpoint(String endpoint) {
+    public PjsipNotifyAction setEndpoint(@Nullable String endpoint) {
         this.endpoint = endpoint;
         return this;
     }
 
-    public String getUri() {
+    public @Nullable String getUri() {
         return uri;
     }
 
     /**
      * Abritrary URI to which to send the NOTIFY.
      */
-    public PjsipNotifyAction setUri(String uri) {
+    public PjsipNotifyAction setUri(@Nullable String uri) {
         this.uri = uri;
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel name to send the NOTIFY.
      */
-    public PjsipNotifyAction setChannel(String channel) {
+    public PjsipNotifyAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getOption() {
+    public @Nullable String getOption() {
         return option;
     }
 
     /**
      * The config section name from pjsip_notify.conf to use.
      */
-    public PjsipNotifyAction setOption(String option) {
+    public PjsipNotifyAction setOption(@Nullable String option) {
         this.option = option;
         return this;
     }
 
-    public Map<String, String> getVariables() {
+    public @Nullable Map<String, String> getVariables() {
         return variables;
     }
 
     /**
      * Appends variables as headers/content to the NOTIFY.
      */
-    public PjsipNotifyAction setVariables(Map<String, String> variables) {
+    public PjsipNotifyAction setVariables(@Nullable Map<String, String> variables) {
         this.variables = variables;
         return this;
     }

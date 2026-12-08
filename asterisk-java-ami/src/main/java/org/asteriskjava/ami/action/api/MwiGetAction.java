@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.MwiGetCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.MwiGetEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Get selected mailboxes with message counts.
@@ -39,7 +40,7 @@ import org.asteriskjava.ami.action.api.response.event.MwiGetEvent;
         @GeneratedEvents.Event(value = MwiGetCompleteEvent.class, complete = true)
 })
 public class MwiGetAction extends AbstractManagerAction<EventListActionResponse> {
-    private String mailbox;
+    private @Nullable String mailbox;
 
     @Override
     public String getAction() {
@@ -47,19 +48,19 @@ public class MwiGetAction extends AbstractManagerAction<EventListActionResponse>
     }
 
     @Override
-    public MwiGetAction setActionId(String actionId) {
+    public MwiGetAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
     /**
      * Mailbox ID in the form of /regex/ for all mailboxes matching the regular expression.
      */
-    public MwiGetAction setMailbox(String mailbox) {
+    public MwiGetAction setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }

@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Monitor a channel.
@@ -34,10 +35,10 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.0.0"})
 public class MonitorAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private String file;
-    private String format;
-    private Boolean mix;
+    private @Nullable String channel;
+    private @Nullable String file;
+    private @Nullable String format;
+    private @Nullable Boolean mix;
 
     @Override
     public String getAction() {
@@ -45,55 +46,55 @@ public class MonitorAction extends AbstractManagerAction<DefaultActionResponse> 
     }
 
     @Override
-    public MonitorAction setActionId(String actionId) {
+    public MonitorAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Used to specify the channel to record.
      */
-    public MonitorAction setChannel(String channel) {
+    public MonitorAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getFile() {
+    public @Nullable String getFile() {
         return file;
     }
 
     /**
      * Is the name of the file created in the monitor spool directory.
      */
-    public MonitorAction setFile(String file) {
+    public MonitorAction setFile(@Nullable String file) {
         this.file = file;
         return this;
     }
 
-    public String getFormat() {
+    public @Nullable String getFormat() {
         return format;
     }
 
     /**
      * Is the audio recording format.
      */
-    public MonitorAction setFormat(String format) {
+    public MonitorAction setFormat(@Nullable String format) {
         this.format = format;
         return this;
     }
 
-    public Boolean getMix() {
+    public @Nullable Boolean getMix() {
         return mix;
     }
 
     /**
      * Boolean parameter as to whether to mix the input and output channels together after the recording is finished.
      */
-    public MonitorAction setMix(Boolean mix) {
+    public MonitorAction setMix(@Nullable Boolean mix) {
         this.mix = mix;
         return this;
     }

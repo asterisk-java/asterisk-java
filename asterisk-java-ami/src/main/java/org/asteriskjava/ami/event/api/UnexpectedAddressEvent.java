@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when a request has a different source address then what is expected for a session already in progress with a
  * service.
@@ -32,16 +34,16 @@ package org.asteriskjava.ami.event.api;
  * @since 1.0.0
  */
 public class UnexpectedAddressEvent extends AbstractSecurityEvent {
-    private String expectedAddress;
+    private @Nullable String expectedAddress;
 
     /**
      * The address that the request was expected to use.
      */
-    public String getExpectedAddress() {
+    public @Nullable String getExpectedAddress() {
         return expectedAddress;
     }
 
-    public UnexpectedAddressEvent setExpectedAddress(String expectedAddress) {
+    public UnexpectedAddressEvent setExpectedAddress(@Nullable String expectedAddress) {
         this.expectedAddress = expectedAddress;
         return this;
     }

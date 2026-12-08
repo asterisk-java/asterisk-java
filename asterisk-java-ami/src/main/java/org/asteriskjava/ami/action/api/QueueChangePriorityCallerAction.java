@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Change priority of a caller on queue.
@@ -34,11 +35,11 @@ import org.asteriskjava.core.annotation.Since;
  * @since 1.0.0
  */
 public class QueueChangePriorityCallerAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String queue;
-    private String caller;
-    private Integer priority;
+    private @Nullable String queue;
+    private @Nullable String caller;
+    private @Nullable Integer priority;
     @Since({"20.5.0", "22.0.0", "23.0.0", "24.0.0"})
-    private Boolean immediate;
+    private @Nullable Boolean immediate;
 
     @Override
     public String getAction() {
@@ -46,48 +47,48 @@ public class QueueChangePriorityCallerAction extends AbstractManagerAction<Defau
     }
 
     @Override
-    public QueueChangePriorityCallerAction setActionId(String actionId) {
+    public QueueChangePriorityCallerAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
     /**
      * The name of the queue to take action on.
      */
-    public QueueChangePriorityCallerAction setQueue(String queue) {
+    public QueueChangePriorityCallerAction setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
 
-    public String getCaller() {
+    public @Nullable String getCaller() {
         return caller;
     }
 
     /**
      * The caller (channel) to change priority on queue.
      */
-    public QueueChangePriorityCallerAction setCaller(String caller) {
+    public QueueChangePriorityCallerAction setCaller(@Nullable String caller) {
         this.caller = caller;
         return this;
     }
 
-    public Integer getPriority() {
+    public @Nullable Integer getPriority() {
         return priority;
     }
 
     /**
      * Priority value for change for caller on queue.
      */
-    public QueueChangePriorityCallerAction setPriority(Integer priority) {
+    public QueueChangePriorityCallerAction setPriority(@Nullable Integer priority) {
         this.priority = priority;
         return this;
     }
 
-    public Boolean getImmediate() {
+    public @Nullable Boolean getImmediate() {
         return immediate;
     }
 
@@ -95,7 +96,7 @@ public class QueueChangePriorityCallerAction extends AbstractManagerAction<Defau
      * When set to yes will cause the priority change to be reflected immediately, causing the channel to change
      * position within the queue.
      */
-    public QueueChangePriorityCallerAction setImmediate(Boolean immediate) {
+    public QueueChangePriorityCallerAction setImmediate(@Nullable Boolean immediate) {
         this.immediate = immediate;
         return this;
     }

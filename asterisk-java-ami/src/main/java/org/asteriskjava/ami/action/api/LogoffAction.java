@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The action causes the server to close the connection.
@@ -39,7 +40,7 @@ public class LogoffAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public LogoffAction setActionId(String actionId) {
+    public LogoffAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

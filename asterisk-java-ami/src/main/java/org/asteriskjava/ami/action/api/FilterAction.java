@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Dynamically add filters for the current manager session.
@@ -39,10 +40,10 @@ import org.asteriskjava.core.annotation.Since;
  * @since 1.0.0
  */
 public class FilterAction extends AbstractManagerAction<DefaultActionResponse> {
-    private Operation operation;
+    private @Nullable Operation operation;
     @Since({"20.11.0", "22.1.0", "23.0.0", "24.0.0"})
-    private String matchCriteria;
-    private String filter;
+    private @Nullable String matchCriteria;
+    private @Nullable String filter;
 
     public enum Operation {
         @AsteriskName("Add")
@@ -55,40 +56,40 @@ public class FilterAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public FilterAction setActionId(String actionId) {
+    public FilterAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public Operation getOperation() {
+    public @Nullable Operation getOperation() {
         return operation;
     }
 
-    public FilterAction setOperation(Operation operation) {
+    public FilterAction setOperation(@Nullable Operation operation) {
         this.operation = operation;
         return this;
     }
 
-    public String getMatchCriteria() {
+    public @Nullable String getMatchCriteria() {
         return matchCriteria;
     }
 
     /**
      * Advanced match criteria.
      */
-    public FilterAction setMatchCriteria(String matchCriteria) {
+    public FilterAction setMatchCriteria(@Nullable String matchCriteria) {
         this.matchCriteria = matchCriteria;
         return this;
     }
 
-    public String getFilter() {
+    public @Nullable String getFilter() {
         return filter;
     }
 
     /**
      * The match expression to be applied to the event.
      */
-    public FilterAction setFilter(String filter) {
+    public FilterAction setFilter(@Nullable String filter) {
         this.filter = filter;
         return this;
     }

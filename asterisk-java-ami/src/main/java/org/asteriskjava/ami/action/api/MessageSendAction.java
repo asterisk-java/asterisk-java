@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -37,13 +38,13 @@ import java.util.Map;
  * @since 1.0.0
  */
 public class MessageSendAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String destination;
-    private String to;
-    private String from;
-    private String body;
-    private String base64Body;
+    private @Nullable String destination;
+    private @Nullable String to;
+    private @Nullable String from;
+    private @Nullable String body;
+    private @Nullable String base64Body;
     @AsteriskName("Variable")
-    private Map<String, String> variables;
+    private @Nullable Map<String, String> variables;
 
     @Override
     public String getAction() {
@@ -51,79 +52,79 @@ public class MessageSendAction extends AbstractManagerAction<DefaultActionRespon
     }
 
     @Override
-    public MessageSendAction setActionId(String actionId) {
+    public MessageSendAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getDestination() {
+    public @Nullable String getDestination() {
         return destination;
     }
 
     /**
      * A To URI for the message.
      */
-    public MessageSendAction setDestination(String destination) {
+    public MessageSendAction setDestination(@Nullable String destination) {
         this.destination = destination;
         return this;
     }
 
-    public String getTo() {
+    public @Nullable String getTo() {
         return to;
     }
 
     /**
      * A To URI for the message if needed for the message technology being used to send this message.
      */
-    public MessageSendAction setTo(String to) {
+    public MessageSendAction setTo(@Nullable String to) {
         this.to = to;
         return this;
     }
 
-    public String getFrom() {
+    public @Nullable String getFrom() {
         return from;
     }
 
     /**
      * A From URI for the message if needed for the message technology being used to send this message.
      */
-    public MessageSendAction setFrom(String from) {
+    public MessageSendAction setFrom(@Nullable String from) {
         this.from = from;
         return this;
     }
 
-    public String getBody() {
+    public @Nullable String getBody() {
         return body;
     }
 
     /**
      * The message body text.
      */
-    public MessageSendAction setBody(String body) {
+    public MessageSendAction setBody(@Nullable String body) {
         this.body = body;
         return this;
     }
 
-    public String getBase64Body() {
+    public @Nullable String getBase64Body() {
         return base64Body;
     }
 
     /**
      * Text bodies requiring the use of newlines have to be base64 encoded in this field.
      */
-    public MessageSendAction setBase64Body(String base64Body) {
+    public MessageSendAction setBase64Body(@Nullable String base64Body) {
         this.base64Body = base64Body;
         return this;
     }
 
-    public Map<String, String> getVariables() {
+    public @Nullable Map<String, String> getVariables() {
         return variables;
     }
 
     /**
      * Message variable to set, multiple Variable: headers are allowed.
      */
-    public MessageSendAction setVariables(Map<String, String> variables) {
+    public MessageSendAction setVariables(@Nullable Map<String, String> variables) {
         this.variables = variables;
         return this;
     }

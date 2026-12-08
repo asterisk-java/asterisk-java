@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.DeviceStateListCompleteEvent;
 import org.asteriskjava.ami.event.api.DeviceStateChangeEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List the current known device states.
@@ -48,7 +49,7 @@ public class DeviceStateListAction extends AbstractManagerAction<EventListAction
     }
 
     @Override
-    public DeviceStateListAction setActionId(String actionId) {
+    public DeviceStateListAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

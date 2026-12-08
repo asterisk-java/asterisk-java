@@ -18,6 +18,7 @@ package org.asteriskjava.ami.event.api;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskLocalDateTime;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -43,32 +44,32 @@ import java.time.Instant;
  * @since 1.0.0
  */
 public class CdrEvent extends ManagerEvent {
-    private String accountCode;
-    private String source;
-    private String destination;
-    private String destinationContext;
+    private @Nullable String accountCode;
+    private @Nullable String source;
+    private @Nullable String destination;
+    private @Nullable String destinationContext;
     @AsteriskName("CallerID")
-    private String callerId;
-    private String channel;
-    private String destinationChannel;
-    private String lastApplication;
-    private String lastData;
+    private @Nullable String callerId;
+    private @Nullable String channel;
+    private @Nullable String destinationChannel;
+    private @Nullable String lastApplication;
+    private @Nullable String lastData;
     @AsteriskLocalDateTime
-    private Instant startTime;
+    private @Nullable Instant startTime;
     @AsteriskLocalDateTime
-    private Instant answerTime;
+    private @Nullable Instant answerTime;
     @AsteriskLocalDateTime
-    private Instant endTime;
+    private @Nullable Instant endTime;
     @AsteriskDuration
-    private Duration duration;
+    private @Nullable Duration duration;
     @AsteriskDuration
-    private Duration billableSeconds;
-    private Disposition disposition;
+    private @Nullable Duration billableSeconds;
+    private @Nullable Disposition disposition;
     @AsteriskName("AMAFlags")
-    private AmaFlags amaFlags;
+    private @Nullable AmaFlags amaFlags;
     @AsteriskName("UniqueID")
-    private String uniqueId;
-    private String userField;
+    private @Nullable String uniqueId;
+    private @Nullable String userField;
 
     public enum Disposition {
         @AsteriskName("NO ANSWER")
@@ -83,11 +84,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The account code of the Party A channel.
      */
-    public String getAccountCode() {
+    public @Nullable String getAccountCode() {
         return accountCode;
     }
 
-    public CdrEvent setAccountCode(String accountCode) {
+    public CdrEvent setAccountCode(@Nullable String accountCode) {
         this.accountCode = accountCode;
         return this;
     }
@@ -95,11 +96,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The Caller ID number associated with the Party A in the CDR.
      */
-    public String getSource() {
+    public @Nullable String getSource() {
         return source;
     }
 
-    public CdrEvent setSource(String source) {
+    public CdrEvent setSource(@Nullable String source) {
         this.source = source;
         return this;
     }
@@ -107,11 +108,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The dialplan extension the Party A was executing.
      */
-    public String getDestination() {
+    public @Nullable String getDestination() {
         return destination;
     }
 
-    public CdrEvent setDestination(String destination) {
+    public CdrEvent setDestination(@Nullable String destination) {
         this.destination = destination;
         return this;
     }
@@ -119,11 +120,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The dialplan context the Party A was executing.
      */
-    public String getDestinationContext() {
+    public @Nullable String getDestinationContext() {
         return destinationContext;
     }
 
-    public CdrEvent setDestinationContext(String destinationContext) {
+    public CdrEvent setDestinationContext(@Nullable String destinationContext) {
         this.destinationContext = destinationContext;
         return this;
     }
@@ -131,11 +132,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The Caller ID name associated with the Party A in the CDR.
      */
-    public String getCallerId() {
+    public @Nullable String getCallerId() {
         return callerId;
     }
 
-    public CdrEvent setCallerId(String callerId) {
+    public CdrEvent setCallerId(@Nullable String callerId) {
         this.callerId = callerId;
         return this;
     }
@@ -143,11 +144,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The channel name of the Party A.
      */
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
-    public CdrEvent setChannel(String channel) {
+    public CdrEvent setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
@@ -155,11 +156,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The channel name of the Party B.
      */
-    public String getDestinationChannel() {
+    public @Nullable String getDestinationChannel() {
         return destinationChannel;
     }
 
-    public CdrEvent setDestinationChannel(String destinationChannel) {
+    public CdrEvent setDestinationChannel(@Nullable String destinationChannel) {
         this.destinationChannel = destinationChannel;
         return this;
     }
@@ -167,11 +168,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The last dialplan application the Party A executed.
      */
-    public String getLastApplication() {
+    public @Nullable String getLastApplication() {
         return lastApplication;
     }
 
-    public CdrEvent setLastApplication(String lastApplication) {
+    public CdrEvent setLastApplication(@Nullable String lastApplication) {
         this.lastApplication = lastApplication;
         return this;
     }
@@ -179,11 +180,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The parameters passed to the last dialplan application the Party A executed.
      */
-    public String getLastData() {
+    public @Nullable String getLastData() {
         return lastData;
     }
 
-    public CdrEvent setLastData(String lastData) {
+    public CdrEvent setLastData(@Nullable String lastData) {
         this.lastData = lastData;
         return this;
     }
@@ -191,11 +192,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The time the CDR was created.
      */
-    public Instant getStartTime() {
+    public @Nullable Instant getStartTime() {
         return startTime;
     }
 
-    public CdrEvent setStartTime(Instant startTime) {
+    public CdrEvent setStartTime(@Nullable Instant startTime) {
         this.startTime = startTime;
         return this;
     }
@@ -203,11 +204,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The earliest of either the time when Party A answered, or the start time of this CDR.
      */
-    public Instant getAnswerTime() {
+    public @Nullable Instant getAnswerTime() {
         return answerTime;
     }
 
-    public CdrEvent setAnswerTime(Instant answerTime) {
+    public CdrEvent setAnswerTime(@Nullable Instant answerTime) {
         this.answerTime = answerTime;
         return this;
     }
@@ -215,11 +216,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The time when the CDR was finished.
      */
-    public Instant getEndTime() {
+    public @Nullable Instant getEndTime() {
         return endTime;
     }
 
-    public CdrEvent setEndTime(Instant endTime) {
+    public CdrEvent setEndTime(@Nullable Instant endTime) {
         this.endTime = endTime;
         return this;
     }
@@ -227,11 +228,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The time, in seconds, of EndTime - StartTime.
      */
-    public Duration getDuration() {
+    public @Nullable Duration getDuration() {
         return duration;
     }
 
-    public CdrEvent setDuration(Duration duration) {
+    public CdrEvent setDuration(@Nullable Duration duration) {
         this.duration = duration;
         return this;
     }
@@ -239,11 +240,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The time, in seconds, of AnswerTime - StartTime.
      */
-    public Duration getBillableSeconds() {
+    public @Nullable Duration getBillableSeconds() {
         return billableSeconds;
     }
 
-    public CdrEvent setBillableSeconds(Duration billableSeconds) {
+    public CdrEvent setBillableSeconds(@Nullable Duration billableSeconds) {
         this.billableSeconds = billableSeconds;
         return this;
     }
@@ -251,11 +252,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * The final known disposition of the CDR.
      */
-    public Disposition getDisposition() {
+    public @Nullable Disposition getDisposition() {
         return disposition;
     }
 
-    public CdrEvent setDisposition(Disposition disposition) {
+    public CdrEvent setDisposition(@Nullable Disposition disposition) {
         this.disposition = disposition;
         return this;
     }
@@ -263,11 +264,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * A flag that informs a billing system how to treat the CDR.
      */
-    public AmaFlags getAmaFlags() {
+    public @Nullable AmaFlags getAmaFlags() {
         return amaFlags;
     }
 
-    public CdrEvent setAmaFlags(AmaFlags amaFlags) {
+    public CdrEvent setAmaFlags(@Nullable AmaFlags amaFlags) {
         this.amaFlags = amaFlags;
         return this;
     }
@@ -275,11 +276,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * A unique identifier for the Party A channel.
      */
-    public String getUniqueId() {
+    public @Nullable String getUniqueId() {
         return uniqueId;
     }
 
-    public CdrEvent setUniqueId(String uniqueId) {
+    public CdrEvent setUniqueId(@Nullable String uniqueId) {
         this.uniqueId = uniqueId;
         return this;
     }
@@ -287,11 +288,11 @@ public class CdrEvent extends ManagerEvent {
     /**
      * A user defined field set on the channels.
      */
-    public String getUserField() {
+    public @Nullable String getUserField() {
         return userField;
     }
 
-    public CdrEvent setUserField(String userField) {
+    public CdrEvent setUserField(@Nullable String userField) {
         this.userField = userField;
         return this;
     }

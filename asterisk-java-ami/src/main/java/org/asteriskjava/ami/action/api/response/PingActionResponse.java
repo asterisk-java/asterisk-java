@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.PingAction;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 
@@ -28,23 +29,23 @@ import java.time.Instant;
  * @since 1.0.0
  */
 public class PingActionResponse extends ManagerActionResponse {
-    private String ping;
-    private Instant timestamp;
+    private @Nullable String ping;
+    private @Nullable Instant timestamp;
 
-    public String getPing() {
+    public @Nullable String getPing() {
         return ping;
     }
 
-    public PingActionResponse setPing(String ping) {
+    public PingActionResponse setPing(@Nullable String ping) {
         this.ping = ping;
         return this;
     }
 
-    public Instant getTimestamp() {
+    public @Nullable Instant getTimestamp() {
         return timestamp;
     }
 
-    public PingActionResponse setTimestamp(Instant timestamp) {
+    public PingActionResponse setTimestamp(@Nullable Instant timestamp) {
         this.timestamp = timestamp;
         return this;
     }

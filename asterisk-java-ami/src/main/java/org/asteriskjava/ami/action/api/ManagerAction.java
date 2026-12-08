@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskFieldOrder;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Interface that all actions that can be sent to the Asterisk server must implement.
@@ -36,7 +37,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskFieldOrder;
 public interface ManagerAction<R extends ManagerActionResponse> {
     String getAction();
 
-    String getActionId();
+    @Nullable String getActionId();
 
     /**
      * Sets the Asterisk argument: {@code ActionID}.
@@ -49,5 +50,5 @@ public interface ManagerAction<R extends ManagerActionResponse> {
      * Do not reuse the {@code ActionID} of an action the client stopped waiting for, because it timed out or was
      * cancelled: Asterisk may still answer it, and that late answer would be taken as the answer of the new action.
      */
-    ManagerAction<R> setActionId(String actionId);
+    ManagerAction<R> setActionId(@Nullable String actionId);
 }

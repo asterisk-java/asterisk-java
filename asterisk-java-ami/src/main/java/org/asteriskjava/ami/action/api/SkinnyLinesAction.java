@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.LineEntryEvent;
 import org.asteriskjava.ami.action.api.response.event.LineListCompleteEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List SKINNY lines (text format).
@@ -47,7 +48,7 @@ public class SkinnyLinesAction extends AbstractManagerAction<EventListActionResp
     }
 
     @Override
-    public SkinnyLinesAction setActionId(String actionId) {
+    public SkinnyLinesAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

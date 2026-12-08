@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Kick a channel from a bridge.
@@ -36,8 +37,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class BridgeKickAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskName("BridgeUniqueid")
-    private String bridgeUniqueId;
-    private String channel;
+    private @Nullable String bridgeUniqueId;
+    private @Nullable String channel;
 
     @Override
     public String getAction() {
@@ -45,31 +46,31 @@ public class BridgeKickAction extends AbstractManagerAction<DefaultActionRespons
     }
 
     @Override
-    public BridgeKickAction setActionId(String actionId) {
+    public BridgeKickAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getBridgeUniqueId() {
+    public @Nullable String getBridgeUniqueId() {
         return bridgeUniqueId;
     }
 
     /**
      * The unique ID of the bridge containing the channel to destroy.
      */
-    public BridgeKickAction setBridgeUniqueId(String bridgeUniqueId) {
+    public BridgeKickAction setBridgeUniqueId(@Nullable String bridgeUniqueId) {
         this.bridgeUniqueId = bridgeUniqueId;
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * The channel to kick out of a bridge.
      */
-    public BridgeKickAction setChannel(String channel) {
+    public BridgeKickAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }

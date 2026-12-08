@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Generate an Advice of Charge message on a channel.
@@ -34,42 +35,42 @@ import org.asteriskjava.core.annotation.Since;
  * @since 4.0.0
  */
 public class AocMessageAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
-    private String channelPrefix;
+    private @Nullable String channel;
+    private @Nullable String channelPrefix;
     @AsteriskName("MsgType")
-    private MsgType messageType;
-    private ChargeType chargeType;
+    private @Nullable MsgType messageType;
+    private @Nullable ChargeType chargeType;
     @AsteriskName("UnitAmount(0)")
-    private Integer unitAmount;
+    private @Nullable Integer unitAmount;
     @AsteriskName("UnitType(0)")
-    private Integer unitType;
-    private String currencyName;
-    private Integer currencyAmount;
-    private CurrencyMultiplier currencyMultiplier;
-    private TotalType totalType;
+    private @Nullable Integer unitType;
+    private @Nullable String currencyName;
+    private @Nullable Integer currencyAmount;
+    private @Nullable CurrencyMultiplier currencyMultiplier;
+    private @Nullable TotalType totalType;
     @AsteriskName("AOCBillingId")
-    private BillingId aocBillingId;
-    private Integer chargingAssociationId;
-    private String chargingAssociationNumber;
-    private Integer chargingAssociationPlan;
+    private @Nullable BillingId aocBillingId;
+    private @Nullable Integer chargingAssociationId;
+    private @Nullable String chargingAssociationNumber;
+    private @Nullable Integer chargingAssociationPlan;
     @Since({"20.1.0", "22.0.0", "23.0.0", "24.0.0"})
-    private ChargedItem chargedItem;
+    private @Nullable ChargedItem chargedItem;
     @Since({"20.1.0", "22.0.0", "23.0.0", "24.0.0"})
-    private RateType rateType;
+    private @Nullable RateType rateType;
     @Since({"20.1.0", "22.0.0", "23.0.0", "24.0.0"})
-    private Integer time;
+    private @Nullable Integer time;
     @Since({"20.1.0", "22.0.0", "23.0.0", "24.0.0"})
-    private TimeScale timeScale;
+    private @Nullable TimeScale timeScale;
     @Since({"20.1.0", "22.0.0", "23.0.0", "24.0.0"})
-    private Integer granularity;
+    private @Nullable Integer granularity;
     @Since({"20.1.0", "22.0.0", "23.0.0", "24.0.0"})
-    private TimeScale granularityTimeScale;
+    private @Nullable TimeScale granularityTimeScale;
     @Since({"20.1.0", "22.0.0", "23.0.0", "24.0.0"})
-    private ChargingType chargingType;
+    private @Nullable ChargingType chargingType;
     @Since({"20.1.0", "22.0.0", "23.0.0", "24.0.0"})
-    private VolumeUnit volumeUnit;
+    private @Nullable VolumeUnit volumeUnit;
     @Since({"20.1.0", "22.0.0", "23.0.0", "24.0.0"})
-    private Integer code;
+    private @Nullable Integer code;
 
     public enum MsgType {
         S,
@@ -200,252 +201,252 @@ public class AocMessageAction extends AbstractManagerAction<DefaultActionRespons
     }
 
     @Override
-    public AocMessageAction setActionId(String actionId) {
+    public AocMessageAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Channel name to generate the AOC message on.
      */
-    public AocMessageAction setChannel(String channel) {
+    public AocMessageAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getChannelPrefix() {
+    public @Nullable String getChannelPrefix() {
         return channelPrefix;
     }
 
     /**
      * Partial channel prefix.
      */
-    public AocMessageAction setChannelPrefix(String channelPrefix) {
+    public AocMessageAction setChannelPrefix(@Nullable String channelPrefix) {
         this.channelPrefix = channelPrefix;
         return this;
     }
 
-    public MsgType getMessageType() {
+    public @Nullable MsgType getMessageType() {
         return messageType;
     }
 
     /**
      * Defines what type of AOC message to create, AOC-S, AOC-D or AOC-E.
      */
-    public AocMessageAction setMessageType(MsgType messageType) {
+    public AocMessageAction setMessageType(@Nullable MsgType messageType) {
         this.messageType = messageType;
         return this;
     }
 
-    public ChargeType getChargeType() {
+    public @Nullable ChargeType getChargeType() {
         return chargeType;
     }
 
     /**
      * Defines what kind of charge this message represents for AOC-D and AOC-E.
      */
-    public AocMessageAction setChargeType(ChargeType chargeType) {
+    public AocMessageAction setChargeType(@Nullable ChargeType chargeType) {
         this.chargeType = chargeType;
         return this;
     }
 
-    public Integer getUnitAmount() {
+    public @Nullable Integer getUnitAmount() {
         return unitAmount;
     }
 
     /**
      * This represents the amount of units charged.
      */
-    public AocMessageAction setUnitAmount(Integer unitAmount) {
+    public AocMessageAction setUnitAmount(@Nullable Integer unitAmount) {
         this.unitAmount = unitAmount;
         return this;
     }
 
-    public Integer getUnitType() {
+    public @Nullable Integer getUnitType() {
         return unitType;
     }
 
     /**
      * Defines the type of unit.
      */
-    public AocMessageAction setUnitType(Integer unitType) {
+    public AocMessageAction setUnitType(@Nullable Integer unitType) {
         this.unitType = unitType;
         return this;
     }
 
-    public String getCurrencyName() {
+    public @Nullable String getCurrencyName() {
         return currencyName;
     }
 
     /**
      * Specifies the currency's name.
      */
-    public AocMessageAction setCurrencyName(String currencyName) {
+    public AocMessageAction setCurrencyName(@Nullable String currencyName) {
         this.currencyName = currencyName;
         return this;
     }
 
-    public Integer getCurrencyAmount() {
+    public @Nullable Integer getCurrencyAmount() {
         return currencyAmount;
     }
 
     /**
      * Specifies the charge unit amount as a positive integer.
      */
-    public AocMessageAction setCurrencyAmount(Integer currencyAmount) {
+    public AocMessageAction setCurrencyAmount(@Nullable Integer currencyAmount) {
         this.currencyAmount = currencyAmount;
         return this;
     }
 
-    public CurrencyMultiplier getCurrencyMultiplier() {
+    public @Nullable CurrencyMultiplier getCurrencyMultiplier() {
         return currencyMultiplier;
     }
 
     /**
      * Specifies the currency multiplier.
      */
-    public AocMessageAction setCurrencyMultiplier(CurrencyMultiplier currencyMultiplier) {
+    public AocMessageAction setCurrencyMultiplier(@Nullable CurrencyMultiplier currencyMultiplier) {
         this.currencyMultiplier = currencyMultiplier;
         return this;
     }
 
-    public TotalType getTotalType() {
+    public @Nullable TotalType getTotalType() {
         return totalType;
     }
 
     /**
      * Defines what kind of AOC-D total is represented.
      */
-    public AocMessageAction setTotalType(TotalType totalType) {
+    public AocMessageAction setTotalType(@Nullable TotalType totalType) {
         this.totalType = totalType;
         return this;
     }
 
-    public BillingId getAocBillingId() {
+    public @Nullable BillingId getAocBillingId() {
         return aocBillingId;
     }
 
     /**
      * Represents a billing ID associated with an AOC-D or AOC-E message.
      */
-    public AocMessageAction setAocBillingId(BillingId aocBillingId) {
+    public AocMessageAction setAocBillingId(@Nullable BillingId aocBillingId) {
         this.aocBillingId = aocBillingId;
         return this;
     }
 
-    public Integer getChargingAssociationId() {
+    public @Nullable Integer getChargingAssociationId() {
         return chargingAssociationId;
     }
 
     /**
      * Charging association identifier.
      */
-    public AocMessageAction setChargingAssociationId(Integer chargingAssociationId) {
+    public AocMessageAction setChargingAssociationId(@Nullable Integer chargingAssociationId) {
         this.chargingAssociationId = chargingAssociationId;
         return this;
     }
 
-    public String getChargingAssociationNumber() {
+    public @Nullable String getChargingAssociationNumber() {
         return chargingAssociationNumber;
     }
 
     /**
      * Represents the charging association party number.
      */
-    public AocMessageAction setChargingAssociationNumber(String chargingAssociationNumber) {
+    public AocMessageAction setChargingAssociationNumber(@Nullable String chargingAssociationNumber) {
         this.chargingAssociationNumber = chargingAssociationNumber;
         return this;
     }
 
-    public Integer getChargingAssociationPlan() {
+    public @Nullable Integer getChargingAssociationPlan() {
         return chargingAssociationPlan;
     }
 
     /**
      * Integer representing the charging plan associated with the ChargingAssociationNumber.
      */
-    public AocMessageAction setChargingAssociationPlan(Integer chargingAssociationPlan) {
+    public AocMessageAction setChargingAssociationPlan(@Nullable Integer chargingAssociationPlan) {
         this.chargingAssociationPlan = chargingAssociationPlan;
         return this;
     }
 
-    public ChargedItem getChargedItem() {
+    public @Nullable ChargedItem getChargedItem() {
         return chargedItem;
     }
 
     /**
      * Defines what part of the call is charged in AOC-S.
      */
-    public AocMessageAction setChargedItem(ChargedItem chargedItem) {
+    public AocMessageAction setChargedItem(@Nullable ChargedItem chargedItem) {
         this.chargedItem = chargedItem;
         return this;
     }
 
-    public RateType getRateType() {
+    public @Nullable RateType getRateType() {
         return rateType;
     }
 
     /**
      * Defines how an AOC-S ChargedItem is charged.
      */
-    public AocMessageAction setRateType(RateType rateType) {
+    public AocMessageAction setRateType(@Nullable RateType rateType) {
         this.rateType = rateType;
         return this;
     }
 
-    public Integer getTime() {
+    public @Nullable Integer getTime() {
         return time;
     }
 
     /**
      * Specifies a positive integer which is the amount of time is paid for by one CurrencyAmount.
      */
-    public AocMessageAction setTime(Integer time) {
+    public AocMessageAction setTime(@Nullable Integer time) {
         this.time = time;
         return this;
     }
 
-    public TimeScale getTimeScale() {
+    public @Nullable TimeScale getTimeScale() {
         return timeScale;
     }
 
     /**
      * Specifies the time multiplier.
      */
-    public AocMessageAction setTimeScale(TimeScale timeScale) {
+    public AocMessageAction setTimeScale(@Nullable TimeScale timeScale) {
         this.timeScale = timeScale;
         return this;
     }
 
-    public Integer getGranularity() {
+    public @Nullable Integer getGranularity() {
         return granularity;
     }
 
     /**
      * Specifies a positive integer which is the size of the charged time increments.
      */
-    public AocMessageAction setGranularity(Integer granularity) {
+    public AocMessageAction setGranularity(@Nullable Integer granularity) {
         this.granularity = granularity;
         return this;
     }
 
-    public TimeScale getGranularityTimeScale() {
+    public @Nullable TimeScale getGranularityTimeScale() {
         return granularityTimeScale;
     }
 
     /**
      * Specifies the granularity time multiplier.
      */
-    public AocMessageAction setGranularityTimeScale(TimeScale granularityTimeScale) {
+    public AocMessageAction setGranularityTimeScale(@Nullable TimeScale granularityTimeScale) {
         this.granularityTimeScale = granularityTimeScale;
         return this;
     }
 
-    public ChargingType getChargingType() {
+    public @Nullable ChargingType getChargingType() {
         return chargingType;
     }
 
@@ -453,31 +454,31 @@ public class AocMessageAction extends AbstractManagerAction<DefaultActionRespons
      * Specifies whether the charge increases continuously with time or in increments of Time or, if provided,
      * Granularity.
      */
-    public AocMessageAction setChargingType(ChargingType chargingType) {
+    public AocMessageAction setChargingType(@Nullable ChargingType chargingType) {
         this.chargingType = chargingType;
         return this;
     }
 
-    public VolumeUnit getVolumeUnit() {
+    public @Nullable VolumeUnit getVolumeUnit() {
         return volumeUnit;
     }
 
     /**
      * Specifies the quantity of which one unit is paid for by one CurrencyAmount.
      */
-    public AocMessageAction setVolumeUnit(VolumeUnit volumeUnit) {
+    public AocMessageAction setVolumeUnit(@Nullable VolumeUnit volumeUnit) {
         this.volumeUnit = volumeUnit;
         return this;
     }
 
-    public Integer getCode() {
+    public @Nullable Integer getCode() {
         return code;
     }
 
     /**
      * Specifies the charging code, which can be set to a value between 1 and 10.
      */
-    public AocMessageAction setCode(Integer code) {
+    public AocMessageAction setCode(@Nullable Integer code) {
         this.code = code;
         return this;
     }

@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.FaxSessionsCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.FaxSessionsEntryEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Lists active FAX sessions.
@@ -49,7 +50,7 @@ public class FaxSessionsAction extends AbstractManagerAction<EventListActionResp
     }
 
     @Override
-    public FaxSessionsAction setActionId(String actionId) {
+    public FaxSessionsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

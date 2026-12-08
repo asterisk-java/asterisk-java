@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Start recording a Confbridge conference.
@@ -37,8 +38,8 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class ConfbridgeStartRecordAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String conference;
-    private String recordFile;
+    private @Nullable String conference;
+    private @Nullable String recordFile;
 
     @Override
     public String getAction() {
@@ -46,25 +47,25 @@ public class ConfbridgeStartRecordAction extends AbstractManagerAction<DefaultAc
     }
 
     @Override
-    public ConfbridgeStartRecordAction setActionId(String actionId) {
+    public ConfbridgeStartRecordAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getConference() {
+    public @Nullable String getConference() {
         return conference;
     }
 
-    public ConfbridgeStartRecordAction setConference(String conference) {
+    public ConfbridgeStartRecordAction setConference(@Nullable String conference) {
         this.conference = conference;
         return this;
     }
 
-    public String getRecordFile() {
+    public @Nullable String getRecordFile() {
         return recordFile;
     }
 
-    public ConfbridgeStartRecordAction setRecordFile(String recordFile) {
+    public ConfbridgeStartRecordAction setRecordFile(@Nullable String recordFile) {
         this.recordFile = recordFile;
         return this;
     }

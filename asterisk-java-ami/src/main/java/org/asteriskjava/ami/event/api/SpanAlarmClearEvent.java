@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.event.api;
 
+import org.jspecify.annotations.Nullable;
+
 /**
  * Raised when an alarm is cleared on a DAHDI span.
  * <p>
@@ -30,16 +32,16 @@ package org.asteriskjava.ami.event.api;
  * @since 4.0.0
  */
 public class SpanAlarmClearEvent extends ManagerEvent {
-    private Integer span;
+    private @Nullable Integer span;
 
     /**
      * The span on which the alarm was cleared.
      */
-    public Integer getSpan() {
+    public @Nullable Integer getSpan() {
         return span;
     }
 
-    public SpanAlarmClearEvent setSpan(Integer span) {
+    public SpanAlarmClearEvent setSpan(@Nullable Integer span) {
         this.span = span;
         return this;
     }

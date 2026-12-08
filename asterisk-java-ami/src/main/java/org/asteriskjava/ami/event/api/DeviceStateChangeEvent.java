@@ -17,6 +17,7 @@ package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.action.api.DeviceStateListAction;
 import org.asteriskjava.core.DeviceState;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a device state changes.
@@ -39,17 +40,17 @@ import org.asteriskjava.core.DeviceState;
  * @since 1.0.0
  */
 public class DeviceStateChangeEvent extends ManagerEvent {
-    private String device;
-    private DeviceState state;
+    private @Nullable String device;
+    private @Nullable DeviceState state;
 
     /**
      * The device whose state has changed.
      */
-    public String getDevice() {
+    public @Nullable String getDevice() {
         return device;
     }
 
-    public DeviceStateChangeEvent setDevice(String device) {
+    public DeviceStateChangeEvent setDevice(@Nullable String device) {
         this.device = device;
         return this;
     }
@@ -57,11 +58,11 @@ public class DeviceStateChangeEvent extends ManagerEvent {
     /**
      * The new state of the device.
      */
-    public DeviceState getState() {
+    public @Nullable DeviceState getState() {
         return state;
     }
 
-    public DeviceStateChangeEvent setState(DeviceState state) {
+    public DeviceStateChangeEvent setState(@Nullable DeviceState state) {
         this.state = state;
         return this;
     }

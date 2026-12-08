@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -36,20 +37,20 @@ import java.time.Duration;
  * @since 1.0.0
  */
 public class FullyBootedEvent extends ManagerEvent {
-    private String status;
+    private @Nullable String status;
     @AsteriskDuration
-    private Duration uptime;
+    private @Nullable Duration uptime;
     @AsteriskDuration
-    private Duration lastReload;
+    private @Nullable Duration lastReload;
 
     /**
      * Informational message.
      */
-    public String getStatus() {
+    public @Nullable String getStatus() {
         return status;
     }
 
-    public FullyBootedEvent setStatus(String status) {
+    public FullyBootedEvent setStatus(@Nullable String status) {
         this.status = status;
         return this;
     }
@@ -57,11 +58,11 @@ public class FullyBootedEvent extends ManagerEvent {
     /**
      * Seconds since start.
      */
-    public Duration getUptime() {
+    public @Nullable Duration getUptime() {
         return uptime;
     }
 
-    public FullyBootedEvent setUptime(Duration uptime) {
+    public FullyBootedEvent setUptime(@Nullable Duration uptime) {
         this.uptime = uptime;
         return this;
     }
@@ -69,11 +70,11 @@ public class FullyBootedEvent extends ManagerEvent {
     /**
      * Seconds since last reload.
      */
-    public Duration getLastReload() {
+    public @Nullable Duration getLastReload() {
         return lastReload;
     }
 
-    public FullyBootedEvent setLastReload(Duration lastReload) {
+    public FullyBootedEvent setLastReload(@Nullable Duration lastReload) {
         this.lastReload = lastReload;
         return this;
     }

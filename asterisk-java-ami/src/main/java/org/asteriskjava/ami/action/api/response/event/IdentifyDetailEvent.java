@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response.event;
 
 import org.asteriskjava.ami.action.api.PjsipShowEndpointAction;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code IdentifyDetail}, sent in response to {@link PjsipShowEndpointAction}.
@@ -25,23 +26,23 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
  * @since 4.0.0
  */
 public class IdentifyDetailEvent extends ManagerEvent {
-    private String objectType;
-    private String objectName;
-    private String match;
-    private String matchRequestUri;
-    private Boolean srvLookups;
-    private String endpoint;
-    private String matchHeader;
-    private String endpointName;
+    private @Nullable String objectType;
+    private @Nullable String objectName;
+    private @Nullable String match;
+    private @Nullable String matchRequestUri;
+    private @Nullable Boolean srvLookups;
+    private @Nullable String endpoint;
+    private @Nullable String matchHeader;
+    private @Nullable String endpointName;
 
     /**
      * The object's type.
      */
-    public String getObjectType() {
+    public @Nullable String getObjectType() {
         return objectType;
     }
 
-    public IdentifyDetailEvent setObjectType(String objectType) {
+    public IdentifyDetailEvent setObjectType(@Nullable String objectType) {
         this.objectType = objectType;
         return this;
     }
@@ -49,11 +50,11 @@ public class IdentifyDetailEvent extends ManagerEvent {
     /**
      * The name of this object.
      */
-    public String getObjectName() {
+    public @Nullable String getObjectName() {
         return objectName;
     }
 
-    public IdentifyDetailEvent setObjectName(String objectName) {
+    public IdentifyDetailEvent setObjectName(@Nullable String objectName) {
         this.objectName = objectName;
         return this;
     }
@@ -61,11 +62,11 @@ public class IdentifyDetailEvent extends ManagerEvent {
     /**
      * IP addresses or networks to match against.
      */
-    public String getMatch() {
+    public @Nullable String getMatch() {
         return match;
     }
 
-    public IdentifyDetailEvent setMatch(String match) {
+    public IdentifyDetailEvent setMatch(@Nullable String match) {
         this.match = match;
         return this;
     }
@@ -73,11 +74,11 @@ public class IdentifyDetailEvent extends ManagerEvent {
     /**
      * Request URI to match against.
      */
-    public String getMatchRequestUri() {
+    public @Nullable String getMatchRequestUri() {
         return matchRequestUri;
     }
 
-    public IdentifyDetailEvent setMatchRequestUri(String matchRequestUri) {
+    public IdentifyDetailEvent setMatchRequestUri(@Nullable String matchRequestUri) {
         this.matchRequestUri = matchRequestUri;
         return this;
     }
@@ -85,11 +86,11 @@ public class IdentifyDetailEvent extends ManagerEvent {
     /**
      * Perform SRV lookups for provided hostnames.
      */
-    public Boolean getSrvLookups() {
+    public @Nullable Boolean getSrvLookups() {
         return srvLookups;
     }
 
-    public IdentifyDetailEvent setSrvLookups(Boolean srvLookups) {
+    public IdentifyDetailEvent setSrvLookups(@Nullable Boolean srvLookups) {
         this.srvLookups = srvLookups;
         return this;
     }
@@ -97,11 +98,11 @@ public class IdentifyDetailEvent extends ManagerEvent {
     /**
      * Name of endpoint identified.
      */
-    public String getEndpoint() {
+    public @Nullable String getEndpoint() {
         return endpoint;
     }
 
-    public IdentifyDetailEvent setEndpoint(String endpoint) {
+    public IdentifyDetailEvent setEndpoint(@Nullable String endpoint) {
         this.endpoint = endpoint;
         return this;
     }
@@ -109,11 +110,11 @@ public class IdentifyDetailEvent extends ManagerEvent {
     /**
      * Header/value pair to match against.
      */
-    public String getMatchHeader() {
+    public @Nullable String getMatchHeader() {
         return matchHeader;
     }
 
-    public IdentifyDetailEvent setMatchHeader(String matchHeader) {
+    public IdentifyDetailEvent setMatchHeader(@Nullable String matchHeader) {
         this.matchHeader = matchHeader;
         return this;
     }
@@ -121,11 +122,11 @@ public class IdentifyDetailEvent extends ManagerEvent {
     /**
      * The name of the endpoint associated with this information.
      */
-    public String getEndpointName() {
+    public @Nullable String getEndpointName() {
         return endpointName;
     }
 
-    public IdentifyDetailEvent setEndpointName(String endpointName) {
+    public IdentifyDetailEvent setEndpointName(@Nullable String endpointName) {
         this.endpointName = endpointName;
         return this;
     }

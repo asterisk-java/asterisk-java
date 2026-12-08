@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.VoicemailUserEntryCompleteEvent;
 import org.asteriskjava.ami.action.api.response.event.VoicemailUserEntryEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List All Voicemail User Information.
@@ -46,7 +47,7 @@ public class VoicemailUsersListAction extends AbstractManagerAction<EventListAct
     }
 
     @Override
-    public VoicemailUsersListAction setActionId(String actionId) {
+    public VoicemailUsersListAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

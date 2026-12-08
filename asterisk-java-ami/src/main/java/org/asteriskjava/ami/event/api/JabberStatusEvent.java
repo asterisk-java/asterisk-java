@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {{@literal @}code JabberStatus}.
@@ -32,64 +33,64 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 4.0.0
  */
 public class JabberStatusEvent extends ManagerEvent {
-    private String account;
+    private @Nullable String account;
     @AsteriskName("JID")
-    private String jid;
-    private String resource;
-    private Integer status;
-    private Integer priority;
-    private String description;
+    private @Nullable String jid;
+    private @Nullable String resource;
+    private @Nullable Integer status;
+    private @Nullable Integer priority;
+    private @Nullable String description;
 
-    public String getAccount() {
+    public @Nullable String getAccount() {
         return account;
     }
 
-    public JabberStatusEvent setAccount(String account) {
+    public JabberStatusEvent setAccount(@Nullable String account) {
         this.account = account;
         return this;
     }
 
-    public String getJid() {
+    public @Nullable String getJid() {
         return jid;
     }
 
-    public JabberStatusEvent setJid(String jid) {
+    public JabberStatusEvent setJid(@Nullable String jid) {
         this.jid = jid;
         return this;
     }
 
-    public String getResource() {
+    public @Nullable String getResource() {
         return resource;
     }
 
-    public JabberStatusEvent setResource(String resource) {
+    public JabberStatusEvent setResource(@Nullable String resource) {
         this.resource = resource;
         return this;
     }
 
-    public Integer getStatus() {
+    public @Nullable Integer getStatus() {
         return status;
     }
 
-    public JabberStatusEvent setStatus(Integer status) {
+    public JabberStatusEvent setStatus(@Nullable Integer status) {
         this.status = status;
         return this;
     }
 
-    public Integer getPriority() {
+    public @Nullable Integer getPriority() {
         return priority;
     }
 
-    public JabberStatusEvent setPriority(Integer priority) {
+    public JabberStatusEvent setPriority(@Nullable Integer priority) {
         this.priority = priority;
         return this;
     }
 
-    public String getDescription() {
+    public @Nullable String getDescription() {
         return description;
     }
 
-    public JabberStatusEvent setDescription(String description) {
+    public JabberStatusEvent setDescription(@Nullable String description) {
         this.description = description;
         return this;
     }

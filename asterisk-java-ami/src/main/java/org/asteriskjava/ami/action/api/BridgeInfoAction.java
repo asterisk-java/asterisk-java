@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.BridgeInfoChannelEvent;
 import org.asteriskjava.ami.action.api.response.event.BridgeInfoCompleteEvent;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Get information about a bridge.
@@ -43,7 +44,7 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 })
 public class BridgeInfoAction extends AbstractManagerAction<EventListActionResponse> {
     @AsteriskName("BridgeUniqueid")
-    private String bridgeUniqueId;
+    private @Nullable String bridgeUniqueId;
 
     @Override
     public String getAction() {
@@ -51,19 +52,19 @@ public class BridgeInfoAction extends AbstractManagerAction<EventListActionRespo
     }
 
     @Override
-    public BridgeInfoAction setActionId(String actionId) {
+    public BridgeInfoAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getBridgeUniqueId() {
+    public @Nullable String getBridgeUniqueId() {
         return bridgeUniqueId;
     }
 
     /**
      * The unique ID of the bridge about which to retrieve information.
      */
-    public BridgeInfoAction setBridgeUniqueId(String bridgeUniqueId) {
+    public BridgeInfoAction setBridgeUniqueId(@Nullable String bridgeUniqueId) {
         this.bridgeUniqueId = bridgeUniqueId;
         return this;
     }

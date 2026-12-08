@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Show IAX Netstats.
@@ -43,7 +44,7 @@ public class IaxNetStatsAction extends AbstractManagerAction<DefaultActionRespon
     }
 
     @Override
-    public IaxNetStatsAction setActionId(String actionId) {
+    public IaxNetStatsAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

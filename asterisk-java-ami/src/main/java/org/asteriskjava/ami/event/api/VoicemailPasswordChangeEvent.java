@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised in response to a mailbox password change.
@@ -33,18 +34,18 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.6.0", "22.0.0", "23.0.0", "24.0.0"})
 public class VoicemailPasswordChangeEvent extends ManagerEvent {
-    private String context;
-    private String mailbox;
-    private String newPassword;
+    private @Nullable String context;
+    private @Nullable String mailbox;
+    private @Nullable String newPassword;
 
     /**
      * Mailbox context.
      */
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
-    public VoicemailPasswordChangeEvent setContext(String context) {
+    public VoicemailPasswordChangeEvent setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
@@ -52,11 +53,11 @@ public class VoicemailPasswordChangeEvent extends ManagerEvent {
     /**
      * Mailbox name.
      */
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
-    public VoicemailPasswordChangeEvent setMailbox(String mailbox) {
+    public VoicemailPasswordChangeEvent setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }
@@ -64,11 +65,11 @@ public class VoicemailPasswordChangeEvent extends ManagerEvent {
     /**
      * New password for mailbox.
      */
-    public String getNewPassword() {
+    public @Nullable String getNewPassword() {
         return newPassword;
     }
 
-    public VoicemailPasswordChangeEvent setNewPassword(String newPassword) {
+    public VoicemailPasswordChangeEvent setNewPassword(@Nullable String newPassword) {
         this.newPassword = newPassword;
         return this;
     }

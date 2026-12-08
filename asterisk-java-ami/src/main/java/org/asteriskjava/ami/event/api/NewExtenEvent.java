@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when a channel enters a new context, extension, priority.
@@ -37,19 +38,19 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("Newexten")
 public class NewExtenEvent extends AbstractChannelEvent {
     @AsteriskName("Extension")
-    private String legacyExtension;
-    private String application;
+    private @Nullable String legacyExtension;
+    private @Nullable String application;
     @AsteriskName("AppData")
-    private String applicationData;
+    private @Nullable String applicationData;
 
     /**
      * The extension again, as {@link #getExtension()}; Asterisk keeps it for backward compatibility.
      */
-    public String getLegacyExtension() {
+    public @Nullable String getLegacyExtension() {
         return legacyExtension;
     }
 
-    public NewExtenEvent setLegacyExtension(String legacyExtension) {
+    public NewExtenEvent setLegacyExtension(@Nullable String legacyExtension) {
         this.legacyExtension = legacyExtension;
         return this;
     }
@@ -57,11 +58,11 @@ public class NewExtenEvent extends AbstractChannelEvent {
     /**
      * The application about to be executed.
      */
-    public String getApplication() {
+    public @Nullable String getApplication() {
         return application;
     }
 
-    public NewExtenEvent setApplication(String application) {
+    public NewExtenEvent setApplication(@Nullable String application) {
         this.application = application;
         return this;
     }
@@ -69,11 +70,11 @@ public class NewExtenEvent extends AbstractChannelEvent {
     /**
      * The data to be passed to the application.
      */
-    public String getApplicationData() {
+    public @Nullable String getApplicationData() {
         return applicationData;
     }
 
-    public NewExtenEvent setApplicationData(String applicationData) {
+    public NewExtenEvent setApplicationData(@Nullable String applicationData) {
         this.applicationData = applicationData;
         return this;
     }

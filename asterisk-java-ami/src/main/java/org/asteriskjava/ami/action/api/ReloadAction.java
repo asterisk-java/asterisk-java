@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Send a reload event.
@@ -32,7 +33,7 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class ReloadAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String module;
+    private @Nullable String module;
 
     @Override
     public String getAction() {
@@ -40,19 +41,19 @@ public class ReloadAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public ReloadAction setActionId(String actionId) {
+    public ReloadAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getModule() {
+    public @Nullable String getModule() {
         return module;
     }
 
     /**
      * Name of the module to reload.
      */
-    public ReloadAction setModule(String module) {
+    public ReloadAction setModule(@Nullable String module) {
         this.module = module;
         return this;
     }

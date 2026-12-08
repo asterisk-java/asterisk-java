@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Remove an extension from the dialplan.
@@ -32,9 +33,9 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 4.0.0
  */
 public class DialplanExtensionRemoveAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String context;
-    private String extension;
-    private String priority;
+    private @Nullable String context;
+    private @Nullable String extension;
+    private @Nullable String priority;
 
     @Override
     public String getAction() {
@@ -42,43 +43,43 @@ public class DialplanExtensionRemoveAction extends AbstractManagerAction<Default
     }
 
     @Override
-    public DialplanExtensionRemoveAction setActionId(String actionId) {
+    public DialplanExtensionRemoveAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * Context of the extension being removed.
      */
-    public DialplanExtensionRemoveAction setContext(String context) {
+    public DialplanExtensionRemoveAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getExtension() {
+    public @Nullable String getExtension() {
         return extension;
     }
 
     /**
      * Name of the extension being removed (may include callerid match by separating with '/').
      */
-    public DialplanExtensionRemoveAction setExtension(String extension) {
+    public DialplanExtensionRemoveAction setExtension(@Nullable String extension) {
         this.extension = extension;
         return this;
     }
 
-    public String getPriority() {
+    public @Nullable String getPriority() {
         return priority;
     }
 
     /**
      * If provided, only remove this priority from the extension instead of all priorities in the extension.
      */
-    public DialplanExtensionRemoveAction setPriority(String priority) {
+    public DialplanExtensionRemoveAction setPriority(@Nullable String priority) {
         this.priority = priority;
         return this;
     }

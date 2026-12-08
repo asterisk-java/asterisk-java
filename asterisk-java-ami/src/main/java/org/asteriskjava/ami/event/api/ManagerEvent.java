@@ -17,6 +17,7 @@ package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.action.api.EventMask;
 import org.asteriskjava.ami.databind.annotation.AsteriskAttributes;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 import java.util.Map;
@@ -43,26 +44,26 @@ import java.util.Set;
  * @since 1.0.0
  */
 public abstract class ManagerEvent {
-    private String event;
-    private String actionId;
-    private Set<EventMask> privilege;
-    private Instant timestamp;
-    private Integer sequenceNumber;
-    private String file;
-    private Integer line;
-    private String func;
-    private String systemName;
+    private @Nullable String event;
+    private @Nullable String actionId;
+    private @Nullable Set<EventMask> privilege;
+    private @Nullable Instant timestamp;
+    private @Nullable Integer sequenceNumber;
+    private @Nullable String file;
+    private @Nullable Integer line;
+    private @Nullable String func;
+    private @Nullable String systemName;
     @AsteriskAttributes
-    private Map<String, String> attributes;
+    private @Nullable Map<String, String> attributes;
 
     /**
      * Name of the event, e.g. {@code Newchannel}.
      */
-    public String getEvent() {
+    public @Nullable String getEvent() {
         return event;
     }
 
-    public ManagerEvent setEvent(String event) {
+    public ManagerEvent setEvent(@Nullable String event) {
         this.event = event;
         return this;
     }
@@ -70,11 +71,11 @@ public abstract class ManagerEvent {
     /**
      * {@code ActionID} of the action this event belongs to; {@code null} for events that Asterisk sends on its own.
      */
-    public String getActionId() {
+    public @Nullable String getActionId() {
         return actionId;
     }
 
-    public ManagerEvent setActionId(String actionId) {
+    public ManagerEvent setActionId(@Nullable String actionId) {
         this.actionId = actionId;
         return this;
     }
@@ -82,11 +83,11 @@ public abstract class ManagerEvent {
     /**
      * Classes of the event, e.g. {@code call,all}; empty when Asterisk sends {@code <none>}.
      */
-    public Set<EventMask> getPrivilege() {
+    public @Nullable Set<EventMask> getPrivilege() {
         return privilege;
     }
 
-    public ManagerEvent setPrivilege(Set<EventMask> privilege) {
+    public ManagerEvent setPrivilege(@Nullable Set<EventMask> privilege) {
         this.privilege = privilege;
         return this;
     }
@@ -94,11 +95,11 @@ public abstract class ManagerEvent {
     /**
      * Time Asterisk sent the event, present with {@code timestampevents = yes} in {@code manager.conf}.
      */
-    public Instant getTimestamp() {
+    public @Nullable Instant getTimestamp() {
         return timestamp;
     }
 
-    public ManagerEvent setTimestamp(Instant timestamp) {
+    public ManagerEvent setTimestamp(@Nullable Instant timestamp) {
         this.timestamp = timestamp;
         return this;
     }
@@ -106,11 +107,11 @@ public abstract class ManagerEvent {
     /**
      * Sequence number of the event, present with {@code debug = on} in {@code manager.conf}.
      */
-    public Integer getSequenceNumber() {
+    public @Nullable Integer getSequenceNumber() {
         return sequenceNumber;
     }
 
-    public ManagerEvent setSequenceNumber(Integer sequenceNumber) {
+    public ManagerEvent setSequenceNumber(@Nullable Integer sequenceNumber) {
         this.sequenceNumber = sequenceNumber;
         return this;
     }
@@ -118,11 +119,11 @@ public abstract class ManagerEvent {
     /**
      * Source file of Asterisk that sent the event, present with {@code debug = on} in {@code manager.conf}.
      */
-    public String getFile() {
+    public @Nullable String getFile() {
         return file;
     }
 
-    public ManagerEvent setFile(String file) {
+    public ManagerEvent setFile(@Nullable String file) {
         this.file = file;
         return this;
     }
@@ -130,11 +131,11 @@ public abstract class ManagerEvent {
     /**
      * Line in {@link #getFile()} that sent the event, present with {@code debug = on} in {@code manager.conf}.
      */
-    public Integer getLine() {
+    public @Nullable Integer getLine() {
         return line;
     }
 
-    public ManagerEvent setLine(Integer line) {
+    public ManagerEvent setLine(@Nullable Integer line) {
         this.line = line;
         return this;
     }
@@ -142,11 +143,11 @@ public abstract class ManagerEvent {
     /**
      * Function of Asterisk that sent the event, present with {@code debug = on} in {@code manager.conf}.
      */
-    public String getFunc() {
+    public @Nullable String getFunc() {
         return func;
     }
 
-    public ManagerEvent setFunc(String func) {
+    public ManagerEvent setFunc(@Nullable String func) {
         this.func = func;
         return this;
     }
@@ -154,11 +155,11 @@ public abstract class ManagerEvent {
     /**
      * Name of the Asterisk system, present when {@code systemname} is set in {@code asterisk.conf}.
      */
-    public String getSystemName() {
+    public @Nullable String getSystemName() {
         return systemName;
     }
 
-    public ManagerEvent setSystemName(String systemName) {
+    public ManagerEvent setSystemName(@Nullable String systemName) {
         this.systemName = systemName;
         return this;
     }
@@ -167,11 +168,11 @@ public abstract class ManagerEvent {
      * Headers of the event that the class does not know, e.g. fields added in a newer Asterisk; {@code null} when
      * there are none.
      */
-    public Map<String, String> getAttributes() {
+    public @Nullable Map<String, String> getAttributes() {
         return attributes;
     }
 
-    public ManagerEvent setAttributes(Map<String, String> attributes) {
+    public ManagerEvent setAttributes(@Nullable Map<String, String> attributes) {
         this.attributes = attributes;
         return this;
     }

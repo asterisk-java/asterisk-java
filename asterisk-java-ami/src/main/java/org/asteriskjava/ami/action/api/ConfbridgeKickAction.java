@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Kick a Confbridge user.
@@ -34,8 +35,8 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class ConfbridgeKickAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String conference;
-    private String channel;
+    private @Nullable String conference;
+    private @Nullable String channel;
 
     @Override
     public String getAction() {
@@ -43,28 +44,28 @@ public class ConfbridgeKickAction extends AbstractManagerAction<DefaultActionRes
     }
 
     @Override
-    public ConfbridgeKickAction setActionId(String actionId) {
+    public ConfbridgeKickAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getConference() {
+    public @Nullable String getConference() {
         return conference;
     }
 
-    public ConfbridgeKickAction setConference(String conference) {
+    public ConfbridgeKickAction setConference(@Nullable String conference) {
         this.conference = conference;
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * If this parameter is "all", all channels will be kicked from the conference.
      */
-    public ConfbridgeKickAction setChannel(String channel) {
+    public ConfbridgeKickAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }

@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Delete DB entry.
@@ -33,8 +34,8 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class DbDelAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String family;
-    private String key;
+    private @Nullable String family;
+    private @Nullable String key;
 
     @Override
     public String getAction() {
@@ -42,25 +43,25 @@ public class DbDelAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public DbDelAction setActionId(String actionId) {
+    public DbDelAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getFamily() {
+    public @Nullable String getFamily() {
         return family;
     }
 
-    public DbDelAction setFamily(String family) {
+    public DbDelAction setFamily(@Nullable String family) {
         this.family = family;
         return this;
     }
 
-    public String getKey() {
+    public @Nullable String getKey() {
         return key;
     }
 
-    public DbDelAction setKey(String key) {
+    public DbDelAction setKey(@Nullable String key) {
         this.key = key;
         return this;
     }

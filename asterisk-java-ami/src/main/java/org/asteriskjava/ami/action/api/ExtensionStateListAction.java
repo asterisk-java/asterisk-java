@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.action.api.response.event.ExtensionStateListCompleteEvent;
 import org.asteriskjava.ami.event.api.ExtensionStatusEvent;
+import org.jspecify.annotations.Nullable;
 
 /**
  * List the current known extension states.
@@ -48,7 +49,7 @@ public class ExtensionStateListAction extends AbstractManagerAction<EventListAct
     }
 
     @Override
-    public ExtensionStateListAction setActionId(String actionId) {
+    public ExtensionStateListAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }

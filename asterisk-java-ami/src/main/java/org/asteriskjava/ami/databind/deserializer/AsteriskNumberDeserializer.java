@@ -15,6 +15,7 @@
  */
 package org.asteriskjava.ami.databind.deserializer;
 
+import org.jspecify.annotations.Nullable;
 import tools.jackson.core.JsonParser;
 import tools.jackson.databind.DeserializationContext;
 import tools.jackson.databind.deser.std.StdDeserializer;
@@ -51,7 +52,7 @@ public class AsteriskNumberDeserializer<T extends Number> extends StdDeserialize
     }
 
     @Override
-    public T deserialize(JsonParser p, DeserializationContext ctxt) {
+    public @Nullable T deserialize(JsonParser p, DeserializationContext ctxt) {
         String text = p.getValueAsString();
         if (text == null || text.isBlank()) {
             return null;

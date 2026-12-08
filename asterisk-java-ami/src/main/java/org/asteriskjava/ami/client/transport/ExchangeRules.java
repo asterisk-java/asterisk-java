@@ -17,6 +17,7 @@ package org.asteriskjava.ami.client.transport;
 
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
 import org.asteriskjava.ami.event.ManagerEventTypes;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -79,7 +80,7 @@ final class ExchangeRules {
         return false;
     }
 
-    private static ExchangeRules fromAnnotation(GeneratedEvents generatedEvents) {
+    private static ExchangeRules fromAnnotation(@Nullable GeneratedEvents generatedEvents) {
         if (generatedEvents == null) {
             return NONE;
         }

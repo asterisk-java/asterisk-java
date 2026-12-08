@@ -18,6 +18,7 @@ package org.asteriskjava.ami.event.api;
 import org.asteriskjava.ami.action.api.response.ContactStatus;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -40,22 +41,22 @@ import static java.time.temporal.ChronoUnit.MICROS;
  */
 public class ContactStatusEvent extends ManagerEvent {
     @AsteriskName("URI")
-    private String uri;
-    private ContactStatus contactStatus;
+    private @Nullable String uri;
+    private @Nullable ContactStatus contactStatus;
     @AsteriskName("AOR")
-    private String aor;
-    private String endpointName;
+    private @Nullable String aor;
+    private @Nullable String endpointName;
     @AsteriskDuration(MICROS)
-    private Duration roundtripUsec;
+    private @Nullable Duration roundtripUsec;
 
     /**
      * This contact's URI.
      */
-    public String getUri() {
+    public @Nullable String getUri() {
         return uri;
     }
 
-    public ContactStatusEvent setUri(String uri) {
+    public ContactStatusEvent setUri(@Nullable String uri) {
         this.uri = uri;
         return this;
     }
@@ -63,11 +64,11 @@ public class ContactStatusEvent extends ManagerEvent {
     /**
      * New status of the contact.
      */
-    public ContactStatus getContactStatus() {
+    public @Nullable ContactStatus getContactStatus() {
         return contactStatus;
     }
 
-    public ContactStatusEvent setContactStatus(ContactStatus contactStatus) {
+    public ContactStatusEvent setContactStatus(@Nullable ContactStatus contactStatus) {
         this.contactStatus = contactStatus;
         return this;
     }
@@ -75,11 +76,11 @@ public class ContactStatusEvent extends ManagerEvent {
     /**
      * The name of the associated aor.
      */
-    public String getAor() {
+    public @Nullable String getAor() {
         return aor;
     }
 
-    public ContactStatusEvent setAor(String aor) {
+    public ContactStatusEvent setAor(@Nullable String aor) {
         this.aor = aor;
         return this;
     }
@@ -87,11 +88,11 @@ public class ContactStatusEvent extends ManagerEvent {
     /**
      * The name of the associated endpoint.
      */
-    public String getEndpointName() {
+    public @Nullable String getEndpointName() {
         return endpointName;
     }
 
-    public ContactStatusEvent setEndpointName(String endpointName) {
+    public ContactStatusEvent setEndpointName(@Nullable String endpointName) {
         this.endpointName = endpointName;
         return this;
     }
@@ -99,11 +100,11 @@ public class ContactStatusEvent extends ManagerEvent {
     /**
      * The RTT measured during the last qualify.
      */
-    public Duration getRoundtripUsec() {
+    public @Nullable Duration getRoundtripUsec() {
         return roundtripUsec;
     }
 
-    public ContactStatusEvent setRoundtripUsec(Duration roundtripUsec) {
+    public ContactStatusEvent setRoundtripUsec(@Nullable Duration roundtripUsec) {
         this.roundtripUsec = roundtripUsec;
         return this;
     }

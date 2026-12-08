@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.MailboxCountAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Corresponds to a {@link MailboxCountAction}.
@@ -26,17 +27,17 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 4.0.0
  */
 public class MailboxCountActionResponse extends ManagerActionResponse {
-    private String mailbox;
+    private @Nullable String mailbox;
     @AsteriskName("UrgMessages")
-    private Integer urgentMessages;
-    private Integer newMessages;
-    private Integer oldMessages;
+    private @Nullable Integer urgentMessages;
+    private @Nullable Integer newMessages;
+    private @Nullable Integer oldMessages;
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
-    public MailboxCountActionResponse setMailbox(String mailbox) {
+    public MailboxCountActionResponse setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }
@@ -44,11 +45,11 @@ public class MailboxCountActionResponse extends ManagerActionResponse {
     /**
      * Number of urgent messages.
      */
-    public Integer getUrgentMessages() {
+    public @Nullable Integer getUrgentMessages() {
         return urgentMessages;
     }
 
-    public MailboxCountActionResponse setUrgentMessages(Integer urgentMessages) {
+    public MailboxCountActionResponse setUrgentMessages(@Nullable Integer urgentMessages) {
         this.urgentMessages = urgentMessages;
         return this;
     }
@@ -56,11 +57,11 @@ public class MailboxCountActionResponse extends ManagerActionResponse {
     /**
      * Number of new messages.
      */
-    public Integer getNewMessages() {
+    public @Nullable Integer getNewMessages() {
         return newMessages;
     }
 
-    public MailboxCountActionResponse setNewMessages(Integer newMessages) {
+    public MailboxCountActionResponse setNewMessages(@Nullable Integer newMessages) {
         this.newMessages = newMessages;
         return this;
     }
@@ -68,11 +69,11 @@ public class MailboxCountActionResponse extends ManagerActionResponse {
     /**
      * Number of old messages.
      */
-    public Integer getOldMessages() {
+    public @Nullable Integer getOldMessages() {
         return oldMessages;
     }
 
-    public MailboxCountActionResponse setOldMessages(Integer oldMessages) {
+    public MailboxCountActionResponse setOldMessages(@Nullable Integer oldMessages) {
         this.oldMessages = oldMessages;
         return this;
     }

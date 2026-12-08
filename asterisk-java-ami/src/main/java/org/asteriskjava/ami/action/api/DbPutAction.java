@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Put DB entry.
@@ -34,10 +35,10 @@ import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
  * @since 1.0.0
  */
 public class DbPutAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String family;
-    private String key;
+    private @Nullable String family;
+    private @Nullable String key;
     @AsteriskName("Val")
-    private String value;
+    private @Nullable String value;
 
     @Override
     public String getAction() {
@@ -45,34 +46,34 @@ public class DbPutAction extends AbstractManagerAction<DefaultActionResponse> {
     }
 
     @Override
-    public DbPutAction setActionId(String actionId) {
+    public DbPutAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getFamily() {
+    public @Nullable String getFamily() {
         return family;
     }
 
-    public DbPutAction setFamily(String family) {
+    public DbPutAction setFamily(@Nullable String family) {
         this.family = family;
         return this;
     }
 
-    public String getKey() {
+    public @Nullable String getKey() {
         return key;
     }
 
-    public DbPutAction setKey(String key) {
+    public DbPutAction setKey(@Nullable String key) {
         this.key = key;
         return this;
     }
 
-    public String getValue() {
+    public @Nullable String getValue() {
         return value;
     }
 
-    public DbPutAction setValue(String value) {
+    public DbPutAction setValue(@Nullable String value) {
         this.value = value;
         return this;
     }

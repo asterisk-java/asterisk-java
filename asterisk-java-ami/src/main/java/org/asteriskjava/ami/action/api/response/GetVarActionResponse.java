@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.GetVarAction;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Corresponds to a {@link GetVarAction}.
@@ -25,17 +26,17 @@ import org.asteriskjava.ami.action.api.GetVarAction;
  * @since 4.0.0
  */
 public class GetVarActionResponse extends ManagerActionResponse {
-    private String variable;
-    private String value;
+    private @Nullable String variable;
+    private @Nullable String value;
 
     /**
      * Name of the variable, function or expression.
      */
-    public String getVariable() {
+    public @Nullable String getVariable() {
         return variable;
     }
 
-    public GetVarActionResponse setVariable(String variable) {
+    public GetVarActionResponse setVariable(@Nullable String variable) {
         this.variable = variable;
         return this;
     }
@@ -43,11 +44,11 @@ public class GetVarActionResponse extends ManagerActionResponse {
     /**
      * Its value.
      */
-    public String getValue() {
+    public @Nullable String getValue() {
         return value;
     }
 
-    public GetVarActionResponse setValue(String value) {
+    public GetVarActionResponse setValue(@Nullable String value) {
         this.value = value;
         return this;
     }

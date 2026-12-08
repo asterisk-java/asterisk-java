@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Module management.
@@ -37,10 +38,10 @@ import org.asteriskjava.core.annotation.Since;
  * @since 1.0.0
  */
 public class ModuleLoadAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String module;
-    private LoadType loadType;
+    private @Nullable String module;
+    private @Nullable LoadType loadType;
     @Since({"20.8.0", "22.0.0", "23.0.0", "24.0.0"})
-    private Boolean recursive;
+    private @Nullable Boolean recursive;
 
     public enum LoadType {
         @AsteriskName("load")
@@ -59,36 +60,36 @@ public class ModuleLoadAction extends AbstractManagerAction<DefaultActionRespons
     }
 
     @Override
-    public ModuleLoadAction setActionId(String actionId) {
+    public ModuleLoadAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getModule() {
+    public @Nullable String getModule() {
         return module;
     }
 
     /**
      * Asterisk module name (including .so extension) or subsystem identifier:.
      */
-    public ModuleLoadAction setModule(String module) {
+    public ModuleLoadAction setModule(@Nullable String module) {
         this.module = module;
         return this;
     }
 
-    public LoadType getLoadType() {
+    public @Nullable LoadType getLoadType() {
         return loadType;
     }
 
     /**
      * The operation to be done on module.
      */
-    public ModuleLoadAction setLoadType(LoadType loadType) {
+    public ModuleLoadAction setLoadType(@Nullable LoadType loadType) {
         this.loadType = loadType;
         return this;
     }
 
-    public Boolean getRecursive() {
+    public @Nullable Boolean getRecursive() {
         return recursive;
     }
 
@@ -96,7 +97,7 @@ public class ModuleLoadAction extends AbstractManagerAction<DefaultActionRespons
      * For refresh operations, attempt to recursively unload any other modules that are dependent on this module, if
      * that would allow it to successfully unload, and lo.
      */
-    public ModuleLoadAction setRecursive(Boolean recursive) {
+    public ModuleLoadAction setRecursive(@Nullable Boolean recursive) {
         this.recursive = recursive;
         return this;
     }

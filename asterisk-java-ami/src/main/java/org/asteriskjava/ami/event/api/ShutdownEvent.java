@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Raised when Asterisk is shutdown or restarted.
@@ -34,8 +35,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  */
 public class ShutdownEvent extends ManagerEvent {
     @AsteriskName("Shutdown")
-    private ShutdownType shutdownType;
-    private Boolean restart;
+    private @Nullable ShutdownType shutdownType;
+    private @Nullable Boolean restart;
 
     public enum ShutdownType {
         @AsteriskName("Uncleanly")
@@ -49,11 +50,11 @@ public class ShutdownEvent extends ManagerEvent {
      * Whether the shutdown is proceeding cleanly (all channels were hungup successfully) or uncleanly (channels will be
      * terminated).
      */
-    public ShutdownType getShutdownType() {
+    public @Nullable ShutdownType getShutdownType() {
         return shutdownType;
     }
 
-    public ShutdownEvent setShutdownType(ShutdownType shutdownType) {
+    public ShutdownEvent setShutdownType(@Nullable ShutdownType shutdownType) {
         this.shutdownType = shutdownType;
         return this;
     }
@@ -61,11 +62,11 @@ public class ShutdownEvent extends ManagerEvent {
     /**
      * Whether or not a restart will occur.
      */
-    public Boolean getRestart() {
+    public @Nullable Boolean getRestart() {
         return restart;
     }
 
-    public ShutdownEvent setRestart(Boolean restart) {
+    public ShutdownEvent setRestart(@Nullable Boolean restart) {
         this.restart = restart;
         return this;
     }

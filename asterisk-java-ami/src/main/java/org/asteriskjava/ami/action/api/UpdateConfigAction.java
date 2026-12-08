@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
@@ -46,12 +47,12 @@ import static org.asteriskjava.ami.databind.utils.AsteriskBoolean.fromBoolean;
  */
 public class UpdateConfigAction extends AbstractManagerAction<DefaultActionResponse> {
     @AsteriskName("SrcFilename")
-    private String sourceFilename;
+    private @Nullable String sourceFilename;
     @AsteriskName("DstFilename")
-    private String destinationFilename;
-    private String reload;
+    private @Nullable String destinationFilename;
+    private @Nullable String reload;
     private Boolean preserveEffectiveContext = true;
-    private List<Config> configs;
+    private @Nullable List<Config> configs;
 
     @Override
     public String getAction() {
@@ -59,34 +60,34 @@ public class UpdateConfigAction extends AbstractManagerAction<DefaultActionRespo
     }
 
     @Override
-    public UpdateConfigAction setActionId(String actionId) {
+    public UpdateConfigAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getSourceFilename() {
+    public @Nullable String getSourceFilename() {
         return sourceFilename;
     }
 
-    public UpdateConfigAction setSourceFilename(String sourceFilename) {
+    public UpdateConfigAction setSourceFilename(@Nullable String sourceFilename) {
         this.sourceFilename = sourceFilename;
         return this;
     }
 
-    public String getDestinationFilename() {
+    public @Nullable String getDestinationFilename() {
         return destinationFilename;
     }
 
-    public UpdateConfigAction setDestinationFilename(String destinationFilename) {
+    public UpdateConfigAction setDestinationFilename(@Nullable String destinationFilename) {
         this.destinationFilename = destinationFilename;
         return this;
     }
 
-    public String getReload() {
+    public @Nullable String getReload() {
         return reload;
     }
 
-    public UpdateConfigAction setReload(String reloadModule) {
+    public UpdateConfigAction setReload(@Nullable String reloadModule) {
         this.reload = reloadModule;
         return this;
     }
@@ -105,11 +106,11 @@ public class UpdateConfigAction extends AbstractManagerAction<DefaultActionRespo
         return this;
     }
 
-    public List<Config> getConfigs() {
+    public @Nullable List<Config> getConfigs() {
         return configs;
     }
 
-    public UpdateConfigAction setConfigs(List<Config> configs) {
+    public UpdateConfigAction setConfigs(@Nullable List<Config> configs) {
         this.configs = configs;
         return this;
     }
@@ -134,25 +135,25 @@ public class UpdateConfigAction extends AbstractManagerAction<DefaultActionRespo
             INSERT,
         }
 
-        private String cat;
-        private String options;
+        private @Nullable String cat;
+        private @Nullable String options;
 
         public abstract Action getAction();
 
-        public String getCat() {
+        public @Nullable String getCat() {
             return cat;
         }
 
-        public Config setCat(String cat) {
+        public Config setCat(@Nullable String cat) {
             this.cat = cat;
             return this;
         }
 
-        public String getOptions() {
+        public @Nullable String getOptions() {
             return options;
         }
 
-        public Config setOptions(String options) {
+        public Config setOptions(@Nullable String options) {
             this.options = options;
             return this;
         }
@@ -165,20 +166,20 @@ public class UpdateConfigAction extends AbstractManagerAction<DefaultActionRespo
         }
 
         @Override
-        public NewCat setCat(String cat) {
+        public NewCat setCat(@Nullable String cat) {
             super.setCat(cat);
             return this;
         }
 
         @Override
-        public NewCat setOptions(String options) {
+        public NewCat setOptions(@Nullable String options) {
             super.setOptions(options);
             return this;
         }
     }
 
     public static class RenameCat extends Config {
-        private String value;
+        private @Nullable String value;
 
         @Override
         public Config.Action getAction() {
@@ -186,22 +187,22 @@ public class UpdateConfigAction extends AbstractManagerAction<DefaultActionRespo
         }
 
         @Override
-        public RenameCat setCat(String cat) {
+        public RenameCat setCat(@Nullable String cat) {
             super.setCat(cat);
             return this;
         }
 
         @Override
-        public RenameCat setOptions(String options) {
+        public RenameCat setOptions(@Nullable String options) {
             super.setOptions(options);
             return this;
         }
 
-        public String getValue() {
+        public @Nullable String getValue() {
             return value;
         }
 
-        public RenameCat setValue(String value) {
+        public RenameCat setValue(@Nullable String value) {
             this.value = value;
             return this;
         }
@@ -214,13 +215,13 @@ public class UpdateConfigAction extends AbstractManagerAction<DefaultActionRespo
         }
 
         @Override
-        public DelCat setCat(String cat) {
+        public DelCat setCat(@Nullable String cat) {
             super.setCat(cat);
             return this;
         }
 
         @Override
-        public DelCat setOptions(String options) {
+        public DelCat setOptions(@Nullable String options) {
             super.setOptions(options);
             return this;
         }
@@ -233,22 +234,22 @@ public class UpdateConfigAction extends AbstractManagerAction<DefaultActionRespo
         }
 
         @Override
-        public EmptyCat setCat(String cat) {
+        public EmptyCat setCat(@Nullable String cat) {
             super.setCat(cat);
             return this;
         }
 
         @Override
-        public EmptyCat setOptions(String options) {
+        public EmptyCat setOptions(@Nullable String options) {
             super.setOptions(options);
             return this;
         }
     }
 
     public static class Update extends Config {
-        private String var;
-        private String value;
-        private String match;
+        private @Nullable String var;
+        private @Nullable String value;
+        private @Nullable String match;
 
         @Override
         public Config.Action getAction() {
@@ -256,49 +257,49 @@ public class UpdateConfigAction extends AbstractManagerAction<DefaultActionRespo
         }
 
         @Override
-        public Update setCat(String cat) {
+        public Update setCat(@Nullable String cat) {
             super.setCat(cat);
             return this;
         }
 
         @Override
-        public Update setOptions(String options) {
+        public Update setOptions(@Nullable String options) {
             super.setOptions(options);
             return this;
         }
 
-        public String getVar() {
+        public @Nullable String getVar() {
             return var;
         }
 
-        public Update setVar(String var) {
+        public Update setVar(@Nullable String var) {
             this.var = var;
             return this;
         }
 
-        public String getValue() {
+        public @Nullable String getValue() {
             return value;
         }
 
-        public Update setValue(String value) {
+        public Update setValue(@Nullable String value) {
             this.value = value;
             return this;
         }
 
-        public String getMatch() {
+        public @Nullable String getMatch() {
             return match;
         }
 
-        public Update setMatch(String match) {
+        public Update setMatch(@Nullable String match) {
             this.match = match;
             return this;
         }
     }
 
     public static class Delete extends Config {
-        private String var;
-        private Integer line;
-        private String match;
+        private @Nullable String var;
+        private @Nullable Integer line;
+        private @Nullable String match;
 
         @Override
         public Config.Action getAction() {
@@ -306,48 +307,48 @@ public class UpdateConfigAction extends AbstractManagerAction<DefaultActionRespo
         }
 
         @Override
-        public Delete setCat(String cat) {
+        public Delete setCat(@Nullable String cat) {
             super.setCat(cat);
             return this;
         }
 
         @Override
-        public Delete setOptions(String options) {
+        public Delete setOptions(@Nullable String options) {
             super.setOptions(options);
             return this;
         }
 
-        public String getVar() {
+        public @Nullable String getVar() {
             return var;
         }
 
-        public Delete setVar(String var) {
+        public Delete setVar(@Nullable String var) {
             this.var = var;
             return this;
         }
 
-        public Integer getLine() {
+        public @Nullable Integer getLine() {
             return line;
         }
 
-        public Delete setLine(Integer line) {
+        public Delete setLine(@Nullable Integer line) {
             this.line = line;
             return this;
         }
 
-        public String getMatch() {
+        public @Nullable String getMatch() {
             return match;
         }
 
-        public Delete setMatch(String match) {
+        public Delete setMatch(@Nullable String match) {
             this.match = match;
             return this;
         }
     }
 
     public static class Append extends Config {
-        private String var;
-        private String value;
+        private @Nullable String var;
+        private @Nullable String value;
 
         @Override
         public Config.Action getAction() {
@@ -355,40 +356,40 @@ public class UpdateConfigAction extends AbstractManagerAction<DefaultActionRespo
         }
 
         @Override
-        public Append setCat(String cat) {
+        public Append setCat(@Nullable String cat) {
             super.setCat(cat);
             return this;
         }
 
         @Override
-        public Append setOptions(String options) {
+        public Append setOptions(@Nullable String options) {
             super.setOptions(options);
             return this;
         }
 
-        public String getVar() {
+        public @Nullable String getVar() {
             return var;
         }
 
-        public Append setVar(String var) {
+        public Append setVar(@Nullable String var) {
             this.var = var;
             return this;
         }
 
-        public String getValue() {
+        public @Nullable String getValue() {
             return value;
         }
 
-        public Append setValue(String value) {
+        public Append setValue(@Nullable String value) {
             this.value = value;
             return this;
         }
     }
 
     public static class Insert extends Config {
-        private String var;
-        private Integer line;
-        private String value;
+        private @Nullable String var;
+        private @Nullable Integer line;
+        private @Nullable String value;
 
         @Override
         public Config.Action getAction() {
@@ -396,40 +397,40 @@ public class UpdateConfigAction extends AbstractManagerAction<DefaultActionRespo
         }
 
         @Override
-        public Insert setCat(String cat) {
+        public Insert setCat(@Nullable String cat) {
             super.setCat(cat);
             return this;
         }
 
         @Override
-        public Insert setOptions(String options) {
+        public Insert setOptions(@Nullable String options) {
             super.setOptions(options);
             return this;
         }
 
-        public String getVar() {
+        public @Nullable String getVar() {
             return var;
         }
 
-        public Insert setVar(String var) {
+        public Insert setVar(@Nullable String var) {
             this.var = var;
             return this;
         }
 
-        public Integer getLine() {
+        public @Nullable Integer getLine() {
             return line;
         }
 
-        public Insert setLine(Integer line) {
+        public Insert setLine(@Nullable Integer line) {
             this.line = line;
             return this;
         }
 
-        public String getValue() {
+        public @Nullable String getValue() {
             return value;
         }
 
-        public Insert setValue(String value) {
+        public Insert setValue(@Nullable String value) {
             this.value = value;
             return this;
         }

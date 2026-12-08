@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Forward Voicemail from one mailbox folder to another between given users.
@@ -38,14 +39,14 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.5.0", "22.0.0", "23.0.0", "24.0.0"})
 public class VoicemailForwardAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String context;
-    private String mailbox;
-    private String folder;
+    private @Nullable String context;
+    private @Nullable String mailbox;
+    private @Nullable String folder;
     @AsteriskName("ID")
-    private String id;
-    private String toContext;
-    private String toMailbox;
-    private String toFolder;
+    private @Nullable String id;
+    private @Nullable String toContext;
+    private @Nullable String toMailbox;
+    private @Nullable String toFolder;
 
     @Override
     public String getAction() {
@@ -53,91 +54,91 @@ public class VoicemailForwardAction extends AbstractManagerAction<DefaultActionR
     }
 
     @Override
-    public VoicemailForwardAction setActionId(String actionId) {
+    public VoicemailForwardAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getContext() {
+    public @Nullable String getContext() {
         return context;
     }
 
     /**
      * The context of the Voicemail you want to move.
      */
-    public VoicemailForwardAction setContext(String context) {
+    public VoicemailForwardAction setContext(@Nullable String context) {
         this.context = context;
         return this;
     }
 
-    public String getMailbox() {
+    public @Nullable String getMailbox() {
         return mailbox;
     }
 
     /**
      * The mailbox of the Voicemail you want to move.
      */
-    public VoicemailForwardAction setMailbox(String mailbox) {
+    public VoicemailForwardAction setMailbox(@Nullable String mailbox) {
         this.mailbox = mailbox;
         return this;
     }
 
-    public String getFolder() {
+    public @Nullable String getFolder() {
         return folder;
     }
 
     /**
      * The Folder containing the Voicemail you want to move.
      */
-    public VoicemailForwardAction setFolder(String folder) {
+    public VoicemailForwardAction setFolder(@Nullable String folder) {
         this.folder = folder;
         return this;
     }
 
-    public String getId() {
+    public @Nullable String getId() {
         return id;
     }
 
     /**
      * The ID of the Voicemail you want to move.
      */
-    public VoicemailForwardAction setId(String id) {
+    public VoicemailForwardAction setId(@Nullable String id) {
         this.id = id;
         return this;
     }
 
-    public String getToContext() {
+    public @Nullable String getToContext() {
         return toContext;
     }
 
     /**
      * The context you want to move the Voicemail to.
      */
-    public VoicemailForwardAction setToContext(String toContext) {
+    public VoicemailForwardAction setToContext(@Nullable String toContext) {
         this.toContext = toContext;
         return this;
     }
 
-    public String getToMailbox() {
+    public @Nullable String getToMailbox() {
         return toMailbox;
     }
 
     /**
      * The mailbox you want to move the Voicemail to.
      */
-    public VoicemailForwardAction setToMailbox(String toMailbox) {
+    public VoicemailForwardAction setToMailbox(@Nullable String toMailbox) {
         this.toMailbox = toMailbox;
         return this;
     }
 
-    public String getToFolder() {
+    public @Nullable String getToFolder() {
         return toFolder;
     }
 
     /**
      * The Folder you want to move the Voicemail to.
      */
-    public VoicemailForwardAction setToFolder(String toFolder) {
+    public VoicemailForwardAction setToFolder(@Nullable String toFolder) {
         this.toFolder = toFolder;
         return this;
     }

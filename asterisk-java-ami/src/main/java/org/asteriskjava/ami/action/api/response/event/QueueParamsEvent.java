@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.QueueStatusAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -31,24 +32,24 @@ import java.time.Duration;
  * @since 4.0.0
  */
 public class QueueParamsEvent extends ManagerEvent {
-    private String queue;
-    private Integer max;
-    private Strategy strategy;
-    private Integer calls;
+    private @Nullable String queue;
+    private @Nullable Integer max;
+    private @Nullable Strategy strategy;
+    private @Nullable Integer calls;
     @AsteriskName("Holdtime")
     @AsteriskDuration
-    private Duration holdTime;
+    private @Nullable Duration holdTime;
     @AsteriskDuration
-    private Duration talkTime;
-    private Integer completed;
-    private Integer abandoned;
+    private @Nullable Duration talkTime;
+    private @Nullable Integer completed;
+    private @Nullable Integer abandoned;
     @AsteriskDuration
-    private Duration serviceLevel;
+    private @Nullable Duration serviceLevel;
     @AsteriskName("ServicelevelPerf")
-    private Double serviceLevelPerf;
+    private @Nullable Double serviceLevelPerf;
     @AsteriskName("ServicelevelPerf2")
-    private Double serviceLevelPerf2;
-    private Integer weight;
+    private @Nullable Double serviceLevelPerf2;
+    private @Nullable Integer weight;
 
     public enum Strategy {
         @AsteriskName("ringall")
@@ -70,11 +71,11 @@ public class QueueParamsEvent extends ManagerEvent {
         UNKNOWN,
     }
 
-    public String getQueue() {
+    public @Nullable String getQueue() {
         return queue;
     }
 
-    public QueueParamsEvent setQueue(String queue) {
+    public QueueParamsEvent setQueue(@Nullable String queue) {
         this.queue = queue;
         return this;
     }
@@ -82,11 +83,11 @@ public class QueueParamsEvent extends ManagerEvent {
     /**
      * The name of the queue.
      */
-    public Integer getMax() {
+    public @Nullable Integer getMax() {
         return max;
     }
 
-    public QueueParamsEvent setMax(Integer max) {
+    public QueueParamsEvent setMax(@Nullable Integer max) {
         this.max = max;
         return this;
     }
@@ -94,11 +95,11 @@ public class QueueParamsEvent extends ManagerEvent {
     /**
      * The strategy of the queue.
      */
-    public Strategy getStrategy() {
+    public @Nullable Strategy getStrategy() {
         return strategy;
     }
 
-    public QueueParamsEvent setStrategy(Strategy strategy) {
+    public QueueParamsEvent setStrategy(@Nullable Strategy strategy) {
         this.strategy = strategy;
         return this;
     }
@@ -106,11 +107,11 @@ public class QueueParamsEvent extends ManagerEvent {
     /**
      * The queue member's channel technology or location.
      */
-    public Integer getCalls() {
+    public @Nullable Integer getCalls() {
         return calls;
     }
 
-    public QueueParamsEvent setCalls(Integer calls) {
+    public QueueParamsEvent setCalls(@Nullable Integer calls) {
         this.calls = calls;
         return this;
     }
@@ -118,11 +119,11 @@ public class QueueParamsEvent extends ManagerEvent {
     /**
      * The queue's hold time.
      */
-    public Duration getHoldTime() {
+    public @Nullable Duration getHoldTime() {
         return holdTime;
     }
 
-    public QueueParamsEvent setHoldTime(Duration holdTime) {
+    public QueueParamsEvent setHoldTime(@Nullable Duration holdTime) {
         this.holdTime = holdTime;
         return this;
     }
@@ -130,11 +131,11 @@ public class QueueParamsEvent extends ManagerEvent {
     /**
      * The queue's talk time.
      */
-    public Duration getTalkTime() {
+    public @Nullable Duration getTalkTime() {
         return talkTime;
     }
 
-    public QueueParamsEvent setTalkTime(Duration talkTime) {
+    public QueueParamsEvent setTalkTime(@Nullable Duration talkTime) {
         this.talkTime = talkTime;
         return this;
     }
@@ -142,11 +143,11 @@ public class QueueParamsEvent extends ManagerEvent {
     /**
      * The queue's completion time.
      */
-    public Integer getCompleted() {
+    public @Nullable Integer getCompleted() {
         return completed;
     }
 
-    public QueueParamsEvent setCompleted(Integer completed) {
+    public QueueParamsEvent setCompleted(@Nullable Integer completed) {
         this.completed = completed;
         return this;
     }
@@ -154,47 +155,47 @@ public class QueueParamsEvent extends ManagerEvent {
     /**
      * The queue's call abandonment metric.
      */
-    public Integer getAbandoned() {
+    public @Nullable Integer getAbandoned() {
         return abandoned;
     }
 
-    public QueueParamsEvent setAbandoned(Integer abandoned) {
+    public QueueParamsEvent setAbandoned(@Nullable Integer abandoned) {
         this.abandoned = abandoned;
         return this;
     }
 
-    public Duration getServiceLevel() {
+    public @Nullable Duration getServiceLevel() {
         return serviceLevel;
     }
 
-    public QueueParamsEvent setServiceLevel(Duration serviceLevel) {
+    public QueueParamsEvent setServiceLevel(@Nullable Duration serviceLevel) {
         this.serviceLevel = serviceLevel;
         return this;
     }
 
-    public Double getServiceLevelPerf() {
+    public @Nullable Double getServiceLevelPerf() {
         return serviceLevelPerf;
     }
 
-    public QueueParamsEvent setServiceLevelPerf(Double serviceLevelPerf) {
+    public QueueParamsEvent setServiceLevelPerf(@Nullable Double serviceLevelPerf) {
         this.serviceLevelPerf = serviceLevelPerf;
         return this;
     }
 
-    public Double getServiceLevelPerf2() {
+    public @Nullable Double getServiceLevelPerf2() {
         return serviceLevelPerf2;
     }
 
-    public QueueParamsEvent setServiceLevelPerf2(Double serviceLevelPerf2) {
+    public QueueParamsEvent setServiceLevelPerf2(@Nullable Double serviceLevelPerf2) {
         this.serviceLevelPerf2 = serviceLevelPerf2;
         return this;
     }
 
-    public Integer getWeight() {
+    public @Nullable Integer getWeight() {
         return weight;
     }
 
-    public QueueParamsEvent setWeight(Integer weight) {
+    public QueueParamsEvent setWeight(@Nullable Integer weight) {
         this.weight = weight;
         return this;
     }

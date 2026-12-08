@@ -18,6 +18,7 @@ package org.asteriskjava.ami.action.api.response.event;
 import org.asteriskjava.ami.action.api.CoreShowChannelMapAction;
 import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {@code CoreShowChannelMap}, sent in response to {@link CoreShowChannelMapAction}.
@@ -27,23 +28,23 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.4.0", "22.0.0", "23.0.0", "24.0.0"})
 public class CoreShowChannelMapEvent extends ManagerEvent {
-    private String channel;
-    private String connectedChannel;
+    private @Nullable String channel;
+    private @Nullable String connectedChannel;
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
-    public CoreShowChannelMapEvent setChannel(String channel) {
+    public CoreShowChannelMapEvent setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }
 
-    public String getConnectedChannel() {
+    public @Nullable String getConnectedChannel() {
         return connectedChannel;
     }
 
-    public CoreShowChannelMapEvent setConnectedChannel(String connectedChannel) {
+    public CoreShowChannelMapEvent setConnectedChannel(@Nullable String connectedChannel) {
         this.connectedChannel = connectedChannel;
         return this;
     }

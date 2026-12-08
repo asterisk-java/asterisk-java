@@ -18,6 +18,7 @@ package org.asteriskjava.ami.event.api;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.core.ChannelState;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 
@@ -36,40 +37,40 @@ import java.util.Map;
  * @since 1.0.0
  */
 public class PickupEvent extends AbstractChannelEvent {
-    private String targetChannel;
-    private ChannelState targetChannelState;
+    private @Nullable String targetChannel;
+    private @Nullable ChannelState targetChannelState;
     @AsteriskName("TargetChannelStateDesc")
-    private String targetChannelStateDescription;
+    private @Nullable String targetChannelStateDescription;
     @AsteriskName("TargetCallerIDNum")
-    private String targetCallerIdNum;
+    private @Nullable String targetCallerIdNum;
     @AsteriskName("TargetCallerIDName")
-    private String targetCallerIdName;
-    private String targetConnectedLineNum;
-    private String targetConnectedLineName;
-    private String targetLanguage;
-    private String targetAccountCode;
-    private String targetContext;
+    private @Nullable String targetCallerIdName;
+    private @Nullable String targetConnectedLineNum;
+    private @Nullable String targetConnectedLineName;
+    private @Nullable String targetLanguage;
+    private @Nullable String targetAccountCode;
+    private @Nullable String targetContext;
     @AsteriskName("TargetExten")
-    private String targetExtension;
-    private Integer targetPriority;
+    private @Nullable String targetExtension;
+    private @Nullable Integer targetPriority;
     @AsteriskName("TargetUniqueid")
-    private String targetUniqueId;
+    private @Nullable String targetUniqueId;
     @AsteriskName("TargetLinkedid")
-    private String targetLinkedId;
+    private @Nullable String targetLinkedId;
     @Since({"20.10.0", "22.0.0", "23.0.0", "24.0.0"})
     @AsteriskName("TargetTenantid")
-    private String targetTenantId;
+    private @Nullable String targetTenantId;
     @AsteriskName("TargetChanVariable")
-    private Map<String, String> targetChannelVariables;
+    private @Nullable Map<String, String> targetChannelVariables;
 
     /**
      * Name of the channel that was picked up.
      */
-    public String getTargetChannel() {
+    public @Nullable String getTargetChannel() {
         return targetChannel;
     }
 
-    public PickupEvent setTargetChannel(String targetChannel) {
+    public PickupEvent setTargetChannel(@Nullable String targetChannel) {
         this.targetChannel = targetChannel;
         return this;
     }
@@ -77,11 +78,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * State of the channel that was picked up.
      */
-    public ChannelState getTargetChannelState() {
+    public @Nullable ChannelState getTargetChannelState() {
         return targetChannelState;
     }
 
-    public PickupEvent setTargetChannelState(ChannelState targetChannelState) {
+    public PickupEvent setTargetChannelState(@Nullable ChannelState targetChannelState) {
         this.targetChannelState = targetChannelState;
         return this;
     }
@@ -89,11 +90,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * State of the channel that was picked up as text, e.g. {@code Up}.
      */
-    public String getTargetChannelStateDescription() {
+    public @Nullable String getTargetChannelStateDescription() {
         return targetChannelStateDescription;
     }
 
-    public PickupEvent setTargetChannelStateDescription(String targetChannelStateDescription) {
+    public PickupEvent setTargetChannelStateDescription(@Nullable String targetChannelStateDescription) {
         this.targetChannelStateDescription = targetChannelStateDescription;
         return this;
     }
@@ -101,11 +102,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Caller ID number of the channel that was picked up, {@code <unknown>} when not set.
      */
-    public String getTargetCallerIdNum() {
+    public @Nullable String getTargetCallerIdNum() {
         return targetCallerIdNum;
     }
 
-    public PickupEvent setTargetCallerIdNum(String targetCallerIdNum) {
+    public PickupEvent setTargetCallerIdNum(@Nullable String targetCallerIdNum) {
         this.targetCallerIdNum = targetCallerIdNum;
         return this;
     }
@@ -113,11 +114,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Caller ID name of the channel that was picked up, {@code <unknown>} when not set.
      */
-    public String getTargetCallerIdName() {
+    public @Nullable String getTargetCallerIdName() {
         return targetCallerIdName;
     }
 
-    public PickupEvent setTargetCallerIdName(String targetCallerIdName) {
+    public PickupEvent setTargetCallerIdName(@Nullable String targetCallerIdName) {
         this.targetCallerIdName = targetCallerIdName;
         return this;
     }
@@ -125,11 +126,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Connected line number of the channel that was picked up, {@code <unknown>} when not set.
      */
-    public String getTargetConnectedLineNum() {
+    public @Nullable String getTargetConnectedLineNum() {
         return targetConnectedLineNum;
     }
 
-    public PickupEvent setTargetConnectedLineNum(String targetConnectedLineNum) {
+    public PickupEvent setTargetConnectedLineNum(@Nullable String targetConnectedLineNum) {
         this.targetConnectedLineNum = targetConnectedLineNum;
         return this;
     }
@@ -137,11 +138,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Connected line name of the channel that was picked up, {@code <unknown>} when not set.
      */
-    public String getTargetConnectedLineName() {
+    public @Nullable String getTargetConnectedLineName() {
         return targetConnectedLineName;
     }
 
-    public PickupEvent setTargetConnectedLineName(String targetConnectedLineName) {
+    public PickupEvent setTargetConnectedLineName(@Nullable String targetConnectedLineName) {
         this.targetConnectedLineName = targetConnectedLineName;
         return this;
     }
@@ -149,11 +150,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Language of the channel that was picked up.
      */
-    public String getTargetLanguage() {
+    public @Nullable String getTargetLanguage() {
         return targetLanguage;
     }
 
-    public PickupEvent setTargetLanguage(String targetLanguage) {
+    public PickupEvent setTargetLanguage(@Nullable String targetLanguage) {
         this.targetLanguage = targetLanguage;
         return this;
     }
@@ -161,11 +162,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Account code of the channel that was picked up.
      */
-    public String getTargetAccountCode() {
+    public @Nullable String getTargetAccountCode() {
         return targetAccountCode;
     }
 
-    public PickupEvent setTargetAccountCode(String targetAccountCode) {
+    public PickupEvent setTargetAccountCode(@Nullable String targetAccountCode) {
         this.targetAccountCode = targetAccountCode;
         return this;
     }
@@ -173,11 +174,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Dialplan context of the channel that was picked up.
      */
-    public String getTargetContext() {
+    public @Nullable String getTargetContext() {
         return targetContext;
     }
 
-    public PickupEvent setTargetContext(String targetContext) {
+    public PickupEvent setTargetContext(@Nullable String targetContext) {
         this.targetContext = targetContext;
         return this;
     }
@@ -185,11 +186,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Dialplan extension of the channel that was picked up.
      */
-    public String getTargetExtension() {
+    public @Nullable String getTargetExtension() {
         return targetExtension;
     }
 
-    public PickupEvent setTargetExtension(String targetExtension) {
+    public PickupEvent setTargetExtension(@Nullable String targetExtension) {
         this.targetExtension = targetExtension;
         return this;
     }
@@ -197,11 +198,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Dialplan priority of the channel that was picked up.
      */
-    public Integer getTargetPriority() {
+    public @Nullable Integer getTargetPriority() {
         return targetPriority;
     }
 
-    public PickupEvent setTargetPriority(Integer targetPriority) {
+    public PickupEvent setTargetPriority(@Nullable Integer targetPriority) {
         this.targetPriority = targetPriority;
         return this;
     }
@@ -209,11 +210,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Unique id of the channel that was picked up.
      */
-    public String getTargetUniqueId() {
+    public @Nullable String getTargetUniqueId() {
         return targetUniqueId;
     }
 
-    public PickupEvent setTargetUniqueId(String targetUniqueId) {
+    public PickupEvent setTargetUniqueId(@Nullable String targetUniqueId) {
         this.targetUniqueId = targetUniqueId;
         return this;
     }
@@ -221,11 +222,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Unique id of the oldest channel associated with the channel that was picked up.
      */
-    public String getTargetLinkedId() {
+    public @Nullable String getTargetLinkedId() {
         return targetLinkedId;
     }
 
-    public PickupEvent setTargetLinkedId(String targetLinkedId) {
+    public PickupEvent setTargetLinkedId(@Nullable String targetLinkedId) {
         this.targetLinkedId = targetLinkedId;
         return this;
     }
@@ -233,11 +234,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Tenant id of the channel that was picked up, present when set.
      */
-    public String getTargetTenantId() {
+    public @Nullable String getTargetTenantId() {
         return targetTenantId;
     }
 
-    public PickupEvent setTargetTenantId(String targetTenantId) {
+    public PickupEvent setTargetTenantId(@Nullable String targetTenantId) {
         this.targetTenantId = targetTenantId;
         return this;
     }
@@ -245,11 +246,11 @@ public class PickupEvent extends AbstractChannelEvent {
     /**
      * Variables of the channel that was picked up listed in {@code channelvars} of {@code manager.conf}, by name.
      */
-    public Map<String, String> getTargetChannelVariables() {
+    public @Nullable Map<String, String> getTargetChannelVariables() {
         return targetChannelVariables;
     }
 
-    public PickupEvent setTargetChannelVariables(Map<String, String> targetChannelVariables) {
+    public PickupEvent setTargetChannelVariables(@Nullable Map<String, String> targetChannelVariables) {
         this.targetChannelVariables = targetChannelVariables;
         return this;
     }

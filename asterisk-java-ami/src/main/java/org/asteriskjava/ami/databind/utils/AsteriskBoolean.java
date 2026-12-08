@@ -15,6 +15,8 @@
  */
 package org.asteriskjava.ami.databind.utils;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -49,7 +51,7 @@ public class AsteriskBoolean {
      * The original implementation is <code>util.c</code> file in asterisk/asterisk repository.<br>
      * Method: {@code int ast_true(const char *s)} and {@code int ast_false(const char *s)}.
      */
-    public static boolean toBoolean(Object o) {
+    public static boolean toBoolean(@Nullable Object o) {
         if (o == null) {
             return false;
         }
@@ -65,7 +67,7 @@ public class AsteriskBoolean {
      * Converts a {@link Boolean} value to Asterisk's {@code true} or {@code false}; {@code null} stays {@code null}
      * (the field is not sent).
      */
-    public static String fromBoolean(Boolean b) {
+    public static @Nullable String fromBoolean(@Nullable Boolean b) {
         return fromBoolean(b, BooleanFormat.TRUE_FALSE);
     }
 
@@ -73,7 +75,7 @@ public class AsteriskBoolean {
      * Converts a {@link Boolean} value to the given spelling, e.g. {@code yes}/{@code no}; {@code null} stays
      * {@code null} (the field is not sent).
      */
-    public static String fromBoolean(Boolean b, BooleanFormat format) {
+    public static @Nullable String fromBoolean(@Nullable Boolean b, BooleanFormat format) {
         if (b == null) {
             return null;
         }

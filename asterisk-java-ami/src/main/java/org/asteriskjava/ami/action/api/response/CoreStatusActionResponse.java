@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api.response;
 
 import org.asteriskjava.ami.action.api.CoreStatusAction;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -31,22 +32,22 @@ import java.time.LocalTime;
  * @since 1.0.0
  */
 public class CoreStatusActionResponse extends ManagerActionResponse {
-    private LocalDate coreStartupDate;
-    private LocalTime coreStartupTime;
-    private LocalDate coreReloadDate;
-    private LocalTime coreReloadTime;
-    private Integer coreCurrentCalls;
+    private @Nullable LocalDate coreStartupDate;
+    private @Nullable LocalTime coreStartupTime;
+    private @Nullable LocalDate coreReloadDate;
+    private @Nullable LocalTime coreReloadTime;
+    private @Nullable Integer coreCurrentCalls;
     @Since({"20.12.0", "22.2.0", "23.0.0", "24.0.0"})
-    private Integer coreProcessedCalls;
+    private @Nullable Integer coreProcessedCalls;
 
     /**
      * Date Asterisk started, in its local time zone.
      */
-    public LocalDate getCoreStartupDate() {
+    public @Nullable LocalDate getCoreStartupDate() {
         return coreStartupDate;
     }
 
-    public CoreStatusActionResponse setCoreStartupDate(LocalDate coreStartupDate) {
+    public CoreStatusActionResponse setCoreStartupDate(@Nullable LocalDate coreStartupDate) {
         this.coreStartupDate = coreStartupDate;
         return this;
     }
@@ -54,11 +55,11 @@ public class CoreStatusActionResponse extends ManagerActionResponse {
     /**
      * Time Asterisk started, in its local time zone.
      */
-    public LocalTime getCoreStartupTime() {
+    public @Nullable LocalTime getCoreStartupTime() {
         return coreStartupTime;
     }
 
-    public CoreStatusActionResponse setCoreStartupTime(LocalTime coreStartupTime) {
+    public CoreStatusActionResponse setCoreStartupTime(@Nullable LocalTime coreStartupTime) {
         this.coreStartupTime = coreStartupTime;
         return this;
     }
@@ -66,11 +67,11 @@ public class CoreStatusActionResponse extends ManagerActionResponse {
     /**
      * Date of the last reload, in the local time zone of Asterisk.
      */
-    public LocalDate getCoreReloadDate() {
+    public @Nullable LocalDate getCoreReloadDate() {
         return coreReloadDate;
     }
 
-    public CoreStatusActionResponse setCoreReloadDate(LocalDate coreReloadDate) {
+    public CoreStatusActionResponse setCoreReloadDate(@Nullable LocalDate coreReloadDate) {
         this.coreReloadDate = coreReloadDate;
         return this;
     }
@@ -78,11 +79,11 @@ public class CoreStatusActionResponse extends ManagerActionResponse {
     /**
      * Time of the last reload, in the local time zone of Asterisk.
      */
-    public LocalTime getCoreReloadTime() {
+    public @Nullable LocalTime getCoreReloadTime() {
         return coreReloadTime;
     }
 
-    public CoreStatusActionResponse setCoreReloadTime(LocalTime coreReloadTime) {
+    public CoreStatusActionResponse setCoreReloadTime(@Nullable LocalTime coreReloadTime) {
         this.coreReloadTime = coreReloadTime;
         return this;
     }
@@ -90,11 +91,11 @@ public class CoreStatusActionResponse extends ManagerActionResponse {
     /**
      * Number of active channels.
      */
-    public Integer getCoreCurrentCalls() {
+    public @Nullable Integer getCoreCurrentCalls() {
         return coreCurrentCalls;
     }
 
-    public CoreStatusActionResponse setCoreCurrentCalls(Integer coreCurrentCalls) {
+    public CoreStatusActionResponse setCoreCurrentCalls(@Nullable Integer coreCurrentCalls) {
         this.coreCurrentCalls = coreCurrentCalls;
         return this;
     }
@@ -102,11 +103,11 @@ public class CoreStatusActionResponse extends ManagerActionResponse {
     /**
      * Number of calls Asterisk has processed since it started.
      */
-    public Integer getCoreProcessedCalls() {
+    public @Nullable Integer getCoreProcessedCalls() {
         return coreProcessedCalls;
     }
 
-    public CoreStatusActionResponse setCoreProcessedCalls(Integer coreProcessedCalls) {
+    public CoreStatusActionResponse setCoreProcessedCalls(@Nullable Integer coreProcessedCalls) {
         this.coreProcessedCalls = coreProcessedCalls;
         return this;
     }

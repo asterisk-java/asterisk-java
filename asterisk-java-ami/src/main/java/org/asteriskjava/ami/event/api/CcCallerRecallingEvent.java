@@ -16,6 +16,7 @@
 package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Event {{@literal @}code CCCallerRecalling}.
@@ -34,23 +35,23 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
 @AsteriskName("CCCallerRecalling")
 public class CcCallerRecallingEvent extends ManagerEvent {
     @AsteriskName("CoreID")
-    private Integer coreId;
-    private String caller;
+    private @Nullable Integer coreId;
+    private @Nullable String caller;
 
-    public Integer getCoreId() {
+    public @Nullable Integer getCoreId() {
         return coreId;
     }
 
-    public CcCallerRecallingEvent setCoreId(Integer coreId) {
+    public CcCallerRecallingEvent setCoreId(@Nullable Integer coreId) {
         this.coreId = coreId;
         return this;
     }
 
-    public String getCaller() {
+    public @Nullable String getCaller() {
         return caller;
     }
 
-    public CcCallerRecallingEvent setCaller(String caller) {
+    public CcCallerRecallingEvent setCaller(@Nullable String caller) {
         this.caller = caller;
         return this;
     }

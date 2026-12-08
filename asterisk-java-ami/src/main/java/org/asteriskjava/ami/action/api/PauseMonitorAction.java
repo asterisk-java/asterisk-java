@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.core.annotation.Since;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Pause monitoring of a channel.
@@ -34,7 +35,7 @@ import org.asteriskjava.core.annotation.Since;
  */
 @Since({"20.0.0"})
 public class PauseMonitorAction extends AbstractManagerAction<DefaultActionResponse> {
-    private String channel;
+    private @Nullable String channel;
 
     @Override
     public String getAction() {
@@ -42,19 +43,19 @@ public class PauseMonitorAction extends AbstractManagerAction<DefaultActionRespo
     }
 
     @Override
-    public PauseMonitorAction setActionId(String actionId) {
+    public PauseMonitorAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public String getChannel() {
+    public @Nullable String getChannel() {
         return channel;
     }
 
     /**
      * Used to specify the channel to record.
      */
-    public PauseMonitorAction setChannel(String channel) {
+    public PauseMonitorAction setChannel(@Nullable String channel) {
         this.channel = channel;
         return this;
     }

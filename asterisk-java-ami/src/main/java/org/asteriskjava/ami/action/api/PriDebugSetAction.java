@@ -17,6 +17,7 @@ package org.asteriskjava.ami.action.api;
 
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Set PRI debug levels for a span.
@@ -35,8 +36,8 @@ import org.asteriskjava.ami.databind.annotation.AsteriskName;
  * @since 4.0.0
  */
 public class PriDebugSetAction extends AbstractManagerAction<DefaultActionResponse> {
-    private Integer span;
-    private Level level;
+    private @Nullable Integer span;
+    private @Nullable Level level;
 
     public enum Level {
         @AsteriskName("off")
@@ -55,31 +56,31 @@ public class PriDebugSetAction extends AbstractManagerAction<DefaultActionRespon
     }
 
     @Override
-    public PriDebugSetAction setActionId(String actionId) {
+    public PriDebugSetAction setActionId(@Nullable String actionId) {
         super.setActionId(actionId);
         return this;
     }
 
-    public Integer getSpan() {
+    public @Nullable Integer getSpan() {
         return span;
     }
 
     /**
      * Which span to affect.
      */
-    public PriDebugSetAction setSpan(Integer span) {
+    public PriDebugSetAction setSpan(@Nullable Integer span) {
         this.span = span;
         return this;
     }
 
-    public Level getLevel() {
+    public @Nullable Level getLevel() {
         return level;
     }
 
     /**
      * What debug level to set.
      */
-    public PriDebugSetAction setLevel(Level level) {
+    public PriDebugSetAction setLevel(@Nullable Level level) {
         this.level = level;
         return this;
     }

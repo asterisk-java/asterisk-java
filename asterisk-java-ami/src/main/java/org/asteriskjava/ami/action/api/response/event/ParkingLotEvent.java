@@ -19,6 +19,7 @@ import org.asteriskjava.ami.action.api.ParkinglotsAction;
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -30,44 +31,44 @@ import java.time.Duration;
  */
 @AsteriskName("Parkinglot")
 public class ParkingLotEvent extends ManagerEvent {
-    private String name;
-    private String startSpace;
-    private String stopSpace;
+    private @Nullable String name;
+    private @Nullable String startSpace;
+    private @Nullable String stopSpace;
     @AsteriskDuration
-    private Duration timeout;
+    private @Nullable Duration timeout;
 
-    public String getName() {
+    public @Nullable String getName() {
         return name;
     }
 
-    public ParkingLotEvent setName(String name) {
+    public ParkingLotEvent setName(@Nullable String name) {
         this.name = name;
         return this;
     }
 
-    public String getStartSpace() {
+    public @Nullable String getStartSpace() {
         return startSpace;
     }
 
-    public ParkingLotEvent setStartSpace(String startSpace) {
+    public ParkingLotEvent setStartSpace(@Nullable String startSpace) {
         this.startSpace = startSpace;
         return this;
     }
 
-    public String getStopSpace() {
+    public @Nullable String getStopSpace() {
         return stopSpace;
     }
 
-    public ParkingLotEvent setStopSpace(String stopSpace) {
+    public ParkingLotEvent setStopSpace(@Nullable String stopSpace) {
         this.stopSpace = stopSpace;
         return this;
     }
 
-    public Duration getTimeout() {
+    public @Nullable Duration getTimeout() {
         return timeout;
     }
 
-    public ParkingLotEvent setTimeout(Duration timeout) {
+    public ParkingLotEvent setTimeout(@Nullable Duration timeout) {
         this.timeout = timeout;
         return this;
     }

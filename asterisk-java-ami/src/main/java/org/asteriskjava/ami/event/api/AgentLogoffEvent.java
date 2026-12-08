@@ -17,6 +17,7 @@ package org.asteriskjava.ami.event.api;
 
 import org.asteriskjava.ami.databind.annotation.AsteriskDuration;
 import org.asteriskjava.ami.databind.annotation.AsteriskName;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
 
@@ -36,19 +37,19 @@ import java.time.Duration;
  * @since 1.0.0
  */
 public class AgentLogoffEvent extends AbstractChannelEvent {
-    private String agent;
+    private @Nullable String agent;
     @AsteriskName("Logintime")
     @AsteriskDuration
-    private Duration loginTime;
+    private @Nullable Duration loginTime;
 
     /**
      * Agent ID of the agent.
      */
-    public String getAgent() {
+    public @Nullable String getAgent() {
         return agent;
     }
 
-    public AgentLogoffEvent setAgent(String agent) {
+    public AgentLogoffEvent setAgent(@Nullable String agent) {
         this.agent = agent;
         return this;
     }
@@ -56,11 +57,11 @@ public class AgentLogoffEvent extends AbstractChannelEvent {
     /**
      * The number of seconds the agent was logged in.
      */
-    public Duration getLoginTime() {
+    public @Nullable Duration getLoginTime() {
         return loginTime;
     }
 
-    public AgentLogoffEvent setLoginTime(Duration loginTime) {
+    public AgentLogoffEvent setLoginTime(@Nullable Duration loginTime) {
         this.loginTime = loginTime;
         return this;
     }
