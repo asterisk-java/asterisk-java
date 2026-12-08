@@ -16,13 +16,15 @@
 package org.asteriskjava.ami.client.transport;
 
 import org.asteriskjava.ami.action.annotation.GeneratedEvents;
+import org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger;
 import org.asteriskjava.ami.event.ManagerEventTypes;
 import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.SUCCESS;
+import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.ACTION_FIELD;
+import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.EVENT_LIST;
 
 /**
  * When the exchange of an action ends, from the {@link GeneratedEvents} of its class: right after the response, or
@@ -32,7 +34,6 @@ import static org.asteriskjava.ami.action.annotation.GeneratedEvents.Trigger.SUC
  * @since 4.0.0
  */
 final class ExchangeRules {
-    private static final ExchangeRules NONE = new ExchangeRules(false, List.of());
     private static final ClassValue<ExchangeRules> RULES = new ClassValue<>() {
         @Override
         protected ExchangeRules computeValue(Class<?> actionClass) {
@@ -40,11 +41,13 @@ final class ExchangeRules {
         }
     };
 
-    private final boolean eventsAfterSuccess;
+    private final Trigger trigger;
+    private final @Nullable String field;
     private final List<String> lastEvents;
 
-    private ExchangeRules(boolean eventsAfterSuccess, List<String> lastEvents) {
-        this.eventsAfterSuccess = eventsAfterSuccess;
+    private ExchangeRules(Trigger trigger, @Nullable String field, List<String> lastEvents) {
+        this.trigger = trigger;
+        this.field = field;
         this.lastEvents = lastEvents;
     }
 
@@ -53,14 +56,41 @@ final class ExchangeRules {
     }
 
     /**
-     * Whether events follow the response: it starts an event list ({@code EventList: start}), or the action is
-     * followed by events after every successful response ({@link GeneratedEvents.Trigger#SUCCESS}).
+     * Rules of an action without {@link GeneratedEvents}: its exchange ends with the response, unless the response
+     * starts an event list.
      */
-    boolean followedByEvents(AmiFrame response) {
+    static ExchangeRules none() {
+        return new ExchangeRules(EVENT_LIST, null, List.of());
+    }
+
+    /**
+     * For {@link Trigger#ACTION_FIELD}: the AMI name of the field of the action that turns the events on; otherwise
+     * {@code null}.
+     */
+    @Nullable String field() {
+        return field;
+    }
+
+    /**
+     * Whether events follow the response: it starts an event list ({@code EventList: start}), or it is a successful
+     * response of an action that is followed by events after every success ({@link Trigger#SUCCESS}) or when its field
+     * turns them on ({@link Trigger#ACTION_FIELD}).
+     *
+     * @param fieldSet whether the field of an {@link Trigger#ACTION_FIELD} action turns the events on and they reach
+     *                 the session
+     */
+    boolean followedByEvents(AmiFrame response, boolean fieldSet) {
         if ("start".equalsIgnoreCase(response.get("EventList"))) {
             return true;
         }
-        return eventsAfterSuccess && "Success".equalsIgnoreCase(response.get("Response"));
+        if (!"Success".equalsIgnoreCase(response.get("Response"))) {
+            return false;
+        }
+        return switch (trigger) {
+            case EVENT_LIST -> false;
+            case SUCCESS -> true;
+            case ACTION_FIELD -> fieldSet;
+        };
     }
 
     /**
@@ -82,7 +112,7 @@ final class ExchangeRules {
 
     private static ExchangeRules fromAnnotation(@Nullable GeneratedEvents generatedEvents) {
         if (generatedEvents == null) {
-            return NONE;
+            return none();
         }
         List<String> lastEvents = new ArrayList<>();
         for (GeneratedEvents.Event event : generatedEvents.value()) {
@@ -91,6 +121,8 @@ final class ExchangeRules {
                 lastEvents.add(eventName);
             }
         }
-        return new ExchangeRules(generatedEvents.trigger() == SUCCESS, List.copyOf(lastEvents));
+        Trigger trigger = generatedEvents.trigger();
+        String field = trigger == ACTION_FIELD ? generatedEvents.field() : null;
+        return new ExchangeRules(trigger, field, List.copyOf(lastEvents));
     }
 }

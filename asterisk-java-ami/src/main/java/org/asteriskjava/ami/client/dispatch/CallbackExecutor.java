@@ -77,7 +77,10 @@ public final class CallbackExecutor implements Executor {
     public static CallbackExecutor create() {
         ThreadFactory factory = virtualThreadFactory;
         if (factory != null) {
-            return new CallbackExecutor(task -> requireNonNull(factory.newThread(task), "thread").start(), null);
+            return new CallbackExecutor(task -> {
+                Thread thread = requireNonNull(factory.newThread(task), "thread");
+                thread.start();
+            }, null);
         }
         ExecutorService platformThread = Executors.newSingleThreadExecutor(
                 task -> new Thread(task, THREAD_NAME_PREFIX + platformThreadSequence.incrementAndGet()));

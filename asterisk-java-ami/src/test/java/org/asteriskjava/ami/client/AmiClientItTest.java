@@ -29,7 +29,7 @@ import static org.asteriskjava.ami.client.AmiConnectionState.CONNECTING;
 import static org.asteriskjava.ami.test.AmiTestClient.SECRET;
 import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatCode;
 
 /**
  * @author Piotr Olaszewski
@@ -135,7 +135,7 @@ class AmiClientItTest {
             client.start();
 
             //when/then
-            assertThatThrownBy(() -> client.awaitConnected(CONNECT_WAIT))
+            assertThatCode(() -> client.awaitConnected(CONNECT_WAIT))
                     .isInstanceOf(AmiAuthenticationException.class)
                     .hasMessage("Asterisk at %s:%d rejected the login of %s: Authentication failed"
                             .formatted(asteriskDocker.getHost(), asteriskDocker.amiPort(), USERNAME));
@@ -150,7 +150,7 @@ class AmiClientItTest {
             client.start();
 
             //when/then
-            assertThatThrownBy(() -> client.awaitConnected(CONNECT_WAIT))
+            assertThatCode(() -> client.awaitConnected(CONNECT_WAIT))
                     .isInstanceOf(AmiAuthenticationException.class)
                     .hasMessageEndingWith("rejected the login of asterisk-java-it-denied: Authentication failed");
         }

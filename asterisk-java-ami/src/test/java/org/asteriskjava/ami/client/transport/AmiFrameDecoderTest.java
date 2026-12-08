@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatCode;
 
 /**
  * @author Piotr Olaszewski
@@ -128,7 +128,7 @@ class AmiFrameDecoderTest {
         receive(channel, BANNER);
 
         //when/then
-        assertThatThrownBy(() -> receive(channel, "Output: %s\r\n".formatted("x".repeat(30)).repeat(3)))
+        assertThatCode(() -> receive(channel, "Output: %s\r\n".formatted("x".repeat(30)).repeat(3)))
                 .isInstanceOf(TooLongFrameException.class)
                 .hasMessage("AMI frame exceeds 64 bytes");
     }
@@ -140,7 +140,7 @@ class AmiFrameDecoderTest {
         receive(channel, BANNER);
 
         //when/then
-        assertThatThrownBy(() -> receive(channel, "Output: %s".formatted("x".repeat(100))))
+        assertThatCode(() -> receive(channel, "Output: %s".formatted("x".repeat(100))))
                 .isInstanceOf(TooLongFrameException.class);
     }
 

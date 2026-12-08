@@ -19,6 +19,8 @@ import eu.rekawek.toxiproxy.Proxy;
 import eu.rekawek.toxiproxy.ToxiproxyClient;
 import eu.rekawek.toxiproxy.model.ToxicDirection;
 import org.asteriskjava.ami.action.api.PingAction;
+import org.asteriskjava.ami.action.api.UserEventAction;
+import org.asteriskjava.ami.event.api.UserEvent;
 import org.asteriskjava.ami.test.AsteriskContainer;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
@@ -42,7 +44,7 @@ import static org.asteriskjava.ami.client.AmiConnectionState.RECONNECTING;
 import static org.asteriskjava.ami.test.AmiTestClient.SECRET;
 import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
 /**
@@ -90,7 +92,7 @@ class AmiClientReconnectItTest {
         proxy.disable();
         try (AmiClient client = clientBuilder().build()) {
             client.start();
-            assertThatThrownBy(() -> client.awaitConnected(Duration.ofMillis(500)))
+            assertThatCode(() -> client.awaitConnected(Duration.ofMillis(500)))
                     .isInstanceOf(AmiConnectException.class);
 
             //when
@@ -211,6 +213,29 @@ class AmiClientReconnectItTest {
         //then
         stateRecorder.await(CLOSED);
         assertThat(stateRecorder.states()).endsWith(RECONNECTING, AmiConnectionState.CLOSING, CLOSED);
+    }
+
+    @Test
+    void shouldKeepSubscriptionsAfterReconnect() throws Exception {
+        //given
+        StateRecorder stateRecorder = new StateRecorder();
+        EventRecorder eventRecorder = new EventRecorder();
+        try (AmiClient client = clientBuilder().build()) {
+            client.addStateListener(stateRecorder);
+            client.subscribe(UserEvent.class, eventRecorder);
+            client.start();
+            client.awaitConnected(CONNECT_WAIT);
+            proxy.disable();
+            stateRecorder.await(RECONNECTING);
+            proxy.enable();
+            stateRecorder.await(CONNECTED);
+
+            //when
+            client.send(new UserEventAction().setUserEvent("AsteriskJavaItAfterReconnect"));
+
+            //then
+            eventRecorder.await(UserEvent.class, event -> "AsteriskJavaItAfterReconnect".equals(event.getUserEvent()));
+        }
     }
 
     private static AmiClient.Builder clientBuilder() {

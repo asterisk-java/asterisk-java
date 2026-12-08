@@ -16,10 +16,13 @@
 package org.asteriskjava.ami.client;
 
 import org.asteriskjava.ami.action.api.AuthType;
+import org.asteriskjava.ami.action.api.EventMask;
 import org.asteriskjava.ami.client.transport.AmiSessionSettings;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Duration;
+import java.time.ZoneId;
+import java.util.Set;
 
 /**
  * Settings of an {@link AmiClient}, built by {@link AmiClient.Builder}. A {@code null} auth type means login with the
@@ -35,6 +38,8 @@ record AmiClientConfig(
         String username,
         String secret,
         @Nullable AuthType authType,
+        Set<EventMask> events,
+        ZoneId asteriskZone,
         Duration connectTimeout,
         Duration actionTimeout,
         @Nullable Duration keepAliveInterval,
@@ -47,15 +52,17 @@ record AmiClientConfig(
     }
 
     AmiSessionSettings sessionSettings() {
-        return new AmiSessionSettings(address(), username, secret, authType, keepAliveInterval, keepAliveTimeout);
+        return new AmiSessionSettings(address(), username, secret, authType, events, keepAliveInterval,
+                keepAliveTimeout);
     }
 
     @Override
     public String toString() {
-        return ("AmiClientConfig[host=%s, port=%d, username=%s, secret=***, authType=%s, connectTimeout=%s, "
-                + "actionTimeout=%s, keepAliveInterval=%s, keepAliveTimeout=%s, reconnectInitialDelay=%s, "
-                + "reconnectMaxDelay=%s]")
-                .formatted(host, port, username, authType == null ? "plain" : authType, connectTimeout,
-                        actionTimeout, keepAliveInterval, keepAliveTimeout, reconnectInitialDelay, reconnectMaxDelay);
+        return ("AmiClientConfig[host=%s, port=%d, username=%s, secret=***, authType=%s, events=%s, "
+                + "asteriskZone=%s, connectTimeout=%s, actionTimeout=%s, keepAliveInterval=%s, keepAliveTimeout=%s, "
+                + "reconnectInitialDelay=%s, reconnectMaxDelay=%s]")
+                .formatted(host, port, username, authType == null ? "plain" : authType, events, asteriskZone,
+                        connectTimeout, actionTimeout, keepAliveInterval, keepAliveTimeout, reconnectInitialDelay,
+                        reconnectMaxDelay);
     }
 }

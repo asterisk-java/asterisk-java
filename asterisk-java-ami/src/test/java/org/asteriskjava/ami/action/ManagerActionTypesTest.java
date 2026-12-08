@@ -32,7 +32,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.assertThatCode;
 
 /**
  * @author Piotr Olaszewski
@@ -94,10 +94,10 @@ class ManagerActionTypesTest {
     @Test
     void shouldRejectActionWithoutResponseType() {
         //when/then
-        assertThatThrownBy(() -> ManagerActionTypes.responseType(RawAction.class))
+        assertThatCode(() -> ManagerActionTypes.responseType(RawAction.class))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(RawAction.class.getName());
-        assertThatThrownBy(() -> ManagerActionTypes.responseType(GenericBaseAction.class))
+        assertThatCode(() -> ManagerActionTypes.responseType(GenericBaseAction.class))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(GenericBaseAction.class.getName());
     }
@@ -105,7 +105,7 @@ class ManagerActionTypesTest {
     @Test
     void shouldRejectClassThatIsNotAction() {
         //when/then
-        assertThatThrownBy(() -> ManagerActionTypes.responseType(String.class))
+        assertThatCode(() -> ManagerActionTypes.responseType(String.class))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("java.lang.String is not a ManagerAction");
     }

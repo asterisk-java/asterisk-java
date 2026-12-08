@@ -29,24 +29,34 @@ import io.netty.util.concurrent.DefaultThreadFactory;
 import org.asteriskjava.ami.action.ManagerActionTypes;
 import org.asteriskjava.ami.action.api.AuthType;
 import org.asteriskjava.ami.action.api.ChallengeAction;
+import org.asteriskjava.ami.action.api.EventMask;
 import org.asteriskjava.ami.action.api.LoginAction;
 import org.asteriskjava.ami.action.api.LogoffAction;
 import org.asteriskjava.ami.action.api.ManagerAction;
+import org.asteriskjava.ami.action.api.OriginateAction;
 import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
 import org.asteriskjava.ami.action.api.response.ResponseType;
 import org.asteriskjava.ami.client.dispatch.CallbackExecutor;
+import org.asteriskjava.ami.client.dispatch.EventSubscriptions;
 import org.asteriskjava.ami.client.transport.ActionExchange;
 import org.asteriskjava.ami.client.transport.ActionIds;
 import org.asteriskjava.ami.client.transport.ActionRequest;
 import org.asteriskjava.ami.client.transport.AmiConnection;
+import org.asteriskjava.ami.client.transport.ReceivedEvent;
 import org.asteriskjava.ami.databind.AsteriskDecoder;
 import org.asteriskjava.ami.databind.AsteriskEncoder;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.temporal.ChronoUnit;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -58,10 +68,13 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.Consumer;
 
 import static java.util.Objects.requireNonNull;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static java.util.concurrent.TimeUnit.NANOSECONDS;
+import static org.asteriskjava.ami.action.api.EventMask.OFF;
+import static org.asteriskjava.ami.action.api.EventMask.ON;
 import static org.asteriskjava.ami.client.AmiConnectionState.CLOSED;
 import static org.asteriskjava.ami.client.AmiConnectionState.CLOSING;
 import static org.asteriskjava.ami.client.AmiConnectionState.CONNECTED;
@@ -78,6 +91,7 @@ import static org.asteriskjava.ami.client.AmiConnectionState.RECONNECTING;
  *         .credentials("admin", "secret")
  *         .build()) {
  *     client.addStateListener(change -> System.out.println("AMI " + change.current()));
+ *     client.subscribe(HangupEvent.class, event -> System.out.println("Hangup of " + event.getChannel()));
  *     client.start();
  *     client.awaitConnected(Duration.ofSeconds(10));
  *     CoreSettingsActionResponse settings = client.send(new CoreSettingsAction());
@@ -93,16 +107,18 @@ import static org.asteriskjava.ami.client.AmiConnectionState.RECONNECTING;
  * and stops the threads of the client.
  * <p>
  * Actions are sent with {@link #send(ManagerAction)} and {@link #sendAsync(ManagerAction)}, see {@link AmiActions}.
+ * Events are received with {@link #subscribe(Class, Consumer)} and {@link #subscribe(AmiEventHandlers)}, see
+ * {@link AmiEvents}.
  * <p>
- * The client is thread-safe. Its network I/O runs on one Netty event loop thread of its own. State listeners and the
- * completions of {@link #sendAsync(ManagerAction)} run one at a time and in order on a callback thread, never on the
- * I/O thread: a virtual thread on Java 21 and later, one platform thread of the client on older Java. A blocking
- * {@link #send(ManagerAction)} decodes the response on the thread that called it.
+ * The client is thread-safe. Its network I/O runs on one Netty event loop thread of its own. State listeners, event
+ * handlers and the completions of {@link #sendAsync(ManagerAction)} run one at a time and in order on a callback
+ * thread, never on the I/O thread: a virtual thread on Java 21 and later, one platform thread of the client on older
+ * Java. A blocking {@link #send(ManagerAction)} decodes the response on the thread that called it.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public final class AmiClient implements AmiActions, AutoCloseable {
+public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
     public static final int DEFAULT_PORT = 5038;
     public static final Duration DEFAULT_CONNECT_TIMEOUT = Duration.ofSeconds(10);
     public static final Duration DEFAULT_ACTION_TIMEOUT = Duration.ofSeconds(10);
@@ -113,17 +129,19 @@ public final class AmiClient implements AmiActions, AutoCloseable {
 
     private static final Logger logger = LoggerFactory.getLogger(AmiClient.class);
     private static final Duration SHUTDOWN_TIMEOUT = Duration.ofSeconds(2);
+    private static final Duration ASTERISK_ORIGINATE_TIMEOUT = Duration.ofSeconds(30);
 
     private final AmiClientConfig config;
+    private final boolean receivesCallEvents;
     private final AsteriskEncoder encoder = new AsteriskEncoder();
-    private final AsteriskDecoder decoder = new AsteriskDecoder();
+    private final AsteriskDecoder decoder;
     private final ActionIds actionIds = new ActionIds();
+    private final EventSubscriptions eventSubscriptions = new EventSubscriptions();
     private final EventLoopGroup group;
     private final EventLoop eventLoop;
     private final Bootstrap bootstrap;
     private final CallbackExecutor callbackExecutor;
     private final @Nullable Backoff backoff;
-    private final ConnectionEvents connectionEvents = new ConnectionEvents();
     private final List<AmiConnectionStateListener> stateListeners = new CopyOnWriteArrayList<>();
     private final AtomicBoolean closeStarted = new AtomicBoolean();
     private final CompletableFuture<@Nullable Void> terminated = new CompletableFuture<>();
@@ -143,6 +161,8 @@ public final class AmiClient implements AmiActions, AutoCloseable {
 
     private AmiClient(AmiClientConfig config) {
         this.config = config;
+        receivesCallEvents = config.sessionSettings().receivesCallEvents();
+        decoder = new AsteriskDecoder(config.asteriskZone());
         callbackExecutor = CallbackExecutor.create();
         Duration reconnectInitialDelay = config.reconnectInitialDelay();
         Duration reconnectMaxDelay = config.reconnectMaxDelay();
@@ -248,7 +268,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
 
     @Override
     public <R extends ManagerActionResponse> R send(ManagerAction<R> action) {
-        return send(action, config.actionTimeout());
+        return send(action, defaultTimeout(action));
     }
 
     @Override
@@ -269,7 +289,7 @@ public final class AmiClient implements AmiActions, AutoCloseable {
 
     @Override
     public <R extends ManagerActionResponse> CompletableFuture<R> sendAsync(ManagerAction<R> action) {
-        return sendAsync(action, config.actionTimeout());
+        return sendAsync(action, defaultTimeout(action));
     }
 
     @Override
@@ -305,6 +325,12 @@ public final class AmiClient implements AmiActions, AutoCloseable {
             }
         });
         return response;
+    }
+
+    @Override
+    public AmiSubscription subscribe(AmiEventHandlers handlers) {
+        AmiEventHandlers subscribed = requireNonNull(handlers, "handlers");
+        return eventSubscriptions.add(subscribed.handlers());
     }
 
     /**
@@ -396,7 +422,8 @@ public final class AmiClient implements AmiActions, AutoCloseable {
     }
 
     private CompletableFuture<AmiConnection> openConnection() {
-        AmiConnection attempt = new AmiConnection(config.sessionSettings(), encoder, actionIds, connectionEvents);
+        AmiConnection attempt = new AmiConnection(config.sessionSettings(), encoder, actionIds, this::connectionEvent,
+                this::connectionClosed);
         opening = attempt;
         CompletableFuture<AmiConnection> result = new CompletableFuture<>();
         AmiConnectException timedOut = new AmiConnectException("Could not connect to %s and log in within %s"
@@ -459,6 +486,23 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         changeState(RECONNECTING, cause);
         failedAttempts = 0;
         scheduleAttempt(backoff.delay(failedAttempts++, ThreadLocalRandom.current().nextDouble()));
+    }
+
+    private void connectionEvent(AmiConnection source, ReceivedEvent received) {
+        if (source == connection && eventSubscriptions.accepts(received.type())) {
+            runLater(() -> deliver(received));
+        }
+    }
+
+    private void deliver(ReceivedEvent received) {
+        ManagerEvent event;
+        try {
+            event = received.decode(decoder);
+        } catch (RuntimeException e) {
+            logger.warn("Could not decode an event from {}:\n{}", config.address(), received, e);
+            return;
+        }
+        eventSubscriptions.deliver(event);
     }
 
     private void beginClose(CompletableFuture<@Nullable Void> disconnected) {
@@ -525,6 +569,15 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         } catch (RejectedExecutionException e) {
             logger.warn("Callback executor of {} rejected a callback", this, e);
         }
+    }
+
+    private Duration defaultTimeout(ManagerAction<?> action) {
+        if (action instanceof OriginateAction originate && Boolean.TRUE.equals(originate.getAsync())
+                && receivesCallEvents) {
+            Duration ringTimeout = originate.getTimeout() != null ? originate.getTimeout() : ASTERISK_ORIGINATE_TIMEOUT;
+            return plusSaturated(ringTimeout, config.actionTimeout());
+        }
+        return config.actionTimeout();
     }
 
     private <R extends ManagerActionResponse> PreparedAction<R> prepare(ManagerAction<R> action, Duration timeout) {
@@ -626,18 +679,19 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         return duration;
     }
 
+    private static Duration plusSaturated(Duration duration, Duration other) {
+        try {
+            return duration.plus(other);
+        } catch (ArithmeticException e) {
+            return ChronoUnit.FOREVER.getDuration();
+        }
+    }
+
     private static String describe(Throwable cause) {
         return cause.getMessage() != null ? cause.getMessage() : cause.toString();
     }
 
     private record PreparedAction<R extends ManagerActionResponse>(ActionRequest request, Class<R> responseType) {
-    }
-
-    private final class ConnectionEvents implements AmiConnection.Listener {
-        @Override
-        public void closed(AmiConnection source, Throwable cause) {
-            connectionClosed(source, cause);
-        }
     }
 
     /**
@@ -650,6 +704,8 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         private @Nullable String username;
         private @Nullable String secret;
         private @Nullable AuthType authType = AuthType.MD5;
+        private Set<EventMask> events = EnumSet.of(ON);
+        private ZoneId asteriskZone = ZoneOffset.UTC;
         private Duration connectTimeout = DEFAULT_CONNECT_TIMEOUT;
         private Duration actionTimeout = DEFAULT_ACTION_TIMEOUT;
         private @Nullable Duration keepAliveInterval = DEFAULT_KEEP_ALIVE_INTERVAL;
@@ -697,6 +753,40 @@ public final class AmiClient implements AmiActions, AutoCloseable {
         @Deprecated
         public Builder plainLogin() {
             authType = null;
+            return this;
+        }
+
+        /**
+         * Which events Asterisk sends to the client, the event mask of the login: {@link EventMask#ON} (every event
+         * the user may read) by default, {@link EventMask#OFF} for none, or event classes such as
+         * {@code events(CALL, AGENT)}. Without call events the client does not wait for {@code OriginateResponse}
+         * after {@code Originate} with {@code Async: true}, see {@link AmiActions}.
+         *
+         * @throws IllegalArgumentException when no mask is given, or {@code ON} or {@code OFF} is given with another
+         */
+        public Builder events(EventMask... events) {
+            requireNonNull(events, "events");
+            if (events.length == 0) {
+                throw new IllegalArgumentException("events must not be empty");
+            }
+            EnumSet<EventMask> mask = EnumSet.noneOf(EventMask.class);
+            for (EventMask event : events) {
+                mask.add(requireNonNull(event, "events"));
+            }
+            if (mask.size() > 1 && (mask.contains(ON) || mask.contains(OFF))) {
+                throw new IllegalArgumentException("ON and OFF cannot be combined with other masks, was %s"
+                        .formatted(mask));
+            }
+            this.events = mask;
+            return this;
+        }
+
+        /**
+         * Time zone of Asterisk, in which the dates and times it writes without a zone are read, e.g. the times of
+         * {@code Cdr} and {@code CEL} events; UTC by default.
+         */
+        public Builder asteriskZone(ZoneId asteriskZone) {
+            this.asteriskZone = requireNonNull(asteriskZone, "asteriskZone");
             return this;
         }
 
@@ -781,8 +871,9 @@ public final class AmiClient implements AmiActions, AutoCloseable {
             if (username == null || secret == null) {
                 throw new IllegalStateException("credentials are required");
             }
-            AmiClientConfig config = new AmiClientConfig(host, port, username, secret, authType, connectTimeout,
-                    actionTimeout, keepAliveInterval, keepAliveTimeout, reconnectInitialDelay, reconnectMaxDelay);
+            AmiClientConfig config = new AmiClientConfig(host, port, username, secret, authType, events, asteriskZone,
+                    connectTimeout, actionTimeout, keepAliveInterval, keepAliveTimeout, reconnectInitialDelay,
+                    reconnectMaxDelay);
             return new AmiClient(config);
         }
     }
