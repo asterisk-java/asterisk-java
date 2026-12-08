@@ -172,7 +172,7 @@ class AmiClientActionsItTest {
     @Test
     void shouldCompleteAsyncResponseOutsideOfIoThread() throws Exception {
         //when
-        CompletableFuture<String> thread = client.sendAsync(new PingAction())
+        CompletableFuture<String> thread = client.sendAsync(answeredAfterOneSecond())
                 .thenApply(response -> Thread.currentThread().getName());
 
         //then
@@ -182,7 +182,7 @@ class AmiClientActionsItTest {
     @Test
     void shouldRejectWaitingForAsyncResponseOnCallbackThread() {
         //when
-        CompletableFuture<PingActionResponse> nested = client.sendAsync(new PingAction())
+        CompletableFuture<PingActionResponse> nested = client.sendAsync(answeredAfterOneSecond())
                 .thenApply(response -> client.sendAsync(new PingAction()).join());
 
         //then
@@ -194,7 +194,7 @@ class AmiClientActionsItTest {
     @Test
     void shouldSendBlockingOnCallbackThread() throws Exception {
         //when
-        CompletableFuture<PingActionResponse> nested = client.sendAsync(new PingAction())
+        CompletableFuture<PingActionResponse> nested = client.sendAsync(answeredAfterOneSecond())
                 .thenApply(response -> client.send(new PingAction()));
 
         //then
@@ -249,6 +249,10 @@ class AmiClientActionsItTest {
         assertThatThrownBy(() -> client.send(new PingAction()))
                 .isInstanceOf(AmiNotConnectedException.class)
                 .hasMessageEndingWith(", CLOSED]");
+    }
+
+    private static WaitEventAction answeredAfterOneSecond() {
+        return new WaitEventAction().setTimeout(Duration.ofSeconds(1));
     }
 
     static class FailingPingAction extends AbstractManagerAction<FailingPingResponse> {
