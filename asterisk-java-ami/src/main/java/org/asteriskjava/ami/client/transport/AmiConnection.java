@@ -180,7 +180,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
             sent.timeout = context.executor().schedule(() -> timeOut(sent), NANOSECONDS.convert(timeout), NANOSECONDS);
         }
         pending.put(request.actionId(), sent);
-        var unused = result.whenComplete((exchange, error) -> {
+        result.whenComplete((exchange, error) -> {
             if (result.isCancelled()) {
                 context.executor().execute(() -> forget(sent));
             }
@@ -214,8 +214,8 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         if (closeCause == null) {
             closeCause = closedByClient();
         }
-        var unused = send(new LogoffAction(), timeout).whenComplete((exchange, error) -> {
-            var unusedClose = context.close();
+        send(new LogoffAction(), timeout).whenComplete((exchange, error) -> {
+            context.close();
         });
         return closed;
     }
@@ -228,7 +228,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         if (ctx == null) {
             closeRequested = true;
         } else {
-            var unused = ctx.close();
+            ctx.close();
         }
     }
 
@@ -237,7 +237,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         this.ctx = ctx;
         ctx.channel().closeFuture().addListener(future -> channelClosed());
         if (closeRequested) {
-            var unused = ctx.close();
+            ctx.close();
         }
     }
 
@@ -320,7 +320,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
     }
 
     private void challenge(AuthType authType) {
-        var unused = send(new ChallengeAction().setAuthType(authType), null).whenComplete((exchange, error) -> {
+        send(new ChallengeAction().setAuthType(authType), null).whenComplete((exchange, error) -> {
             if (error != null) {
                 failLogin(error);
                 return;
@@ -348,7 +348,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
 
     private void login(LoginAction loginAction) {
         loginAction.setEvents(EnumSet.of(EventMask.OFF));
-        var unused = send(loginAction, null).whenComplete((exchange, error) -> {
+        send(loginAction, null).whenComplete((exchange, error) -> {
             if (error != null) {
                 failLogin(error);
                 return;
@@ -390,7 +390,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
             return;
         }
         pingPending = true;
-        var unused = send(new PingAction(), settings.keepAliveTimeout()).whenComplete((exchange, error) -> {
+        send(new PingAction(), settings.keepAliveTimeout()).whenComplete((exchange, error) -> {
             pingPending = false;
             if (error instanceof AmiTimeoutException) {
                 closeWith(new AmiConnectionLostException("Asterisk at %s did not answer Ping within %s"
@@ -452,7 +452,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         if (closeCause == null) {
             closeCause = cause;
         }
-        var unused = context().close();
+        context().close();
     }
 
     private ChannelHandlerContext context() {

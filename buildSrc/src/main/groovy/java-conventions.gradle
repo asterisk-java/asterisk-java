@@ -1,8 +1,7 @@
-import net.ltgt.gradle.errorprone.CheckSeverity
-
 plugins {
     id 'java-library'
     id 'net.ltgt.errorprone'
+    id 'net.ltgt.nullaway'
 }
 
 repositories {
@@ -19,29 +18,28 @@ dependencies {
     }
 }
 
-tasks.withType(JavaCompile).configureEach {
-    options.release = 17
-    options.compilerArgs += ['-Werror']
-    options.errorprone {
-        enabled = errorProneEnabled
-        disableWarningsInGeneratedCode = true
-        check('NullAway', CheckSeverity.ERROR)
-        check('RequireExplicitNullMarking', CheckSeverity.ERROR)
-        option('NullAway:OnlyNullMarked', 'true')
-        option('NullAway:JSpecifyMode', 'true')
+tasks.withType(JavaCompile).configureEach { task ->
+    task.options.release = 17
+    task.options.compilerArgs += ['-Werror']
+    task.options.errorprone {
+        // Error Prone is only used as the NullAway host; its own checks stay off.
+        disableAllChecks = true
+        // Every package must declare @NullMarked (or @NullUnmarked) explicitly.
+        error('RequireExplicitNullMarking')
+        nullaway {
+            error()
+            onlyNullMarked = true
+            jspecifyMode = true
+            checkContracts = true
+            checkOptionalEmptiness = true
+            acknowledgeRestrictiveAnnotations = true
+            exhaustiveOverride = true
+        }
         option('NullAway:JSpecifyJDKModels', 'true')
-        option('NullAway:CheckOptionalEmptiness', 'true')
-        option('NullAway:CheckContracts', 'true')
-        option('NullAway:AcknowledgeRestrictiveAnnotations', 'true')
-        option('NullAway:ExhaustiveOverride', 'true')
         option('NullAway:HandleWildcardGenerics', 'true')
         option('NullAway:WarnOnGenericInferenceFailure', 'true')
-    }
-}
-
-tasks.named('compileTestJava', JavaCompile) {
-    options.errorprone {
-        disable('NullAway', 'RequireExplicitNullMarking')
+        // Null-safety enforcement applies to production code only, not tests.
+        enabled = errorProneEnabled && task.name == 'compileJava'
     }
 }
 

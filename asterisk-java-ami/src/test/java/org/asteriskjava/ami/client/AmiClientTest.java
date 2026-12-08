@@ -211,7 +211,7 @@ class AmiClientTest {
         try (ServerSocket server = new ServerSocket(0);
              AmiClient client = AmiClient.builder().host("localhost").port(server.getLocalPort())
                      .credentials("admin", "secret").connectTimeout(Duration.ofMillis(300)).noReconnect().build()) {
-            var unused = CompletableFuture.runAsync(() -> accept(server, accepted));
+            CompletableFuture.runAsync(() -> accept(server, accepted));
 
             //when
             client.start();
@@ -237,7 +237,7 @@ class AmiClientTest {
              AmiClient client = AmiClient.builder().host("localhost").port(server.getLocalPort())
                      .credentials("admin", "secret").connectTimeout(forever)
                      .reconnect(Duration.ofMillis(20), forever).build()) {
-            var unused = CompletableFuture.runAsync(() -> closeEach(server, attempts));
+            CompletableFuture.runAsync(() -> closeEach(server, attempts));
 
             //when
             client.start();

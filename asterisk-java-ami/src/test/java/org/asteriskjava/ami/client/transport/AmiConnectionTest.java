@@ -186,7 +186,7 @@ class AmiConnectionTest {
         receive(BANNER);
 
         //when
-        var unused = channel.close();
+        channel.close();
 
         //then
         assertThat(connection.loggedIn()).failsWithin(Duration.ZERO)
@@ -528,7 +528,7 @@ class AmiConnectionTest {
         //given
         open(KEEP_ALIVE_INTERVAL);
         logIn();
-        var unused = send(new PingAction(), "a-1");
+        send(new PingAction(), "a-1");
         sent();
 
         //when
@@ -551,7 +551,7 @@ class AmiConnectionTest {
         CompletableFuture<ActionExchange> exchange = send(new PingAction(), "a-1");
 
         //when
-        var unused = channel.close();
+        channel.close();
 
         //then
         assertThat(exchange).failsWithin(Duration.ZERO)
