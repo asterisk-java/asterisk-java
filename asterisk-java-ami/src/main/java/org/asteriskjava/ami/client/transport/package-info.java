@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 /**
  * Netty transport of the AMI client: framing, login, keepalive and matching of responses with actions. Not part of
  * the API: it may change in any release.
