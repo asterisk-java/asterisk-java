@@ -27,6 +27,7 @@ import org.openjdk.jmh.annotations.Setup;
 import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.annotations.Warmup;
 
+import java.util.List;
 import java.util.Map;
 
 import static java.util.concurrent.TimeUnit.NANOSECONDS;
@@ -50,12 +51,12 @@ public class AsteriskDecoderBenchmark {
     public String event = "";
 
     private final AsteriskDecoder decoder = new AsteriskDecoder();
-    private String[] lines = new String[0];
+    private List<String> lines = List.of();
     private Map<String, Object> fields = Map.of();
 
     @Setup
     public void setUp() {
-        lines = callSetupEvent(event).toArray(String[]::new);
+        lines = callSetupEvent(event);
         fields = AsteriskDecoder.toMap(lines);
     }
 
