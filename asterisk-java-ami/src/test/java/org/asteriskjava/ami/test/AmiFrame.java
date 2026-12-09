@@ -21,6 +21,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
+import static java.util.Arrays.asList;
 import static java.util.Collections.emptyMap;
 import static org.asteriskjava.ami.databind.LineDelimiter.CRLF;
 
@@ -47,7 +48,7 @@ public final class AmiFrame {
         this.direction = direction;
         this.raw = raw;
         this.timestamp = timestamp;
-        this.fields = isBanner(raw) ? emptyMap() : AsteriskDecoder.toMap(raw.split(CRLF.value()));
+        this.fields = isBanner(raw) ? emptyMap() : AsteriskDecoder.toMap(asList(raw.split(CRLF.value())));
     }
 
     static boolean isBanner(String raw) {

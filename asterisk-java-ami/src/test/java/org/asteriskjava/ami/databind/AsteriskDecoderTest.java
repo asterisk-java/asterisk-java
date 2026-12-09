@@ -314,6 +314,30 @@ class AsteriskDecoderTest {
     }
 
     @Test
+    void shouldRemoveOnlyLastListIndexFromNames() {
+        //given
+        List<String> lines = List.of(
+                "Category-000001: general",
+                "Line-000000-000001: bindport=5060",
+                "Short-12345: five digits",
+                "Long-1234567: seven digits",
+                "Letter-00000a: letter"
+        );
+
+        //when
+        Map<String, Object> fields = AsteriskDecoder.toMap(lines);
+
+        //then
+        assertThat(fields).containsExactly(
+                entry("Category", "general"),
+                entry("Line-000000", "bindport=5060"),
+                entry("Short-12345", "five digits"),
+                entry("Long-1234567", "seven digits"),
+                entry("Letter-00000a", "letter")
+        );
+    }
+
+    @Test
     void shouldHandleBoolean() {
         //given
         AsteriskDecoder asteriskDecoder = new AsteriskDecoder();

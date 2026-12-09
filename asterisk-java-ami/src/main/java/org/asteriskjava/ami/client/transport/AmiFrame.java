@@ -68,7 +68,7 @@ record AmiFrame(List<String> lines) {
      * The fields in the form {@link AsteriskDecoder#decode(Map, Class)} reads.
      */
     Map<String, @Nullable Object> fields() {
-        return AsteriskDecoder.toMap(lines.toArray(String[]::new));
+        return AsteriskDecoder.toMap(lines);
     }
 
     private boolean startsWithField(String name) {

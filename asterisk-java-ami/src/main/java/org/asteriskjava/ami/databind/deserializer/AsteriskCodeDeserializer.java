@@ -26,6 +26,12 @@ import tools.jackson.databind.ValueDeserializer;
 import tools.jackson.databind.deser.Deserializers;
 import tools.jackson.databind.deser.std.StdDeserializer;
 
+import java.util.Map;
+import java.util.TreeMap;
+
+import static java.lang.String.CASE_INSENSITIVE_ORDER;
+import static java.util.Objects.requireNonNull;
+
 /**
  * Reads an {@link AsteriskCode} enum from its number ({@code ChannelState: 6}) or its text ({@code ChannelStateDesc: Up},
  * {@code State: NOT_INUSE}); a value the enum does not know becomes its {@code UNKNOWN}.
@@ -36,10 +42,12 @@ import tools.jackson.databind.deser.std.StdDeserializer;
  */
 public class AsteriskCodeDeserializer<E extends Enum<E> & AsteriskCode> extends StdDeserializer<E> {
     private final Class<E> type;
+    private final Map<String, E> constants;
 
     public AsteriskCodeDeserializer(Class<E> type) {
         super(type);
         this.type = type;
+        this.constants = constants(type);
     }
 
     @Override
@@ -49,11 +57,32 @@ public class AsteriskCodeDeserializer<E extends Enum<E> & AsteriskCode> extends 
             return null;
         }
         String value = text.trim();
+        E constant = constants.get(value);
+        if (constant != null) {
+            return constant;
+        }
         try {
             return AsteriskCode.fromCode(type, Integer.parseInt(value));
         } catch (NumberFormatException e) {
             return AsteriskCode.fromText(type, value);
         }
+    }
+
+    /**
+     * The constants by their code, description and name, ignoring case; for a key that fits more constants the one
+     * {@link AsteriskCode#fromCode} or {@link AsteriskCode#fromText} would give.
+     */
+    private static <E extends Enum<E> & AsteriskCode> Map<String, E> constants(Class<E> type) {
+        E[] values = requireNonNull(type.getEnumConstants(), "enum constants");
+        Map<String, E> constants = new TreeMap<>(CASE_INSENSITIVE_ORDER);
+        for (E value : values) {
+            constants.putIfAbsent(Integer.toString(value.code()), value);
+        }
+        for (E value : values) {
+            constants.putIfAbsent(value.description(), value);
+            constants.putIfAbsent(value.name(), value);
+        }
+        return constants;
     }
 
     /**

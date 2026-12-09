@@ -259,6 +259,28 @@ class AsteriskDecoderTypesTest {
         assertThat(actual.getExtensionStateText()).isEqualTo(ExtensionState.INUSE_ONHOLD);
     }
 
+    @Test
+    void shouldReadCoreEnumsIgnoringCaseAndUnknownValuesAsUnknown() {
+        //given
+        String content = """
+                ChannelState: 42
+                ChannelStateDesc: dialing offhook
+                Cause: +16
+                DeviceState: inuse
+                OtherDeviceState: SOMETHING_NEW
+                """;
+
+        //when
+        TypesBean actual = asteriskDecoder.decode(content, TypesBean.class);
+
+        //then
+        assertThat(actual.getChannelState()).isEqualTo(ChannelState.UNKNOWN);
+        assertThat(actual.getChannelStateDesc()).isEqualTo(ChannelState.DIALING_OFFHOOK);
+        assertThat(actual.getCause()).isEqualTo(HangupCause.NORMAL_CLEARING);
+        assertThat(actual.getDeviceState()).isEqualTo(DeviceState.INUSE);
+        assertThat(actual.getOtherDeviceState()).isEqualTo(DeviceState.UNKNOWN);
+    }
+
     public static class TypesBean {
         public enum Color {
             red,

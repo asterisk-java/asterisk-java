@@ -27,11 +27,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
-import static java.util.regex.Pattern.compile;
-import static org.apache.commons.lang3.StringUtils.EMPTY;
+import static java.util.Arrays.asList;
 import static org.asteriskjava.ami.databind.CodersConsts.NAME_VALUE_SEPARATOR_CHAR;
 
 /**
@@ -46,15 +43,7 @@ import static org.asteriskjava.ami.databind.CodersConsts.NAME_VALUE_SEPARATOR_CH
 public class AsteriskDecoder {
     private static final String EVENT = "Event";
 
-    /**
-     * Handles values that look like a list. E.g.:
-     * <pre>
-     * Category-000001: cat1
-     * Category-000002: cat2
-     * Category-000003: cat3
-     * </pre>
-     */
-    private static final Pattern LIST_DETECTOR = compile("-\\d\\d\\d\\d\\d\\d$");
+    private static final int LIST_INDEX_LENGTH = "-000000".length();
 
     private final JsonMapper jsonMapper;
 
@@ -78,7 +67,7 @@ public class AsteriskDecoder {
     }
 
     public <T> T decode(String[] source, Class<T> target) {
-        return decode(toMap(source), target);
+        return decode(toMap(asList(source)), target);
     }
 
     public <T> T decode(Map<String, ? extends @Nullable Object> source, Class<T> target) {
@@ -94,7 +83,7 @@ public class AsteriskDecoder {
     }
 
     public ManagerEvent decodeEvent(String[] source) {
-        return decodeEvent(toMap(source));
+        return decodeEvent(toMap(asList(source)));
     }
 
     public ManagerEvent decodeEvent(Map<String, ? extends @Nullable Object> source) {
@@ -117,7 +106,7 @@ public class AsteriskDecoder {
         return value == null ? null : value.toString();
     }
 
-    public static Map<String, @Nullable Object> toMap(String[] source) {
+    public static Map<String, @Nullable Object> toMap(List<String> source) {
         Map<String, @Nullable Object> map = new LinkedHashMap<>();
         for (String rawLine : source) {
             String line = stripLineTerminators(rawLine);
@@ -169,8 +158,26 @@ public class AsteriskDecoder {
         return end == line.length() ? line : line.substring(0, end);
     }
 
+    /**
+     * Removes the index from the name of a value that is part of a list, e.g.:
+     * <pre>
+     * Category-000001: cat1
+     * Category-000002: cat2
+     * Category-000003: cat3
+     * </pre>
+     * Only the last index goes: {@code Line-000000-000001} becomes {@code Line-000000}.
+     */
     private static String cleanupNameWhenIsList(String name) {
-        Matcher matcher = LIST_DETECTOR.matcher(name);
-        return matcher.find() ? matcher.replaceAll(EMPTY) : name;
+        int indexStart = name.length() - LIST_INDEX_LENGTH;
+        if (indexStart < 0 || name.charAt(indexStart) != '-') {
+            return name;
+        }
+        for (int i = indexStart + 1; i < name.length(); i++) {
+            char c = name.charAt(i);
+            if (c < '0' || c > '9') {
+                return name;
+            }
+        }
+        return name.substring(0, indexStart);
     }
 }
