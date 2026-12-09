@@ -30,6 +30,9 @@ dependencyResolutionManagement {
             library('slf4j-simple', 'org.slf4j:slf4j-simple:2.0.20')
 
             library('testcontainers-bom', 'org.testcontainers:testcontainers-bom:2.0.5')
+
+            version('jmh', '1.37')
+            plugin('jmh', 'me.champeau.jmh').version('0.7.4')
         }
     }
 }
