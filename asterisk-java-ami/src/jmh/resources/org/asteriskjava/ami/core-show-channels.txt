@@ -1,0 +1,31 @@
+Response: Success
+ActionID: id-2
+EventList: start
+Message: Channels will follow
+
+Event: CoreShowChannel
+ActionID: id-2
+Channel: Local/wait@asterisk-java-it-00000036;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: wait
+Priority: 2
+Uniqueid: core-show-channels-2
+Linkedid: core-show-channels
+Application: Wait
+ApplicationData: 60
+Duration: 00:00:00
+BridgeId: 
+
+Event: CoreShowChannelsComplete
+ActionID: id-2
+EventList: Complete
+ListItems: 2
+

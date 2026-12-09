@@ -1,0 +1,819 @@
+Event: Newchannel
+Privilege: call,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;1
+ChannelState: 0
+ChannelStateDesc: Down
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 1
+Uniqueid: dial-begin
+Linkedid: dial-begin
+
+Event: Newchannel
+Privilege: call,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 4
+ChannelStateDesc: Ring
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 1
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+
+Event: Newexten
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;1
+ChannelState: 0
+ChannelStateDesc: Down
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 1
+Uniqueid: dial-begin
+Linkedid: dial-begin
+Extension: dial-ringing
+Application: AppDial2
+AppData: (Outgoing Line)
+
+Event: LocalBridge
+Privilege: call,all
+LocalOneChannel: Local/dial-ringing@asterisk-java-it-00000090;1
+LocalOneChannelState: 0
+LocalOneChannelStateDesc: Down
+LocalOneCallerIDNum: <unknown>
+LocalOneCallerIDName: <unknown>
+LocalOneConnectedLineNum: <unknown>
+LocalOneConnectedLineName: <unknown>
+LocalOneLanguage: en
+LocalOneAccountCode: 
+LocalOneContext: asterisk-java-it
+LocalOneExten: dial-ringing
+LocalOnePriority: 1
+LocalOneUniqueid: dial-begin
+LocalOneLinkedid: dial-begin
+LocalTwoChannel: Local/dial-ringing@asterisk-java-it-00000090;2
+LocalTwoChannelState: 4
+LocalTwoChannelStateDesc: Ring
+LocalTwoCallerIDNum: <unknown>
+LocalTwoCallerIDName: <unknown>
+LocalTwoConnectedLineNum: <unknown>
+LocalTwoConnectedLineName: <unknown>
+LocalTwoLanguage: en
+LocalTwoAccountCode: 
+LocalTwoContext: asterisk-java-it
+LocalTwoExten: dial-ringing
+LocalTwoPriority: 1
+LocalTwoUniqueid: dial-begin-2
+LocalTwoLinkedid: dial-begin
+Context: asterisk-java-it
+Exten: dial-ringing
+LocalOptimization: No
+
+Event: DialBegin
+Privilege: call,all
+DestChannel: Local/dial-ringing@asterisk-java-it-00000090;1
+DestChannelState: 0
+DestChannelStateDesc: Down
+DestCallerIDNum: <unknown>
+DestCallerIDName: <unknown>
+DestConnectedLineNum: <unknown>
+DestConnectedLineName: <unknown>
+DestLanguage: en
+DestAccountCode: 
+DestContext: asterisk-java-it
+DestExten: dial-ringing
+DestPriority: 1
+DestUniqueid: dial-begin
+DestLinkedid: dial-begin
+DialString: dial-ringing@asterisk-java-it/n
+
+Event: Newexten
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 4
+ChannelStateDesc: Ring
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 1
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Extension: dial-ringing
+Application: Answer
+AppData: 
+
+Event: Newstate
+Privilege: call,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 1
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+
+Event: Newstate
+Privilege: call,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;1
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 1
+Uniqueid: dial-begin
+Linkedid: dial-begin
+
+Event: DialEnd
+Privilege: call,all
+DestChannel: Local/dial-ringing@asterisk-java-it-00000090;1
+DestChannelState: 6
+DestChannelStateDesc: Up
+DestCallerIDNum: <unknown>
+DestCallerIDName: <unknown>
+DestConnectedLineNum: <unknown>
+DestConnectedLineName: <unknown>
+DestLanguage: en
+DestAccountCode: 
+DestContext: asterisk-java-it
+DestExten: dial-ringing
+DestPriority: 1
+DestUniqueid: dial-begin
+DestLinkedid: dial-begin
+DialStatus: ANSWER
+
+Event: DeviceStateChange
+Privilege: call,all
+Device: Local/dial-ringing@asterisk-java-it
+State: INUSE
+
+Event: DeviceStateChange
+Privilege: call,all
+Device: Local/dial-ringing@asterisk-java-it
+State: INUSE
+
+Event: Newexten
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 2
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Extension: dial-ringing
+Application: Set
+AppData: __PICKUPMARK=asterisk-java-it-pickup
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 2
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: __PICKUPMARK
+Value: asterisk-java-it-pickup
+
+Event: Newexten
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Extension: dial-ringing
+Application: Dial
+AppData: Local/ringing@asterisk-java-it/n,60
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: DIALSTATUS
+Value: 
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: DIALEDPEERNUMBER
+Value: 
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: DIALEDPEERNAME
+Value: 
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: ANSWEREDTIME
+Value: 
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: ANSWEREDTIME_MS
+Value: 
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: DIALEDTIME
+Value: 
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: DIALEDTIME_MS
+Value: 
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: RINGTIME
+Value: 
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: RINGTIME_MS
+Value: 
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: PROGRESSTIME
+Value: 
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: PROGRESSTIME_MS
+Value: 
+
+Event: Newchannel
+Privilege: call,all
+Channel: Local/ringing@asterisk-java-it-00000091;1
+ChannelState: 0
+ChannelStateDesc: Down
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: ringing
+Priority: 1
+Uniqueid: 1796815446.298
+Linkedid: dial-begin
+
+Event: Newchannel
+Privilege: call,all
+Channel: Local/ringing@asterisk-java-it-00000091;2
+ChannelState: 4
+ChannelStateDesc: Ring
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: ringing
+Priority: 1
+Uniqueid: 1796815446.299
+Linkedid: dial-begin
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/ringing@asterisk-java-it-00000091;1
+ChannelState: 0
+ChannelStateDesc: Down
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: ringing
+Priority: 1
+Uniqueid: 1796815446.298
+Linkedid: dial-begin
+Variable: DIALEDPEERNUMBER
+Value: ringing@asterisk-java-it/n
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/ringing@asterisk-java-it-00000091;1
+ChannelState: 0
+ChannelStateDesc: Down
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: ringing
+Priority: 1
+Uniqueid: 1796815446.298
+Linkedid: dial-begin
+Variable: __PICKUPMARK
+Value: asterisk-java-it-pickup
+
+Event: Newexten
+Privilege: dialplan,all
+Channel: Local/ringing@asterisk-java-it-00000091;1
+ChannelState: 0
+ChannelStateDesc: Down
+CallerIDNum: dial-ringing
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 1
+Uniqueid: 1796815446.298
+Linkedid: dial-begin
+Extension: dial-ringing
+Application: AppDial
+AppData: (Outgoing Line)
+
+Event: NewCallerid
+Privilege: call,all
+Channel: Local/ringing@asterisk-java-it-00000091;1
+ChannelState: 0
+ChannelStateDesc: Down
+CallerIDNum: dial-ringing
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 1
+Uniqueid: 1796815446.298
+Linkedid: dial-begin
+CID-CallingPres: 0 (Presentation Allowed, Not Screened)
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/ringing@asterisk-java-it-00000091;2
+ChannelState: 4
+ChannelStateDesc: Ring
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: ringing
+Priority: 1
+Uniqueid: 1796815446.299
+Linkedid: dial-begin
+Variable: DIALEDPEERNUMBER
+Value: ringing@asterisk-java-it/n
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/ringing@asterisk-java-it-00000091;2
+ChannelState: 4
+ChannelStateDesc: Ring
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: ringing
+Priority: 1
+Uniqueid: 1796815446.299
+Linkedid: dial-begin
+Variable: __PICKUPMARK
+Value: asterisk-java-it-pickup
+
+Event: NewConnectedLine
+Privilege: call,all
+Channel: Local/ringing@asterisk-java-it-00000091;2
+ChannelState: 4
+ChannelStateDesc: Ring
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: dial-ringing
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: ringing
+Priority: 1
+Uniqueid: 1796815446.299
+Linkedid: dial-begin
+
+Event: LocalBridge
+Privilege: call,all
+LocalOneChannel: Local/ringing@asterisk-java-it-00000091;1
+LocalOneChannelState: 0
+LocalOneChannelStateDesc: Down
+LocalOneCallerIDNum: dial-ringing
+LocalOneCallerIDName: <unknown>
+LocalOneConnectedLineNum: <unknown>
+LocalOneConnectedLineName: <unknown>
+LocalOneLanguage: en
+LocalOneAccountCode: 
+LocalOneContext: asterisk-java-it
+LocalOneExten: dial-ringing
+LocalOnePriority: 1
+LocalOneUniqueid: 1796815446.298
+LocalOneLinkedid: dial-begin
+LocalTwoChannel: Local/ringing@asterisk-java-it-00000091;2
+LocalTwoChannelState: 4
+LocalTwoChannelStateDesc: Ring
+LocalTwoCallerIDNum: <unknown>
+LocalTwoCallerIDName: <unknown>
+LocalTwoConnectedLineNum: dial-ringing
+LocalTwoConnectedLineName: <unknown>
+LocalTwoLanguage: en
+LocalTwoAccountCode: 
+LocalTwoContext: asterisk-java-it
+LocalTwoExten: ringing
+LocalTwoPriority: 1
+LocalTwoUniqueid: 1796815446.299
+LocalTwoLinkedid: dial-begin
+Context: asterisk-java-it
+Exten: ringing
+LocalOptimization: No
+
+Event: DialBegin
+Privilege: call,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+DestChannel: Local/ringing@asterisk-java-it-00000091;1
+DestChannelState: 0
+DestChannelStateDesc: Down
+DestCallerIDNum: dial-ringing
+DestCallerIDName: <unknown>
+DestConnectedLineNum: <unknown>
+DestConnectedLineName: <unknown>
+DestLanguage: en
+DestAccountCode: 
+DestContext: asterisk-java-it
+DestExten: dial-ringing
+DestPriority: 1
+DestUniqueid: 1796815446.298
+DestLinkedid: dial-begin
+DialString: ringing@asterisk-java-it/n
+
+Event: Newexten
+Privilege: dialplan,all
+Channel: Local/ringing@asterisk-java-it-00000091;2
+ChannelState: 4
+ChannelStateDesc: Ring
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: dial-ringing
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: ringing
+Priority: 1
+Uniqueid: 1796815446.299
+Linkedid: dial-begin
+Extension: ringing
+Application: Ringing
+AppData: 
+
+Event: Newstate
+Privilege: call,all
+Channel: Local/ringing@asterisk-java-it-00000091;1
+ChannelState: 5
+ChannelStateDesc: Ringing
+CallerIDNum: dial-ringing
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 1
+Uniqueid: 1796815446.298
+Linkedid: dial-begin
+
+Event: Newexten
+Privilege: dialplan,all
+Channel: Local/ringing@asterisk-java-it-00000091;2
+ChannelState: 4
+ChannelStateDesc: Ring
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: dial-ringing
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: ringing
+Priority: 2
+Uniqueid: 1796815446.299
+Linkedid: dial-begin
+Extension: ringing
+Application: Wait
+AppData: 60
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: RINGTIME
+Value: 0
+
+Event: VarSet
+Privilege: dialplan,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+Variable: RINGTIME_MS
+Value: 0
+
+Event: DeviceStateChange
+Privilege: call,all
+Device: Local/ringing@asterisk-java-it
+State: INUSE
+
+Event: DialState
+Privilege: call,all
+Channel: Local/dial-ringing@asterisk-java-it-00000090;2
+ChannelState: 6
+ChannelStateDesc: Up
+CallerIDNum: <unknown>
+CallerIDName: <unknown>
+ConnectedLineNum: <unknown>
+ConnectedLineName: <unknown>
+Language: en
+AccountCode: 
+Context: asterisk-java-it
+Exten: dial-ringing
+Priority: 3
+Uniqueid: dial-begin-2
+Linkedid: dial-begin
+DestChannel: Local/ringing@asterisk-java-it-00000091;1
+DestChannelState: 5
+DestChannelStateDesc: Ringing
+DestCallerIDNum: dial-ringing
+DestCallerIDName: <unknown>
+DestConnectedLineNum: <unknown>
+DestConnectedLineName: <unknown>
+DestLanguage: en
+DestAccountCode: 
+DestContext: asterisk-java-it
+DestExten: dial-ringing
+DestPriority: 1
+DestUniqueid: 1796815446.298
+DestLinkedid: dial-begin
+DialStatus: RINGING
+

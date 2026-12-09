@@ -1,5 +1,6 @@
 plugins {
     id 'java-conventions'
+    id 'me.champeau.jmh' version '0.7.4'
 }
 
 dependencies {
@@ -29,4 +30,18 @@ dependencies {
 
 tasks.named('test') {
     systemProperty 'ami.traffic.dir', layout.buildDirectory.dir('ami-traffic').get().asFile.absolutePath
+}
+
+jmh {
+    jmhVersion = libs.versions.jmh
+    profilers = ['gc']
+    resultFormat = 'JSON'
+    def benchmarks = providers.gradleProperty('jmh.includes')
+    if (benchmarks.present) {
+        includes = [benchmarks.get()]
+    }
+}
+
+tasks.named('check') {
+    dependsOn tasks.named('jmhClasses')
 }
