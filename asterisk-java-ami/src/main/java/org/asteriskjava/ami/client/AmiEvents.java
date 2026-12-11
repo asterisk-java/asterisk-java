@@ -19,12 +19,15 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.util.function.Consumer;
 
+import static org.asteriskjava.ami.client.AmiReconnects.ignore;
+
 /**
  * Delivers the events Asterisk sends on its own, e.g. {@code Newchannel} or {@code Hangup}, to subscribers.
  * <pre>{@code
- * AmiSubscription hangups = client.subscribe(HangupEvent.class, event -> System.out.println(event.getChannel()));
+ * AmiEvents events = client.events();
+ * AmiSubscription hangups = events.subscribe(HangupEvent.class, event -> System.out.println(event.getChannel()));
  *
- * AmiSubscription calls = client.subscribe(AmiEventHandlers.builder()
+ * AmiSubscription calls = events.subscribe(AmiEventHandlers.builder(AmiReconnects.onConnected(this::loadChannels))
  *         .on(NewChannelEvent.class, this::onNewChannel)
  *         .on(HangupEvent.class, this::onHangup)
  *         .build());
@@ -44,24 +47,35 @@ import java.util.function.Consumer;
  * callbacks of the client while the events wait in memory, so longer work belongs on an executor of its own. An
  * exception thrown by a handler is logged; the other handlers still get the event.
  * <p>
- * Subscriptions can be made before {@link AmiClient#start()} and are kept when the connection is lost; events sent
- * while the client is not connected are lost. Which events Asterisk sends depends on the event mask of the client
- * ({@link AmiClient.Builder#events(org.asteriskjava.ami.action.api.EventMask...)}) and on the {@code read}
+ * Subscriptions can be made before {@link AmiClient#start()}, not after {@link AmiClient#close()}, and are kept when
+ * the connection is lost; events sent while the client is not connected are lost. Handlers subscribed with
+ * {@link AmiEventHandlers} say with {@link AmiReconnects} what they do about it, a handler subscribed with
+ * {@link #subscribe(Class, Consumer)} ignores it.
+ * <p>
+ * Which events Asterisk sends depends on the event mask of the client
+ * ({@link AmiClient.Builder#eventMask(org.asteriskjava.ami.action.api.EventMask...)}) and on the {@code read}
  * permissions and {@code eventfilter} of its user in {@code manager.conf}.
+ * <p>
+ * The {@code AmiEvents} of a client ({@link AmiClient#events()}) is thread-safe: subscriptions can be made and closed
+ * on any thread.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
 public interface AmiEvents {
     /**
-     * Subscribes a handler to the events of the given class and its subclasses.
+     * Subscribes a handler to the events of the given class and its subclasses, with {@link AmiReconnects#ignore()}.
+     *
+     * @throws IllegalStateException when the client is closed
      */
     default <E extends ManagerEvent> AmiSubscription subscribe(Class<E> eventType, Consumer<? super E> handler) {
-        return subscribe(AmiEventHandlers.builder().on(eventType, handler).build());
+        return subscribe(AmiEventHandlers.builder(ignore()).on(eventType, handler).build());
     }
 
     /**
      * Subscribes several handlers with one subscription; closing it ends all of them.
+     *
+     * @throws IllegalStateException when the client is closed
      */
     AmiSubscription subscribe(AmiEventHandlers handlers);
 }

@@ -19,25 +19,16 @@ import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelFutureListener;
 import io.netty.channel.ChannelInitializer;
-import io.netty.channel.ChannelOption;
 import io.netty.channel.EventLoop;
 import io.netty.channel.EventLoopGroup;
 import io.netty.channel.MultiThreadIoEventLoopGroup;
 import io.netty.channel.nio.NioIoHandler;
 import io.netty.channel.socket.nio.NioSocketChannel;
 import io.netty.util.concurrent.DefaultThreadFactory;
-import org.asteriskjava.ami.action.ManagerActionTypes;
 import org.asteriskjava.ami.action.api.AuthType;
-import org.asteriskjava.ami.action.api.ChallengeAction;
 import org.asteriskjava.ami.action.api.EventMask;
-import org.asteriskjava.ami.action.api.LoginAction;
-import org.asteriskjava.ami.action.api.LogoffAction;
 import org.asteriskjava.ami.action.api.ManagerAction;
-import org.asteriskjava.ami.action.api.OriginateAction;
-import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
-import org.asteriskjava.ami.action.api.response.ResponseType;
 import org.asteriskjava.ami.client.dispatch.CallbackExecutor;
-import org.asteriskjava.ami.client.dispatch.EventSubscriptions;
 import org.asteriskjava.ami.client.transport.ActionExchange;
 import org.asteriskjava.ami.client.transport.ActionIds;
 import org.asteriskjava.ami.client.transport.ActionRequest;
@@ -45,7 +36,6 @@ import org.asteriskjava.ami.client.transport.AmiConnection;
 import org.asteriskjava.ami.client.transport.ReceivedEvent;
 import org.asteriskjava.ami.databind.AsteriskDecoder;
 import org.asteriskjava.ami.databind.AsteriskEncoder;
-import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -53,14 +43,11 @@ import org.slf4j.LoggerFactory;
 import java.time.Duration;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
-import java.time.temporal.ChronoUnit;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CompletionException;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ThreadLocalRandom;
@@ -68,8 +55,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.locks.Condition;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-import java.util.function.Consumer;
 
+import static io.netty.channel.ChannelOption.CONNECT_TIMEOUT_MILLIS;
+import static io.netty.channel.ChannelOption.SO_KEEPALIVE;
+import static io.netty.channel.ChannelOption.TCP_NODELAY;
 import static java.util.Objects.requireNonNull;
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static java.util.concurrent.TimeUnit.NANOSECONDS;
@@ -91,11 +80,11 @@ import static org.asteriskjava.ami.client.AmiConnectionState.RECONNECTING;
  *         .credentials("admin", "secret")
  *         .build()) {
  *     client.addStateListener(change -> System.out.println("AMI " + change.current()));
- *     client.subscribe(HangupEvent.class, event -> System.out.println("Hangup of " + event.getChannel()));
+ *     client.events().subscribe(HangupEvent.class, event -> System.out.println("Hangup of " + event.getChannel()));
  *     client.start();
  *     client.awaitConnected(Duration.ofSeconds(10));
- *     CoreSettingsActionResponse settings = client.send(new CoreSettingsAction());
- *     client.sendAsync(new CoreShowChannelsAction())
+ *     CoreSettingsActionResponse settings = client.actions().send(new CoreSettingsAction());
+ *     client.actions().sendAsync(new CoreShowChannelsAction())
  *             .thenAccept(response -> response.events(CoreShowChannelEvent.class).forEach(System.out::println));
  * }
  * }</pre>
@@ -106,19 +95,19 @@ import static org.asteriskjava.ami.client.AmiConnectionState.RECONNECTING;
  * answer as a lost connection, and it connects and logs in again when the connection is lost. {@link #close()} logs off
  * and stops the threads of the client.
  * <p>
- * Actions are sent with {@link #send(ManagerAction)} and {@link #sendAsync(ManagerAction)}, see {@link AmiActions}.
- * Events are received with {@link #subscribe(Class, Consumer)} and {@link #subscribe(AmiEventHandlers)}, see
- * {@link AmiEvents}.
+ * Actions are sent with {@link #actions()} and events are received with {@link #events()}. Neither can start or close
+ * the client, so code that only sends actions or only handles events gets one of them, e.g. injected as
+ * {@link AmiActions} or {@link AmiEvents}, and the owner of the client keeps its lifecycle.
  * <p>
  * The client is thread-safe. Its network I/O runs on one Netty event loop thread of its own. State listeners, event
- * handlers and the completions of {@link #sendAsync(ManagerAction)} run one at a time and in order on a callback
- * thread, never on the I/O thread: a virtual thread on Java 21 and later, one platform thread of the client on older
- * Java. A blocking {@link #send(ManagerAction)} decodes the response on the thread that called it.
+ * handlers and the completions of {@link AmiActions#sendAsync(ManagerAction)} run one at a time and in order on a
+ * callback thread, never on the I/O thread: a virtual thread on Java 21 and later, one platform thread of the client on
+ * older Java. A blocking {@link AmiActions#send(ManagerAction)} decodes the response on the thread that called it.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
-public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
+public final class AmiClient implements AutoCloseable {
     public static final int DEFAULT_PORT = 5038;
     public static final Duration DEFAULT_CONNECT_TIMEOUT = Duration.ofSeconds(10);
     public static final Duration DEFAULT_ACTION_TIMEOUT = Duration.ofSeconds(10);
@@ -129,20 +118,18 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
 
     private static final Logger logger = LoggerFactory.getLogger(AmiClient.class);
     private static final Duration SHUTDOWN_TIMEOUT = Duration.ofSeconds(2);
-    private static final Duration ASTERISK_ORIGINATE_TIMEOUT = Duration.ofSeconds(30);
 
     private final AmiClientConfig config;
-    private final boolean receivesCallEvents;
     private final AsteriskEncoder encoder = new AsteriskEncoder();
-    private final AsteriskDecoder decoder;
     private final ActionIds actionIds = new ActionIds();
-    private final EventSubscriptions eventSubscriptions = new EventSubscriptions();
     private final EventLoopGroup group;
     private final EventLoop eventLoop;
     private final Bootstrap bootstrap;
     private final CallbackExecutor callbackExecutor;
+    private final AmiClientActions actions;
+    private final AmiClientEvents events;
     private final @Nullable Backoff backoff;
-    private final List<AmiConnectionStateListener> stateListeners = new CopyOnWriteArrayList<>();
+    private final List<StateListenerSubscription> stateListeners = new CopyOnWriteArrayList<>();
     private final AtomicBoolean closeStarted = new AtomicBoolean();
     private final CompletableFuture<@Nullable Void> terminated = new CompletableFuture<>();
     private final Lock stateLock = new ReentrantLock();
@@ -161,8 +148,6 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
 
     private AmiClient(AmiClientConfig config) {
         this.config = config;
-        receivesCallEvents = config.sessionSettings().receivesCallEvents();
-        decoder = new AsteriskDecoder(config.asteriskZone());
         callbackExecutor = CallbackExecutor.create();
         Duration reconnectInitialDelay = config.reconnectInitialDelay();
         Duration reconnectMaxDelay = config.reconnectMaxDelay();
@@ -174,10 +159,14 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
         bootstrap = new Bootstrap()
                 .group(eventLoop)
                 .channel(NioSocketChannel.class)
-                .option(ChannelOption.CONNECT_TIMEOUT_MILLIS, (int) Math.min(Integer.MAX_VALUE,
+                .option(CONNECT_TIMEOUT_MILLIS, (int) Math.min(Integer.MAX_VALUE,
                         MILLISECONDS.convert(config.connectTimeout())))
-                .option(ChannelOption.TCP_NODELAY, true)
-                .option(ChannelOption.SO_KEEPALIVE, true);
+                .option(TCP_NODELAY, true)
+                .option(SO_KEEPALIVE, true);
+        AsteriskDecoder decoder = new AsteriskDecoder(config.asteriskZone());
+        actions = new AmiClientActions(config, encoder, decoder, actionIds, callbackExecutor, this::state,
+                this::dispatch);
+        events = new AmiClientEvents(config, decoder, callbackExecutor, closeStarted::get);
     }
 
     public static Builder builder() {
@@ -256,81 +245,32 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
     }
 
     /**
-     * Adds a listener of the state of the connection; it receives the changes that happen after it was added.
+     * Adds a listener of the state of the connection; it receives the changes that happen after it was added, until
+     * the returned subscription is closed.
+     *
+     * @throws IllegalStateException when the client is closed
      */
-    public void addStateListener(AmiConnectionStateListener listener) {
-        stateListeners.add(requireNonNull(listener, "listener"));
-    }
-
-    public void removeStateListener(AmiConnectionStateListener listener) {
-        stateListeners.remove(listener);
-    }
-
-    @Override
-    public <R extends ManagerActionResponse> R send(ManagerAction<R> action) {
-        return send(action, defaultTimeout(action));
-    }
-
-    @Override
-    public <R extends ManagerActionResponse> R send(ManagerAction<R> action, Duration timeout) {
-        PreparedAction<R> prepared = prepare(action, timeout);
-        CompletableFuture<ActionExchange> exchange = dispatch(prepared.request());
-        try {
-            return toResponse(prepared, exchange.get());
-        } catch (InterruptedException e) {
-            exchange.cancel(false);
-            Thread.currentThread().interrupt();
-            throw new AmiException("Interrupted while waiting for the answer to %s".formatted(prepared.request()), e);
-        } catch (ExecutionException e) {
-            Throwable cause = e.getCause();
-            throw onCallingThread(cause != null ? cause : e);
+    public AmiSubscription addStateListener(AmiConnectionStateListener listener) {
+        StateListenerSubscription subscription = new StateListenerSubscription(requireNonNull(listener, "listener"));
+        if (closeStarted.get()) {
+            throw new IllegalStateException("%s is closed".formatted(this));
         }
+        stateListeners.add(subscription);
+        return subscription;
     }
 
-    @Override
-    public <R extends ManagerActionResponse> CompletableFuture<R> sendAsync(ManagerAction<R> action) {
-        return sendAsync(action, defaultTimeout(action));
+    /**
+     * Sends actions on the connection of this client. Always the same object; it cannot start or close the client.
+     */
+    public AmiActions actions() {
+        return actions;
     }
 
-    @Override
-    public <R extends ManagerActionResponse> CompletableFuture<R> sendAsync(ManagerAction<R> action, Duration timeout) {
-        requireNonNull(action, "action");
-        requireNonNull(timeout, "timeout");
-        CompletableFuture<R> response = callbackExecutor.newFuture();
-        PreparedAction<R> prepared;
-        try {
-            prepared = prepare(action, timeout);
-        } catch (RuntimeException e) {
-            response.completeExceptionally(e);
-            return response;
-        }
-        CompletableFuture<ActionExchange> exchange = dispatch(prepared.request());
-        exchange.whenComplete((result, error) -> runLaterOrNow(() -> {
-            if (error != null) {
-                response.completeExceptionally(unwrap(error));
-                return;
-            }
-            try {
-                response.complete(toResponse(prepared, requireNonNull(result, "result")));
-            } catch (RuntimeException e) {
-                response.completeExceptionally(e);
-            } catch (Error e) {
-                response.completeExceptionally(e);
-                throw e;
-            }
-        }));
-        response.whenComplete((result, error) -> {
-            if (response.isCancelled()) {
-                exchange.cancel(false);
-            }
-        });
-        return response;
-    }
-
-    @Override
-    public AmiSubscription subscribe(AmiEventHandlers handlers) {
-        AmiEventHandlers subscribed = requireNonNull(handlers, "handlers");
-        return eventSubscriptions.add(subscribed.handlers());
+    /**
+     * Delivers the events of this client to subscribers. Always the same object; it cannot start or close the client.
+     */
+    public AmiEvents events() {
+        return events;
     }
 
     /**
@@ -489,20 +429,34 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
     }
 
     private void connectionEvent(AmiConnection source, ReceivedEvent received) {
-        if (source == connection && eventSubscriptions.accepts(received.type())) {
-            runLater(() -> deliver(received));
+        if (source == connection) {
+            events.received(received);
         }
     }
 
-    private void deliver(ReceivedEvent received) {
-        ManagerEvent event;
+    private CompletableFuture<ActionExchange> dispatch(ActionRequest request) {
+        CompletableFuture<ActionExchange> exchange = new CompletableFuture<>();
         try {
-            event = received.decode(decoder);
-        } catch (RuntimeException e) {
-            logger.warn("Could not decode an event from {}:\n{}", config.address(), received, e);
-            return;
+            eventLoop.execute(() -> {
+                try {
+                    AmiConnection current = connection;
+                    AmiConnectionState currentState = state;
+                    if (current == null || currentState != CONNECTED) {
+                        exchange.completeExceptionally(AmiNotConnectedException.notSent(request.toString(),
+                                config.address(), currentState));
+                    } else {
+                        current.send(request, exchange);
+                    }
+                } catch (Throwable e) {
+                    exchange.completeExceptionally(e);
+                    throw e;
+                }
+            });
+        } catch (RejectedExecutionException e) {
+            exchange.completeExceptionally(AmiNotConnectedException.notSent(request.toString(), config.address(),
+                    state));
         }
-        eventSubscriptions.deliver(event);
+        return exchange;
     }
 
     private void beginClose(CompletableFuture<@Nullable Void> disconnected) {
@@ -539,13 +493,10 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
         logger.debug("{}: {} -> {}", config.address(), previous, newState);
         AmiConnectionStateChange change = new AmiConnectionStateChange(previous, newState, cause);
         runLater(() -> {
-            for (AmiConnectionStateListener listener : stateListeners) {
-                try {
-                    listener.stateChanged(change);
-                } catch (RuntimeException e) {
-                    logger.warn("State listener {} failed on {}", listener, change, e);
-                }
+            for (StateListenerSubscription subscription : stateListeners) {
+                subscription.stateChanged(change);
             }
+            events.stateChanged(newState);
         });
     }
 
@@ -571,106 +522,6 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
         }
     }
 
-    private Duration defaultTimeout(ManagerAction<?> action) {
-        if (action instanceof OriginateAction originate && Boolean.TRUE.equals(originate.getAsync())
-                && receivesCallEvents) {
-            Duration ringTimeout = originate.getTimeout() != null ? originate.getTimeout() : ASTERISK_ORIGINATE_TIMEOUT;
-            return plusSaturated(ringTimeout, config.actionTimeout());
-        }
-        return config.actionTimeout();
-    }
-
-    private <R extends ManagerActionResponse> PreparedAction<R> prepare(ManagerAction<R> action, Duration timeout) {
-        requireNonNull(action, "action");
-        positive(timeout, "timeout");
-        if (action instanceof LoginAction || action instanceof ChallengeAction || action instanceof LogoffAction) {
-            throw new IllegalArgumentException("%s is sent by the client itself".formatted(action.getAction()));
-        }
-        @SuppressWarnings("unchecked")
-        Class<R> responseType = (Class<R>) ManagerActionTypes.responseType(action.getClass());
-        String actionId = action.getActionId() != null ? action.getActionId() : actionIds.next();
-        if (state != CONNECTED) {
-            throw notConnected(ActionRequest.describe(action.getAction(), actionId));
-        }
-        return new PreparedAction<>(ActionRequest.of(action, actionId, encoder, timeout), responseType);
-    }
-
-    private CompletableFuture<ActionExchange> dispatch(ActionRequest request) {
-        CompletableFuture<ActionExchange> exchange = new CompletableFuture<>();
-        try {
-            eventLoop.execute(() -> {
-                try {
-                    AmiConnection current = connection;
-                    if (current == null || state != CONNECTED) {
-                        exchange.completeExceptionally(notConnected(request.toString()));
-                    } else {
-                        current.send(request, exchange);
-                    }
-                } catch (Throwable e) {
-                    exchange.completeExceptionally(e);
-                    throw e;
-                }
-            });
-        } catch (RejectedExecutionException e) {
-            exchange.completeExceptionally(notConnected(request.toString()));
-        }
-        return exchange;
-    }
-
-    private <R extends ManagerActionResponse> R toResponse(PreparedAction<R> prepared, ActionExchange exchange) {
-        R response;
-        try {
-            response = exchange.decode(decoder, prepared.responseType());
-        } catch (RuntimeException e) {
-            throw new AmiException("Could not decode the answer to %s from %s".formatted(prepared.request(),
-                    config.address()), e);
-        }
-        if (response.getResponse() == ResponseType.ERROR) {
-            throw new AmiActionException("Asterisk at %s answered %s with an error: %s".formatted(config.address(),
-                    prepared.request(), response.getMessage()), response);
-        }
-        return response;
-    }
-
-    private AmiNotConnectedException notConnected(String action) {
-        return new AmiNotConnectedException("%s was not sent, %s".formatted(action, this));
-    }
-
-    private void runLaterOrNow(Runnable task) {
-        try {
-            callbackExecutor.execute(task);
-        } catch (RejectedExecutionException e) {
-            task.run();
-        }
-    }
-
-    private static Throwable unwrap(Throwable error) {
-        if (error instanceof CompletionException && error.getCause() != null) {
-            return error.getCause();
-        }
-        return error;
-    }
-
-    private static RuntimeException onCallingThread(Throwable failure) {
-        String message = failure.getMessage();
-        if (failure instanceof AmiTimeoutException) {
-            return new AmiTimeoutException(message, failure);
-        }
-        if (failure instanceof AmiConnectionLostException) {
-            return new AmiConnectionLostException(message, failure);
-        }
-        if (failure instanceof AmiNotConnectedException) {
-            return new AmiNotConnectedException(message, failure);
-        }
-        if (failure instanceof IllegalArgumentException) {
-            return new IllegalArgumentException(message, failure);
-        }
-        if (failure instanceof Error error) {
-            throw error;
-        }
-        return new AmiException(message, failure);
-    }
-
     private static Duration positive(Duration duration, String name) {
         requireNonNull(duration, name);
         if (duration.isNegative() || duration.isZero()) {
@@ -679,19 +530,40 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
         return duration;
     }
 
-    private static Duration plusSaturated(Duration duration, Duration other) {
-        try {
-            return duration.plus(other);
-        } catch (ArithmeticException e) {
-            return ChronoUnit.FOREVER.getDuration();
-        }
-    }
-
     private static String describe(Throwable cause) {
         return cause.getMessage() != null ? cause.getMessage() : cause.toString();
     }
 
-    private record PreparedAction<R extends ManagerActionResponse>(ActionRequest request, Class<R> responseType) {
+    private final class StateListenerSubscription implements AmiSubscription {
+        private final AmiConnectionStateListener listener;
+
+        private volatile boolean open = true;
+
+        private StateListenerSubscription(AmiConnectionStateListener listener) {
+            this.listener = listener;
+        }
+
+        private void stateChanged(AmiConnectionStateChange change) {
+            if (!open) {
+                return;
+            }
+            try {
+                listener.stateChanged(change);
+            } catch (RuntimeException e) {
+                logger.warn("State listener {} failed on {}", listener, change, e);
+            }
+        }
+
+        @Override
+        public void close() {
+            open = false;
+            stateListeners.remove(this);
+        }
+
+        @Override
+        public String toString() {
+            return "AmiSubscription[%s]".formatted(listener);
+        }
     }
 
     /**
@@ -704,7 +576,7 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
         private @Nullable String username;
         private @Nullable String secret;
         private @Nullable AuthType authType = AuthType.MD5;
-        private Set<EventMask> events = EnumSet.of(ON);
+        private Set<EventMask> eventMask = EnumSet.of(ON);
         private ZoneId asteriskZone = ZoneOffset.UTC;
         private Duration connectTimeout = DEFAULT_CONNECT_TIMEOUT;
         private Duration actionTimeout = DEFAULT_ACTION_TIMEOUT;
@@ -759,25 +631,25 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
         /**
          * Which events Asterisk sends to the client, the event mask of the login: {@link EventMask#ON} (every event
          * the user may read) by default, {@link EventMask#OFF} for none, or event classes such as
-         * {@code events(CALL, AGENT)}. Without call events the client does not wait for {@code OriginateResponse}
+         * {@code eventMask(CALL, AGENT)}. Without call events the client does not wait for {@code OriginateResponse}
          * after {@code Originate} with {@code Async: true}, see {@link AmiActions}.
          *
          * @throws IllegalArgumentException when no mask is given, or {@code ON} or {@code OFF} is given with another
          */
-        public Builder events(EventMask... events) {
-            requireNonNull(events, "events");
-            if (events.length == 0) {
-                throw new IllegalArgumentException("events must not be empty");
+        public Builder eventMask(EventMask... eventMask) {
+            requireNonNull(eventMask, "eventMask");
+            if (eventMask.length == 0) {
+                throw new IllegalArgumentException("eventMask must not be empty");
             }
             EnumSet<EventMask> mask = EnumSet.noneOf(EventMask.class);
-            for (EventMask event : events) {
-                mask.add(requireNonNull(event, "events"));
+            for (EventMask event : eventMask) {
+                mask.add(requireNonNull(event, "eventMask"));
             }
             if (mask.size() > 1 && (mask.contains(ON) || mask.contains(OFF))) {
                 throw new IllegalArgumentException("ON and OFF cannot be combined with other masks, was %s"
                         .formatted(mask));
             }
-            this.events = mask;
+            this.eventMask = mask;
             return this;
         }
 
@@ -800,8 +672,8 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
         }
 
         /**
-         * How long the exchange of an action may take when {@link AmiClient#send(ManagerAction)} and
-         * {@link AmiClient#sendAsync(ManagerAction)} are called without a timeout, and how long
+         * How long the exchange of an action may take when {@link AmiActions#send(ManagerAction)} and
+         * {@link AmiActions#sendAsync(ManagerAction)} are called without a timeout, and how long
          * {@link AmiClient#close()} waits for the answer to {@code Logoff}; {@link AmiClient#DEFAULT_ACTION_TIMEOUT} by
          * default.
          */
@@ -871,9 +743,9 @@ public final class AmiClient implements AmiActions, AmiEvents, AutoCloseable {
             if (username == null || secret == null) {
                 throw new IllegalStateException("credentials are required");
             }
-            AmiClientConfig config = new AmiClientConfig(host, port, username, secret, authType, events, asteriskZone,
-                    connectTimeout, actionTimeout, keepAliveInterval, keepAliveTimeout, reconnectInitialDelay,
-                    reconnectMaxDelay);
+            AmiClientConfig config = new AmiClientConfig(host, port, username, secret, authType, eventMask,
+                    asteriskZone, connectTimeout, actionTimeout, keepAliveInterval, keepAliveTimeout,
+                    reconnectInitialDelay, reconnectMaxDelay);
             return new AmiClient(config);
         }
     }

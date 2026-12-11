@@ -16,8 +16,10 @@
 package org.asteriskjava.ami.client;
 
 /**
- * A subscription to events, made with {@link AmiEvents}. Closing it stops the delivery: after {@link #close()}
- * returns, its handlers get no further event; one that a handler is already handling on another thread finishes.
+ * A subscription to events, made with {@link AmiEvents}, or to state changes, made with
+ * {@link AmiClient#addStateListener(AmiConnectionStateListener)}. Closing it stops the delivery: after {@link #close()}
+ * returns, its handlers get no further event or change; one that a handler is already handling on another thread
+ * finishes.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0

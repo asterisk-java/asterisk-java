@@ -32,6 +32,8 @@ import org.testcontainers.toxiproxy.ToxiproxyContainer;
 
 import java.io.IOException;
 import java.time.Duration;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -41,6 +43,7 @@ import static org.asteriskjava.ami.client.AmiConnectionState.CLOSED;
 import static org.asteriskjava.ami.client.AmiConnectionState.CONNECTED;
 import static org.asteriskjava.ami.client.AmiConnectionState.DISCONNECTED;
 import static org.asteriskjava.ami.client.AmiConnectionState.RECONNECTING;
+import static org.asteriskjava.ami.client.AmiReconnects.onConnected;
 import static org.asteriskjava.ami.test.AmiTestClient.SECRET;
 import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -156,10 +159,11 @@ class AmiClientReconnectItTest {
             client.start();
             client.awaitConnected(CONNECT_WAIT);
             proxy.toxics().timeout("freeze", ToxicDirection.DOWNSTREAM, 0);
+            AmiActions actions = client.actions();
 
             //when
-            Future<Throwable> first = senders.submit(() -> catchThrowable(() -> client.send(new PingAction())));
-            Future<Throwable> second = senders.submit(() -> catchThrowable(() -> client.send(new PingAction())));
+            Future<Throwable> first = senders.submit(() -> catchThrowable(() -> actions.send(new PingAction())));
+            Future<Throwable> second = senders.submit(() -> catchThrowable(() -> actions.send(new PingAction())));
 
             //then
             Throwable firstFailure = first.get(10, SECONDS);
@@ -222,7 +226,7 @@ class AmiClientReconnectItTest {
         EventRecorder eventRecorder = new EventRecorder();
         try (AmiClient client = clientBuilder().build()) {
             client.addStateListener(stateRecorder);
-            client.subscribe(UserEvent.class, eventRecorder);
+            client.events().subscribe(UserEvent.class, eventRecorder);
             client.start();
             client.awaitConnected(CONNECT_WAIT);
             proxy.disable();
@@ -231,10 +235,39 @@ class AmiClientReconnectItTest {
             stateRecorder.await(CONNECTED);
 
             //when
-            client.send(new UserEventAction().setUserEvent("AsteriskJavaItAfterReconnect"));
+            client.actions().send(new UserEventAction().setUserEvent("AsteriskJavaItAfterReconnect"));
 
             //then
             eventRecorder.await(UserEvent.class, event -> "AsteriskJavaItAfterReconnect".equals(event.getUserEvent()));
+        }
+    }
+
+    @Test
+    void shouldRunActionOnConnectAgainBeforeEventsAfterReconnect() throws Exception {
+        //given
+        StateRecorder stateRecorder = new StateRecorder();
+        EventRecorder eventRecorder = new EventRecorder();
+        List<String> calls = new CopyOnWriteArrayList<>();
+        try (AmiClient client = clientBuilder().build()) {
+            client.addStateListener(stateRecorder);
+            client.events().subscribe(AmiEventHandlers.builder(onConnected(() -> calls.add("connected")))
+                    .on(UserEvent.class, event -> calls.add(event.getUserEvent()))
+                    .on(UserEvent.class, eventRecorder)
+                    .build());
+            client.start();
+            client.awaitConnected(CONNECT_WAIT);
+            proxy.disable();
+            stateRecorder.await(RECONNECTING);
+            proxy.enable();
+            stateRecorder.await(CONNECTED);
+
+            //when
+            client.actions().send(new UserEventAction().setUserEvent("AsteriskJavaItResync"));
+
+            //then
+            eventRecorder.await(UserEvent.class, event -> "AsteriskJavaItResync".equals(event.getUserEvent()));
+            assertThat(calls).filteredOn("connected"::equals).hasSize(2);
+            assertThat(calls.lastIndexOf("connected")).isLessThan(calls.indexOf("AsteriskJavaItResync"));
         }
     }
 

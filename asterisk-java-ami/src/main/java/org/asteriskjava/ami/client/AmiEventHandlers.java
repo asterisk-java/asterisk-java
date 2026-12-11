@@ -22,22 +22,36 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+import static java.util.Objects.requireNonNull;
+
 /**
- * Handlers of events of several classes, subscribed together with {@link AmiEvents#subscribe(AmiEventHandlers)}.
+ * Handlers of events of several classes, subscribed together with {@link AmiEvents#subscribe(AmiEventHandlers)}, and
+ * what they do when events start to come after a time in which they could not get them ({@link AmiReconnects}).
  * Immutable: the same handlers can be subscribed to several clients.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
  */
 public final class AmiEventHandlers {
+    private final AmiReconnects reconnects;
     private final List<EventHandler<?>> handlers;
 
-    private AmiEventHandlers(List<EventHandler<?>> handlers) {
+    private AmiEventHandlers(AmiReconnects reconnects, List<EventHandler<?>> handlers) {
+        this.reconnects = reconnects;
         this.handlers = List.copyOf(handlers);
     }
 
-    public static Builder builder() {
-        return new Builder();
+    /**
+     * Starts handlers that do what {@code reconnects} says when events start to come after a time in which they could
+     * not get them: {@link AmiReconnects#onConnected(Runnable)} for handlers that keep state built from events,
+     * {@link AmiReconnects#ignore()} for the others.
+     */
+    public static Builder builder(AmiReconnects reconnects) {
+        return new Builder(requireNonNull(reconnects, "reconnects"));
+    }
+
+    AmiReconnects reconnects() {
+        return reconnects;
     }
 
     List<EventHandler<?>> handlers() {
@@ -51,9 +65,11 @@ public final class AmiEventHandlers {
     }
 
     public static final class Builder {
+        private final AmiReconnects reconnects;
         private final List<EventHandler<?>> handlers = new ArrayList<>();
 
-        private Builder() {
+        private Builder(AmiReconnects reconnects) {
+            this.reconnects = reconnects;
         }
 
         /**
@@ -74,7 +90,7 @@ public final class AmiEventHandlers {
             if (handlers.isEmpty()) {
                 throw new IllegalStateException("at least one handler is required");
             }
-            return new AmiEventHandlers(handlers);
+            return new AmiEventHandlers(reconnects, handlers);
         }
     }
 }

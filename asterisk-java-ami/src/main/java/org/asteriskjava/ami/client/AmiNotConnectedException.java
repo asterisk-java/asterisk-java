@@ -32,4 +32,9 @@ public class AmiNotConnectedException extends AmiException {
     public AmiNotConnectedException(@Nullable String message, @Nullable Throwable cause) {
         super(message, cause);
     }
+
+    static AmiNotConnectedException notSent(String action, String address, AmiConnectionState state) {
+        return new AmiNotConnectedException("%s was not sent, not connected to %s (%s)".formatted(action, address,
+                state));
+    }
 }

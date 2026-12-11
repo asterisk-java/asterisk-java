@@ -40,7 +40,7 @@ class EventSubscriptionsTest {
     @Test
     void shouldAcceptEventsOfSubscribedClassesAndTheirSubclasses() {
         //given
-        subscriptions.add(List.of(handler(AbstractChannelEvent.class, "channel")));
+        subscriptions.add(List.of(handler(AbstractChannelEvent.class, "channel")), null);
 
         //when/then
         assertThat(subscriptions.accepts(HangupEvent.class)).isTrue();
@@ -59,8 +59,8 @@ class EventSubscriptionsTest {
     void shouldDeliverToEveryMatchingHandlerInOrder() {
         //given
         subscriptions.add(List.of(handler(HangupEvent.class, "hangup"),
-                handler(NewChannelEvent.class, "newchannel"), handler(ManagerEvent.class, "all")));
-        subscriptions.add(List.of(handler(AbstractChannelEvent.class, "channel")));
+                handler(NewChannelEvent.class, "newchannel"), handler(ManagerEvent.class, "all")), null);
+        subscriptions.add(List.of(handler(AbstractChannelEvent.class, "channel")), null);
 
         //when
         subscriptions.deliver(new HangupEvent());
@@ -73,7 +73,7 @@ class EventSubscriptionsTest {
     void shouldDeliverUnknownEventToHandlersOfUnknownEvent() {
         //given
         subscriptions.add(List.of(handler(UnknownEvent.class, "unknown"),
-                handler(HangupEvent.class, "hangup")));
+                handler(HangupEvent.class, "hangup")), null);
 
         //when
         subscriptions.deliver(new UnknownEvent());
@@ -85,7 +85,7 @@ class EventSubscriptionsTest {
     @Test
     void shouldStopDeliveringAfterClose() {
         //given
-        AmiSubscription subscription = subscriptions.add(List.of(handler(HangupEvent.class, "hangup")));
+        AmiSubscription subscription = subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), null);
 
         //when
         subscription.close();
@@ -105,7 +105,7 @@ class EventSubscriptionsTest {
                     delivered.add("closing");
                     subscription.get(0).close();
                 }),
-                handler(HangupEvent.class, "after close"))));
+                handler(HangupEvent.class, "after close")), null));
 
         //when
         subscriptions.deliver(new HangupEvent());
@@ -121,7 +121,7 @@ class EventSubscriptionsTest {
                 new EventHandler<>(HangupEvent.class, event -> {
                     throw new IllegalStateException("handler failed");
                 }),
-                handler(HangupEvent.class, "hangup")));
+                handler(HangupEvent.class, "hangup")), null);
 
         //when
         subscriptions.deliver(new HangupEvent());
@@ -131,9 +131,83 @@ class EventSubscriptionsTest {
     }
 
     @Test
+    void shouldDeliverOnlyAfterActionOnConnectRan() {
+        //given
+        subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), () -> delivered.add("connected"));
+
+        //when
+        subscriptions.deliver(new HangupEvent());
+        subscriptions.connected();
+        subscriptions.deliver(new HangupEvent());
+
+        //then
+        assertThat(delivered).containsExactly("connected", "hangup");
+    }
+
+    @Test
+    void shouldRunActionOnConnectOncePerConnection() {
+        //given
+        subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), () -> delivered.add("connected"));
+
+        //when
+        subscriptions.connected();
+        subscriptions.catchUp();
+        subscriptions.disconnected();
+        subscriptions.catchUp();
+        subscriptions.connected();
+
+        //then
+        assertThat(delivered).containsExactly("connected", "connected");
+    }
+
+    @Test
+    void shouldRunActionOnConnectOfSubscriptionAddedWhileConnected() {
+        //given
+        subscriptions.connected();
+        subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), () -> delivered.add("connected"));
+
+        //when
+        subscriptions.deliver(new HangupEvent());
+        subscriptions.catchUp();
+        subscriptions.deliver(new HangupEvent());
+
+        //then
+        assertThat(delivered).containsExactly("connected", "hangup");
+    }
+
+    @Test
+    void shouldDeliverWhenActionOnConnectThrows() {
+        //given
+        subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), () -> {
+            throw new IllegalStateException("action failed");
+        });
+
+        //when
+        subscriptions.connected();
+        subscriptions.deliver(new HangupEvent());
+
+        //then
+        assertThat(delivered).containsExactly("hangup");
+    }
+
+    @Test
+    void shouldNotRunActionOnConnectOfClosedSubscription() {
+        //given
+        AmiSubscription subscription = subscriptions.add(List.of(handler(HangupEvent.class, "hangup")),
+                () -> delivered.add("connected"));
+
+        //when
+        subscription.close();
+        subscriptions.connected();
+
+        //then
+        assertThat(delivered).isEmpty();
+    }
+
+    @Test
     void shouldRejectSubscriptionWithoutHandlers() {
         //when/then
-        assertThatCode(() -> subscriptions.add(List.of()))
+        assertThatCode(() -> subscriptions.add(List.of(), null))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("handlers must not be empty");
     }

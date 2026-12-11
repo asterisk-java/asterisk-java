@@ -17,6 +17,7 @@ package org.asteriskjava.ami.client.dispatch;
 
 import org.asteriskjava.ami.client.AmiSubscription;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,7 +26,11 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * The event subscriptions of one client. Thread-safe: {@link #accepts(Class)} is called on the I/O thread,
- * {@link #deliver(ManagerEvent)} on the callback thread, subscriptions are added and closed on any thread.
+ * {@link #deliver(ManagerEvent)}, {@link #connected()}, {@link #disconnected()} and {@link #catchUp()} on the callback
+ * thread, subscriptions are added and closed on any thread.
+ * <p>
+ * A subscription with an action on connect gets no event until the action ran for the current connection: in
+ * {@link #connected()} for the subscriptions it finds, in {@link #catchUp()} for one added later while connected.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
@@ -35,16 +40,21 @@ public final class EventSubscriptions {
 
     private final List<Subscription> subscriptions = new CopyOnWriteArrayList<>();
 
+    private boolean connected;
+    private long currentConnection;
+
     /**
      * Adds a subscription with the given handlers, in their order.
      *
+     * @param onConnected run before the first event of every connection that the subscription gets; {@code null} when
+     *                    the subscription gets the events at once
      * @throws IllegalArgumentException when there are no handlers
      */
-    public AmiSubscription add(List<EventHandler<?>> handlers) {
+    public AmiSubscription add(List<EventHandler<?>> handlers, @Nullable Runnable onConnected) {
         if (handlers.isEmpty()) {
             throw new IllegalArgumentException("handlers must not be empty");
         }
-        Subscription subscription = new Subscription(List.copyOf(handlers));
+        Subscription subscription = new Subscription(List.copyOf(handlers), onConnected);
         subscriptions.add(subscription);
         return subscription;
     }
@@ -71,6 +81,9 @@ public final class EventSubscriptions {
     public void deliver(ManagerEvent event) {
         Class<? extends ManagerEvent> type = event.getClass();
         for (Subscription subscription : subscriptions) {
+            if (!subscription.ready) {
+                continue;
+            }
             for (EventHandler<?> handler : subscription.handlers) {
                 if (!subscription.open) {
                     break;
@@ -87,13 +100,57 @@ public final class EventSubscriptions {
         }
     }
 
+    /**
+     * The client is connected: runs the action on connect of every open subscription that has one.
+     */
+    public void connected() {
+        connected = true;
+        currentConnection++;
+        catchUp();
+    }
+
+    /**
+     * The client is no longer connected.
+     */
+    public void disconnected() {
+        connected = false;
+    }
+
+    /**
+     * Runs the action on connect of the open subscriptions that have one and have not run it for the current
+     * connection, when the client is connected. A subscription gets events once its action ran, also when it threw.
+     */
+    public void catchUp() {
+        if (!connected) {
+            return;
+        }
+        for (Subscription subscription : subscriptions) {
+            Runnable onConnected = subscription.onConnected;
+            if (onConnected == null || !subscription.open || subscription.lastConnection == currentConnection) {
+                continue;
+            }
+            subscription.lastConnection = currentConnection;
+            try {
+                onConnected.run();
+            } catch (RuntimeException e) {
+                logger.warn("Action on connect of {} failed", subscription, e);
+            }
+            subscription.ready = true;
+        }
+    }
+
     private final class Subscription implements AmiSubscription {
         private final List<EventHandler<?>> handlers;
+        private final @Nullable Runnable onConnected;
 
         private volatile boolean open = true;
+        private boolean ready;
+        private long lastConnection;
 
-        private Subscription(List<EventHandler<?>> handlers) {
+        private Subscription(List<EventHandler<?>> handlers, @Nullable Runnable onConnected) {
             this.handlers = handlers;
+            this.onConnected = onConnected;
+            ready = onConnected == null;
         }
 
         @Override

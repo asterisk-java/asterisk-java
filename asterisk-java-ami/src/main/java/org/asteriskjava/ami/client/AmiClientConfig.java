@@ -38,7 +38,7 @@ record AmiClientConfig(
         String username,
         String secret,
         @Nullable AuthType authType,
-        Set<EventMask> events,
+        Set<EventMask> eventMask,
         ZoneId asteriskZone,
         Duration connectTimeout,
         Duration actionTimeout,
@@ -52,16 +52,16 @@ record AmiClientConfig(
     }
 
     AmiSessionSettings sessionSettings() {
-        return new AmiSessionSettings(address(), username, secret, authType, events, keepAliveInterval,
+        return new AmiSessionSettings(address(), username, secret, authType, eventMask, keepAliveInterval,
                 keepAliveTimeout);
     }
 
     @Override
     public String toString() {
-        return ("AmiClientConfig[host=%s, port=%d, username=%s, secret=***, authType=%s, events=%s, "
+        return ("AmiClientConfig[host=%s, port=%d, username=%s, secret=***, authType=%s, eventMask=%s, "
                 + "asteriskZone=%s, connectTimeout=%s, actionTimeout=%s, keepAliveInterval=%s, keepAliveTimeout=%s, "
                 + "reconnectInitialDelay=%s, reconnectMaxDelay=%s]")
-                .formatted(host, port, username, authType == null ? "plain" : authType, events, asteriskZone,
+                .formatted(host, port, username, authType == null ? "plain" : authType, eventMask, asteriskZone,
                         connectTimeout, actionTimeout, keepAliveInterval, keepAliveTimeout, reconnectInitialDelay,
                         reconnectMaxDelay);
     }

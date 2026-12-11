@@ -75,7 +75,7 @@ class AmiClientActionsItTest {
     @Test
     void shouldReturnResponseOfActionClass() {
         //when
-        PingActionResponse actual = client.send(new PingAction());
+        PingActionResponse actual = client.actions().send(new PingAction());
 
         //then
         assertThat(actual.getPing()).isEqualTo("Pong");
@@ -90,7 +90,7 @@ class AmiClientActionsItTest {
         PingAction ping = new PingAction().setActionId("it-own-action-id");
 
         //when
-        PingActionResponse actual = client.send(ping);
+        PingActionResponse actual = client.actions().send(ping);
 
         //then
         assertThat(actual.getActionId()).isEqualTo("it-own-action-id");
@@ -100,7 +100,7 @@ class AmiClientActionsItTest {
     @Test
     void shouldReturnEventsOfListInResponse() {
         //when
-        EventListActionResponse actual = client.send(new PjsipShowEndpointsAction());
+        EventListActionResponse actual = client.actions().send(new PjsipShowEndpointsAction());
 
         //then
         assertThat(actual.events(EndpointListEvent.class)).isNotEmpty()
@@ -114,7 +114,7 @@ class AmiClientActionsItTest {
     @Test
     void shouldReturnLongCommandOutput() {
         //when
-        CommandActionResponse actual = client.send(new CommandAction("core show applications"));
+        CommandActionResponse actual = client.actions().send(new CommandAction("core show applications"));
 
         //then
         assertThat(actual.getOutput()).hasSizeGreaterThan(50);
@@ -126,7 +126,7 @@ class AmiClientActionsItTest {
         DbGetAction dbGet = new DbGetAction().setFamily("asterisk-java-it").setKey("no-such-key");
 
         //when/then
-        assertThatCode(() -> client.send(dbGet))
+        assertThatCode(() -> client.actions().send(dbGet))
                 .isInstanceOfSatisfying(AmiActionException.class, e -> {
                     assertThat(e.response().getResponse()).isEqualTo(ERROR);
                     assertThat(e.response().getMessage()).isEqualTo("Database entry not found");
@@ -141,7 +141,7 @@ class AmiClientActionsItTest {
         WaitEventAction waitEvent = new WaitEventAction().setTimeout(Duration.ofSeconds(2));
 
         //when/then
-        assertThatCode(() -> client.send(waitEvent, Duration.ofMillis(300)))
+        assertThatCode(() -> client.actions().send(waitEvent, Duration.ofMillis(300)))
                 .isInstanceOf(AmiTimeoutException.class)
                 .hasMessageStartingWith("No complete answer to WaitEvent (ActionID asterisk-java-ami-")
                 .hasMessageEndingWith("within PT0.3S")
@@ -157,7 +157,7 @@ class AmiClientActionsItTest {
 
         //when
         for (int i = 0; i < 500; i++) {
-            responses.add(client.sendAsync(new PingAction().setActionId("it-ping-%d".formatted(i))));
+            responses.add(client.actions().sendAsync(new PingAction().setActionId("it-ping-%d".formatted(i))));
         }
         CompletableFuture.allOf(responses.toArray(CompletableFuture[]::new)).get(10, SECONDS);
 
@@ -172,7 +172,7 @@ class AmiClientActionsItTest {
     @Test
     void shouldCompleteAsyncResponseOutsideOfIoThread() throws Exception {
         //when
-        CompletableFuture<String> thread = client.sendAsync(answeredAfterOneSecond())
+        CompletableFuture<String> thread = client.actions().sendAsync(answeredAfterOneSecond())
                 .thenApply(response -> Thread.currentThread().getName());
 
         //then
@@ -182,8 +182,8 @@ class AmiClientActionsItTest {
     @Test
     void shouldRejectWaitingForAsyncResponseOnCallbackThread() {
         //when
-        CompletableFuture<PingActionResponse> nested = client.sendAsync(answeredAfterOneSecond())
-                .thenApply(response -> client.sendAsync(new PingAction()).join());
+        CompletableFuture<PingActionResponse> nested = client.actions().sendAsync(answeredAfterOneSecond())
+                .thenApply(response -> client.actions().sendAsync(new PingAction()).join());
 
         //then
         assertThatCode(() -> nested.get(10, SECONDS))
@@ -194,8 +194,8 @@ class AmiClientActionsItTest {
     @Test
     void shouldSendBlockingOnCallbackThread() throws Exception {
         //when
-        CompletableFuture<PingActionResponse> nested = client.sendAsync(answeredAfterOneSecond())
-                .thenApply(response -> client.send(new PingAction()));
+        CompletableFuture<PingActionResponse> nested = client.actions().sendAsync(answeredAfterOneSecond())
+                .thenApply(response -> client.actions().send(new PingAction()));
 
         //then
         assertThat(nested.get(10, SECONDS).getPing()).isEqualTo("Pong");
@@ -219,7 +219,7 @@ class AmiClientActionsItTest {
             //when
             PingActionResponse actual = assertTimeoutPreemptively(Duration.ofSeconds(10), () -> {
                 foreverClient.awaitConnected(forever);
-                return foreverClient.send(new PingAction());
+                return foreverClient.actions().send(new PingAction());
             });
 
             //then
@@ -230,7 +230,7 @@ class AmiClientActionsItTest {
     @Test
     void shouldFailAsyncResponseWhenDecodingThrowsError() {
         //when
-        CompletableFuture<FailingPingResponse> response = client.sendAsync(new FailingPingAction());
+        CompletableFuture<FailingPingResponse> response = client.actions().sendAsync(new FailingPingAction());
 
         //then
         assertThat(response).failsWithin(Duration.ofSeconds(10))
@@ -246,9 +246,9 @@ class AmiClientActionsItTest {
         client.close();
 
         //when/then
-        assertThatCode(() -> client.send(new PingAction()))
+        assertThatCode(() -> client.actions().send(new PingAction()))
                 .isInstanceOf(AmiNotConnectedException.class)
-                .hasMessageEndingWith(", CLOSED]");
+                .hasMessageEndingWith(" (CLOSED)");
     }
 
     private static WaitEventAction answeredAfterOneSecond() {

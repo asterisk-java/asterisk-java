@@ -15,3 +15,7 @@ indent_size = 2
 
 [*.properties]
 ij_properties_align_group_field_declarations = false
+
+[*.java]
+ij_java_class_count_to_use_import_on_demand = 999
+ij_java_names_count_to_use_import_on_demand = 999

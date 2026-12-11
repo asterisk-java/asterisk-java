@@ -40,6 +40,9 @@ import java.util.concurrent.CompletableFuture;
  * Actions are not queued: when the client is not {@link AmiConnectionState#CONNECTED} they fail at once with
  * {@link AmiNotConnectedException}, and an action that is pending when the connection is lost fails with
  * {@link AmiConnectionLostException}; it is not sent again.
+ * <p>
+ * The {@code AmiActions} of a client ({@link AmiClient#actions()}) is thread-safe: actions can be sent from any thread,
+ * also from several at once.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
