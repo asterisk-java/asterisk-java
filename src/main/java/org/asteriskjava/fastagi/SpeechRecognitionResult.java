@@ -23,7 +23,7 @@ public class SpeechRecognitionResult implements Serializable {
     }
 
     /**
-     * Checks whether a DTMF digit was recieved.
+     * Checks whether a DTMF digit was received.
      *
      * @return <code>true</code> if a DTMF digit was received, <code>false</code> otherwise.
      * @see #getDigit()
