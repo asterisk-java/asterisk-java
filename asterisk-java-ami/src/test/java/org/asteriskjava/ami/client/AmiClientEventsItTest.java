@@ -17,6 +17,7 @@ package org.asteriskjava.ami.client;
 
 import org.asteriskjava.ami.action.api.CommandAction;
 import org.asteriskjava.ami.action.api.OriginateAction;
+import org.asteriskjava.ami.action.api.PingAction;
 import org.asteriskjava.ami.action.api.PjsipShowEndpointsAction;
 import org.asteriskjava.ami.action.api.UserEventAction;
 import org.asteriskjava.ami.action.api.response.DefaultActionResponse;
@@ -35,11 +36,15 @@ import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import static org.asteriskjava.ami.action.api.EventMask.OFF;
 import static org.asteriskjava.ami.action.api.response.event.OriginateResponseEvent.OriginateResult.FAILURE;
 import static org.asteriskjava.ami.action.api.response.event.OriginateResponseEvent.OriginateResult.SUCCESS;
+import static org.asteriskjava.ami.client.AmiReconnects.ignore;
+import static org.asteriskjava.ami.client.AmiReconnects.onConnected;
 import static org.asteriskjava.ami.test.AmiTestClient.SECRET;
 import static org.asteriskjava.ami.test.AmiTestClient.USERNAME;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -79,10 +84,10 @@ class AmiClientEventsItTest {
     @Test
     void shouldDeliverSubscribedEventOnCallbackThread() throws Exception {
         //given
-        client.subscribe(UserEvent.class, recorder);
+        client.events().subscribe(UserEvent.class, recorder);
 
         //when
-        client.send(userEvent("AsteriskJavaItSubscribed").setHeaders(Map.of("Header1", "value1")));
+        client.actions().send(userEvent("AsteriskJavaItSubscribed").setHeaders(Map.of("Header1", "value1")));
 
         //then
         UserEvent actual = recorder.await(UserEvent.class,
@@ -94,10 +99,10 @@ class AmiClientEventsItTest {
     @Test
     void shouldDeliverEventsToSubscriptionOfSuperclass() throws Exception {
         //given
-        client.subscribe(ManagerEvent.class, recorder);
+        client.events().subscribe(ManagerEvent.class, recorder);
 
         //when
-        client.send(userEvent("AsteriskJavaItSuperclass"));
+        client.actions().send(userEvent("AsteriskJavaItSuperclass"));
 
         //then
         recorder.await(UserEvent.class, event -> "AsteriskJavaItSuperclass".equals(event.getUserEvent()));
@@ -108,13 +113,13 @@ class AmiClientEventsItTest {
         //given
         EventRecorder newChannels = new EventRecorder();
         EventRecorder hangups = new EventRecorder();
-        client.subscribe(AmiEventHandlers.builder()
+        client.events().subscribe(AmiEventHandlers.builder(ignore())
                 .on(NewChannelEvent.class, newChannels)
                 .on(HangupEvent.class, hangups)
                 .build());
 
         //when
-        client.send(originate("events-group", "wait").setApplication("Hangup"));
+        client.actions().send(originate("events-group", "wait").setApplication("Hangup"));
 
         //then
         newChannels.await(NewChannelEvent.class, event -> "events-group".equals(event.getUniqueId()));
@@ -126,10 +131,11 @@ class AmiClientEventsItTest {
     @Test
     void shouldReturnOriginateResponseInResponseOfAsyncOriginate() throws Exception {
         //given
-        client.subscribe(ManagerEvent.class, recorder);
+        client.events().subscribe(ManagerEvent.class, recorder);
 
         //when
-        DefaultActionResponse actual = client.send(originate("events-originate", "wait").setApplication("Hangup"));
+        DefaultActionResponse actual = client.actions()
+                .send(originate("events-originate", "wait").setApplication("Hangup"));
 
         //then
         assertThat(actual.events(OriginateResponseEvent.class)).singleElement()
@@ -154,7 +160,7 @@ class AmiClientEventsItTest {
                     .setTimeout(Duration.ofSeconds(2));
 
             //when
-            DefaultActionResponse actual = shortTimeout.send(unanswered);
+            DefaultActionResponse actual = shortTimeout.actions().send(unanswered);
 
             //then
             assertThat(actual.events(OriginateResponseEvent.class)).singleElement()
@@ -166,12 +172,13 @@ class AmiClientEventsItTest {
     @Test
     void shouldNotWaitForOriginateResponseWithEventsOff() {
         //given
-        try (AmiClient eventsOff = clientBuilder().events(OFF).build()) {
+        try (AmiClient eventsOff = clientBuilder().eventMask(OFF).build()) {
             eventsOff.start();
             eventsOff.awaitConnected(CONNECT_WAIT);
 
             //when
-            DefaultActionResponse actual = eventsOff.send(originate("events-off", "wait").setApplication("Hangup"));
+            DefaultActionResponse actual = eventsOff.actions()
+                    .send(originate("events-off", "wait").setApplication("Hangup"));
 
             //then
             assertThat(actual.getMessage()).isEqualTo("Originate successfully queued");
@@ -182,11 +189,11 @@ class AmiClientEventsItTest {
     @Test
     void shouldNotDeliverEventsOfOwnActions() throws Exception {
         //given
-        client.subscribe(ManagerEvent.class, recorder);
+        client.events().subscribe(ManagerEvent.class, recorder);
 
         //when
-        client.send(new PjsipShowEndpointsAction());
-        client.send(userEvent("AsteriskJavaItAfterList"));
+        client.actions().send(new PjsipShowEndpointsAction());
+        client.actions().send(userEvent("AsteriskJavaItAfterList"));
 
         //then
         recorder.await(UserEvent.class, event -> "AsteriskJavaItAfterList".equals(event.getUserEvent()));
@@ -198,12 +205,12 @@ class AmiClientEventsItTest {
     void shouldStopDeliveringAfterClose() throws Exception {
         //given
         EventRecorder closed = new EventRecorder();
-        AmiSubscription subscription = client.subscribe(UserEvent.class, closed);
-        client.subscribe(UserEvent.class, recorder);
+        AmiSubscription subscription = client.events().subscribe(UserEvent.class, closed);
+        client.events().subscribe(UserEvent.class, recorder);
 
         //when
         subscription.close();
-        client.send(userEvent("AsteriskJavaItAfterClose"));
+        client.actions().send(userEvent("AsteriskJavaItAfterClose"));
 
         //then
         recorder.await(UserEvent.class, event -> "AsteriskJavaItAfterClose".equals(event.getUserEvent()));
@@ -214,7 +221,7 @@ class AmiClientEventsItTest {
     void shouldDeliverEventsOfLoginToSubscriptionMadeBeforeStart() throws Exception {
         //given
         try (AmiClient notStarted = clientBuilder().build()) {
-            notStarted.subscribe(FullyBootedEvent.class, recorder);
+            notStarted.events().subscribe(FullyBootedEvent.class, recorder);
 
             //when
             notStarted.start();
@@ -223,6 +230,44 @@ class AmiClientEventsItTest {
             FullyBootedEvent actual = recorder.await(FullyBootedEvent.class, event -> true);
             assertThat(actual.getStatus()).isEqualTo("Fully Booted");
         }
+    }
+
+    @Test
+    void shouldRunActionOnConnectBeforeEventsOfLogin() throws Exception {
+        //given
+        List<String> calls = new CopyOnWriteArrayList<>();
+        try (AmiClient notStarted = clientBuilder().build()) {
+            notStarted.events().subscribe(AmiEventHandlers.builder(onConnected(() -> calls.add("connected")))
+                    .on(FullyBootedEvent.class, event -> calls.add("FullyBooted"))
+                    .on(FullyBootedEvent.class, recorder)
+                    .build());
+
+            //when
+            notStarted.start();
+
+            //then
+            recorder.await(FullyBootedEvent.class, event -> true);
+            assertThat(calls).containsExactly("connected", "FullyBooted");
+        }
+    }
+
+    @Test
+    void shouldRunActionOnConnectAtOnceWhenSubscribedWhileConnected() throws Exception {
+        //given
+        List<String> calls = new CopyOnWriteArrayList<>();
+        Runnable pingOnConnect = () -> calls.add("connected " + client.actions().send(new PingAction()).getPing());
+        client.events().subscribe(AmiEventHandlers.builder(onConnected(pingOnConnect))
+                .on(UserEvent.class, event -> calls.add(event.getUserEvent()))
+                .on(UserEvent.class, recorder)
+                .build());
+
+        //when
+        client.actions().send(userEvent("AsteriskJavaItSubscribedWhileConnected"));
+
+        //then
+        recorder.await(UserEvent.class, event -> "AsteriskJavaItSubscribedWhileConnected".equals(event.getUserEvent()));
+        assertThat(calls).first().isEqualTo("connected Pong");
+        assertThat(calls).filteredOn(call -> call.startsWith("connected")).hasSize(1);
     }
 
     private static AmiClient.Builder clientBuilder() {
@@ -247,10 +292,10 @@ class AmiClientEventsItTest {
 
     private void hangupChannels() throws InterruptedException {
         Instant deadline = Instant.now().plus(Duration.ofSeconds(10));
-        while (!String.join("\n", client.send(new CommandAction("core show channels count")).getOutput())
+        while (!String.join("\n", client.actions().send(new CommandAction("core show channels count")).getOutput())
                 .contains("0 active channels")) {
             assertThat(Instant.now()).as("channels hung up").isBefore(deadline);
-            client.send(new CommandAction("channel request hangup all"));
+            client.actions().send(new CommandAction("channel request hangup all"));
             Thread.sleep(100);
         }
     }

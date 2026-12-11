@@ -69,9 +69,9 @@ public class EventSubscriptionsBenchmark {
 
     @Setup
     public void setUp() {
-        eventSubscriptions.add(List.of(handler(HangupEvent.class)));
+        eventSubscriptions.add(List.of(handler(HangupEvent.class)), null);
         for (int i = 1; i < subscriptions; i++) {
-            eventSubscriptions.add(List.of(handler(OTHER_TYPES.get(i % OTHER_TYPES.size()))));
+            eventSubscriptions.add(List.of(handler(OTHER_TYPES.get(i % OTHER_TYPES.size()))), null);
         }
     }
 

@@ -20,6 +20,7 @@ import org.asteriskjava.ami.action.api.LoginAction;
 import org.asteriskjava.ami.action.api.LogoffAction;
 import org.asteriskjava.ami.action.api.PingAction;
 import org.asteriskjava.ami.action.api.response.PingActionResponse;
+import org.asteriskjava.ami.event.api.UserEvent;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -40,6 +41,7 @@ import static org.asteriskjava.ami.client.AmiConnectionState.CLOSED;
 import static org.asteriskjava.ami.client.AmiConnectionState.CLOSING;
 import static org.asteriskjava.ami.client.AmiConnectionState.CONNECTING;
 import static org.asteriskjava.ami.client.AmiConnectionState.DISCONNECTED;
+import static org.asteriskjava.ami.client.AmiReconnects.ignore;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 
@@ -73,19 +75,19 @@ class AmiClientTest {
         assertThatCode(() -> builder.reconnect(Duration.ofSeconds(10), Duration.ofSeconds(1)))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("maxDelay PT1S is shorter than initialDelay PT10S");
-        assertThatCode(builder::events)
+        assertThatCode(builder::eventMask)
                 .isInstanceOf(IllegalArgumentException.class)
-                .hasMessage("events must not be empty");
-        assertThatCode(() -> builder.events(ON, CALL))
+                .hasMessage("eventMask must not be empty");
+        assertThatCode(() -> builder.eventMask(ON, CALL))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("ON and OFF cannot be combined with other masks, was [CALL, ON]");
-        assertThatCode(() -> builder.events(OFF, CALL)).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> builder.eventMask(OFF, CALL)).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Test
     void shouldRequireHandlerInEventHandlers() {
         //given
-        AmiEventHandlers.Builder builder = AmiEventHandlers.builder();
+        AmiEventHandlers.Builder builder = AmiEventHandlers.builder(ignore());
 
         //when/then
         assertThatCode(builder::build)
@@ -118,12 +120,13 @@ class AmiClientTest {
     void shouldNotSendWhenNotConnected() {
         try (AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build()) {
             //when
-            CompletableFuture<PingActionResponse> async = client.sendAsync(new PingAction().setActionId("a-2"));
+            CompletableFuture<PingActionResponse> async = client.actions()
+                    .sendAsync(new PingAction().setActionId("a-2"));
 
             //then
-            assertThatCode(() -> client.send(new PingAction().setActionId("a-1")))
+            assertThatCode(() -> client.actions().send(new PingAction().setActionId("a-1")))
                     .isInstanceOf(AmiNotConnectedException.class)
-                    .hasMessage("Ping (ActionID a-1) was not sent, AmiClient[admin@localhost:5038, DISCONNECTED]");
+                    .hasMessage("Ping (ActionID a-1) was not sent, not connected to localhost:5038 (DISCONNECTED)");
             assertThat(async).failsWithin(Duration.ZERO)
                     .withThrowableOfType(Exception.class)
                     .havingCause()
@@ -135,7 +138,7 @@ class AmiClientTest {
     void shouldRunAsyncStagesOnCallbackThreadWhenNotConnected() throws Exception {
         try (AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build()) {
             //when
-            CompletableFuture<String> thread = client.sendAsync(new PingAction())
+            CompletableFuture<String> thread = client.actions().sendAsync(new PingAction())
                     .handleAsync((response, error) -> Thread.currentThread().getName());
 
             //then
@@ -148,10 +151,10 @@ class AmiClientTest {
     void shouldRejectActionsOfSession() {
         try (AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build()) {
             //when
-            CompletableFuture<?> login = client.sendAsync(new LoginAction("admin", "secret"));
+            CompletableFuture<?> login = client.actions().sendAsync(new LoginAction("admin", "secret"));
 
             //then
-            assertThatCode(() -> client.send(new LogoffAction()))
+            assertThatCode(() -> client.actions().send(new LogoffAction()))
                     .isInstanceOf(IllegalArgumentException.class)
                     .hasMessage("Logoff is sent by the client itself");
             assertThat(login).failsWithin(Duration.ZERO)
@@ -180,6 +183,39 @@ class AmiClientTest {
         assertThatCode(client::start)
                 .isInstanceOf(IllegalStateException.class)
                 .hasMessageEndingWith("is closed");
+    }
+
+    @Test
+    void shouldStopStateChangesWhenSubscriptionIsClosed() throws InterruptedException {
+        //given
+        StateRecorder closed = new StateRecorder();
+        StateRecorder open = new StateRecorder();
+        AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build();
+        AmiSubscription subscription = client.addStateListener(closed);
+        client.addStateListener(open);
+
+        //when
+        subscription.close();
+        client.close();
+
+        //then
+        open.await(CLOSED);
+        assertThat(closed.states()).isEmpty();
+    }
+
+    @Test
+    void shouldRejectSubscriptionsWhenClosed() {
+        //given
+        AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build();
+        client.close();
+
+        //when/then
+        assertThatCode(() -> client.events().subscribe(UserEvent.class, new EventRecorder()))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessage("AmiEvents[admin@localhost:5038] is closed");
+        assertThatCode(() -> client.addStateListener(new StateRecorder()))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessage("AmiClient[admin@localhost:5038, CLOSED] is closed");
     }
 
     @Test
