@@ -37,7 +37,7 @@ jobs:
           java-version: ${{ matrix.java }}
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6.4.1
+        uses: gradle/actions/setup-gradle@v6.5.0
         with:
           cache-read-only: ${{ github.ref != 'refs/heads/4.x' }}
 
