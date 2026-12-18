@@ -18,7 +18,7 @@ netty-codec-base = { module = "io.netty:netty-codec-base", version.ref = "netty"
 netty-handler = { module = "io.netty:netty-handler", version.ref = "netty" }
 netty-transport = { module = "io.netty:netty-transport", version.ref = "netty" }
 
-errorprone-core = "com.google.errorprone:error_prone_core:2.53.0"
+errorprone-core = "com.google.errorprone:error_prone_core:2.54.0"
 nullaway = "com.uber.nullaway:nullaway:0.14.4"
 jspecify = "org.jspecify:jspecify:1.0.1"
 
