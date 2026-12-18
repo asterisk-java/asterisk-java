@@ -22,7 +22,7 @@ errorprone-core = "com.google.errorprone:error_prone_core:2.53.0"
 nullaway = "com.uber.nullaway:nullaway:0.14.4"
 jspecify = "org.jspecify:jspecify:1.0.1"
 
-jackson-databind = "tools.jackson.core:jackson-databind:3.3.0"
+jackson-databind = "tools.jackson.core:jackson-databind:3.3.1"
 
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 slf4j-simple = { module = "org.slf4j:slf4j-simple", version.ref = "slf4j" }
