@@ -26,8 +26,10 @@ categories:
     when:
       label: 'kind/dependencies'
     collapse-after: 5
-change-template: '* (#$NUMBER) $TITLE by @$AUTHOR'
-exclude-labels:
-  - 'kind/question'
-  - 'kind/wontfix'
-  - 'meta/skip-changelog'
+  - type: 'pre-exclude'
+    when:
+      labels:
+        - 'kind/question'
+        - 'kind/wontfix'
+        - 'meta/skip-changelog'
+change-template: '* ($CHANGE_REFERENCE) $CHANGE_TITLE by $CHANGE_AUTHORS'
