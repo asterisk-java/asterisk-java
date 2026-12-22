@@ -21,10 +21,11 @@ import static java.util.Objects.requireNonNull;
 
 /**
  * What a subscription does when events start to come after a time in which it could not get them: before the first
- * connection of the client and while the connection was lost. Asterisk does not send those events again, so a
- * subscription that keeps state built from events, e.g. the active channels from {@code Newchannel} and
- * {@code Hangup}, loads that state again with {@link #onConnected(Runnable)}; one that does not, e.g. logging or
- * metrics, uses {@link #ignore()}.
+ * connection of the client, while the connection was lost, and when its handlers did not keep up and the events that
+ * came while its queue was full were dropped (see {@link AmiClient.Builder#maxPendingEvents(int)}). Asterisk does not
+ * send those events again, so a subscription that keeps state built from events, e.g. the active channels from
+ * {@code Newchannel} and {@code Hangup}, loads that state again with {@link #onConnected(Runnable)}; one that does
+ * not, e.g. logging or metrics, uses {@link #ignore()}.
  * <pre>{@code
  * events.subscribe(AmiEventHandlers.builder(AmiReconnects.onConnected(this::loadChannels))
  *         .on(NewChannelEvent.class, event -> channels.put(event.getUniqueId(), event.getChannel()))
@@ -60,15 +61,24 @@ public final class AmiReconnects {
      * events wait while the action runs, so it can load the state with a blocking
      * {@link AmiActions#send(org.asteriskjava.ami.action.api.ManagerAction)} and the handlers then apply the events
      * that came meanwhile. An event that happened just before the state was loaded can still come after it, so the
-     * handlers should apply events by a key, e.g. the unique ID of the channel. An exception thrown by the action is
-     * logged and the subscription gets the events anyway.
+     * handlers should apply events by a key, e.g. the unique ID of the channel.
+     * <p>
+     * The action runs again when the subscription lost events because its queue was full. The subscription first skips
+     * the events that came before the loss and still wait in its queue, then runs the action, and then gets the events
+     * that came after the loss: the state it loads covers what it skipped and lost. The queue has to hold the events
+     * that come while the action runs (see {@link AmiClient.Builder#maxPendingEvents(int)}).
+     * <p>
+     * An exception thrown by the action is logged and the subscription gets the events anyway; the action runs again
+     * before the first event of the subscription after a delay that doubles from 1 s up to 30 s, each randomized
+     * between half and all of its value, until it succeeds or the client connects again.
      */
     public static AmiReconnects onConnected(Runnable action) {
         return new AmiReconnects(requireNonNull(action, "action"));
     }
 
     /**
-     * Does nothing: the subscription gets the events from the moment it is made or the client is connected again.
+     * Does nothing: the subscription gets the events from the moment it is made or the client is connected again, and
+     * the events that were not dropped when its queue was full; the client logs how many it lost.
      */
     public static AmiReconnects ignore() {
         return IGNORE;

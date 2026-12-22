@@ -118,6 +118,13 @@ public final class CallbackExecutor implements Executor {
     }
 
     /**
+     * Whether the calling thread runs the callbacks of this executor now.
+     */
+    public boolean isCallbackThread() {
+        return drainingThread == Thread.currentThread();
+    }
+
+    /**
      * Stops the thread of the client, if it has one, after the tasks submitted so far.
      */
     public void shutdown() {
@@ -218,8 +225,9 @@ public final class CallbackExecutor implements Executor {
 
         private void checkNotOnCallbackThread() {
             if (!isDone() && executor.drainingThread == Thread.currentThread()) {
-                throw new IllegalStateException("Cannot wait on the callback thread for a future that a later callback "
-                        + "completes; chain it with thenCompose instead");
+                throw new IllegalStateException("""
+                        Cannot wait on the callback thread for a future that a later callback completes; chain it \
+                        with thenCompose instead""");
             }
         }
     }

@@ -41,8 +41,10 @@ class PjsipShowContactsActionItTest extends BaseActionItTest {
                 .setActionId("id-1")
                 .setFamily("registrar/contact")
                 .setKey("asterisk-java-it;@asterisk-java-it-contact")
-                .setValue("{\"endpoint\":\"asterisk-java-it\",\"uri\":\"sip:asterisk-java-it@192.0.2.10:5060\",\"expiration_time\":\"4102444800\","
-                        + "\"qualify_frequency\":\"0\",\"qualify_timeout\":\"3.000000\",\"user_agent\":\"Asterisk-Java\"}");
+                .setValue("""
+                        {"endpoint":"asterisk-java-it","uri":"sip:asterisk-java-it@192.0.2.10:5060",\
+                        "expiration_time":"4102444800","qualify_frequency":"0","qualify_timeout":"3.000000",\
+                        "user_agent":"Asterisk-Java"}""");
 
         PjsipShowContactsAction pjsipShowContactsAction = new PjsipShowContactsAction()
                 .setActionId("id-2");

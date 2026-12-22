@@ -68,8 +68,9 @@ public final class ManagerActionTypes {
                 && ManagerActionResponse.class.isAssignableFrom(responseClass)) {
             return responseClass.asSubclass(ManagerActionResponse.class);
         }
-        throw new IllegalArgumentException(("%s does not give the response type R of ManagerAction a class, "
-                + "e.g. extends AbstractManagerAction<DefaultActionResponse>").formatted(actionClass.getName()));
+        throw new IllegalArgumentException("""
+                %s does not give the response type R of ManagerAction a class, e.g. extends \
+                AbstractManagerAction<DefaultActionResponse>""".formatted(actionClass.getName()));
     }
 
     /**

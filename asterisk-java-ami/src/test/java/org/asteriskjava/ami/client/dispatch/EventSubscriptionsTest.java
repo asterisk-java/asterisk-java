@@ -26,7 +26,11 @@ import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
+import static java.util.concurrent.TimeUnit.MILLISECONDS;
+import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
 
@@ -137,7 +141,7 @@ class EventSubscriptionsTest {
 
         //when
         subscriptions.deliver(new HangupEvent());
-        subscriptions.connected();
+        subscriptions.markConnected();
         subscriptions.deliver(new HangupEvent());
 
         //then
@@ -150,11 +154,11 @@ class EventSubscriptionsTest {
         subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), () -> delivered.add("connected"));
 
         //when
-        subscriptions.connected();
+        subscriptions.markConnected();
         subscriptions.catchUp();
-        subscriptions.disconnected();
+        subscriptions.markDisconnected();
         subscriptions.catchUp();
-        subscriptions.connected();
+        subscriptions.markConnected();
 
         //then
         assertThat(delivered).containsExactly("connected", "connected");
@@ -163,7 +167,7 @@ class EventSubscriptionsTest {
     @Test
     void shouldRunActionOnConnectOfSubscriptionAddedWhileConnected() {
         //given
-        subscriptions.connected();
+        subscriptions.markConnected();
         subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), () -> delivered.add("connected"));
 
         //when
@@ -183,7 +187,7 @@ class EventSubscriptionsTest {
         });
 
         //when
-        subscriptions.connected();
+        subscriptions.markConnected();
         subscriptions.deliver(new HangupEvent());
 
         //then
@@ -198,10 +202,144 @@ class EventSubscriptionsTest {
 
         //when
         subscription.close();
-        subscriptions.connected();
+        subscriptions.markConnected();
 
         //then
         assertThat(delivered).isEmpty();
+    }
+
+    @Test
+    void shouldReportStartOfLossOnlyForSubscriptionsThatTakeEvent() {
+        //given
+        subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), null);
+
+        //when/then
+        assertThat(subscriptions.markLost(NewChannelEvent.class)).isFalse();
+        assertThat(subscriptions.markLost(HangupEvent.class)).isTrue();
+        assertThat(subscriptions.markLost(HangupEvent.class)).isFalse();
+    }
+
+    @Test
+    void shouldDecodeOnlyWhenHandlerTakesEvent() {
+        //given
+        List<String> decoded = new ArrayList<>();
+        subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), null);
+
+        //when
+        subscriptions.deliver(NewChannelEvent.class, () -> {
+            decoded.add("newchannel");
+            return new NewChannelEvent();
+        });
+        subscriptions.deliver(HangupEvent.class, () -> {
+            decoded.add("hangup");
+            return new HangupEvent();
+        });
+
+        //then
+        assertThat(decoded).containsExactly("hangup");
+        assertThat(delivered).containsExactly("hangup");
+    }
+
+    @Test
+    void shouldSkipEventsAfterLossUntilGapsAreHandledAndLoadStateAgainThere() {
+        //given
+        subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), () -> delivered.add("load"));
+        subscriptions.markConnected();
+        subscriptions.markLost(HangupEvent.class);
+
+        //when
+        subscriptions.deliver(new HangupEvent());
+        subscriptions.handleGaps();
+        subscriptions.deliver(new HangupEvent());
+
+        //then
+        assertThat(delivered).containsExactly("load", "load", "hangup");
+    }
+
+    @Test
+    void shouldDeliverEventsAfterLossToSubscriptionWithoutActionOnConnect() {
+        //given
+        subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), null);
+        subscriptions.markLost(HangupEvent.class);
+
+        //when
+        subscriptions.deliver(new HangupEvent());
+
+        //then
+        assertThat(delivered).containsExactly("hangup");
+    }
+
+    @Test
+    void shouldDeliverEventsWhenLoadingStateAgainAfterLossFails() {
+        //given
+        AtomicInteger loads = new AtomicInteger();
+        subscriptions.add(List.of(handler(HangupEvent.class, "hangup")), () -> {
+            if (loads.incrementAndGet() > 1) {
+                throw new IllegalStateException("action failed");
+            }
+            delivered.add("load");
+        });
+        subscriptions.markConnected();
+        subscriptions.markLost(HangupEvent.class);
+
+        //when
+        subscriptions.handleGaps();
+        subscriptions.deliver(new HangupEvent());
+
+        //then
+        assertThat(delivered).containsExactly("load", "hangup");
+    }
+
+    @Test
+    void shouldRunFailedActionOnConnectAgainAfterGrowingDelay() {
+        //given
+        AtomicLong now = new AtomicLong();
+        AtomicInteger failures = new AtomicInteger(2);
+        EventSubscriptions retrying = new EventSubscriptions(now::get, () -> 0);
+        retrying.add(List.of(handler(HangupEvent.class, "hangup")), () -> {
+            if (failures.getAndDecrement() > 0) {
+                throw new IllegalStateException("action failed");
+            }
+            delivered.add("load");
+        });
+        retrying.markConnected();
+
+        //when
+        now.set(MILLISECONDS.toNanos(500) - 1);
+        retrying.deliver(new HangupEvent());
+        now.set(MILLISECONDS.toNanos(500));
+        retrying.deliver(new HangupEvent());
+        now.set(MILLISECONDS.toNanos(1500) - 1);
+        retrying.deliver(new HangupEvent());
+        now.set(MILLISECONDS.toNanos(1500));
+        retrying.deliver(new HangupEvent());
+        now.set(SECONDS.toNanos(100));
+        retrying.deliver(new HangupEvent());
+
+        //then
+        assertThat(delivered).containsExactly("hangup", "hangup", "hangup", "load", "hangup", "hangup");
+    }
+
+    @Test
+    void shouldNotRunFailedActionOnConnectAgainWhileDisconnected() {
+        //given
+        AtomicLong now = new AtomicLong();
+        AtomicInteger loads = new AtomicInteger();
+        EventSubscriptions retrying = new EventSubscriptions(now::get, () -> 0);
+        retrying.add(List.of(handler(HangupEvent.class, "hangup")), () -> {
+            loads.incrementAndGet();
+            throw new IllegalStateException("action failed");
+        });
+        retrying.markConnected();
+        retrying.markDisconnected();
+
+        //when
+        now.set(SECONDS.toNanos(10));
+        retrying.deliver(new HangupEvent());
+
+        //then
+        assertThat(loads).hasValue(1);
+        assertThat(delivered).containsExactly("hangup");
     }
 
     @Test

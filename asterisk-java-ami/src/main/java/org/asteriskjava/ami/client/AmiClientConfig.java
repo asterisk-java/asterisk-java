@@ -45,7 +45,8 @@ record AmiClientConfig(
         @Nullable Duration keepAliveInterval,
         @Nullable Duration keepAliveTimeout,
         @Nullable Duration reconnectInitialDelay,
-        @Nullable Duration reconnectMaxDelay
+        @Nullable Duration reconnectMaxDelay,
+        int maxPendingEvents
 ) {
     String address() {
         return "%s:%d".formatted(host, port);
@@ -58,11 +59,12 @@ record AmiClientConfig(
 
     @Override
     public String toString() {
-        return ("AmiClientConfig[host=%s, port=%d, username=%s, secret=***, authType=%s, eventMask=%s, "
-                + "asteriskZone=%s, connectTimeout=%s, actionTimeout=%s, keepAliveInterval=%s, keepAliveTimeout=%s, "
-                + "reconnectInitialDelay=%s, reconnectMaxDelay=%s]")
+        return """
+                AmiClientConfig[host=%s, port=%d, username=%s, secret=***, authType=%s, eventMask=%s, \
+                asteriskZone=%s, connectTimeout=%s, actionTimeout=%s, keepAliveInterval=%s, keepAliveTimeout=%s, \
+                reconnectInitialDelay=%s, reconnectMaxDelay=%s, maxPendingEvents=%d]"""
                 .formatted(host, port, username, authType == null ? "plain" : authType, eventMask, asteriskZone,
                         connectTimeout, actionTimeout, keepAliveInterval, keepAliveTimeout, reconnectInitialDelay,
-                        reconnectMaxDelay);
+                        reconnectMaxDelay, maxPendingEvents);
     }
 }

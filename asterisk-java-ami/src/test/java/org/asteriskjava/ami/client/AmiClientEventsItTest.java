@@ -39,10 +39,14 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicInteger;
 
+import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.asteriskjava.ami.action.api.EventMask.OFF;
 import static org.asteriskjava.ami.action.api.response.event.OriginateResponseEvent.OriginateResult.FAILURE;
 import static org.asteriskjava.ami.action.api.response.event.OriginateResponseEvent.OriginateResult.SUCCESS;
+import static org.asteriskjava.ami.client.AmiConnectionState.CLOSED;
 import static org.asteriskjava.ami.client.AmiReconnects.ignore;
 import static org.asteriskjava.ami.client.AmiReconnects.onConnected;
 import static org.asteriskjava.ami.test.AmiTestClient.SECRET;
@@ -268,6 +272,119 @@ class AmiClientEventsItTest {
         recorder.await(UserEvent.class, event -> "AsteriskJavaItSubscribedWhileConnected".equals(event.getUserEvent()));
         assertThat(calls).first().isEqualTo("connected Pong");
         assertThat(calls).filteredOn(call -> call.startsWith("connected")).hasSize(1);
+    }
+
+    @Test
+    void shouldDeliverEventsOnOwnThreadWhileCallbackThreadOfClientIsBusy() throws Exception {
+        //given
+        CountDownLatch release = new CountDownLatch(1);
+        client.events().subscribe(UserEvent.class, event -> awaitQuietly(release));
+        client.events().subscribe(AmiEventHandlers.builder(ignore())
+                .on(UserEvent.class, recorder)
+                .ownThread()
+                .build());
+
+        try {
+            //when
+            client.actions().send(userEvent("AsteriskJavaItOwnThread"));
+
+            //then
+            recorder.await(UserEvent.class, event -> "AsteriskJavaItOwnThread".equals(event.getUserEvent()));
+        } finally {
+            release.countDown();
+        }
+    }
+
+    @Test
+    void shouldLoadStateAgainAndSkipQueuedEventsWhenEventsWereDropped() throws Exception {
+        //given
+        CountDownLatch release = new CountDownLatch(1);
+        CountDownLatch loadedTwice = new CountDownLatch(2);
+        AtomicInteger loads = new AtomicInteger();
+        EventRecorder observer = new EventRecorder();
+        try (AmiClient smallQueue = clientBuilder().maxPendingEvents(2).build()) {
+            smallQueue.events().subscribe(AmiEventHandlers.builder(onConnected(() -> {
+                        loads.incrementAndGet();
+                        loadedTwice.countDown();
+                    }))
+                    .on(UserEvent.class, recorder)
+                    .on(UserEvent.class, event -> {
+                        if ("AsteriskJavaItBlocking".equals(event.getUserEvent())) {
+                            awaitQuietly(release);
+                        }
+                    })
+                    .build());
+            smallQueue.events().subscribe(AmiEventHandlers.builder(ignore())
+                    .on(UserEvent.class, observer)
+                    .ownThread()
+                    .build());
+            smallQueue.start();
+            smallQueue.awaitConnected(CONNECT_WAIT);
+            smallQueue.actions().send(userEvent("AsteriskJavaItBlocking"));
+            recorder.await(UserEvent.class, event -> "AsteriskJavaItBlocking".equals(event.getUserEvent()));
+
+            //when
+            for (int i = 1; i <= 5; i++) {
+                smallQueue.actions().send(userEvent("AsteriskJavaItQueued" + i));
+            }
+            observer.await(UserEvent.class, event -> "AsteriskJavaItQueued5".equals(event.getUserEvent()));
+            release.countDown();
+            assertThat(loadedTwice.await(10, SECONDS)).isTrue();
+            smallQueue.actions().send(userEvent("AsteriskJavaItAfterLoad"));
+
+            //then
+            recorder.await(UserEvent.class, event -> "AsteriskJavaItAfterLoad".equals(event.getUserEvent()));
+            assertThat(recorder.events())
+                    .extracting(event -> ((UserEvent) event).getUserEvent())
+                    .containsExactly("AsteriskJavaItBlocking", "AsteriskJavaItAfterLoad");
+            assertThat(loads).hasValue(2);
+        } finally {
+            release.countDown();
+        }
+    }
+
+    @Test
+    void shouldWaitForRunningHandlerWhenClosing() throws Exception {
+        //given
+        CountDownLatch handling = new CountDownLatch(1);
+        CountDownLatch release = new CountDownLatch(1);
+        List<String> handled = new CopyOnWriteArrayList<>();
+        try (AmiClient closing = clientBuilder().build()) {
+            closing.events().subscribe(AmiEventHandlers.builder(ignore())
+                    .on(UserEvent.class, event -> {
+                        handled.add(event.getUserEvent());
+                        handling.countDown();
+                        awaitQuietly(release);
+                        handled.add("finished");
+                    })
+                    .ownThread()
+                    .build());
+            closing.addStateListener(change -> {
+                if (change.current() == CLOSED) {
+                    release.countDown();
+                }
+            });
+            closing.start();
+            closing.awaitConnected(CONNECT_WAIT);
+            closing.actions().send(userEvent("AsteriskJavaItRunning"));
+            assertThat(handling.await(10, SECONDS)).isTrue();
+
+            //when
+            closing.close();
+
+            //then
+            assertThat(handled).startsWith("AsteriskJavaItRunning", "finished");
+        } finally {
+            release.countDown();
+        }
+    }
+
+    private static void awaitQuietly(CountDownLatch latch) {
+        try {
+            latch.await();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     private static AmiClient.Builder clientBuilder() {
