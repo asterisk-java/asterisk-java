@@ -138,14 +138,14 @@ class AmiClientTest {
     }
 
     @Test
-    void shouldRunAsyncStagesOnCallbackThreadWhenNotConnected() throws Exception {
+    void shouldRunAsyncStagesOutsideOfCallbackThreadWhenNotConnected() throws Exception {
         try (AmiClient client = AmiClient.builder().host("localhost").credentials("admin", "secret").build()) {
             //when
             CompletableFuture<String> thread = client.actions().sendAsync(new PingAction())
                     .handleAsync((response, error) -> Thread.currentThread().getName());
 
             //then
-            assertThat(thread.get(10, SECONDS)).startsWith("asterisk-java-ami-callback-");
+            assertThat(thread.get(10, SECONDS)).doesNotStartWith("asterisk-java-ami-callback-");
         }
     }
 

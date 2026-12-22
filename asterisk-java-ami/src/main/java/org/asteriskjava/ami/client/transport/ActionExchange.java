@@ -17,10 +17,8 @@ package org.asteriskjava.ami.client.transport;
 
 import org.asteriskjava.ami.action.api.response.ManagerActionResponse;
 import org.asteriskjava.ami.databind.AsteriskDecoder;
-import org.asteriskjava.ami.event.api.ManagerEvent;
 
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -42,18 +40,14 @@ public final class ActionExchange {
     }
 
     /**
-     * Decodes the response into the given class, with the time it was received and the decoded events in
-     * {@link ManagerActionResponse#events()}.
+     * Decodes the response into the given class, with the time it was received. The events in
+     * {@link ManagerActionResponse#events()} are decoded when they are read.
      */
     public <R extends ManagerActionResponse> R decode(AsteriskDecoder decoder, Class<R> responseType) {
         R decoded = decoder.decode(response.fields(), responseType);
         decoded.setDateReceived(received);
         if (!events.isEmpty()) {
-            List<ManagerEvent> decodedEvents = new ArrayList<>(events.size());
-            for (AmiFrame event : events) {
-                decodedEvents.add(decoder.decodeEvent(event.fields()));
-            }
-            decoded.withEvents(decodedEvents);
+            decoded.withEvents(new ExchangeEvents(decoder, response.actionId(), events));
         }
         return decoded;
     }

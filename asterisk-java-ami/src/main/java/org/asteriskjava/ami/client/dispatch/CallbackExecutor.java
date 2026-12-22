@@ -49,8 +49,10 @@ import static java.util.Objects.requireNonNull;
 public final class CallbackExecutor implements Executor {
     private static final Logger logger = LoggerFactory.getLogger(CallbackExecutor.class);
     private static final String THREAD_NAME_PREFIX = "asterisk-java-ami-callback-";
+    private static final String ASYNC_THREAD_NAME_PREFIX = "asterisk-java-ami-async-";
     private static final AtomicInteger platformThreadSequence = new AtomicInteger();
-    private static final @Nullable ThreadFactory virtualThreadFactory = virtualThreadFactory();
+    private static final @Nullable ThreadFactory virtualThreadFactory = virtualThreadFactory(THREAD_NAME_PREFIX);
+    private static final @Nullable Executor asyncExecutor = asyncExecutor();
 
     private final Queue<Runnable> tasks = new ConcurrentLinkedQueue<>();
     private final AtomicBoolean scheduled = new AtomicBoolean();
@@ -77,10 +79,7 @@ public final class CallbackExecutor implements Executor {
     public static CallbackExecutor create() {
         ThreadFactory factory = virtualThreadFactory;
         if (factory != null) {
-            return new CallbackExecutor(task -> {
-                Thread thread = requireNonNull(factory.newThread(task), "thread");
-                thread.start();
-            }, null);
+            return new CallbackExecutor(threadPerTask(factory), null);
         }
         ExecutorService platformThread = Executors.newSingleThreadExecutor(
                 task -> new Thread(task, THREAD_NAME_PREFIX + platformThreadSequence.incrementAndGet()));
@@ -111,7 +110,9 @@ public final class CallbackExecutor implements Executor {
      * A new future for a result that a callback of this executor completes. Waiting for it with {@code get} or
      * {@code join} on the thread that runs the callbacks, also through a stage made from it, throws
      * {@link IllegalStateException} while it is not done: the callback that completes it could not run before the wait
-     * ends. Its stages added with an {@code *Async} method without an executor run on this executor.
+     * ends. Its stages added with an {@code *Async} method without an executor do not run on this executor
+     * but each on a virtual thread of its own on Java 21 and later, and on the default executor of
+     * {@link CompletableFuture} on older Java.
      */
     public <T extends @Nullable Object> CompletableFuture<T> newFuture() {
         return new CallbackFuture<>(this);
@@ -168,7 +169,19 @@ public final class CallbackExecutor implements Executor {
         }
     }
 
-    private static @Nullable ThreadFactory virtualThreadFactory() {
+    private static @Nullable Executor asyncExecutor() {
+        ThreadFactory factory = virtualThreadFactory(ASYNC_THREAD_NAME_PREFIX);
+        return factory == null ? null : threadPerTask(factory);
+    }
+
+    private static Executor threadPerTask(ThreadFactory factory) {
+        return task -> {
+            Thread thread = requireNonNull(factory.newThread(task), "thread");
+            thread.start();
+        };
+    }
+
+    private static @Nullable ThreadFactory virtualThreadFactory(String namePrefix) {
         if (Runtime.version().feature() < 21) {
             return null;
         }
@@ -180,7 +193,7 @@ public final class CallbackExecutor implements Executor {
             MethodType nameType = MethodType.methodType(builderType, String.class, long.class);
             MethodType factoryType = MethodType.methodType(ThreadFactory.class);
             Object builder = lookup.findStatic(Thread.class, "ofVirtual", ofVirtualType).invoke();
-            builder = lookup.findVirtual(builderType, "name", nameType).invoke(builder, THREAD_NAME_PREFIX, 1L);
+            builder = lookup.findVirtual(builderType, "name", nameType).invoke(builder, namePrefix, 1L);
             return (ThreadFactory) lookup.findVirtual(builderType, "factory", factoryType).invoke(builder);
         } catch (Throwable e) {
             logger.warn("Could not create virtual threads, using a platform thread", e);
@@ -202,7 +215,8 @@ public final class CallbackExecutor implements Executor {
 
         @Override
         public Executor defaultExecutor() {
-            return executor;
+            Executor async = asyncExecutor;
+            return async != null ? async : super.defaultExecutor();
         }
 
         @Override
