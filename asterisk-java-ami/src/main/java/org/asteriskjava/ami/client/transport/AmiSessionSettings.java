@@ -68,8 +68,9 @@ public record AmiSessionSettings(
 
     @Override
     public String toString() {
-        return ("AmiSessionSettings[address=%s, username=%s, secret=***, authType=%s, events=%s, "
-                + "keepAliveInterval=%s, keepAliveTimeout=%s]")
+        return """
+                AmiSessionSettings[address=%s, username=%s, secret=***, authType=%s, events=%s, \
+                keepAliveInterval=%s, keepAliveTimeout=%s]"""
                 .formatted(address, username, authType == null ? "plain" : authType, events, keepAliveInterval,
                         keepAliveTimeout);
     }

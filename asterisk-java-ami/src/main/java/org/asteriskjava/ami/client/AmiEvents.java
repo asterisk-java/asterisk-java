@@ -35,7 +35,8 @@ import static org.asteriskjava.ami.client.AmiReconnects.ignore;
  * A handler of a class gets the events of that class and of its subclasses: {@code ManagerEvent.class} gets all
  * events, {@link org.asteriskjava.ami.event.api.UnknownEvent} the events without a class of their own (e.g. from a
  * newer Asterisk or a third-party module). An event that several handlers take is given to each of them, in the order
- * of the subscriptions and, within one subscription, of its handlers. Only events that some handler takes are decoded.
+ * of the subscriptions and, within one subscription, of its handlers; a subscription with a thread of its own gets it
+ * on that thread, at its own pace. Only events that some handler takes are decoded.
  * <p>
  * Events with the {@code ActionID} of an action whose exchange is still pending, such as the events of a list or
  * {@code OriginateResponse} of an {@code Originate} with {@code Async: true}, are part of its response (see
@@ -44,8 +45,12 @@ import static org.asteriskjava.ami.client.AmiReconnects.ignore;
  * <p>
  * Handlers run one at a time, in the order the events came, on the callback thread of the client: the thread of the
  * state listeners and of the completions of {@code sendAsync}, never the I/O thread. A slow handler holds up all
- * callbacks of the client while the events wait in memory, so longer work belongs on an executor of its own. An
- * exception thrown by a handler is logged; the other handlers still get the event.
+ * callbacks of the client while the events wait in memory, so longer work belongs on an executor of its own, or the
+ * subscription on a thread of its own ({@link AmiEventHandlers.Builder#ownThread()}). At most
+ * {@link AmiClient.Builder#maxPendingEvents(int)} events wait in one queue; the client logs a warning when events wait
+ * longer than a second, and drops the events that come while the queue is full: the subscriptions that would take them
+ * lose them and do what their {@link AmiReconnects} says. An exception thrown by a handler is logged; the other
+ * handlers still get the event.
  * <p>
  * Subscriptions can be made before {@link AmiClient#start()}, not after {@link AmiClient#close()}, and are kept when
  * the connection is lost; events sent while the client is not connected are lost. Handlers subscribed with

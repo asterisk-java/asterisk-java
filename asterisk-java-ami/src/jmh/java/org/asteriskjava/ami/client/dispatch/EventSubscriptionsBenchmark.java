@@ -38,6 +38,7 @@ import org.openjdk.jmh.annotations.State;
 import org.openjdk.jmh.annotations.Warmup;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 import static java.util.concurrent.TimeUnit.NANOSECONDS;
 import static org.openjdk.jmh.annotations.Mode.AverageTime;
@@ -65,6 +66,7 @@ public class EventSubscriptionsBenchmark {
 
     private final EventSubscriptions eventSubscriptions = new EventSubscriptions();
     private final HangupEvent hangup = new HangupEvent();
+    private final Supplier<ManagerEvent> decoded = () -> hangup;
     private int handled;
 
     @Setup
@@ -82,7 +84,7 @@ public class EventSubscriptionsBenchmark {
 
     @Benchmark
     public int deliver() {
-        eventSubscriptions.deliver(hangup);
+        eventSubscriptions.deliver(HangupEvent.class, decoded);
         return handled;
     }
 

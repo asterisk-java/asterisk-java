@@ -29,6 +29,7 @@ import org.asteriskjava.ami.action.api.AuthType;
 import org.asteriskjava.ami.action.api.EventMask;
 import org.asteriskjava.ami.action.api.ManagerAction;
 import org.asteriskjava.ami.client.dispatch.CallbackExecutor;
+import org.asteriskjava.ami.client.retry.Backoff;
 import org.asteriskjava.ami.client.transport.ActionExchange;
 import org.asteriskjava.ami.client.transport.ActionIds;
 import org.asteriskjava.ami.client.transport.ActionRequest;
@@ -102,7 +103,9 @@ import static org.asteriskjava.ami.client.AmiConnectionState.RECONNECTING;
  * The client is thread-safe. Its network I/O runs on one Netty event loop thread of its own. State listeners, event
  * handlers and the completions of {@link AmiActions#sendAsync(ManagerAction)} run one at a time and in order on a
  * callback thread, never on the I/O thread: a virtual thread on Java 21 and later, one platform thread of the client on
- * older Java. A blocking {@link AmiActions#send(ManagerAction)} decodes the response on the thread that called it.
+ * older Java. Handlers subscribed with {@link AmiEventHandlers.Builder#ownThread()} run on a callback thread of their
+ * own, at the same time as the other callbacks and in no order with them. A blocking
+ * {@link AmiActions#send(ManagerAction)} decodes the response on the thread that called it.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
@@ -115,6 +118,7 @@ public final class AmiClient implements AutoCloseable {
     public static final Duration DEFAULT_KEEP_ALIVE_TIMEOUT = Duration.ofSeconds(10);
     public static final Duration DEFAULT_RECONNECT_INITIAL_DELAY = Duration.ofSeconds(1);
     public static final Duration DEFAULT_RECONNECT_MAX_DELAY = Duration.ofSeconds(30);
+    public static final int DEFAULT_MAX_PENDING_EVENTS = 20_000;
 
     private static final Logger logger = LoggerFactory.getLogger(AmiClient.class);
     private static final Duration SHUTDOWN_TIMEOUT = Duration.ofSeconds(2);
@@ -276,6 +280,10 @@ public final class AmiClient implements AutoCloseable {
     /**
      * Logs off when connected, stops reconnecting and stops the threads of the client. Waits for the logoff at most
      * the action timeout. The client cannot be connected again. Calling it again does nothing.
+     * <p>
+     * The events still waiting for their handlers are dropped. Then it waits at most 2 s until the callbacks that run
+     * or wait (a handler that handles an event, the state listeners, the completions of {@code sendAsync}) are done,
+     * on every callback thread except the one it is called on; after that, no handler gets an event.
      */
     @Override
     public void close() {
@@ -291,6 +299,7 @@ public final class AmiClient implements AutoCloseable {
             } finally {
                 group.shutdownGracefully(0, SHUTDOWN_TIMEOUT.toMillis(), MILLISECONDS).awaitUninterruptibly();
                 changeState(CLOSED, null);
+                events.close(SHUTDOWN_TIMEOUT);
                 callbackExecutor.shutdown();
                 terminated.complete(null);
             }
@@ -496,8 +505,8 @@ public final class AmiClient implements AutoCloseable {
             for (StateListenerSubscription subscription : stateListeners) {
                 subscription.stateChanged(change);
             }
-            events.stateChanged(newState);
         });
+        events.stateChanged(newState);
     }
 
     private void recordFailure(Throwable failure) {
@@ -584,6 +593,7 @@ public final class AmiClient implements AutoCloseable {
         private @Nullable Duration keepAliveTimeout = DEFAULT_KEEP_ALIVE_TIMEOUT;
         private @Nullable Duration reconnectInitialDelay = DEFAULT_RECONNECT_INITIAL_DELAY;
         private @Nullable Duration reconnectMaxDelay = DEFAULT_RECONNECT_MAX_DELAY;
+        private int maxPendingEvents = DEFAULT_MAX_PENDING_EVENTS;
 
         private Builder() {
         }
@@ -732,6 +742,30 @@ public final class AmiClient implements AutoCloseable {
         }
 
         /**
+         * How many events may wait for their handlers in one queue: the queue of the client, and the queue of each
+         * subscription with a thread of its own ({@link AmiEventHandlers.Builder#ownThread()});
+         * {@value AmiClient#DEFAULT_MAX_PENDING_EVENTS} by default. A waiting event takes about 1.4 KB, an event of
+         * 18 lines such as {@code VarSet} or {@code Newexten}, so the default holds about 28 MB in one queue. An event
+         * that comes when the queue is full is dropped and the subscriptions that would take it lose it; what they do
+         * then is set with {@link AmiReconnects}.
+         * <p>
+         * A subscription that loads its state again with {@link AmiReconnects#onConnected(Runnable)} needs a queue that
+         * holds the events that come while the action runs: the event rate times the time the action takes. With a
+         * smaller queue it loses events again while it loads, and loads the state over and over; the client logs that
+         * as an error.
+         *
+         * @throws IllegalArgumentException when the limit is not positive
+         */
+        public Builder maxPendingEvents(int maxPendingEvents) {
+            if (maxPendingEvents < 1) {
+                throw new IllegalArgumentException("maxPendingEvents must be positive, was %d"
+                        .formatted(maxPendingEvents));
+            }
+            this.maxPendingEvents = maxPendingEvents;
+            return this;
+        }
+
+        /**
          * Creates the client; it connects after {@link AmiClient#start()}.
          *
          * @throws IllegalStateException when the host or the credentials are missing
@@ -745,7 +779,7 @@ public final class AmiClient implements AutoCloseable {
             }
             AmiClientConfig config = new AmiClientConfig(host, port, username, secret, authType, eventMask,
                     asteriskZone, connectTimeout, actionTimeout, keepAliveInterval, keepAliveTimeout,
-                    reconnectInitialDelay, reconnectMaxDelay);
+                    reconnectInitialDelay, reconnectMaxDelay, maxPendingEvents);
             return new AmiClient(config);
         }
     }

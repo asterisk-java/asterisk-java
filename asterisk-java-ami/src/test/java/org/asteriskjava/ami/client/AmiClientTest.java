@@ -82,6 +82,9 @@ class AmiClientTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("ON and OFF cannot be combined with other masks, was [CALL, ON]");
         assertThatCode(() -> builder.eventMask(OFF, CALL)).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> builder.maxPendingEvents(0))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("maxPendingEvents must be positive, was 0");
     }
 
     @Test
@@ -100,7 +103,7 @@ class AmiClientTest {
         //given
         AmiClientConfig config = new AmiClientConfig("pbx", 5038, "admin", "top-secret", AuthType.MD5,
                 EnumSet.of(ON), ZoneOffset.UTC, Duration.ofSeconds(10), Duration.ofSeconds(10), null, null, null,
-                null);
+                null, 1000);
 
         //when/then
         assertThat(config.toString()).contains("username=admin").doesNotContain("top-secret");

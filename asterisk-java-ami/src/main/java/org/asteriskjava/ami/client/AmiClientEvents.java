@@ -16,24 +16,36 @@
 package org.asteriskjava.ami.client;
 
 import org.asteriskjava.ami.client.dispatch.CallbackExecutor;
-import org.asteriskjava.ami.client.dispatch.EventSubscriptions;
+import org.asteriskjava.ami.client.dispatch.EventDecoder;
+import org.asteriskjava.ami.client.dispatch.EventDispatcher;
 import org.asteriskjava.ami.client.transport.ReceivedEvent;
 import org.asteriskjava.ami.databind.AsteriskDecoder;
 import org.asteriskjava.ami.event.api.ManagerEvent;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.concurrent.RejectedExecutionException;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.BooleanSupplier;
 
 import static java.util.Objects.requireNonNull;
+import static java.util.concurrent.TimeUnit.NANOSECONDS;
 import static org.asteriskjava.ami.client.AmiConnectionState.CONNECTED;
 
 /**
- * The {@link AmiEvents} of an {@link AmiClient}: takes the events of its connection on the I/O thread and passes those
- * that a subscription takes to the callback thread, where they are decoded and delivered. The client passes the
- * changes of its state on the callback thread too, before the events of a new connection, so that the actions on
- * connect of the subscriptions run before them.
+ * The {@link AmiEvents} of an {@link AmiClient}: offers the events of its connection, on the I/O thread, to its
+ * dispatchers, which decode and deliver those that their subscriptions take: the dispatcher of the client, on its
+ * callback thread, and one per subscription with a thread of its own. The client passes the changes of its state to
+ * every dispatcher, before the events of a new connection, so that the actions on connect of the subscriptions run
+ * before them.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
@@ -42,10 +54,14 @@ final class AmiClientEvents implements AmiEvents {
     private static final Logger logger = LoggerFactory.getLogger(AmiClientEvents.class);
 
     private final AmiClientConfig config;
-    private final AsteriskDecoder decoder;
-    private final CallbackExecutor callbackExecutor;
     private final BooleanSupplier closed;
-    private final EventSubscriptions subscriptions = new EventSubscriptions();
+    private final EventDecoder<ReceivedEvent> receivedEvents;
+    private final EventDispatcher<ReceivedEvent> clientDispatcher;
+    private final List<EventDispatcher<ReceivedEvent>> dispatchers = new CopyOnWriteArrayList<>();
+    private final Lock lock = new ReentrantLock();
+
+    // Guarded by lock.
+    private boolean connected;
 
     /**
      * @param closed whether {@link AmiClient#close()} was called
@@ -53,66 +69,157 @@ final class AmiClientEvents implements AmiEvents {
     AmiClientEvents(AmiClientConfig config, AsteriskDecoder decoder, CallbackExecutor callbackExecutor,
             BooleanSupplier closed) {
         this.config = config;
-        this.decoder = decoder;
-        this.callbackExecutor = callbackExecutor;
         this.closed = closed;
+        receivedEvents = new ReceivedEvents(decoder);
+        clientDispatcher = new EventDispatcher<>("AmiEvents[%s@%s]".formatted(config.username(), config.address()),
+                callbackExecutor, config.maxPendingEvents(), receivedEvents);
+        dispatchers.add(clientDispatcher);
     }
 
     @Override
     public AmiSubscription subscribe(AmiEventHandlers handlers) {
         AmiEventHandlers subscribed = requireNonNull(handlers, "handlers");
         if (closed.getAsBoolean()) {
-            throw new IllegalStateException("%s is closed".formatted(this));
+            throw closedException();
         }
         Runnable onConnected = subscribed.reconnects().connectedAction();
-        AmiSubscription subscription = subscriptions.add(subscribed.handlers(), onConnected);
-        if (onConnected != null) {
-            runLater(subscriptions::catchUp);
+        if (subscribed.ownThread()) {
+            return subscribeOnOwnThread(subscribed, onConnected);
         }
-        return subscription;
+        return clientDispatcher.add(subscribed.handlers(), onConnected);
     }
 
     @Override
     public String toString() {
-        return "AmiEvents[%s@%s]".formatted(config.username(), config.address());
+        return clientDispatcher.toString();
     }
 
     /**
      * Takes an event of the current connection of the client; called on the I/O thread.
      */
     void received(ReceivedEvent received) {
-        if (subscriptions.accepts(received.type())) {
-            runLater(() -> deliver(received));
+        for (EventDispatcher<ReceivedEvent> dispatcher : dispatchers) {
+            dispatcher.offer(received);
         }
     }
 
     /**
-     * Takes a change of the state of the client; called on the callback thread.
+     * Takes a change of the state of the client, on the thread that changed it, after the events of the connection
+     * so far and before the events of the next one.
      */
     void stateChanged(AmiConnectionState state) {
-        if (state == CONNECTED) {
-            subscriptions.connected();
+        lock.lock();
+        try {
+            connected = state == CONNECTED;
+            for (EventDispatcher<ReceivedEvent> dispatcher : dispatchers) {
+                markState(dispatcher);
+            }
+        } finally {
+            lock.unlock();
+        }
+    }
+
+    /**
+     * Drops the events waiting for their handlers, stops the threads of the subscriptions with a thread of their own
+     * and waits at most the timeout until the callbacks queued so far ran, except those of the callback thread it is
+     * called on.
+     */
+    void close(Duration timeout) {
+        List<CompletableFuture<?>> done = new ArrayList<>();
+        lock.lock();
+        try {
+            for (EventDispatcher<ReceivedEvent> dispatcher : dispatchers) {
+                done.add(dispatcher.close());
+            }
+        } finally {
+            lock.unlock();
+        }
+        try {
+            CompletableFuture.allOf(done.toArray(new CompletableFuture<?>[0])).get(timeout.toNanos(), NANOSECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (ExecutionException | TimeoutException e) {
+            logger.warn("Callbacks of {} still run {} after it was closed", this, timeout);
+        }
+    }
+
+    private AmiSubscription subscribeOnOwnThread(AmiEventHandlers handlers, @Nullable Runnable onConnected) {
+        EventDispatcher<ReceivedEvent> dispatcher = EventDispatcher.onOwnThread("%s %s".formatted(this, handlers),
+                config.maxPendingEvents(), receivedEvents);
+        AmiSubscription subscription = dispatcher.add(handlers.handlers(), onConnected);
+        lock.lock();
+        try {
+            if (closed.getAsBoolean()) {
+                dispatcher.close();
+                throw closedException();
+            }
+            markState(dispatcher);
+            dispatchers.add(dispatcher);
+        } finally {
+            lock.unlock();
+        }
+        return new OwnThreadSubscription(dispatcher, subscription);
+    }
+
+    private void markState(EventDispatcher<ReceivedEvent> dispatcher) {
+        if (connected) {
+            dispatcher.markConnected();
         } else {
-            subscriptions.disconnected();
+            dispatcher.markDisconnected();
         }
     }
 
-    private void runLater(Runnable task) {
-        try {
-            callbackExecutor.execute(task);
-        } catch (RejectedExecutionException e) {
-            logger.warn("Callback executor of {} rejected a callback", this, e);
+    private IllegalStateException closedException() {
+        return new IllegalStateException("%s is closed".formatted(this));
+    }
+
+    private final class ReceivedEvents implements EventDecoder<ReceivedEvent> {
+        private final AsteriskDecoder decoder;
+
+        private ReceivedEvents(AsteriskDecoder decoder) {
+            this.decoder = decoder;
+        }
+
+        @Override
+        public Class<? extends ManagerEvent> type(ReceivedEvent event) {
+            return event.type();
+        }
+
+        @Override
+        public @Nullable ManagerEvent decode(ReceivedEvent event) {
+            try {
+                return event.decode(decoder);
+            } catch (RuntimeException e) {
+                logger.warn("Could not decode an event from {}:\n{}", config.address(), event, e);
+                return null;
+            }
         }
     }
 
-    private void deliver(ReceivedEvent received) {
-        ManagerEvent event;
-        try {
-            event = received.decode(decoder);
-        } catch (RuntimeException e) {
-            logger.warn("Could not decode an event from {}:\n{}", config.address(), received, e);
-            return;
+    private final class OwnThreadSubscription implements AmiSubscription {
+        private final EventDispatcher<ReceivedEvent> dispatcher;
+        private final AmiSubscription subscription;
+
+        private OwnThreadSubscription(EventDispatcher<ReceivedEvent> dispatcher, AmiSubscription subscription) {
+            this.dispatcher = dispatcher;
+            this.subscription = subscription;
         }
-        subscriptions.deliver(event);
+
+        @Override
+        public void close() {
+            lock.lock();
+            try {
+                subscription.close();
+                dispatchers.remove(dispatcher);
+                dispatcher.close();
+            } finally {
+                lock.unlock();
+            }
+        }
+
+        @Override
+        public String toString() {
+            return subscription.toString();
+        }
     }
 }

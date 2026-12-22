@@ -111,9 +111,15 @@ class AmiConnectionTest {
 
         //then
         assertThat(challenge).isEqualTo("Action: Challenge\r\nActionID: asterisk-java-ami-1\r\nAuthType: MD5\r\n\r\n");
-        assertThat(login).isEqualTo("Action: Login\r\nActionID: asterisk-java-ami-2\r\nUsername: admin\r\n"
-                + "AuthType: MD5\r\n"
-                + "Key: %s\r\nEvents: on\r\n\r\n".formatted(md5Hex("840212355" + "secret")));
+        assertThat(login).isEqualTo("""
+                Action: Login\r
+                ActionID: asterisk-java-ami-2\r
+                Username: admin\r
+                AuthType: MD5\r
+                Key: %s\r
+                Events: on\r
+                \r
+                """.formatted(md5Hex("840212355" + "secret")));
         assertThat(connection.loggedIn()).isCompleted();
         assertThat(channel.isOpen()).isTrue();
     }
