@@ -22,7 +22,6 @@ import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
-import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -45,7 +44,7 @@ public class ManagerActionResponse {
     @AsteriskName("ActionID")
     private @Nullable String actionId;
     private @Nullable String message;
-    private List<ManagerEvent> actionEvents = List.of();
+    private ResponseEvents actionEvents = DecodedEvents.NONE;
 
     public @Nullable ResponseType getResponse() {
         return response;
@@ -86,29 +85,34 @@ public class ManagerActionResponse {
     /**
      * The events Asterisk sent with the {@code ActionID} of the action after this response, in the order they came,
      * including the one that ends a list (e.g. {@code CoreShowChannelsComplete}); empty when the action has none.
+     * <p>
+     * In a response from the client each event is decoded when it is read for the first time, on the thread that reads
+     * it. Reading throws {@link org.asteriskjava.ami.client.AmiException} when an event cannot be decoded.
      */
     public List<ManagerEvent> events() {
-        return actionEvents;
+        return actionEvents.all();
     }
 
     /**
-     * The events of {@link #events()} that are instances of the given class, in the same order.
+     * The events of {@link #events()} that are instances of the given class, in the same order; the others are
+     * not decoded.
      */
     public <E extends ManagerEvent> List<E> events(Class<E> type) {
-        List<E> matching = new ArrayList<>();
-        for (ManagerEvent event : actionEvents) {
-            if (type.isInstance(event)) {
-                matching.add(type.cast(event));
-            }
-        }
-        return matching;
+        return actionEvents.ofType(type);
+    }
+
+    /**
+     * Sets {@link #events()}, e.g. for a response made in a test.
+     */
+    public ManagerActionResponse withEvents(List<? extends ManagerEvent> events) {
+        return withEvents(new DecodedEvents(List.copyOf(events)));
     }
 
     /**
      * Sets {@link #events()}; the client calls it when the exchange of the action is complete.
      */
-    public ManagerActionResponse withEvents(List<? extends ManagerEvent> events) {
-        this.actionEvents = List.copyOf(events);
+    public ManagerActionResponse withEvents(ResponseEvents events) {
+        this.actionEvents = events;
         return this;
     }
 

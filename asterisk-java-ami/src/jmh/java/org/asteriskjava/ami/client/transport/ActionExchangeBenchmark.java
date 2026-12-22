@@ -18,6 +18,7 @@ package org.asteriskjava.ami.client.transport;
 import org.asteriskjava.ami.action.api.CoreShowChannelsAction;
 import org.asteriskjava.ami.action.api.response.EventListActionResponse;
 import org.asteriskjava.ami.databind.AsteriskDecoder;
+import org.asteriskjava.ami.event.api.ManagerEvent;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -41,7 +42,7 @@ import static org.openjdk.jmh.annotations.Mode.AverageTime;
  * The exchange of an action whose response is followed by a list of events ({@code CoreShowChannels}), per whole
  * exchange: {@link #correlate} is the work on the I/O thread (the response starts a list, each event is matched by its
  * {@code ActionID} and checked for the end of the list), {@link #decode} the work on the callback thread (the response
- * and all its events decoded).
+ * decoded, its events not yet), {@link #decodeAndReadEvents} the same with all events read.
  *
  * @author Piotr Olaszewski
  */
@@ -83,5 +84,10 @@ public class ActionExchangeBenchmark {
     @Benchmark
     public EventListActionResponse decode() {
         return exchange.decode(decoder, EventListActionResponse.class);
+    }
+
+    @Benchmark
+    public List<ManagerEvent> decodeAndReadEvents() {
+        return exchange.decode(decoder, EventListActionResponse.class).events();
     }
 }

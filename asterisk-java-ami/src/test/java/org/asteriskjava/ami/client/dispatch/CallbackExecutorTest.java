@@ -158,17 +158,24 @@ class CallbackExecutorTest {
     }
 
     @Test
-    void shouldRunAsyncStagesWithoutExecutorOnCallbackThread() throws Exception {
+    void shouldNotHoldUpCallbacksWithAsyncStageWithoutExecutor() throws Exception {
         //given
         CallbackExecutor executor = CallbackExecutor.create();
         CompletableFuture<String> future = executor.newFuture();
-        future.complete("done");
+        CompletableFuture<String> nextCallback = new CompletableFuture<>();
+        CompletableFuture<Thread> stage = future.thenApply(String::length).thenApplyAsync(length -> {
+            nextCallback.orTimeout(10, SECONDS).join();
+            return Thread.currentThread();
+        });
 
         //when
-        CompletableFuture<String> thread = future.thenApplyAsync(value -> Thread.currentThread().getName());
+        executor.execute(() -> future.complete("done"));
+        executor.execute(() -> nextCallback.complete("ran"));
 
         //then
-        assertThat(thread.get(10, SECONDS)).startsWith("asterisk-java-ami-callback-");
+        Thread actual = stage.get(10, SECONDS);
+        assertThat(isVirtual(actual)).isEqualTo(JAVA_21);
+        assertThat(actual.getName()).doesNotStartWith("asterisk-java-ami-callback-");
         executor.shutdown();
     }
 

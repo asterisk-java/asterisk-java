@@ -105,7 +105,8 @@ import static org.asteriskjava.ami.client.AmiConnectionState.RECONNECTING;
  * callback thread, never on the I/O thread: a virtual thread on Java 21 and later, one platform thread of the client on
  * older Java. Handlers subscribed with {@link AmiEventHandlers.Builder#ownThread()} run on a callback thread of their
  * own, at the same time as the other callbacks and in no order with them. A blocking
- * {@link AmiActions#send(ManagerAction)} decodes the response on the thread that called it.
+ * {@link AmiActions#send(ManagerAction)} decodes the response on the thread that called it. The events in a response are
+ * decoded on the thread that reads them.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0

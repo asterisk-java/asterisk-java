@@ -68,7 +68,8 @@ public interface AmiActions {
      * @throws AmiNotConnectedException    when the client is not connected
      * @throws AmiConnectionLostException  when the connection is lost before the exchange is complete
      * @throws AmiException                when the thread is interrupted while waiting (with the interrupt flag set
-     *                                     again), the response cannot be decoded, or sending fails in another way
+     *                                     again), the response cannot be decoded (its events are decoded
+     *                                     when they are read, see {@link ManagerActionResponse#events()}), or sending fails in another way
      * @throws IllegalArgumentException    when the action is {@code Login}, {@code Challenge} or {@code Logoff}
      *                                     (the client sends them itself), its {@code ActionID} is used by a pending
      *                                     action, or a field contains a line break
@@ -91,8 +92,14 @@ public interface AmiActions {
      * <p>
      * As with any {@link CompletableFuture}, a stage added to the future before it is completed runs on the thread that
      * completes it, the callback thread, and a stage added after that runs at once on the thread that adds it. The
-     * {@code *Async} methods without an executor, e.g. {@code thenAcceptAsync(Consumer)}, run the stage on the callback
-     * thread in both cases.
+     * {@code *Async} methods without an executor, e.g. {@code thenAcceptAsync(Consumer)}, never run the stage on the
+     * callback thread, but on a virtual thread of its own on Java 21 and later, and on the default executor of
+     * {@link CompletableFuture} on older Java.
+     * <p>
+     * A stage on the callback thread runs before the handlers of the events that came after the response, so a list
+     * can be stored there and then kept up to date by the handlers, but it holds up all other callbacks. This includes
+     * decoding the events of a long list, which happens when {@link ManagerActionResponse#events()} is read. An
+     * {@code *Async} stage does not hold them up, but runs in no order with the handlers.
      * <p>
      * Waiting for the future with {@code get} or {@code join} on the callback thread, e.g. in a state listener or in a
      * stage of another response, throws {@link IllegalStateException}: the future could be completed only after the
