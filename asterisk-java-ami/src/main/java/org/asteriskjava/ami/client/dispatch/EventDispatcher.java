@@ -42,7 +42,8 @@ import static java.util.concurrent.TimeUnit.SECONDS;
  * executor are never dropped. An event that waited longer than 1 s for its handlers is logged, at most once every
  * 10 s.
  * <p>
- * After {@link #close()} it drops the events still waiting and the ones that come, and runs no action on connect.
+ * {@link #whenDrained()} tells when the handlers are done with the events queued so far. After {@link #close()} it
+ * drops the events still waiting and the ones that come, and runs no action on connect.
  * <p>
  * {@link #offer} is called on the I/O thread only, the other methods on any thread.
  *
@@ -168,35 +169,37 @@ public final class EventDispatcher<T> {
      * Drops the events still waiting for the handlers and the ones that come later; the actions on connect no longer
      * run. Stops the executor when the dispatcher owns it. Calling it again does nothing more.
      *
-     * @return completes once the executor ran the callbacks queued before; at once when called on the thread of the
-     * executor, which cannot wait for itself
+     * @return how many events waited and are dropped
      */
-    public CompletableFuture<@Nullable Void> close() {
+    public int close() {
         closed = true;
-        CompletableFuture<@Nullable Void> done = afterQueuedCallbacks();
         if (ownsExecutor) {
             executor.shutdown();
         }
-        return done;
+        return pending.get();
+    }
+
+    /**
+     * Completes once the executor ran the callbacks queued so far, the handlers of the waiting events among them; at
+     * once when called on the thread of the executor, which cannot wait for itself.
+     */
+    public CompletableFuture<@Nullable Void> whenDrained() {
+        CompletableFuture<@Nullable Void> drained = new CompletableFuture<>();
+        if (executor.isCallbackThread()) {
+            drained.complete(null);
+            return drained;
+        }
+        try {
+            executor.execute(() -> drained.complete(null));
+        } catch (RejectedExecutionException e) {
+            drained.complete(null);
+        }
+        return drained;
     }
 
     @Override
     public String toString() {
         return name;
-    }
-
-    private CompletableFuture<@Nullable Void> afterQueuedCallbacks() {
-        CompletableFuture<@Nullable Void> done = new CompletableFuture<>();
-        if (executor.isCallbackThread()) {
-            done.complete(null);
-            return done;
-        }
-        try {
-            executor.execute(() -> done.complete(null));
-        } catch (RejectedExecutionException e) {
-            done.complete(null);
-        }
-        return done;
     }
 
     private void run(Runnable task) {

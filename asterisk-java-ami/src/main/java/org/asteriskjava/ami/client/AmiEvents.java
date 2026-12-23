@@ -53,9 +53,13 @@ import static org.asteriskjava.ami.client.AmiReconnects.ignore;
  * handlers still get the event.
  * <p>
  * Subscriptions can be made before {@link AmiClient#start()}, not after {@link AmiClient#close()}, and are kept when
- * the connection is lost; events sent while the client is not connected are lost. Handlers subscribed with
+ * the connection is lost. Events sent while the client is not connected are lost. Handlers subscribed with
  * {@link AmiEventHandlers} say with {@link AmiReconnects} what they do about it, a handler subscribed with
  * {@link #subscribe(Class, Consumer)} ignores it.
+ * <p>
+ * {@link AmiClient#close()} lets the handlers finish the events that came before the client logged off, within its
+ * shutdown timeout. The client sends no actions then: an action sent by a handler fails with
+ * {@link AmiNotConnectedException}.
  * <p>
  * Which events Asterisk sends depends on the event mask of the client
  * ({@link AmiClient.Builder#eventMask(org.asteriskjava.ami.action.api.EventMask...)}) and on the {@code read}

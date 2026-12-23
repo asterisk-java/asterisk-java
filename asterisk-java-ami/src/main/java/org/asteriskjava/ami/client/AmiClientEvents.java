@@ -120,26 +120,47 @@ final class AmiClientEvents implements AmiEvents {
     }
 
     /**
-     * Drops the events waiting for their handlers, stops the threads of the subscriptions with a thread of their own
-     * and waits at most the timeout until the callbacks queued so far ran, except those of the callback thread it is
-     * called on.
+     * Waits at most the timeout until the callbacks queued so far ran, the handlers of the waiting events among them,
+     * except those of the callback thread it is called on. Then drops the events that still wait and stops the threads
+     * of the subscriptions with a thread of their own.
      */
     void close(Duration timeout) {
-        List<CompletableFuture<?>> done = new ArrayList<>();
+        boolean drained = awaitDrained(timeout);
+        int dropped = 0;
         lock.lock();
         try {
             for (EventDispatcher<ReceivedEvent> dispatcher : dispatchers) {
-                done.add(dispatcher.close());
+                dropped += dispatcher.close();
+            }
+        } finally {
+            lock.unlock();
+        }
+        if (dropped > 0) {
+            logger.warn("{} closed before its handlers were done, dropped {} waiting events", this, dropped);
+        } else if (!drained) {
+            logger.warn("{} closed while its callbacks still run", this);
+        }
+    }
+
+    private boolean awaitDrained(Duration timeout) {
+        List<CompletableFuture<?>> drained = new ArrayList<>();
+        lock.lock();
+        try {
+            for (EventDispatcher<ReceivedEvent> dispatcher : dispatchers) {
+                drained.add(dispatcher.whenDrained());
             }
         } finally {
             lock.unlock();
         }
         try {
-            CompletableFuture.allOf(done.toArray(new CompletableFuture<?>[0])).get(timeout.toNanos(), NANOSECONDS);
+            CompletableFuture.allOf(drained.toArray(new CompletableFuture<?>[0]))
+                    .get(NANOSECONDS.convert(timeout), NANOSECONDS);
+            return true;
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
+            return false;
         } catch (ExecutionException | TimeoutException e) {
-            logger.warn("Callbacks of {} still run {} after it was closed", this, timeout);
+            return false;
         }
     }
 

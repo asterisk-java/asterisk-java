@@ -38,8 +38,10 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static java.util.concurrent.TimeUnit.SECONDS;
@@ -376,6 +378,135 @@ class AmiClientEventsItTest {
             assertThat(handled).startsWith("AsteriskJavaItRunning", "finished");
         } finally {
             release.countDown();
+        }
+    }
+
+    @Test
+    void shouldHandleQueuedEventsWhenClosing() throws Exception {
+        //given
+        CountDownLatch release = new CountDownLatch(1);
+        List<String> handled = new CopyOnWriteArrayList<>();
+        List<Throwable> failures = new CopyOnWriteArrayList<>();
+        EventRecorder observer = new EventRecorder();
+        try (AmiClient closing = clientBuilder().build()) {
+            closing.events().subscribe(AmiEventHandlers.builder(ignore())
+                    .on(UserEvent.class, event -> {
+                        awaitQuietly(release);
+                        handled.add(event.getUserEvent());
+                        try {
+                            closing.actions().send(new PingAction());
+                        } catch (AmiException e) {
+                            failures.add(e);
+                        }
+                    })
+                    .ownThread()
+                    .build());
+            closing.events().subscribe(UserEvent.class, observer);
+            closing.addStateListener(change -> {
+                if (change.current() == CLOSED) {
+                    release.countDown();
+                }
+            });
+            closing.start();
+            closing.awaitConnected(CONNECT_WAIT);
+            for (int i = 1; i <= 3; i++) {
+                closing.actions().send(userEvent("AsteriskJavaItQueued" + i));
+            }
+            observer.await(UserEvent.class, event -> "AsteriskJavaItQueued3".equals(event.getUserEvent()));
+
+            //when
+            closing.close();
+
+            //then
+            assertThat(handled).containsExactly("AsteriskJavaItQueued1", "AsteriskJavaItQueued2",
+                    "AsteriskJavaItQueued3");
+            assertThat(failures).hasSize(3).allMatch(AmiNotConnectedException.class::isInstance);
+        } finally {
+            release.countDown();
+        }
+    }
+
+    @Test
+    void shouldDropQueuedEventsAfterShutdownTimeout() throws Exception {
+        //given
+        CountDownLatch release = new CountDownLatch(1);
+        CountDownLatch finished = new CountDownLatch(1);
+        List<String> handled = new CopyOnWriteArrayList<>();
+        EventRecorder observer = new EventRecorder();
+        try (AmiClient closing = clientBuilder().shutdownTimeout(Duration.ofMillis(500)).build()) {
+            closing.events().subscribe(AmiEventHandlers.builder(ignore())
+                    .on(UserEvent.class, event -> {
+                        handled.add(event.getUserEvent());
+                        awaitQuietly(release);
+                        finished.countDown();
+                    })
+                    .ownThread()
+                    .build());
+            closing.events().subscribe(UserEvent.class, observer);
+            closing.start();
+            closing.awaitConnected(CONNECT_WAIT);
+            closing.actions().send(userEvent("AsteriskJavaItRunning"));
+            closing.actions().send(userEvent("AsteriskJavaItDropped"));
+            observer.await(UserEvent.class, event -> "AsteriskJavaItDropped".equals(event.getUserEvent()));
+
+            //when
+            Instant started = Instant.now();
+            closing.close();
+            Duration closed = Duration.between(started, Instant.now());
+            release.countDown();
+
+            //then
+            assertThat(closed).isLessThan(Duration.ofSeconds(5));
+            assertThat(finished.await(10, SECONDS)).isTrue();
+            Thread.sleep(200);
+            assertThat(handled).containsExactly("AsteriskJavaItRunning");
+        } finally {
+            release.countDown();
+        }
+    }
+
+    @Test
+    void shouldCompletePendingActionWhenClosing() {
+        //given
+        try (AmiClient closing = clientBuilder().build()) {
+            closing.start();
+            closing.awaitConnected(CONNECT_WAIT);
+            CompletableFuture<DefaultActionResponse> pending = closing.actions()
+                    .sendAsync(originate("events-closing", "ringing")
+                            .setApplication("Wait")
+                            .setData("1")
+                            .setTimeout(Duration.ofSeconds(1)));
+
+            //when
+            closing.close();
+
+            //then
+            assertThat(pending).isCompleted();
+            assertThat(pending.join().events(OriginateResponseEvent.class)).singleElement()
+                    .extracting(OriginateResponseEvent::getResponse)
+                    .isEqualTo(FAILURE);
+        }
+    }
+
+    @Test
+    void shouldFailPendingActionThatTakesTooLongWhenClosing() {
+        //given
+        try (AmiClient closing = clientBuilder().shutdownTimeout(Duration.ofSeconds(1)).build()) {
+            closing.start();
+            closing.awaitConnected(CONNECT_WAIT);
+            CompletableFuture<DefaultActionResponse> pending = closing.actions()
+                    .sendAsync(originate("events-closing-late", "ringing")
+                            .setApplication("Wait")
+                            .setData("1")
+                            .setTimeout(Duration.ofSeconds(5)));
+
+            //when
+            closing.close();
+
+            //then
+            assertThat(pending).failsWithin(Duration.ZERO)
+                    .withThrowableOfType(ExecutionException.class)
+                    .withCauseInstanceOf(AmiConnectionLostException.class);
         }
     }
 

@@ -42,6 +42,7 @@ record AmiClientConfig(
         ZoneId asteriskZone,
         Duration connectTimeout,
         Duration actionTimeout,
+        Duration shutdownTimeout,
         @Nullable Duration keepAliveInterval,
         @Nullable Duration keepAliveTimeout,
         @Nullable Duration reconnectInitialDelay,
@@ -61,10 +62,10 @@ record AmiClientConfig(
     public String toString() {
         return """
                 AmiClientConfig[host=%s, port=%d, username=%s, secret=***, authType=%s, eventMask=%s, \
-                asteriskZone=%s, connectTimeout=%s, actionTimeout=%s, keepAliveInterval=%s, keepAliveTimeout=%s, \
-                reconnectInitialDelay=%s, reconnectMaxDelay=%s, maxPendingEvents=%d]"""
+                asteriskZone=%s, connectTimeout=%s, actionTimeout=%s, shutdownTimeout=%s, keepAliveInterval=%s, \
+                keepAliveTimeout=%s, reconnectInitialDelay=%s, reconnectMaxDelay=%s, maxPendingEvents=%d]"""
                 .formatted(host, port, username, authType == null ? "plain" : authType, eventMask, asteriskZone,
-                        connectTimeout, actionTimeout, keepAliveInterval, keepAliveTimeout, reconnectInitialDelay,
-                        reconnectMaxDelay, maxPendingEvents);
+                        connectTimeout, actionTimeout, shutdownTimeout, keepAliveInterval, keepAliveTimeout,
+                        reconnectInitialDelay, reconnectMaxDelay, maxPendingEvents);
     }
 }

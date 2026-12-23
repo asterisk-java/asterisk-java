@@ -93,8 +93,8 @@ import static org.asteriskjava.ami.client.AmiConnectionState.RECONNECTING;
  * {@link #awaitConnected(Duration)} waits for the connection when the caller needs it, e.g. a command line tool;
  * a server application may just start the client and follow its state. Once connected, the client keeps the
  * connection alive: it sends {@code Ping} when Asterisk has been silent for the keepalive interval and treats a missing
- * answer as a lost connection, and it connects and logs in again when the connection is lost. {@link #close()} logs off
- * and stops the threads of the client.
+ * answer as a lost connection, and it connects and logs in again when the connection is lost. {@link #close()} lets the
+ * pending actions and the queued events finish, logs off and stops the threads of the client.
  * <p>
  * Actions are sent with {@link #actions()} and events are received with {@link #events()}. Neither can start or close
  * the client, so code that only sends actions or only handles events gets one of them, e.g. injected as
@@ -115,6 +115,7 @@ public final class AmiClient implements AutoCloseable {
     public static final int DEFAULT_PORT = 5038;
     public static final Duration DEFAULT_CONNECT_TIMEOUT = Duration.ofSeconds(10);
     public static final Duration DEFAULT_ACTION_TIMEOUT = Duration.ofSeconds(10);
+    public static final Duration DEFAULT_SHUTDOWN_TIMEOUT = Duration.ofSeconds(10);
     public static final Duration DEFAULT_KEEP_ALIVE_INTERVAL = Duration.ofSeconds(20);
     public static final Duration DEFAULT_KEEP_ALIVE_TIMEOUT = Duration.ofSeconds(10);
     public static final Duration DEFAULT_RECONNECT_INITIAL_DELAY = Duration.ofSeconds(1);
@@ -122,7 +123,7 @@ public final class AmiClient implements AutoCloseable {
     public static final int DEFAULT_MAX_PENDING_EVENTS = 20_000;
 
     private static final Logger logger = LoggerFactory.getLogger(AmiClient.class);
-    private static final Duration SHUTDOWN_TIMEOUT = Duration.ofSeconds(2);
+    private static final Duration IO_SHUTDOWN_TIMEOUT = Duration.ofSeconds(2);
 
     private final AmiClientConfig config;
     private final AsteriskEncoder encoder = new AsteriskEncoder();
@@ -279,28 +280,39 @@ public final class AmiClient implements AutoCloseable {
     }
 
     /**
-     * Logs off when connected, stops reconnecting and stops the threads of the client. Waits for the logoff at most
-     * the action timeout. The client cannot be connected again. Calling it again does nothing.
+     * Finishes the work in progress, logs off and stops the threads of the client, within
+     * {@link Builder#shutdownTimeout(Duration)}. The client cannot be connected again. Calling it again only waits
+     * until the first call is done.
+     * <ol>
+     * <li>New actions fail with {@link AmiNotConnectedException}; the pending ones get up to half of the timeout to
+     * complete. Events still come.</li>
+     * <li>The client logs off, for which it takes up to half of the time left, and closes the connection. Actions still
+     * pending fail with {@link AmiConnectionLostException}.</li>
+     * <li>The handlers finish the events that came before, and the other callbacks (state listeners, completions of
+     * {@code sendAsync}) run, in the time left. A handler cannot send actions any more.</li>
+     * </ol>
+     * Events that still wait after the timeout, or when the calling thread is interrupted, are dropped and their number
+     * is logged; a handler that runs at that moment is not stopped, but no handler gets another event.
      * <p>
-     * The events still waiting for their handlers are dropped. Then it waits at most 2 s until the callbacks that run
-     * or wait (a handler that handles an event, the state listeners, the completions of {@code sendAsync}) are done,
-     * on every callback thread except the one it is called on; after that, no handler gets an event.
+     * Called on a callback thread, e.g. in a handler, it cannot wait for that thread: the events waiting for its
+     * handlers are dropped.
      */
     @Override
     public void close() {
         if (closeStarted.compareAndSet(false, true)) {
+            long deadline = System.nanoTime() + NANOSECONDS.convert(config.shutdownTimeout());
             try {
                 CompletableFuture<@Nullable Void> disconnected = new CompletableFuture<>();
                 try {
-                    eventLoop.execute(() -> beginClose(disconnected));
+                    eventLoop.execute(() -> beginClose(disconnected, deadline));
                 } catch (RejectedExecutionException e) {
                     disconnected.complete(null);
                 }
                 disconnected.join();
             } finally {
-                group.shutdownGracefully(0, SHUTDOWN_TIMEOUT.toMillis(), MILLISECONDS).awaitUninterruptibly();
+                group.shutdownGracefully(0, IO_SHUTDOWN_TIMEOUT.toMillis(), MILLISECONDS).awaitUninterruptibly();
                 changeState(CLOSED, null);
-                events.close(SHUTDOWN_TIMEOUT);
+                events.close(Duration.ofNanos(remainingNanos(deadline)));
                 callbackExecutor.shutdown();
                 terminated.complete(null);
             }
@@ -469,7 +481,7 @@ public final class AmiClient implements AutoCloseable {
         return exchange;
     }
 
-    private void beginClose(CompletableFuture<@Nullable Void> disconnected) {
+    private void beginClose(CompletableFuture<@Nullable Void> disconnected, long deadline) {
         try {
             changeState(CLOSING, null);
             if (retryTask != null) {
@@ -480,11 +492,12 @@ public final class AmiClient implements AutoCloseable {
                 opening.close();
             }
             AmiConnection current = connection;
-            connection = null;
             if (current == null) {
                 disconnected.complete(null);
             } else {
-                current.logoff(config.actionTimeout())
+                CompletableFuture<@Nullable Void> idle = current.whenIdle();
+                eventLoop.schedule(() -> idle.complete(null), remainingNanos(deadline) / 2, NANOSECONDS);
+                idle.thenCompose(ignored -> current.logoff(Duration.ofNanos(remainingNanos(deadline) / 2)))
                         .whenComplete((ignored, error) -> disconnected.complete(null));
             }
         } catch (RuntimeException e) {
@@ -530,6 +543,10 @@ public final class AmiClient implements AutoCloseable {
         } catch (RejectedExecutionException e) {
             logger.warn("Callback executor of {} rejected a callback", this, e);
         }
+    }
+
+    private static long remainingNanos(long deadline) {
+        return Math.max(0, deadline - System.nanoTime());
     }
 
     private static Duration positive(Duration duration, String name) {
@@ -590,6 +607,7 @@ public final class AmiClient implements AutoCloseable {
         private ZoneId asteriskZone = ZoneOffset.UTC;
         private Duration connectTimeout = DEFAULT_CONNECT_TIMEOUT;
         private Duration actionTimeout = DEFAULT_ACTION_TIMEOUT;
+        private Duration shutdownTimeout = DEFAULT_SHUTDOWN_TIMEOUT;
         private @Nullable Duration keepAliveInterval = DEFAULT_KEEP_ALIVE_INTERVAL;
         private @Nullable Duration keepAliveTimeout = DEFAULT_KEEP_ALIVE_TIMEOUT;
         private @Nullable Duration reconnectInitialDelay = DEFAULT_RECONNECT_INITIAL_DELAY;
@@ -684,12 +702,20 @@ public final class AmiClient implements AutoCloseable {
 
         /**
          * How long the exchange of an action may take when {@link AmiActions#send(ManagerAction)} and
-         * {@link AmiActions#sendAsync(ManagerAction)} are called without a timeout, and how long
-         * {@link AmiClient#close()} waits for the answer to {@code Logoff}; {@link AmiClient#DEFAULT_ACTION_TIMEOUT} by
-         * default.
+         * {@link AmiActions#sendAsync(ManagerAction)} are called without a timeout;
+         * {@link AmiClient#DEFAULT_ACTION_TIMEOUT} by default.
          */
         public Builder actionTimeout(Duration actionTimeout) {
             this.actionTimeout = positive(actionTimeout, "actionTimeout");
+            return this;
+        }
+
+        /**
+         * How long {@link AmiClient#close()} may take in all: the pending actions, the logoff and the events that wait
+         * for their handlers; {@link AmiClient#DEFAULT_SHUTDOWN_TIMEOUT} by default.
+         */
+        public Builder shutdownTimeout(Duration shutdownTimeout) {
+            this.shutdownTimeout = positive(shutdownTimeout, "shutdownTimeout");
             return this;
         }
 
@@ -779,7 +805,7 @@ public final class AmiClient implements AutoCloseable {
                 throw new IllegalStateException("credentials are required");
             }
             AmiClientConfig config = new AmiClientConfig(host, port, username, secret, authType, eventMask,
-                    asteriskZone, connectTimeout, actionTimeout, keepAliveInterval, keepAliveTimeout,
+                    asteriskZone, connectTimeout, actionTimeout, shutdownTimeout, keepAliveInterval, keepAliveTimeout,
                     reconnectInitialDelay, reconnectMaxDelay, maxPendingEvents);
             return new AmiClient(config);
         }

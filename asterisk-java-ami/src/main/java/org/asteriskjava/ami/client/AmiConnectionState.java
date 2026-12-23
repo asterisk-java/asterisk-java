@@ -48,11 +48,11 @@ public enum AmiConnectionState {
      */
     RECONNECTING,
     /**
-     * {@link AmiClient#close()} is logging off.
+     * {@link AmiClient#close()} waits for the pending actions and logs off; no new action is sent.
      */
     CLOSING,
     /**
-     * Closed for good.
+     * The connection is closed for good; the handlers may still finish the events that came before.
      */
     CLOSED,
 }
