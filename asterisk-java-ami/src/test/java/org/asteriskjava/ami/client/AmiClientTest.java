@@ -70,6 +70,9 @@ class AmiClientTest {
         assertThatCode(() -> builder.connectTimeout(Duration.ZERO)).isInstanceOf(IllegalArgumentException.class);
         assertThatCode(() -> builder.actionTimeout(Duration.ofSeconds(-1)))
                 .isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> builder.shutdownTimeout(Duration.ZERO))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("shutdownTimeout must be positive, was PT0S");
         assertThatCode(() -> builder.keepAlive(Duration.ofSeconds(1), Duration.ofSeconds(-1)))
                 .isInstanceOf(IllegalArgumentException.class);
         assertThatCode(() -> builder.reconnect(Duration.ofSeconds(10), Duration.ofSeconds(1)))
@@ -102,8 +105,8 @@ class AmiClientTest {
     void shouldNotShowSecret() {
         //given
         AmiClientConfig config = new AmiClientConfig("pbx", 5038, "admin", "top-secret", AuthType.MD5,
-                EnumSet.of(ON), ZoneOffset.UTC, Duration.ofSeconds(10), Duration.ofSeconds(10), null, null, null,
-                null, 1000);
+                EnumSet.of(ON), ZoneOffset.UTC, Duration.ofSeconds(10), Duration.ofSeconds(10), Duration.ofSeconds(10),
+                null, null, null, null, 1000);
 
         //when/then
         assertThat(config.toString()).contains("username=admin").doesNotContain("top-secret");

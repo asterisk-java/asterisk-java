@@ -319,6 +319,81 @@ class AmiConnectionTest {
     }
 
     @Test
+    void shouldBeIdleAtOnceWhenNoActionIsPending() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+
+        //when/then
+        assertThat(connection.whenIdle()).isCompleted();
+    }
+
+    @Test
+    void shouldBeIdleWhenLastPendingActionCompletes() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        send(new PingAction(), "a-1");
+        send(new PingAction(), "a-2");
+
+        //when
+        CompletableFuture<Void> idle = connection.whenIdle();
+        receive("Response: Success\r\nActionID: a-1\r\nPing: Pong\r\n\r\n");
+        boolean idleAfterFirst = idle.isDone();
+        receive("Response: Success\r\nActionID: a-2\r\nPing: Pong\r\n\r\n");
+
+        //then
+        assertThat(idleAfterFirst).isFalse();
+        assertThat(idle).isCompleted();
+    }
+
+    @Test
+    void shouldBeIdleWhenPendingActionTimesOut() {
+        //given
+        open(null);
+        logIn();
+        send(new PingAction(), "a-1");
+
+        //when
+        CompletableFuture<Void> idle = connection.whenIdle();
+        elapse(ACTION_TIMEOUT);
+
+        //then
+        assertThat(idle).isCompleted();
+    }
+
+    @Test
+    void shouldBeIdleWhenPendingActionIsCancelled() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        CompletableFuture<ActionExchange> exchange = send(new PingAction(), "a-1");
+
+        //when
+        CompletableFuture<Void> idle = connection.whenIdle();
+        exchange.cancel(false);
+        channel.runPendingTasks();
+
+        //then
+        assertThat(idle).isCompleted();
+    }
+
+    @Test
+    void shouldBeIdleWhenConnectionCloses() {
+        //given
+        open(KEEP_ALIVE_INTERVAL);
+        logIn();
+        send(new PingAction(), "a-1");
+
+        //when
+        CompletableFuture<Void> idle = connection.whenIdle();
+        channel.close();
+
+        //then
+        assertThat(idle).isCompleted();
+    }
+
+    @Test
     void shouldLogOff() {
         //given
         open(KEEP_ALIVE_INTERVAL);
@@ -684,6 +759,7 @@ class AmiConnectionTest {
             assertThatCode(() -> connection.send(request, exchange))
                     .isInstanceOf(IllegalStateException.class)
                     .hasMessage("AmiConnection to pbx:5038 used outside of the event loop of its channel");
+            assertThatCode(connection::whenIdle).isInstanceOf(IllegalStateException.class);
             assertThatCode(() -> connection.logoff(ACTION_TIMEOUT)).isInstanceOf(IllegalStateException.class);
             assertThatCode(connection::close).isInstanceOf(IllegalStateException.class);
             assertThat(exchange).isNotDone();

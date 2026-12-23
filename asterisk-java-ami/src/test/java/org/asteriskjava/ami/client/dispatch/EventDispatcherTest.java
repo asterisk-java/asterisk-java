@@ -161,13 +161,31 @@ class EventDispatcherTest {
         dispatch("a", "b");
 
         //when
-        CompletableFuture<?> closed = dispatcher.close();
+        int dropped = dispatcher.close();
         dispatch("c");
         runCallbacks();
 
         //then
         assertThat(calls).isEmpty();
-        assertThat(closed).isDone();
+        assertThat(dropped).isEqualTo(2);
+    }
+
+    @Test
+    void shouldBeDrainedWhenHandlersFinishedQueuedEvents() {
+        //given
+        dispatcher.add(List.of(userEvents()), null);
+        dispatch("a", "b");
+
+        //when
+        CompletableFuture<Void> drained = dispatcher.whenDrained();
+        boolean drainedAtOnce = drained.isDone();
+        runCallbacks();
+
+        //then
+        assertThat(drainedAtOnce).isFalse();
+        assertThat(drained).isCompleted();
+        assertThat(calls).containsExactly("a", "b");
+        assertThat(dispatcher.close()).isZero();
     }
 
     @Test
@@ -185,15 +203,15 @@ class EventDispatcherTest {
     }
 
     @Test
-    void shouldNotWaitForItselfWhenClosedOnCallbackThread() {
+    void shouldNotWaitForItselfToDrainOnCallbackThread() {
         //given
-        executor.execute(() -> calls.add("closed at once: " + dispatcher.close().isDone()));
+        executor.execute(() -> calls.add("drained at once: " + dispatcher.whenDrained().isDone()));
 
         //when
         runCallbacks();
 
         //then
-        assertThat(calls).containsExactly("closed at once: true");
+        assertThat(calls).containsExactly("drained at once: true");
     }
 
     @Test

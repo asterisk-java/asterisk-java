@@ -59,8 +59,8 @@ import static org.apache.commons.codec.digest.DigestUtils.md5Hex;
  * to its owner, pings Asterisk when it has been silent and logs off.
  * <p>
  * Confined to the event loop of its channel: every method runs on it, and so do the completions of the futures it
- * returns or is given. {@link #send(ActionRequest, CompletableFuture)}, {@link #logoff(Duration)} and {@link #close()}
- * throw {@link IllegalStateException} on another thread.
+ * returns or is given. {@link #send(ActionRequest, CompletableFuture)}, {@link #whenIdle()},
+ * {@link #logoff(Duration)} and {@link #close()} throw {@link IllegalStateException} on another thread.
  *
  * @author Piotr Olaszewski
  * @since 4.0.0
@@ -116,6 +116,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
     private final Map<String, Pending> pending = new LinkedHashMap<>();
 
     private @Nullable ChannelHandlerContext ctx;
+    private @Nullable CompletableFuture<@Nullable Void> idle;
     private boolean closeRequested;
     private boolean pingPending;
     private boolean loggingOff;
@@ -197,6 +198,20 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
                         .formatted(request, settings.address()), write.cause()));
             }
         });
+    }
+
+    /**
+     * Completes when no action is pending or the channel is closed; at once when none is pending now.
+     */
+    public CompletableFuture<@Nullable Void> whenIdle() {
+        checkInEventLoop();
+        CompletableFuture<@Nullable Void> waiting = idle;
+        if (waiting == null) {
+            waiting = new CompletableFuture<>();
+            idle = waiting;
+        }
+        completeWhenIdle();
+        return waiting;
     }
 
     /**
@@ -413,6 +428,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         if (pending.remove(completed.request.actionId(), completed)) {
             completed.cancelTimeout();
             completed.result.complete(completed.exchange());
+            completeWhenIdle();
         }
     }
 
@@ -420,6 +436,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         if (pending.remove(timedOut.request.actionId(), timedOut)) {
             timedOut.result.completeExceptionally(new AmiTimeoutException("No complete answer to %s from %s within %s"
                     .formatted(timedOut.request, settings.address(), timedOut.request.timeout())));
+            completeWhenIdle();
         }
     }
 
@@ -427,12 +444,22 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
         if (pending.remove(failed.request.actionId(), failed)) {
             failed.cancelTimeout();
             failed.result.completeExceptionally(cause);
+            completeWhenIdle();
         }
     }
 
     private void forget(Pending cancelled) {
         if (pending.remove(cancelled.request.actionId(), cancelled)) {
             cancelled.cancelTimeout();
+            completeWhenIdle();
+        }
+    }
+
+    private void completeWhenIdle() {
+        CompletableFuture<@Nullable Void> waiting = idle;
+        if (waiting != null && pending.isEmpty()) {
+            idle = null;
+            waiting.complete(null);
         }
     }
 
@@ -474,6 +501,7 @@ public final class AmiConnection extends ChannelInboundHandlerAdapter {
             closedPending.cancelTimeout();
             closedPending.result.completeExceptionally(cause);
         }
+        completeWhenIdle();
         closed.complete(null);
         onClose.accept(this, cause);
     }
