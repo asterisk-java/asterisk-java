@@ -1,67 +1,168 @@
 name: Release
 
 on:
-  release:
-    types: [ published ]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (for example 3.43.0)'
+        required: true
+        type: string
+      next_version:
+        description: 'Next development version on main (for example 3.44.0-SNAPSHOT)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out code
+      - name: Check out main
         uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
 
       - name: Set up Java
         uses: actions/setup-java@v6.3.0
         with:
           java-version: 8
           distribution: temurin
-          server-id: ossrh
-          server-username: NEXUS_USERNAME
-          server-password: NEXUS_PASSWORD
-          gpg-passphrase: GPG_PASSPHRASE
+          server-id: central
+          server-username-env-var: CENTRAL_USERNAME
+          server-password-env-var: CENTRAL_PASSWORD
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
+          gpg-passphrase-env-var: GPG_PASSPHRASE
 
-      - name: Set artifact version
-        run: ./mvnw --batch-mode --define=generateBackupPoms=false --define=newVersion=${{ github.event.release.tag_name }} versions:set
-
-      - name: Publish package
-        run: ./mvnw --batch-mode --activate-profiles=deploy deploy
+      - name: Validate release inputs
         env:
-          NEXUS_USERNAME: ${{ secrets.NEXUS_USERNAME }}
-          NEXUS_PASSWORD: ${{ secrets.NEXUS_PASSWORD }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          NEXT_VERSION: ${{ inputs.next_version }}
+        run: |
+          set -euo pipefail
+
+          if [[ ! "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::version must be a release version like 3.43.0"
+            exit 1
+          fi
+          if [[ "$RELEASE_VERSION" == *-SNAPSHOT ]]; then
+            echo "::error::version must not be a SNAPSHOT version"
+            exit 1
+          fi
+          if [[ ! "$NEXT_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?-SNAPSHOT$ ]]; then
+            echo "::error::next_version must be a SNAPSHOT version like 3.44.0-SNAPSHOT"
+            exit 1
+          fi
+          if [[ "$NEXT_VERSION" == "$RELEASE_VERSION" ]]; then
+            echo "::error::next_version must differ from version"
+            exit 1
+          fi
+
+          current_version="$(python3 -c 'import xml.etree.ElementTree as ET; print(ET.parse("pom.xml").getroot().find("{http://maven.apache.org/POM/4.0.0}version").text)')"
+          if [[ "$current_version" != *-SNAPSHOT ]]; then
+            echo "::error::main must be on a SNAPSHOT version, found $current_version"
+            exit 1
+          fi
+
+          if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_VERSION" >/dev/null 2>&1; then
+            echo "::error::tag $RELEASE_VERSION already exists"
+            exit 1
+          fi
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Update README for release
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os
+          import pathlib
+          import re
+
+          version = os.environ["RELEASE_VERSION"]
+          readme = pathlib.Path("README.md")
+          text = readme.read_text()
+          text, maven_count = re.subn(
+              r"(<artifactId>asterisk-java</artifactId>\s*<version>)[^<]+(</version>)",
+              rf"\g<1>{version}\g<2>",
+              text,
+          )
+          text, gradle_count = re.subn(
+              r"(name: 'asterisk-java', version: ')[^']+(')",
+              rf"\g<1>{version}\g<2>",
+              text,
+          )
+          if maven_count != 1 or gradle_count != 1:
+              raise SystemExit(
+                  "Expected exactly one Maven and one Gradle version in README.md, "
+                  f"found {maven_count} and {gradle_count}"
+              )
+          readme.write_text(text)
+          PY
+          git commit --all --message "Update README for $RELEASE_VERSION"
+
+      - name: Prepare Maven release
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+          NEXT_VERSION: ${{ inputs.next_version }}
+        run: |
+          set -euo pipefail
+          ./mvnw --batch-mode --no-transfer-progress release:prepare \
+            -DreleaseVersion="$RELEASE_VERSION" \
+            -DdevelopmentVersion="$NEXT_VERSION" \
+            -Dtag="$RELEASE_VERSION" \
+            -DpushChanges=false
+
+      - name: Publish to Maven Central
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          ./mvnw --batch-mode --no-transfer-progress release:perform \
+            -DlocalCheckout=true \
+            -DreleaseProfiles=deploy \
+            -Darguments="-DskipTests"
 
-  update-versions:
-    needs: [ publish ]
-    permissions:
-      contents: write  # for peter-evans/create-pull-request to create branch
-      pull-requests: write  # for peter-evans/create-pull-request to create a PR
-    runs-on: ubuntu-latest
-    steps:
-      - name: Check out code
-        uses: actions/checkout@v7.0.1
-        with:
-          ref: master
-          fetch-depth: 0
+      - name: Push release tag
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          git push origin "refs/tags/$RELEASE_VERSION"
 
-      - name: Update pom.xml version
-        run: ./mvnw --batch-mode --define=generateBackupPoms=false --define=newVersion=${{ github.event.release.tag_name }} versions:set
+      - name: Open post-release pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_VERSION: ${{ inputs.version }}
+          NEXT_VERSION: ${{ inputs.next_version }}
+        run: |
+          set -euo pipefail
+          branch="post-release/$RELEASE_VERSION"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create \
+            --repo "$GITHUB_REPOSITORY" \
+            --base main \
+            --head "$branch" \
+            --title "Prepare next development version after $RELEASE_VERSION" \
+            --body "Automated post-release changes for $RELEASE_VERSION.
 
-      - name: Update Maven version in README.md
-        run: sed --in-place 's/<version>.*<\/version>/<version>${{ github.event.release.tag_name }}<\/version>/g' README.md
+          - keeps \`pom.xml\` on the next development version (\`$NEXT_VERSION\`)
+          - updates \`README.md\` to the released version \`$RELEASE_VERSION\`
+          - published artifact is available from Maven Central
 
-      - name: Show diff
-        run: git diff
-
-      - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v8.1.4
-        with:
-          commit-message: Update versions to ${{ github.event.release.tag_name }}
-          title: Update versions to ${{ github.event.release.tag_name }}
-          body: Update versions to ${{ github.event.release.tag_name }}
-          branch: update-versions-${{ github.event.release.tag_name }}
-          delete-branch: true
-          labels: |
-            kind/documentation
-            meta/skip-changelog
+          The release tag \`$RELEASE_VERSION\` has been pushed and the release was published to Maven Central before this PR was opened."
