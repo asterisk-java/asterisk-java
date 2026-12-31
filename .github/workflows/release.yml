@@ -72,8 +72,14 @@ jobs:
             exit 1
           fi
 
-          if git ls-remote --exit-code --tags origin "refs/tags/$RELEASE_VERSION" >/dev/null 2>&1; then
+          tag_ref="$(git ls-remote origin "refs/tags/$RELEASE_VERSION")"
+          if [[ -n "$tag_ref" ]]; then
             echo "::error::tag $RELEASE_VERSION already exists"
+            exit 1
+          fi
+          branch_ref="$(git ls-remote origin "refs/heads/post-release/$RELEASE_VERSION")"
+          if [[ -n "$branch_ref" ]]; then
+            echo "::error::branch post-release/$RELEASE_VERSION already exists"
             exit 1
           fi
 
@@ -126,6 +132,13 @@ jobs:
             -Dtag="$RELEASE_VERSION" \
             -DpushChanges=false
 
+      - name: Push recovery branch
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          git push origin "HEAD:refs/heads/post-release/$RELEASE_VERSION"
+
       - name: Publish to Maven Central
         env:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
@@ -153,16 +166,19 @@ jobs:
         run: |
           set -euo pipefail
           branch="post-release/$RELEASE_VERSION"
-          git push origin "HEAD:refs/heads/$branch"
           gh pr create \
             --repo "$GITHUB_REPOSITORY" \
             --base main \
             --head "$branch" \
             --title "Prepare next development version after $RELEASE_VERSION" \
+            --label "kind/documentation" \
+            --label "meta/skip-changelog" \
             --body "Automated post-release changes for $RELEASE_VERSION.
 
           - keeps \`pom.xml\` on the next development version (\`$NEXT_VERSION\`)
           - updates \`README.md\` to the released version \`$RELEASE_VERSION\`
           - published artifact is available from Maven Central
 
-          The release tag \`$RELEASE_VERSION\` has been pushed and the release was published to Maven Central before this PR was opened."
+          The release tag \`$RELEASE_VERSION\` has been pushed and the release was published to Maven Central before this PR was opened.
+
+          Use a merge commit or rebase when merging this PR (not squash) so the tagged release commit stays in \`main\`'s history. CI does not run automatically for PRs created with \`GITHUB_TOKEN\`; close and reopen this PR to trigger CI, or run the CI workflow manually."
