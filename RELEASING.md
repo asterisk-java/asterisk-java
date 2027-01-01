@@ -15,7 +15,7 @@ The repository must have these Actions secrets configured:
 | `GPG_PASSPHRASE` | Passphrase for `GPG_PRIVATE_KEY` |
 
 Generate Central Portal user tokens at
-[<https://central.sonatype.com/account>](https://central.sonatype.com/usertoken). Tokens are valid for 12 months and
+https://central.sonatype.com/usertoken. Tokens are valid for 12 months and
 must be rotated before they expire. When rotating, update
 `CENTRAL_USERNAME` and `CENTRAL_PASSWORD` in the repository secrets.
 
