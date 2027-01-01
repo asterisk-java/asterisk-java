@@ -11,6 +11,11 @@ on:
         description: 'Next development version on main (for example 3.44.0-SNAPSHOT)'
         required: true
         type: string
+      dry_run:
+        description: 'Dry run: upload to Central and validate only, publish nothing (no tag, no branch, no pull request)'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -133,6 +138,7 @@ jobs:
             -DpushChanges=false
 
       - name: Push recovery branch
+        if: ${{ !inputs.dry_run }}
         env:
           RELEASE_VERSION: ${{ inputs.version }}
         run: |
@@ -144,14 +150,35 @@ jobs:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
           CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          DRY_RUN: ${{ inputs.dry_run }}
         run: |
           set -euo pipefail
+          arguments="-DskipTests"
+          if [[ "$DRY_RUN" == "true" ]]; then
+            # Upload and let Central validate the deployment, but do not publish it.
+            arguments="$arguments -Dcentral.autoPublish=false -Dcentral.waitUntil=validated"
+          fi
           ./mvnw --batch-mode --no-transfer-progress release:perform \
             -DlocalCheckout=true \
             -DreleaseProfiles=deploy \
-            -Darguments="-DskipTests"
+            -Darguments="$arguments"
+
+      - name: Dry run summary
+        if: ${{ inputs.dry_run }}
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          {
+            echo "### Dry run for $RELEASE_VERSION"
+            echo
+            echo "The deployment was uploaded to the Central Portal and validated, but **not published**."
+            echo "No tag, branch or pull request was pushed."
+            echo
+            echo "Drop the validated deployment at <https://central.sonatype.com/publishing/deployments>."
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Push release tag
+        if: ${{ !inputs.dry_run }}
         env:
           RELEASE_VERSION: ${{ inputs.version }}
         run: |
@@ -159,6 +186,7 @@ jobs:
           git push origin "refs/tags/$RELEASE_VERSION"
 
       - name: Open post-release pull request
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_VERSION: ${{ inputs.version }}

@@ -43,6 +43,20 @@ obsolete and are no longer used.
    The release workflow no longer triggers on a published GitHub Release; publishing the draft is a separate manual step after the tag exists.
 6. Review and merge the post-release pull request. Use a merge commit or rebase, not a squash merge, so the tagged release commit remains in `main`'s history. The pull request is created with `GITHUB_TOKEN`, so CI does not run automatically; close and reopen the pull request to trigger CI, or verify the changes locally before merging.
 
+## Dry run
+
+To test the release setup without publishing anything, run the workflow with
+**dry_run** enabled. Use the version you intend to release next.
+
+A dry run builds and signs the release exactly like a real run and uploads it
+to the Central Portal, where it is validated (token, namespace permission,
+signatures, POM metadata). It is not published, and no tag, branch or pull
+request is pushed.
+
+Afterwards drop the validated deployment on the Central Portal
+[deployments page](https://central.sonatype.com/publishing/deployments). Do
+not press **Publish** there: that would release the version without a tag.
+
 ## Recovery after a failed release run
 
 The workflow pushes `post-release/<version>` before publishing starts. That
